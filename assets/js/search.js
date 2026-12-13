@@ -1,0 +1,329 @@
+import { tokenize, variants, shardFile, norm, keyFor } from './text.js';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cache = new Map();
+const loadJSON = url => {
+  if (!cache.has(url)) cache.set(url, fetch(url).then(r => r.ok ? r.json() : null).catch(() => null));
+  return cache.get(url);
+};
+const WEIGHT = { title: 8, subjects: 4, author: 3, supervisor: 3, college: 2, year: 2, abstract: 1 };
+const FIELD = 0x7f;
+const maskWeight = m => {
+  m &= FIELD;
+  let w = 0;
+  if (m & 1) w = Math.max(w, WEIGHT.title);
+  if (m & 8) w = Math.max(w, WEIGHT.subjects);
+  if (m & 2) w = Math.max(w, WEIGHT.author);
+  if (m & 4) w = Math.max(w, WEIGHT.supervisor);
+  if (m & 16) w = Math.max(w, WEIGHT.college);
+  if (m & 64) w = Math.max(w, WEIGHT.year);
+  if (m & 32) w = Math.max(w, WEIGHT.abstract);
+  return w || 1;
+};
+const topicOfMask = m => ((m >> 10) & 15) - 1;
+const yearOfMask = m => ((m >> 14) & 127) + 1970;
+
+const state = { q: '', lang: '', deg: '', topic: '', sort: 'rel', shown: 20, rows: [], cand: [], masks: new Map(), mode: 'all',
+  manifest: null, split: [], seq: 0, toks: [], t0: 0, docMap: {}, docShards: 512 };
+
+function wordsHighlight(text, toks) {
+  if (!text) return '';
+  return String(text).split(/([^\p{L}\p{N}]+)/u).map(p => {
+    const n = norm(p);
+    if (!n) return esc(p);
+    const hit = toks.some(t => n === t || (t.length >= 3 && n.startsWith(t)) || (t.length >= 3 && variants(n).includes(t)));
+    return hit ? '<mark>' + esc(p) + '</mark>' : esc(p);
+  }).join('');
+}
+function snippet(abstract, toks, width = 44) {
+  if (!abstract) return '';
+  const words = String(abstract).split(/\s+/).filter(Boolean);
+  let at = -1;
+  for (let i = 0; i < words.length && at < 0; i++) {
+    const n = norm(words[i]);
+    if (toks.some(t => n.startsWith(t) || variants(n).includes(t))) at = i;
+  }
+  if (at < 0) at = 0;
+  const from = Math.max(0, at - 10), to = Math.min(words.length, from + width);
+  let out = words.slice(from, to).join(' ');
+  if (from > 0) out = '… ' + out;
+  if (to < words.length) out += ' …';
+  return wordsHighlight(out, toks);
+}
+const docShardOf = id => Number(id) % state.docShards;
+
+async function ensureDocs(ids) {
+  const need = new Set(ids.map(docShardOf).filter(n => !state.docMap['s' + n]));
+  await Promise.all([...need].map(async n => {
+    const j = await loadJSON('search/docs/' + n + '.json');
+    state.docMap['s' + n] = true;
+    if (j) Object.assign(state.docMap, j);
+  }));
+}
+
+async function runSearch(q) {
+  const seq = ++state.seq;
+  const toks = tokenize(q);
+  state.q = q;
+  document.body.classList.toggle('searching', toks.length > 0);
+  if (!toks.length) {
+    $('#res-list').innerHTML = ''; $('#res-count').textContent = ''; $('#filters').innerHTML = '';
+    $('#res-more').style.display = 'none';
+    history.replaceState(null, '', location.pathname);
+    return;
+  }
+  const t0 = performance.now();
+  $('#loadbar').classList.add('on');
+  const N = state.manifest.count;
+  const keys = new Set();
+  const plan = toks.map((t, i) => {
+    const vs = variants(t);
+    vs.forEach(v => keys.add(keyFor(v, state.split)));
+    return { tok: t, vs, last: i === toks.length - 1 };
+  });
+  const buckets = {};
+  await Promise.all([...keys].map(async k => { buckets[k] = await loadJSON('search/idx/' + shardFile(k) + '.json'); }));
+  if (seq !== state.seq) return;
+
+  const masks = new Map();
+  const perToken = [];
+  for (const p of plan) {
+    const hits = new Map();
+    const seenTok = new Set();
+    p.vs.forEach((v, vi) => {
+      const k = keyFor(v, state.split);
+      const b = buckets[k];
+      if (!b) return;
+      const list = [];
+      if (b[v]) list.push([v, b[v]]);
+      if ((!b[v] || p.last) && vi === 0) {
+        let extra = 0;
+        for (const tk in b) {
+          if (tk !== v && tk.startsWith(v) && extra < 80) { list.push([tk, b[tk]]); extra++; }
+        }
+      }
+      for (const [tk, post] of list) {
+        if (seenTok.has(tk)) continue;
+        seenTok.add(tk);
+        const df = Object.keys(post).length || 1;
+        const idf = Math.log(1 + N / df);
+        for (const d in post) {
+          const m = post[d];
+          const s = idf * maskWeight(m);
+          if (s > (hits.get(d) || 0)) hits.set(d, s);
+          masks.set(d, (masks.get(d) || 0) | m);
+        }
+      }
+    });
+    perToken.push(hits);
+  }
+  let cand = new Map();
+  if (perToken.length === 1) {
+    perToken[0].forEach((s, d) => cand.set(d, { score: s, hit: 1 }));
+  } else if (state.mode === 'any') {
+    perToken.forEach((m, i) => m.forEach((s, d) => {
+      const cur = cand.get(d) || { score: 0, hit: 0 };
+      cand.set(d, { score: cur.score + s * (i === 0 ? 1 : 0.75), hit: cur.hit + 1 });
+    }));
+  } else {
+    perToken[0].forEach((s, d) => {
+      let total = s, hit = 1;
+      for (let i = 1; i < perToken.length; i++) {
+        const v = perToken[i].get(d);
+        if (v == null) { hit = -999; break; }
+        total += v; hit++;
+      }
+      if (hit > 0) cand.set(d, { score: total, hit });
+    });
+  }
+  if (!cand.size) {
+    if (perToken.length > 1 && state.mode !== 'any') renderNoAll(); else renderEmpty();
+    return;
+  }
+  state.masks = masks;
+  state.cand = [...cand.entries()].map(([d, meta]) => ({ d, score: meta.score, m: masks.get(d) || 0 }));
+  state.t0 = t0;
+  state.toks = toks;
+  state.shown = 20;
+  state.docMap = {};
+  await applyPhraseBoost();
+  buildFacets();
+  await renderResults();
+}
+
+async function applyPhraseBoost() {
+  const qn = norm(state.q).trim();
+  if (!qn || state.toks.length < 2) return;
+  const slice = state.cand.slice(0, 400);
+  const shards = new Set(slice.map(c => docShardOf(c.d)));
+  const subset = shards.size > 200 ? slice.slice(0, 200) : slice;
+  await ensureDocs(subset.map(c => c.d));
+  for (const c of state.cand) {
+    const doc = state.docMap[c.d];
+    if (!doc) { c.boost = 0; continue; }
+    const t = norm(doc[0] || ''), a = norm(doc[6] || '');
+    c.boost = t.includes(qn) ? 2 : (a.includes(qn) ? 1 : 0);
+  }
+  state.cand.sort((x, y) => (y.boost || 0) - (x.boost || 0) || y.score - x.score);
+}
+
+function renderNoAll() {
+  $('#loadbar').classList.remove('on');
+  const words = state.q.trim();
+  $('#res-list').innerHTML = '<li class="res-empty"><strong>مفيش نتايج بكل الكلمات</strong>' +
+    '<span>مفيش رسالة فيها كل كلمات «' + esc(words) + '» مع بعض.</span>' +
+    '<div><button class="res-more" id="try-any" type="button">ابحث بأي كلمة</button></div></li>';
+  $('#res-count').innerHTML = '0 نتيجة بكل الكلمات لـ <span class="q">«' + esc(words) + '»</span>';
+  $('#res-time').textContent = '';
+  $('#filters').innerHTML = '';
+  $('#res-more').style.display = 'none';
+  const b = $('#try-any');
+  if (b) b.addEventListener('click', () => { state.mode = 'any'; runSearch(state.q).then(syncURL); });
+}
+
+function buildFacets() {
+  const f = { lang: { ar: 0, en: 0 }, deg: { 'ماجستير': 0, 'دكتوراه': 0 }, topic: {} };
+  const names = state.manifest.topics || [];
+  for (const c of state.cand) {
+    if (c.m & 128) f.lang.en++; else f.lang.ar++;
+    if (c.m & 256) f.deg['ماجستير']++;
+    if (c.m & 512) f.deg['دكتوراه']++;
+    const t = topicOfMask(c.m);
+    if (t >= 0 && names[t]) f.topic[names[t].name] = (f.topic[names[t].name] || 0) + 1;
+  }
+  state.facets = f;
+}
+
+function filtered() {
+  return state.cand.filter(c =>
+    (!state.lang || ((c.m & 128) ? 'en' : 'ar') === state.lang) &&
+    (!state.deg || (c.m & (state.deg === 'دكتوراه' ? 512 : 256))) &&
+    (!state.topic || (state.manifest.topics[topicOfMask(c.m)] || {}).name === state.topic));
+}
+
+function renderFilters() {
+  const f = state.facets, el = $('#filters');
+  if (!el) return;
+  const langChips = '<span class="fgroup" role="group" aria-label="لغة الرسالة">' +
+    '<button class="fchip" data-lang="" aria-pressed="' + (state.lang ? 'false' : 'true') + '">كل اللغات</button>' +
+    '<button class="fchip" data-lang="ar" aria-pressed="' + (state.lang === 'ar' ? 'true' : 'false') + '">عربي <span class="n">' + f.lang.ar + '</span></button>' +
+    '<button class="fchip" data-lang="en" aria-pressed="' + (state.lang === 'en' ? 'true' : 'false') + '">إنجليزي <span class="n">' + f.lang.en + '</span></button>' +
+    '</span>';
+  const degs = Object.keys(f.deg).filter(d => f.deg[d] > 0);
+  const degSel = degs.length > 1 ? '<select class="fselect" id="f-deg" aria-label="الدرجة"><option value="">كل الدرجات</option>' + degs.map(d => '<option value="' + esc(d) + '"' + (state.deg === d ? ' selected' : '') + '>' + esc(d) + ' (' + f.deg[d] + ')</option>').join('') + '</select>' : '';
+  const tops = Object.keys(f.topic).sort((a, b) => f.topic[b] - f.topic[a]);
+  const topSel = tops.length > 1 ? '<select class="fselect" id="f-topic" aria-label="الموضوع"><option value="">كل المواضيع</option>' + tops.map(t => '<option value="' + esc(t) + '"' + (state.topic === t ? ' selected' : '') + '>' + esc(t) + ' (' + f.topic[t] + ')</option>').join('') + '</select>' : '';
+  const sortSel = '<select class="fselect" id="f-sort" aria-label="الترتيب"><option value="rel"' + (state.sort === 'rel' ? ' selected' : '') + '>الأكثر صلة</option><option value="new"' + (state.sort === 'new' ? ' selected' : '') + '>الأحدث</option></select>';
+  el.innerHTML = langChips + degSel + topSel + sortSel;
+}
+
+async function renderResults() {
+  const rows = filtered();
+  if (state.sort === 'new') rows.sort((a, b) => yearOfMask(b.m) - yearOfMask(a.m) || b.score - a.score);
+  const slice = rows.slice(0, state.shown);
+  await ensureDocs(slice.map(r => r.d));
+  const ms = Math.max(1, Math.round(performance.now() - state.t0));
+  $('#res-count').innerHTML = rows.length
+    ? '<b>' + rows.length + '</b> نتيجة لـ <span class="q">«' + esc(state.q.trim()) + '»</span>'
+    : 'لا نتائج لـ <span class="q">«' + esc(state.q.trim()) + '»</span>';
+  $('#res-time').textContent = (ms / 1000).toFixed(2) + ' ث';
+  renderFilters();
+  const list = $('#res-list');
+  const html = slice.map(r => {
+    const rec = state.docMap[r.d];
+    if (!rec) return '';
+    return '<li class="res-item"><h3><a href="' + esc(rec[7]) + '">' + wordsHighlight(rec[0], state.toks) + '</a></h3>' +
+      '<p class="res-meta">' + (rec[1] ? '<span class="who">' + esc(rec[1]) + '</span>' : '') +
+      (rec[2] ? '<span>' + esc(rec[2]) + '</span>' : '') +
+      (rec[3] ? '<span>' + esc(rec[3]) + '</span>' : '') +
+      (rec[4] ? '<span class="tag">' + esc(rec[4]) + '</span>' : '') +
+      '<span class="tag lang">' + (rec[5] === 'en' ? 'EN' : 'AR') + '</span></p>' +
+      '<p class="res-snippet">' + snippet(rec[6], state.toks) + '</p></li>';
+  }).join('');
+  list.innerHTML = html || '<li class="res-empty"><strong>مفيش رسائل بالكلمات دي</strong>جرّب كلمة أوسع، أو اكتب المصطلح بالإنجليزي، أو شيل الفلاتر.</li>';
+  const more = $('#res-more');
+  more.style.display = rows.length > state.shown ? 'block' : 'none';
+  more.textContent = 'المزيد (' + Math.min(20, rows.length - state.shown) + ')';
+  $('#loadbar').classList.remove('on');
+}
+
+function renderEmpty() {
+  $('#loadbar').classList.remove('on');
+  $('#res-list').innerHTML = '<li class="res-empty"><strong>مفيش نتائج لـ «' + esc(state.q) + '»</strong>جرّب كلمة تانية أو شوف المواضيع.</li>';
+  $('#res-count').innerHTML = '0 نتيجة لـ <span class="q">«' + esc(state.q) + '»</span>';
+  $('#res-time').textContent = '';
+  $('#filters').innerHTML = '';
+  $('#res-more').style.display = 'none';
+}
+
+function syncURL() {
+  const p = new URLSearchParams();
+  if (state.q.trim()) p.set('q', state.q.trim());
+  if (state.lang) p.set('lang', state.lang);
+  if (state.deg) p.set('deg', state.deg);
+  if (state.topic) p.set('topic', state.topic);
+  if (state.sort === 'new') p.set('sort', 'new');
+  if (state.mode === 'any') p.set('mode', 'any');
+  const qs = p.toString();
+  history.replaceState(null, '', qs ? location.pathname + '?' + qs : location.pathname);
+}
+
+function boot() {
+  const input = $('#q');
+  const form = $('#search-form');
+  const box = input.closest('.search-box');
+  const params = new URLSearchParams(location.search);
+  let timer = null;
+  const kick = delay => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      box.classList.toggle('has-value', !!input.value);
+      state.mode = 'all';
+      await runSearch(input.value);
+      syncURL();
+    }, delay);
+  };
+  input.addEventListener('input', () => kick(130));
+  form.addEventListener('submit', e => { e.preventDefault(); kick(0); });
+  const clear = $('#clear');
+  if (clear) clear.addEventListener('click', () => { input.value = ''; kick(0); input.focus(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+    if (e.key === 'Escape' && document.activeElement === input) { input.value = ''; kick(0); }
+  });
+  $('#filters').addEventListener('click', e => {
+    const l = e.target.closest('[data-lang]');
+    if (!l) return;
+    state.lang = l.getAttribute('data-lang');
+    state.shown = 20; renderResults(); syncURL();
+  });
+  $('#filters').addEventListener('change', e => {
+    if (e.target.id === 'f-deg') state.deg = e.target.value;
+    if (e.target.id === 'f-topic') state.topic = e.target.value;
+    if (e.target.id === 'f-sort') state.sort = e.target.value;
+    state.shown = 20; renderResults(); syncURL();
+  });
+  $('#res-more').addEventListener('click', () => { state.shown += 20; renderResults(); });
+
+  loadJSON('search/manifest.json').then(m => {
+    state.manifest = m;
+    if (!m) return;
+    state.split = m.split || [];
+    state.docShards = m.docShards || 512;
+    const q0 = params.get('q') || '';
+    if (q0) {
+      state.lang = params.get('lang') || '';
+      state.deg = params.get('deg') || '';
+      state.topic = params.get('topic') || '';
+      state.sort = params.get('sort') === 'new' ? 'new' : 'rel';
+      state.mode = params.get('mode') === 'any' ? 'any' : 'all';
+      input.value = q0;
+      box.classList.add('has-value');
+      runSearch(q0).then(syncURL);
+    } else if (window.innerWidth > 720) {
+      input.focus({ preventScroll: true });
+    }
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

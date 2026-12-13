@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة الرسالة · الفهرست</title>
+<meta name="description" content="صفحة رسالة جامعية في الفهرست: العنوان والباحث والمشرف والجامعة وزر تحميل ملف PDF المباشر من المستودع.">
+<link rel="canonical" href="https://osamafwz.github.io/alfihrist/thesis.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="الفهرست">
+<meta property="og:title" content="صفحة الرسالة · الفهرست">
+<meta property="og:description" content="صفحة رسالة جامعية في الفهرست: العنوان والباحث والمشرف والجامعة وزر تحميل ملف PDF المباشر من المستودع.">
+<meta property="og:url" content="https://osamafwz.github.io/alfihrist/thesis.html">
+<meta property="og:image" content="https://osamafwz.github.io/alfihrist/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+
+
+</head>
+<body><header class="site-head"><div class="wrap head-inner">
+  <a class="brand" href="index.html"><img class="logo-img" src="assets/logo-96.png" alt="" width="38" height="34" decoding="async"><span class="brand-mark">الفهرست</span><span class="brand-sub">Al-Fihrist</span></a>
+  <form class="head-search" role="search" action="index.html" method="get">
+    <input type="search" name="q" placeholder="ابحث في الرسائل" aria-label="ابحث في الرسائل" autocomplete="off">
+  </form>
+  <nav class="head-nav"><a href="topics.html">المواضيع</a><a href="about.html">عن الفهرس</a><a href="contact.html">تواصل</a></nav>
+</div></header>
+<main class="wrap page narrow" id="tp"><p class="page-sub">جارٍ تحميل بيانات الرسالة…</p></main>
+<footer class="site-foot"><div class="wrap foot-inner">
+  <div><span class="wm">الفهرست</span> · فهرس الرسائل الجامعية العربية</div>
+  <nav><a href="topics.html">المواضيع</a><a href="about.html">عن الفهرس</a><a href="contact.html">تواصل</a></nav>
+</div>
+<div class="wrap" style="margin-top:12px;font-size:12px;line-height:1.9">البيانات من مستودعات جامعية مفتوحة الوصول. النسخة الحالية: 45,372 سجل من 227 جامعة.</div>
+</footer>
+<script src="assets/js/page.js" defer></script>
+<script>(function(){
+  var SHARDS = 256;
+  function hashId(s){ var h=0; for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))%100003; } return h%SHARDS; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function trim(s,n){ s=String(s||'').replace(/\s+/g,' ').trim(); return s.length<=n?s:s.slice(0,n).replace(/[\s،,.:;]+$/,'')+'…'; }
+  var box=document.getElementById('tp');
+  var id=new URLSearchParams(location.search).get('id');
+  if(!id){ box.innerHTML='<p class="dead-note">الرابط ناقص. <a href="index.html">ارجع للبحث</a>.</p>'; return; }
+  fetch('data/rec/'+hashId(id)+'.json').then(function(r){ return r.json(); }).then(function(sh){
+    var d=sh[id];
+    if(!d){ box.innerHTML='<p class="dead-note">الرسالة مش موجودة في الفهرس. <a href="index.html">ابحث من جديد</a>.</p>'; return; }
+    var title=d[0], titleEn=d[1], author=d[2], sup=d[3], college=d[4], uni=d[5], year=d[6], deg=d[7], lang=d[8], isEn=d[9], subs=d[10], tSlug=d[11], tName=d[12], srcName=d[13], src=d[14], dl=d[15], handle=d[16];
+    var canon='https://osamafwz.github.io/alfihrist/thesis.html?id='+encodeURIComponent(id);
+    var citation=(author||'')+(year?' ('+year+').':'.')+' '+title+(deg?' [رسالة '+deg+'، '+uni+'].':' [رسالة جامعية، '+uni+'].')+' '+canon;
+    var h='';
+    h+='<nav class="crumbs"><a href="index.html">الفهرست</a><span class="sep">/</span><a class="crumb-topic" href="topic/'+esc(tSlug)+'.html">'+esc(tName)+'</a><span class="sep">/</span><span class="here">'+esc(trim(title,40))+'</span></nav>';
+    var langBadge = isEn ? 'رسالة بالإنجليزية' : (lang === 'الفرنسية' ? 'رسالة بالفرنسية' : (lang && lang !== 'العربية' ? 'رسالة بـ' + lang : 'رسالة بالعربية'));
+    h+='<p class="lang-badge">'+langBadge+'</p>';
+    h+='<h1 class="thesis-title" dir="auto">'+esc(title)+'</h1>';
+    if(titleEn && titleEn!==title) h+='<p class="thesis-title-en">'+esc(titleEn)+'</p>';
+    h+='<div class="actions">';
+    h+= dl? '<a class="btn btn-primary" href="'+esc(dl)+'" target="_blank" rel="noopener">افتح ملف الرسالة (PDF)</a>' : '<span class="btn btn-off" aria-disabled="true">الملف المباشر مش متاح</span>';
+    h+= src? '<a class="btn btn-ghost" href="'+esc(src)+'" target="_blank" rel="noopener">صفحة المصدر</a>' : '';
+    h+='<button class="btn" type="button" data-copy="cite-text">نسخ الاقتباس</button></div>';
+    h+='<dl class="meta-panel">';
+    h+='<div class="meta-row"><dt>الباحث</dt><dd>'+esc(author||'—')+'</dd></div>';
+    if(sup) h+='<div class="meta-row"><dt>المشرف</dt><dd>'+esc(sup)+'</dd></div>';
+    h+='<div class="meta-row"><dt>الجامعة</dt><dd>'+esc(uni||'—')+'</dd></div>';
+    if(college) h+='<div class="meta-row"><dt>الكلية / القسم</dt><dd>'+esc(college)+'</dd></div>';
+    h+='<div class="meta-row"><dt>السنة</dt><dd>'+esc(year||'—')+'</dd></div>';
+    h+='<div class="meta-row"><dt>الدرجة</dt><dd>'+esc(deg||'غير محددة في المصدر')+'</dd></div>';
+    h+='<div class="meta-row"><dt>اللغة</dt><dd>'+esc(lang)+'</dd></div>';
+    if(subs) h+='<div class="meta-row"><dt>الموضوعات</dt><dd class="chiprow"><a class="chip" href="topic/'+esc(tSlug)+'.html">'+esc(tName)+'</a><span class="chip">'+esc(subs)+'</span></dd></div>';
+    h+='</dl>';
+    h+='<section class="section" id="cite-sec"><h2>الاقتباس</h2><div class="cite"><p id="cite-text">'+esc(citation)+'</p><button class="btn copy" type="button" data-copy="cite-text">نسخ الاقتباس</button></div></section>';
+    h+='<section class="section" id="simsec" style="display:none"><h2>رسائل قريبة في الموضوع</h2><ul class="similar" id="sim"></ul></section>';
+    h+='<p class="source-note">المصدر: <a href="'+esc(src)+'" target="_blank" rel="noopener">'+esc(srcName)+'</a>'+(handle?' · رقم السجل '+esc(handle):'')+'. النص الكامل والملف على مسؤولية المستودع الأصلي. <a href="contact.html">بلّغ عن خطأ في البيانات</a>.</p>';
+    box.innerHTML=h;
+    document.title=trim(title,70)+' · الفهرست';
+    fetch('data/abs/'+hashId(id)+'.json').then(function(r){ return r.json(); }).then(function(ab){
+      var txt=ab[id];
+      if(!txt) return;
+      var sec=document.createElement('section');
+      sec.className='section';
+      sec.innerHTML='<h2>الملخص</h2><p class="abstract" dir="auto">'+esc(txt)+'</p>';
+      var cite=document.getElementById('cite-sec');
+      if(cite && cite.parentNode===box) box.insertBefore(sec,cite); else box.appendChild(sec);
+    }).catch(function(){});
+    fetch('data/sim/'+hashId(id)+'.json').then(function(r){ return r.json(); }).then(function(sm){
+      var list=(sm&&sm[id])||[];
+      if(!list.length) return;
+      document.getElementById('simsec').style.display='';
+      document.getElementById('sim').innerHTML=list.map(function(o){
+        return '<li><a href="thesis.html?id='+encodeURIComponent(o[0])+'">'+esc(trim(o[1],90))+'</a><span class="m">'+esc(o[2])+' · '+esc(o[3])+' · '+esc(o[4])+'</span></li>';
+      }).join('');
+    }).catch(function(){});
+  }).catch(function(){ box.innerHTML='<p class="dead-note">مش قادرين نحمّل بيانات الرسالة. جرّب تحديث الصفحة.</p>'; });
+})();</script>
+</body>
+</html>
