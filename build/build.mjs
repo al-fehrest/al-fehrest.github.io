@@ -6,7 +6,7 @@ import { norm, indexTokens, shardKey, shardFile } from '../assets/js/text.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://osamafwz.github.io/alfihrist';
 const SLOGAN = 'الفهرست: مفتاح الرسالة';
-const LOGO = 'assets/logo-96.png';
+const LOGO = 'assets/logo-gold-96.png';
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const PER_PAGE = 50;
 
