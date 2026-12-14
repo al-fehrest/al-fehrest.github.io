@@ -1,13 +1,13 @@
 // عدّ نتائج كلمة بحث في العائلات التانية — بيشتغل وقت الصفر بس.
-import { tokenize, norm, shardFile } from './text.js';
+import { tokenize, norm, shardFile, variants, keyFor } from './text.js';
 import { loadJSON } from './gz.js';
 
 const FAM = [
-  { key: 'books', url: 'books.html', title: 'الكتب', base: 'data/books/ix/', kind: 'arr', forms: ['كتاب واحد', 'كتابان', 'كتب', 'كتاب'] },
-  { key: 'theses', url: 'theses.html', title: 'الرسائل العلمية', base: 'search/idx/', kind: 'dict', forms: ['رسالة علمية واحدة', 'رسالتان علميتان', 'رسائل علمية', 'رسالة علمية'] },
-  { key: 'articles', url: 'articles.html', title: 'المقالات العلمية', base: 'data/art/ix/', kind: 'arr', forms: ['مقال واحد', 'مقالان', 'مقالات', 'مقال'] },
+  { key: 'books', url: 'books.html', title: 'الكتب', base: 'data/books/ix/', splitUrl: 'data/books/ix/manifest.json', kind: 'arr', forms: ['كتاب واحد', 'كتابان', 'كتب', 'كتاب'] },
+  { key: 'theses', url: 'theses.html', title: 'الرسائل العلمية', base: 'search/idx/', splitUrl: 'search/manifest.json', kind: 'dict', forms: ['رسالة علمية واحدة', 'رسالتان علميتان', 'رسائل علمية', 'رسالة علمية'] },
+  { key: 'articles', url: 'articles.html', title: 'المقالات العلمية', base: 'data/art/ix/', splitUrl: 'data/art/manifest.json', kind: 'arr', forms: ['مقال واحد', 'مقالان', 'مقالات', 'مقال'] },
   { key: 'magazines', url: 'magazines.html', title: 'المجلات العلمية', base: null, kind: 'mag', forms: ['مجلة واحدة', 'مجلتان', 'مجلات', 'مجلة'] },
-  { key: 'patents', url: 'patents.html', base: 'data/patents/ix/', kind: 'arr', forms: ['براءة واحدة', 'براءتان', 'براءات', 'براءة'] },
+  { key: 'patents', url: 'patents.html', base: 'data/patents/ix/', splitUrl: 'data/patents/ix/manifest.json', kind: 'arr', forms: ['براءة واحدة', 'براءتان', 'براءات', 'براءة'] },
 ];
 
 let journalsP = null;
@@ -16,40 +16,41 @@ function shardKeyOf(tok) {
   return shardFile([...tok].slice(0, 2).join(''));
 }
 
-async function countArr(base, toks) {
-  const sets = [];
-  for (const t of toks) {
-    const d = await loadJSON(base + shardKeyOf(t) + '.json');
-    if (!d) return 0;
-    let post = d[t];
-    if (!post) {
-      for (const k in d) { if (k.startsWith(t)) { post = d[k]; break; } }
-    }
-    if (!post) return 0;
-    const s = new Set();
-    for (const p of post) s.add(p[0] + ':' + p[1]);
-    sets.push(s);
-  }
-  sets.sort((a, b) => a.size - b.size);
-  let res = sets[0];
-  for (let i = 1; i < sets.length; i++) {
-    res = new Set([...res].filter(x => sets[i].has(x)));
-    if (!res.size) return 0;
-  }
-  return res.size;
+const SPLITS = new Map();
+async function splitFor(url) {
+  if (SPLITS.has(url)) return SPLITS.get(url);
+  let sp = [];
+  try {
+    const m = await loadJSON(url);
+    sp = (m && Array.isArray(m.split)) ? m.split : [];
+  } catch (e) { sp = []; }
+  SPLITS.set(url, sp);
+  return sp;
 }
 
-async function countDict(base, toks) {
+// اتحاد postings لكل بدائل التوكن (ال، وال، بال… + اللواحق)، كل بديل من شظيته
+async function postingsUnion(f, split, tok) {
+  const set = new Set();
+  for (const v of variants(tok)) {
+    const k = keyFor(v, split);
+    const d = await loadJSON(f.base + shardFile(k) + '.json');
+    if (!d) continue;
+    let post = d[k];
+    if (!post) { for (const kk in d) { if (kk.startsWith(v)) { post = d[kk]; break; } } }
+    if (!post) continue;
+    if (Array.isArray(post)) { for (const p of post) set.add(p[0] + ':' + p[1]); }
+    else { for (const kk of Object.keys(post)) set.add(kk); }
+  }
+  return set;
+}
+
+async function countFam(f, toks) {
+  const split = await splitFor(f.splitUrl);
   const sets = [];
   for (const t of toks) {
-    const d = await loadJSON(base + shardKeyOf(t) + '.json');
-    if (!d) return 0;
-    let post = d[t];
-    if (!post) {
-      for (const k in d) { if (k.startsWith(t)) { post = d[k]; break; } }
-    }
-    if (!post) return 0;
-    sets.push(new Set(Object.keys(post)));
+    const st = await postingsUnion(f, split, t);
+    if (!st.size) return 0;
+    sets.push(st);
   }
   sets.sort((a, b) => a.size - b.size);
   let res = sets[0];
@@ -64,11 +65,12 @@ async function countMagazines(toks) {
   if (!journalsP) journalsP = loadJSON('data/art/journals.json');
   const list = await journalsP;
   if (!Array.isArray(list)) return 0;
-  const nt = toks.map(norm);
+  const vs = [];
+  for (const t of toks) for (const v of variants(t)) vs.push(norm(v));
   let n = 0;
   for (const row of list) {
     const name = norm(row[0] || '');
-    if (nt.some(t => name.includes(t))) n++;
+    if (vs.some(v => v && name.includes(v))) n++;
   }
   return n;
 }
@@ -81,9 +83,7 @@ export async function countsFor(q, exclude) {
     if (f.key === exclude) return;
     let n = 0;
     try {
-      if (f.kind === 'arr') n = await countArr(f.base, toks);
-      else if (f.kind === 'dict') n = await countDict(f.base, toks);
-      else n = await countMagazines(toks);
+      if (f.kind === 'mag') n = await countMagazines(toks); else n = await countFam(f, toks);
     } catch (e) { n = 0; }
     if (n > 0) out.push({ ...f, n });
   }));
@@ -281,9 +281,7 @@ export async function countsAll(q) {
   if (!toks.length) return out;
   await Promise.all(out.map(async f => {
     try {
-      if (f.kind === 'arr') f.n = await countArr(f.base, toks);
-      else if (f.kind === 'dict') f.n = await countDict(f.base, toks);
-      else f.n = await countMagazines(toks);
+      if (f.kind === 'mag') f.n = await countMagazines(toks); else f.n = await countFam(f, toks);
     } catch (e) { f.n = 0; }
   }));
   return out;
