@@ -1441,24 +1441,38 @@
    "invalid": 0,
    "rejectedNotPdf": 1,
    "totalAfter": 110346
+  },
+  {
+   "at": "2026-12-14T05:13:19.680Z",
+   "file": "tiaret_batch2-03c53101.json",
+   "source": "tiaret",
+   "university": "جامعة ابن خلدون بتيارت",
+   "country": "الجزائر",
+   "received": 2151,
+   "prepared": 2151,
+   "added": 2151,
+   "duplicates": 0,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 112485
   }
  ],
- "lastSource": "asu",
+ "lastSource": "tiaret",
  "lastBatch": {
-  "at": "2026-12-14T05:10:48.464Z",
-  "file": "asu_b49_norm.json",
-  "source": "asu",
-  "university": "جامعة عين شمس",
-  "country": "مصر",
-  "received": 721,
-  "prepared": 721,
-  "added": 720,
+  "at": "2026-12-14T05:13:19.680Z",
+  "file": "tiaret_batch2-03c53101.json",
+  "source": "tiaret",
+  "university": "جامعة ابن خلدون بتيارت",
+  "country": "الجزائر",
+  "received": 2151,
+  "prepared": 2151,
+  "added": 2151,
   "duplicates": 0,
   "invalid": 0,
-  "rejectedNotPdf": 1,
-  "totalAfter": 110346
+  "rejectedNotPdf": 0,
+  "totalAfter": 112485
  },
- "updated": "2026-12-14T05:10:48.464Z",
- "totalRecords": 110346,
+ "updated": "2026-12-14T05:13:19.680Z",
+ "totalRecords": 112485,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
