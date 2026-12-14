@@ -7,7 +7,7 @@ import { cleanPublisher, cleanDate } from './bookdata.js';
 const BASE = 'data/books/';
 const PAGE = 30;
 const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = s => decodeEnt(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = n => Number(n || 0).toLocaleString('ar-EG');
 
 const FIELDS = ['id', 'title', 'author', 'publisher', 'place', 'date', 'language', 'pages', 'subject', 'handle', 'pdfLo', 'pdfHi', 'provider', 'sizes'];
@@ -23,8 +23,16 @@ function toObj(a) {
 
 // تنظيف العنوان: نشيل الرموز المعلقة في الآخر ونفصل العنوان الفرعي بعد النقطتين
 function decodeEnt(v) {
-  return String(v == null ? '' : v).replace(/&#(\d+);/g, (m, d) => { try { return String.fromCodePoint(Number(d)); } catch (e) { return m; } })
-    .replace(/&amp;/g, '&');
+  let t = String(v == null ? '' : v);
+  const named = { amp: '&', quot: '"', apos: "'", nbsp: '\u00a0', lt: '<', gt: '>' };
+  for (let pass = 0; pass < 5; pass++) {
+    const before = t;
+    t = t.replace(/&#x([0-9a-fA-F]+);/g, (m, h) => { try { return String.fromCodePoint(parseInt(h, 16)); } catch (e) { return m; } });
+    t = t.replace(/&#(\d+);/g, (m, d) => { try { return String.fromCodePoint(Number(d)); } catch (e) { return m; } });
+    t = t.replace(/&(amp|quot|apos|nbsp|lt|gt);/gi, (m, n) => named[n.toLowerCase()]);
+    if (t === before) break;
+  }
+  return t;
 }
 
 function cleanTitle(t) {
