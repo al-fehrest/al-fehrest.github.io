@@ -2281,24 +2281,52 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 157218
+  },
+  {
+   "at": "2026-12-14T10:34:38.913Z",
+   "file": "buid_b2_norm.json",
+   "source": "buid",
+   "university": "The British University in Dubai (BUiD)",
+   "country": "الإمارات",
+   "received": 708,
+   "prepared": 708,
+   "added": 708,
+   "duplicates": 0,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 157926
+  },
+  {
+   "at": "2026-12-14T10:34:48.712Z",
+   "file": "mbrsg_b1_norm.json",
+   "source": "mbrsg",
+   "university": "Mohammed bin Rashid School of Government",
+   "country": "الإمارات",
+   "received": 31,
+   "prepared": 31,
+   "added": 31,
+   "duplicates": 0,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 157957
   }
  ],
- "lastSource": "buid",
+ "lastSource": "mbrsg",
  "lastBatch": {
-  "at": "2026-12-14T10:21:44.855Z",
-  "file": "buid_b1_norm.json",
-  "source": "buid",
-  "university": "The British University in Dubai (BUiD)",
+  "at": "2026-12-14T10:34:48.712Z",
+  "file": "mbrsg_b1_norm.json",
+  "source": "mbrsg",
+  "university": "Mohammed bin Rashid School of Government",
   "country": "الإمارات",
-  "received": 1068,
-  "prepared": 1068,
-  "added": 1068,
+  "received": 31,
+  "prepared": 31,
+  "added": 31,
   "duplicates": 0,
   "invalid": 0,
   "rejectedNotPdf": 0,
-  "totalAfter": 157218
+  "totalAfter": 157957
  },
- "updated": "2026-12-14T10:21:44.855Z",
- "totalRecords": 157218,
+ "updated": "2026-12-14T10:34:48.712Z",
+ "totalRecords": 157957,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
