@@ -2379,24 +2379,38 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 158100
+  },
+  {
+   "at": "2026-12-14T12:18:46.706Z",
+   "file": "effat_b1_norm.json",
+   "source": "effat",
+   "university": "جامعة عفت",
+   "country": "السعودية",
+   "received": 61,
+   "prepared": 61,
+   "added": 61,
+   "duplicates": 0,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 158161
   }
  ],
- "lastSource": "israa",
+ "lastSource": "effat",
  "lastBatch": {
-  "at": "2026-12-14T11:24:37.255Z",
-  "file": "israa_b1_norm.json",
-  "source": "israa",
-  "university": "جامعة الإسراء",
-  "country": "فلسطين",
-  "received": 18,
-  "prepared": 18,
-  "added": 18,
+  "at": "2026-12-14T12:18:46.706Z",
+  "file": "effat_b1_norm.json",
+  "source": "effat",
+  "university": "جامعة عفت",
+  "country": "السعودية",
+  "received": 61,
+  "prepared": 61,
+  "added": 61,
   "duplicates": 0,
   "invalid": 0,
   "rejectedNotPdf": 0,
-  "totalAfter": 158100
+  "totalAfter": 158161
  },
- "updated": "2026-12-14T11:24:37.255Z",
- "totalRecords": 158100,
+ "updated": "2026-12-14T12:18:46.706Z",
+ "totalRecords": 158161,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
