@@ -128,7 +128,7 @@ async function latest() {
   }
   state.rows = (mf.latest || []).map(r => ({
     doi: r[0], title: r[1], authors: r[2], journal: r[3], year: r[4],
-    pdf: r[5] ? 1 : '', landing: '', issn: '', volume: '', issue: '', pages: '', citations: ''
+    pdf: r[7] || '', landing: '', issn: '', volume: '', issue: '', pages: '', citations: ''
   }));
   state.page = PAGE; render();
 }

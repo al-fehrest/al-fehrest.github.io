@@ -210,7 +210,7 @@ def manifest(recs, shards, stats):
         'years': dict(sorted(years.items())),
         'journals': [[k, v] for k, v in top],
         'journalCount': len(journals),
-        'latest': [[r[0], r[1], r[2], r[3], r[8], 1 if r[10] else 0, shard_of(r[0])] for r in latest],
+        'latest': [[r[0], r[1], r[2], r[3], r[8], 1 if r[10] else 0, shard_of(r[0]), r[10]] for r in latest],
         'batches': stats.get('batches', []),
     }
 
