@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { norm, indexTokens, shardKey, shardFile } from '../assets/js/text.js';
@@ -21,6 +22,14 @@ const SLOGAN = 'الفهرست: مفتاح الرسالة';
 const LOGO = 'assets/logo-gold-96.png';
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const PER_PAGE = 30;
+// cache-busting version for static assets: changes whenever css/js change
+const ASSET_V = (() => {
+  const h = crypto.createHash('sha1');
+  for (const f of ['assets/css/site.css', 'assets/js/search.js', 'assets/js/page.js', 'assets/js/text.js']) {
+    try { h.update(fs.readFileSync(path.join(ROOT, f))); } catch {}
+  }
+  return h.digest('hex').slice(0, 10);
+})();
 
 const data = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'data/theses.json.gz'))).toString('utf8'));
 const topicDefs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics.json'), 'utf8')).topics;
@@ -158,7 +167,7 @@ function head({ title, desc, canonical, rel, ogType = 'website', jsonld = '', ex
 <link rel="icon" type="image/png" sizes="16x16" href="${rel}assets/favicon-16.png">
 <link rel="apple-touch-icon" href="${rel}assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="${rel}assets/fonts/plex-ar-400.woff2" crossorigin>
-<link rel="stylesheet" href="${rel}assets/css/site.css">
+<link rel="stylesheet" href="${rel}assets/css/site.css?v=${ASSET_V}">
 ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
 ${extra}
 </head>
@@ -184,7 +193,7 @@ function footer(rel) {
   </div>
   <div class="footer-bottom"><span>© الفهرست · ${esc(SLOGAN)}</span><span>آخر تحديث للفهرس: ${BUILD_DATE}</span></div>
 </div></footer>
-<script src="${rel}assets/js/page.js" defer></script>
+<script src="${rel}assets/js/page.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`;
 }
@@ -231,7 +240,7 @@ const home = head({
   title: SLOGAN, ogTitle: SLOGAN, titleExact: `${SLOGAN} · فهرس الرسائل الجامعية العربية`,
   desc: `${SLOGAN}. فهرس ${num(RECS.length)} رسالة جامعية من ${num(UNIS.length)} جامعة عربية: بحث فوري في العنوان والباحث والجامعة والكلية والمشرف، ورابط مباشر لملف كل رسالة من المصدر.`,
   canonical: BASE + '/', rel: '', jsonld: homeJson,
-  extra: '<script type="module" src="assets/js/search.js"></script>',
+  extra: `<script type="module" src="assets/js/search.js?v=${ASSET_V}"></script>`,
 }) + header('', '') + `
 <main>
   <section class="hero">
