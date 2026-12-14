@@ -432,3 +432,8 @@ body{background:#FBEDD2 !important}
 .tag,.fam span{background:rgba(173,52,62,.10) !important;color:#ad343e !important}
 .section-head h2,.results-section .section-head h2,.picks-group h3,.xgroup h3{color:#ad343e !important}
 .section-head p,.picks-group li span,.xgroup li small,.record-meta,.ab-meta,.res-time{color:#474747 !important}
+
+/* قائمة التنقل: النشط ذهبي، الباقي أبيض، hover أزرق */
+.navlinks a{color:#ffffff !important}
+.navlinks a[aria-current="page"]{color:#f2af29 !important;font-weight:600 !important}
+.navlinks a:hover{color:#21a4f6 !important}
