@@ -160,7 +160,13 @@ async function init() {
   if (tpEl) { tpEl.disabled = true; tpEl.title = 'تصنيفات المقالات هتيجي في تحديث جاي'; }
   const U = new URLSearchParams(location.search);
   if (U.get('q')) qEl.value = U.get('q');
-  if (U.get('journal')) jsEl.value = U.get('journal');
+  if (U.get('journal')) {
+    const v = U.get('journal');
+    if (![...jsEl.options].some(o => o.value === v)) {
+      const o = document.createElement('option'); o.value = v; o.textContent = v; jsEl.appendChild(o);
+    }
+    jsEl.value = v;
+  }
   if (U.get('year')) yrEl.value = U.get('year');
   if (qEl.value.trim()) await search(qEl.value); else await latest();
 }
