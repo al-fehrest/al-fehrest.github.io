@@ -1,4 +1,5 @@
 import { loadJSON } from './gz.js';
+const PICKV = 'e3d3c1be';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const FAM = ['books', 'theses', 'articles', 'magazines'];
@@ -13,7 +14,7 @@ function keyOf(t) {
 
 (async () => {
   let data = null;
-  try { data = await loadJSON('data/picks.json'); } catch (e) { return; }
+  try { data = await loadJSON('data/picks.json', PICKV); } catch (e) { return; }
   if (!data) return;
   const used = new Set();
   let filled = 0;
