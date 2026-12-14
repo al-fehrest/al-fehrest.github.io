@@ -85,31 +85,5 @@
 </div></section>
 <section class="wrap"><div class="plan"><h2>مقالات من نفس المجلة</h2><div class="art-list" id="same" style="padding-top:0"></div></div></section>
 </main>
-<script src="articles-data.js?v=2"></script>
-<script>
-(function(){
-  var A=window.ARTICLES||[];
-  var id=new URLSearchParams(location.search).get('id');
-  var a=A.filter(function(x){return x.id===id;})[0];
-  function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-  if(!a){ document.getElementById('title').textContent='المقالة غير موجودة'; return; }
-  document.title=a.t+' · الفهرست';
-  document.getElementById('title').textContent=a.t;
-  document.getElementById('auth').textContent=a.a||'';
-  document.getElementById('crumb').textContent=a.j||'مقالة';
-  var p=document.getElementById('pdf');
-  if(a.pdf){ p.href=a.pdf; } else { p.className='pdf-btn off'; p.removeAttribute('href'); p.textContent='ملف PDF غير متاح'; }
-  var l=document.getElementById('land');
-  if(a.land||a.doi){ l.href=a.land||('https://doi.org/'+a.doi); } else { l.style.display='none'; }
-  var rows=[['المجلة',a.j],['ISSN',a.issn],['المجلد',a.vol],['العدد',a.iss],['الصفحات',a.pp],['السنة',a.y],['النوع',a.type],['الاستشهادات',a.cit],['DOI',a.doi]];
-  document.getElementById('facts').innerHTML=rows.filter(function(r){return r[1];}).map(function(r){
-    var v = r[0]==='DOI' ? '<a href="'+esc(a.land||('https://doi.org/'+a.doi))+'" target="_blank" rel="noopener" style="direction:ltr;display:inline-block">'+esc(r[1])+'</a>' : esc(r[1]);
-    return '<dt>'+r[0]+'</dt><dd>'+v+'</dd>'; }).join('');
-  document.getElementById('abs').textContent = a.ab || 'المصدر مش بيوفّر ملخص لهذه المقالة.';
-  var same=A.filter(function(x){return x.j===a.j && x.id!==a.id;}).slice(0,5);
-  document.getElementById('same').innerHTML = same.length ? same.map(function(x){
-    return '<article class="art-card"><h3><a href="article.html?id='+encodeURIComponent(x.id)+'">'+esc(x.t)+'</a></h3><p class="ab-auth">'+esc(x.a||'')+'</p><p class="ab-meta">'+[x.vol?('مجلد '+esc(x.vol)):'',x.iss?('عدد '+esc(x.iss)):'',x.y?('سنة '+esc(x.y)):''].filter(Boolean).join(' · ')+'</p><div class="ab-badges">'+(x.pdf?'<a class="ab-pdf" href="'+esc(x.pdf)+'" target="_blank" rel="noopener">تحميل ملف PDF</a>':'')+'</div></article>';
-  }).join('') : '<p style="color:var(--muted)">مفيش مقالات تانية من نفس المجلة في العيّنة.</p>';
-})();
-</script>
+<script type="module" src="assets/js/article.js?v=3"></script>
 </body></html>

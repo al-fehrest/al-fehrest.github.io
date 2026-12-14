@@ -1,0 +1,175 @@
+// Articles listing + search over the sharded index.
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
+import { manifest, records, loadJSON } from './artdata.js';
+
+const BASE = 'data/art/';
+const PAGE = 40;
+const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, cand: [], t0: 0 };
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const weightOf = m => m & 15;
+const yearOf = m => ((m >> 5) & 127) + 1970;
+const langOf = m => (m >> 12) & 3;
+
+const qEl = $('#q'), tpEl = $('#topic'), jsEl = $('#journal'), yrEl = $('#year'),
+  stEl = $('#sort'), listEl = $('#list'), rcEl = $('#rescount'), moreEl = $('#more');
+
+function card(a) {
+  const meta = [];
+  if (a.journal) meta.push('<b>' + esc(a.journal) + '</b>');
+  const vi = [];
+  if (a.volume) vi.push('مجلد ' + esc(a.volume));
+  if (a.issue) vi.push('عدد ' + esc(a.issue));
+  if (vi.length) meta.push(vi.join(' · '));
+  if (a.pages) meta.push('ص ' + esc(a.pages));
+  if (a.year) meta.push('سنة ' + esc(a.year));
+  let badges = '';
+  if (a.doi) badges += '<a class="ab-badge doi" href="' + esc(a.landing || ('https://doi.org/' + a.doi)) + '" target="_blank" rel="noopener">DOI ' + esc(a.doi) + '</a>';
+  if (a.citations && parseInt(a.citations, 10) > 0) badges += '<span class="ab-badge">' + esc(a.citations) + ' استشهاد</span>';
+  if (a.issn) badges += '<span class="ab-badge mint">ISSN ' + esc(a.issn) + '</span>';
+  const btn = a.pdf
+    ? '<a class="ab-pdf" href="' + esc(a.pdf) + '" target="_blank" rel="noopener">تحميل ملف PDF</a>'
+    : '<span class="ab-pdf off">ملف PDF غير متاح</span>';
+  const url = 'article.html?doi=' + encodeURIComponent(a.doi);
+  return '<article class="art-card"><h3><a href="' + url + '">' + esc(a.title) + '</a></h3>'
+    + '<p class="ab-auth">' + esc(a.authors || '') + '</p>'
+    + '<p class="ab-meta">' + meta.join(' · ') + '</p>'
+    + '<div class="ab-badges">' + btn + badges + '</div></article>';
+}
+
+function render() {
+  const rows = state.rows;
+  const shown = Math.min(state.page, rows.length);
+  listEl.innerHTML = rows.slice(0, shown).map(card).join('')
+    || '<p class="rescount">مفيش نتائج مطابقة. جرّب كلمة أقصر أو شيل الفلاتر.</p>';
+  const total = state.mf ? state.mf.count : 0;
+  rcEl.textContent = state.mode === 'latest'
+    ? 'أحدث ' + rows.length + ' مقالة من إجمالي ' + total.toLocaleString('ar-EG') + ' مقالة'
+    : 'عدد المقالات المطابقة: ' + rows.length.toLocaleString('ar-EG') + ' من ' + total.toLocaleString('ar-EG');
+  moreEl.style.display = rows.length > shown ? 'block' : 'none';
+}
+
+async function ensureShards(keys) {
+  const out = {};
+  const need = [...keys].filter(k => !(k in out));
+  const loaded = await Promise.all(need.map(k => loadJSON(BASE + 'ix/' + shardFile(k) + '.json')));
+  need.forEach((k, i) => { out[k] = loaded[i]; });
+  return out;
+}
+
+async function search(q) {
+  const seq = ++state.seq;
+  const toks = tokenize(q);
+  if (!toks.length) { state.mode = 'latest'; await latest(); return; }
+  state.mode = 'search';
+  listEl.innerHTML = '<p class="rescount">بيبحث…</p>';
+  const N = state.mf.count;
+  const plan = toks.map(t => ({ t, vs: variants(t) }));
+  const keys = new Set();
+  for (const p of plan) for (const v of p.vs) keys.add(keyFor(v, state.split));
+  const buckets = await ensureShards(keys);
+  if (seq !== state.seq) return;
+  const cand = new Map();
+  const perToken = [];
+  for (const p of plan) {
+    const hits = new Map();
+    const seen = new Set();
+    for (const v of p.vs) {
+      const k = keyFor(v, state.split);
+      const b = buckets[k];
+      if (!b) continue;
+      const list = [];
+      if (b[v]) list.push([v, b[v]]);
+      else for (const tk in b) if (tk.startsWith(v)) list.push([tk, b[tk]]);
+      for (const [tk, post] of list) {
+        if (seen.has(tk)) continue;
+        seen.add(tk);
+        const df = post.length || 1;
+        const idf = Math.log(1 + N / df);
+        for (const [s, i, m] of post) {
+          const id = s + ':' + i;
+          const sc = idf * weightOf(m);
+          const cur = hits.get(id) || 0;
+          if (sc > cur) hits.set(id, sc);
+        }
+      }
+    }
+    perToken.push(hits);
+    for (const [id, sc] of hits) {
+      const c = cand.get(id) || { id, score: 0, hit: 0 };
+      c.score += sc; c.hit += 1;
+      cand.set(id, c);
+    }
+  }
+  const jv = jsEl.value, yv = yrEl.value;
+  let arr = [...cand.values()];
+  const withAll = arr.filter(c => c.hit === plan.length);
+  if (withAll.length) arr = withAll;
+  arr.sort((a, b) => b.score - a.score || b.hit - a.hit);
+  arr = arr.slice(0, 600);
+  const refs = arr.map(c => { const [s, i] = c.id.split(':'); return [s, parseInt(i, 10)]; });
+  const recs = await records(refs);
+  if (seq !== state.seq) return;
+  let rows = recs.filter(r => (!jv || r.journal === jv) && (!yv || r.year === yv));
+  const s = stEl.value;
+  if (s === 'new') rows.sort((a, b) => (b.year || 0) - (a.year || 0));
+  if (s === 'old') rows.sort((a, b) => (a.year || 0) - (b.year || 0));
+  if (s === 'az') rows.sort((a, b) => String(a.title).localeCompare(String(b.title), 'ar'));
+  state.rows = rows; state.page = PAGE; render();
+}
+
+async function latest() {
+  const mf = state.mf;
+  const jv = jsEl.value, yv = yrEl.value;
+  if (jv || yv) {
+    const refs = await facet(jv, yv);
+    const recs = await records(refs.slice(0, 400));
+    state.rows = recs; state.page = PAGE; render(); return;
+  }
+  state.rows = (mf.latest || []).map(r => ({
+    doi: r[0], title: r[1], authors: r[2], journal: r[3], year: r[4],
+    pdf: r[5] ? 1 : '', landing: '', issn: '', volume: '', issue: '', pages: '', citations: ''
+  }));
+  state.page = PAGE; render();
+}
+
+async function facet(journal, year) {
+  const key = journal || ('y:' + year);
+  const { md5hex } = await import('./md5.js');
+  const file = md5hex('f|' + key).slice(0, 2);
+  const j = await loadJSON(BASE + 'f/' + file + '.json');
+  const list = (j && j[key]) || [];
+  return list.map(([s, i]) => [s, i]);
+}
+
+async function init() {
+  state.mf = await manifest();
+  if (!state.mf) { rcEl.textContent = 'تعذر تحميل بيانات المقالات.'; return; }
+  state.split = state.mf.split || [];
+  const years = Object.entries(state.mf.years || {}).filter(([y]) => y).sort((a, b) => b[0].localeCompare(a[0]));
+  for (const [y, c] of years) {
+    const o = document.createElement('option'); o.value = y; o.textContent = y + ' (' + c.toLocaleString('ar-EG') + ')';
+    yrEl.appendChild(o);
+  }
+  for (const [j, c] of (state.mf.journals || [])) {
+    const o = document.createElement('option'); o.value = j; o.textContent = j + ' (' + c.toLocaleString('ar-EG') + ')';
+    jsEl.appendChild(o);
+  }
+  if (tpEl) { tpEl.disabled = true; tpEl.title = 'تصنيفات المقالات هتيجي في تحديث جاي'; }
+  const U = new URLSearchParams(location.search);
+  if (U.get('q')) qEl.value = U.get('q');
+  if (U.get('journal')) jsEl.value = U.get('journal');
+  if (U.get('year')) yrEl.value = U.get('year');
+  if (qEl.value.trim()) await search(qEl.value); else await latest();
+}
+
+let timer = null;
+const debounce = () => { clearTimeout(timer); timer = setTimeout(() => { state.page = PAGE; qEl.value.trim() ? search(qEl.value) : latest(); }, 220); };
+[qEl, jsEl, yrEl, stEl].forEach(el => el && el.addEventListener('input', debounce));
+if (moreEl) moreEl.addEventListener('click', () => { state.page += PAGE; render(); });
+const resetEl = document.getElementById('reset');
+if (resetEl) resetEl.addEventListener('click', () => {
+  qEl.value = ''; if (tpEl) tpEl.value = ''; jsEl.value = ''; yrEl.value = ''; stEl.value = 'new';
+  state.page = PAGE; latest();
+});
+init();

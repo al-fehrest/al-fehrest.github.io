@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Merge article CSVs (key = doi) into the article store + shards.
+
+Store:  data/art/articles.jsonl.gz   (one JSON array per line, sorted by doi)
+Shards: data/art/meta/<3hex>.json    (positional records, ~124 per shard)
+        data/art/abs/<3hex>.json     ({doi: abstract}, lazy)
+        data/art/manifest.json       (counts, facets, latest)
+
+Usage: python3 build/articles/ingest.py --csv f1.csv f2.csv ... [--rebuild]
+"""
+import argparse, csv, gzip, html, json, os, re, sys, hashlib, unicodedata
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ART = os.path.join(ROOT, 'data', 'art')
+MASTER = os.path.join(ART, 'articles.jsonl.gz')
+NSHARD = 4096
+
+AR = re.compile(r'[\u0600-\u06FF]')
+LAT = re.compile(r'[A-Za-z]')
+WS = re.compile(r'\s+')
+
+def clean(s, n=0):
+    if not s:
+        return ''
+    s = html.unescape(str(s))
+    s = s.replace('\u0640', '').replace('\u200c', '').replace('\u200d', '')
+    s = WS.sub(' ', s).strip()
+    if n and len(s) > n:
+        s = s[:n].rstrip()
+    return s
+
+def lang_of(title, given=''):
+    t = title or ''
+    a = len(AR.findall(t)); l = len(LAT.findall(t))
+    if a == 0 and l == 0:
+        return 'other'
+    if a >= l:
+        return 'ar'
+    return 'en'
+
+def shard_of(doi):
+    return hashlib.md5(doi.encode('utf-8')).hexdigest()[:3]
+
+def doi_key(s):
+    return clean(s).lower()
+
+def make_rec(doi, title, authors, journal, issn, volume, issue, pages, year,
+             lang, pdf, landing, typ, citations, has_abs):
+    return [doi, title, authors, journal, issn, volume, issue, pages, year, lang,
+            pdf, landing, typ, citations, 1 if has_abs else 0]
+
+def load_master():
+    recs = {}
+    if os.path.exists(MASTER):
+        with gzip.open(MASTER, 'rt', encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                r = json.loads(line)
+                recs[r[0]] = r
+    abd = os.path.join(ART, 'abs')
+    if os.path.isdir(abd):
+        for name in os.listdir(abd):
+            if not name.endswith('.json'):
+                continue
+            try:
+                ABS.update(json.load(open(os.path.join(abd, name), encoding='utf-8')))
+            except Exception:
+                pass
+    return recs
+
+def load_legacy(recs):
+    """The 599 hand-picked articles already live in articles-data.js (with abstracts)."""
+    p = os.path.join(ROOT, 'articles-data.js')
+    if not os.path.exists(p):
+        return 0
+    raw = open(p, encoding='utf-8').read()
+    m = re.search(r'window\.ARTICLES=(\[.*?\]);', raw, re.S)
+    if not m:
+        return 0
+    added = 0
+    for a in json.loads(m.group(1)):
+        doi = doi_key(a.get('doi') or '')
+        if not doi or doi in recs:
+            continue
+        ab = clean(a.get('ab') or '', 0)
+        recs[doi] = make_rec(
+            doi, clean(a.get('t'), 600), clean(a.get('a'), 600), clean(a.get('j'), 300),
+            clean(a.get('issn')), clean(a.get('vol')), clean(a.get('iss')), clean(a.get('pp')),
+            clean(a.get('y'))[:4], (a.get('lang') or lang_of(a.get('t'))),
+            clean(a.get('pdf')), clean(a.get('land')), clean(a.get('type') or 'journal-article'),
+            clean(a.get('cit')), bool(ab))
+        if ab:
+            ABS[doi] = ab
+        added += 1
+    return added
+
+ABS = {}
+
+def add_csv(path, recs, stats):
+    rows = dup = 0
+    with open(path, encoding='utf-8', newline='') as fh:
+        for r in csv.DictReader(fh):
+            rows += 1
+            doi = doi_key(r.get('doi'))
+            if not doi:
+                stats['no_doi'] += 1
+                continue
+            if doi in recs:
+                dup += 1
+                continue
+            title = clean(r.get('title'), 600)
+            ab = clean(r.get('abstract'), 0)
+            recs[doi] = make_rec(
+                doi, title, clean(r.get('authors'), 600), clean(r.get('journal'), 300),
+                clean(r.get('issn')), clean(r.get('volume')), clean(r.get('issue')),
+                clean(r.get('pages')), clean(r.get('year'))[:4], lang_of(title, r.get('authors')),
+                clean(r.get('pdf_url'), 500), clean(r.get('landing_url'), 300),
+                clean(r.get('type')), clean(r.get('citations')), bool(ab))
+            if ab:
+                ABS[doi] = ab
+    stats['rows'] += rows
+    stats['dup'] += dup
+    return rows, dup
+
+def write_master(recs):
+    os.makedirs(ART, exist_ok=True)
+    tmp = MASTER + '.tmp'
+    with gzip.open(tmp, 'wt', encoding='utf-8', compresslevel=6) as f:
+        for doi in sorted(recs):
+            f.write(json.dumps(recs[doi], ensure_ascii=False, separators=(',', ':')))
+            f.write('\n')
+    os.replace(tmp, MASTER)
+
+
+def write_all(recs):
+    os.makedirs(ART, exist_ok=True)
+    shards = {}
+    for doi in sorted(recs):
+        shards.setdefault(shard_of(doi), []).append(recs[doi])
+    os.makedirs(os.path.join(ART, 'meta'), exist_ok=True)
+    os.makedirs(os.path.join(ART, 'abs'), exist_ok=True)
+    for name in os.listdir(os.path.join(ART, 'meta')):
+        os.remove(os.path.join(ART, 'meta', name))
+    for name in os.listdir(os.path.join(ART, 'abs')):
+        os.remove(os.path.join(ART, 'abs', name))
+    for s, rows in shards.items():
+        with open(os.path.join(ART, 'meta', s + '.json'), 'w', encoding='utf-8') as f:
+            json.dump(rows, f, ensure_ascii=False, separators=(',', ':'))
+        ab = {r[0]: ABS[r[0]] for r in rows if r[0] in ABS}
+        if ab:
+            with open(os.path.join(ART, 'abs', s + '.json'), 'w', encoding='utf-8') as f:
+                json.dump(ab, f, ensure_ascii=False, separators=(',', ':'))
+    return shards
+
+FACETS = {}
+
+
+def build_facets(recs):
+    jf, yf = {}, {}
+    for doi, r in recs.items():
+        s = shard_of(doi)
+        idx = FACETS.setdefault(s, 0)
+        FACETS[s] = idx + 1
+        if r[3]:
+            jf.setdefault(r[3], []).append([s, idx])
+        if r[8]:
+            yf.setdefault('y:' + r[8], []).append([s, idx])
+    return jf, yf
+
+
+def write_facets(jf, yf):
+    import hashlib
+    fd = os.path.join(ART, 'f')
+    os.makedirs(fd, exist_ok=True)
+    for name in os.listdir(fd):
+        os.remove(os.path.join(fd, name))
+    files = {}
+    for key, refs in list(jf.items()) + list(yf.items()):
+        h = hashlib.md5(('f|' + key).encode('utf-8')).hexdigest()[:2]
+        files.setdefault(h, {})[key] = refs[:4000]
+    for h, obj in files.items():
+        with open(os.path.join(fd, h + '.json'), 'w', encoding='utf-8') as f:
+            json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+    return len(files)
+
+
+def manifest(recs, shards, stats):
+    years, journals, langs = {}, {}, {}
+    with_pdf = with_abs = 0
+    for r in recs.values():
+        y = r[8] or ''
+        years[y] = years.get(y, 0) + 1
+        journals[r[3]] = journals.get(r[3], 0) + 1
+        langs[r[9]] = langs.get(r[9], 0) + 1
+        if r[10]:
+            with_pdf += 1
+        if r[14]:
+            with_abs += 1
+    top = sorted(journals.items(), key=lambda kv: -kv[1])[:600]
+    latest = sorted(recs.values(), key=lambda r: (r[8] or '', r[0]), reverse=True)[:240]
+    return {
+        'count': len(recs),
+        'updated': '2026-12-14',
+        'shards': NSHARD,
+        'withPdf': with_pdf,
+        'withAbs': with_abs,
+        'languages': langs,
+        'years': dict(sorted(years.items())),
+        'journals': [[k, v] for k, v in top],
+        'journalCount': len(journals),
+        'latest': [[r[0], r[1], r[2], r[3], r[8], 1 if r[10] else 0, shard_of(r[0])] for r in latest],
+        'batches': stats.get('batches', []),
+    }
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--csv', nargs='*', default=[])
+    ap.add_argument('--no-legacy', action='store_true')
+    a = ap.parse_args()
+    stats = {'rows': 0, 'dup': 0, 'no_doi': 0, 'batches': []}
+    recs = load_master()
+    before = len(recs)
+    if not a.no_legacy:
+        load_legacy(recs)
+    for p in a.csv:
+        rows, dup = add_csv(p, recs, stats)
+        stats['batches'].append({'file': os.path.basename(p), 'rows': rows, 'dup': dup})
+        print(f'{os.path.basename(p)}: rows={rows} dup={dup}', flush=True)
+    shards = write_all(recs)
+    write_master(recs)
+    jf, yf = build_facets(recs)
+    nf = write_facets(jf, yf)
+    print('facet files:', nf, flush=True)
+    mf = manifest(recs, shards, stats)
+    with open(os.path.join(ART, 'manifest.json'), 'w', encoding='utf-8') as f:
+        json.dump(mf, f, ensure_ascii=False, separators=(',', ':'))
+    print(json.dumps({'before': before, 'after': len(recs), 'added': len(recs) - before,
+                      'shards': len(shards), 'withPdf': mf['withPdf'], 'withAbs': mf['withAbs'],
+                      'journals': mf['journalCount'], 'dup': stats['dup'], 'no_doi': stats['no_doi']},
+                     ensure_ascii=False))
+
+if __name__ == '__main__':
+    main()
