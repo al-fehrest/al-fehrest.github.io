@@ -65,18 +65,7 @@ async function init() {
   $('crumb').textContent = a.journal || 'مقالة';
   const pdf = $('pdf'), land = $('land');
   if (a.pdf) { pdf.href = a.pdf; }
-  else {
-    pdf.textContent = 'ملف بيانات السجل (PDF)';
-    pdf.classList.add('alt');
-    pdf.removeAttribute('href');
-    pdf.setAttribute('role', 'button');
-    pdf.style.cursor = 'pointer';
-    pdf.addEventListener('click', async ev => {
-      ev.preventDefault();
-      const ab = await abstractOf(a.doi);
-      await downloadRecordPdf(a, ab);
-    });
-  }
+  else { pdf.remove(); }
   land.href = a.landing || ('https://doi.org/' + a.doi);
   $('facts').innerHTML = facts(a);
   const ab = await abstractOf(a.doi);

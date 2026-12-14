@@ -48,9 +48,10 @@ function card(a) {
   if (a.doi) badges += '<a class="ab-badge doi" href="' + esc(a.landing || ('https://doi.org/' + a.doi)) + '" target="_blank" rel="noopener">DOI ' + esc(a.doi) + '</a>';
   if (a.citations && parseInt(a.citations, 10) > 0) badges += '<span class="ab-badge">' + esc(a.citations) + ' استشهاد</span>';
   if (a.issn) badges += '<span class="ab-badge mint">ISSN ' + esc(a.issn) + '</span>';
+  const src = a.landing || (a.doi ? 'https://doi.org/' + a.doi : '');
   const btn = a.pdf
     ? '<a class="ab-pdf" href="' + esc(a.pdf) + '" target="_blank" rel="noopener">تحميل ملف PDF</a>'
-    : '<button type="button" class="ab-pdf alt" data-doi="' + esc(a.doi) + '">ملف بيانات السجل (PDF)</button>';
+    : (src ? '<a class="ab-pdf alt" href="' + esc(src) + '" target="_blank" rel="noopener">صفحة المصدر</a>' : '');
   const url = 'article.html?doi=' + encodeURIComponent(a.doi);
   return '<article class="art-card"><h3><a href="' + url + '">' + esc(a.title) + '</a></h3>'
     + '<p class="ab-auth"><bdi>' + esc(a.authors || '') + '</bdi></p>'
