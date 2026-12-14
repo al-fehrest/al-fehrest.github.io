@@ -32,3 +32,38 @@ window.__booksByProvider = async (provider, exceptId, n) => {
   }
   return picks;
 };
+
+
+// ===== تنظيف العرض =====
+const PUB_PLACEHOLDER = {
+  'publisher not identified': 'غير محدد',
+  'place of publication not identified': 'غير محدد',
+  'date of publication not identified': '',
+  's.n.': 'د.ن.', 's.l.': 'د.م.', 'n.p.': 'د.ن.'
+};
+
+export function cleanPublisher(v) {
+  const t = String(v || '').trim();
+  const k = t.toLowerCase().replace(/[.\s]+$/, '');
+  if (PUB_PLACEHOLDER[k] !== undefined) return PUB_PLACEHOLDER[k];
+  return t.replace(/[\s:=،,.;\-–—/]+$/u, '');
+}
+
+export function cleanTitle(v) {
+  return String(v || '').replace(/[\s:=،,.;\-–—/]+$/u, '').trim();
+}
+
+export function cleanDate(v) {
+  const t = String(v || '').trim();
+  if (!t) return '';
+  const nums = (t.match(/\d{3,4}/g) || []).map(Number).filter(n => n > 500 && n < 2100);
+  const uniq = [...new Set(nums)];
+  if (uniq.length >= 2) {
+    const a = uniq[0], b = uniq[1];
+    const hijri = a < 1500 ? a : (b < 1500 ? b : null);
+    const greg = a >= 1500 ? a : (b >= 1500 ? b : null);
+    if (hijri && greg) return hijri + ' هـ / ' + greg + ' م';
+  }
+  if (uniq.length === 1) return uniq[0] < 1500 ? uniq[0] + ' هـ' : uniq[0] + ' م';
+  return t;
+}

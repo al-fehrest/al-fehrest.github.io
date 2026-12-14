@@ -1,5 +1,5 @@
 // صفحة تفاصيل كتاب واحد: book.html?id=...
-import { esc, nf } from './bookdata.js';
+import { esc, nf, cleanTitle, cleanPublisher, cleanDate } from './bookdata.js';
 
 const $ = id => document.getElementById(id);
 const id = new URLSearchParams(location.search).get('id') || '';
@@ -20,13 +20,13 @@ async function main() {
   }
   document.title = book.title + ' · الفهرست';
   $('crumb').textContent = book.title.slice(0, 40);
-  $('title').innerHTML = '<bdi>' + esc(book.title) + '</bdi>';
+  $('title').innerHTML = '<bdi>' + esc(cleanTitle(book.title)) + '</bdi>';
   $('who').innerHTML = book.author ? '<bdi>' + esc(book.author) + '</bdi>' : '';
   $('rows').innerHTML = [
     row('المؤلف', book.author),
-    row('الناشر', book.publisher),
-    row('مكان النشر', book.place),
-    row('تاريخ النشر', book.date),
+    row('الناشر', cleanPublisher(book.publisher)),
+    row('مكان النشر', cleanPublisher(book.place)),
+    row('تاريخ النشر', cleanDate(book.date)),
     row('اللغة', book.language),
     row('الموضوع', book.subject),
     row('عدد الصفحات', book.pages),

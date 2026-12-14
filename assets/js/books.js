@@ -2,7 +2,7 @@
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
-import './bookdata.js';
+import { cleanTitle, cleanPublisher, cleanDate } from './bookdata.js';
 
 const BASE = 'data/books/';
 const PAGE = 30;
@@ -32,7 +32,7 @@ function splitTitle(t) {
 }
 // مفتاح التجميع: عنوان عربي مطبع + مؤلف مطبع
 function groupKey(b) {
-  const t = norm(splitTitle(b.title).main).replace(/\s+/g, '');
+  const t = norm(splitTitle(cleanTitle(b.title)).main).replace(/\s+/g, '');
   const a = norm(String(b.author || '').split(/[;,،]/)[0]).replace(/\s+/g, '');
   return (t || norm(b.title)) + '|' + a;
 }
@@ -71,7 +71,7 @@ function card(b) {
     return !uniq.some((o, j) => j !== i && String(o).trim().toLowerCase().includes(low));
   });
   const meta = [];
-  const yr = (String(b.date || '').match(/\d{4}/) || [])[0];
+  const yr = (cleanDate(b.date).match(/\d{4}/) || [])[0];
   if (yr) meta.push(yr);
   if (b.language) meta.push(esc(b.language));
   if (b.copies && b.copies.length > 1) meta.push('<b>' + b.copies.length + ' نسخ</b>');
@@ -87,8 +87,8 @@ function card(b) {
   const hi = b.pdfHi ? '<a class="ab-pdf alt" href="' + esc(b.pdfHi) + '" target="_blank" rel="noopener">PDF (جودة عالية)</a>' : '';
   const none = (!b.pdfLo && !b.pdfHi) ? '<span class="ab-pdf off">ملف PDF غير متاح</span>' : '';
   const title = b.handle
-    ? '<a href="book.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(splitTitle(b.title).main) + '</bdi></a>'
-      + (splitTitle(b.title).sub ? '<span class="bk-sub"> — ' + esc(splitTitle(b.title).sub) + '</span>' : '')
+    ? '<a href="book.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(splitTitle(cleanTitle(b.title)).main) + '</bdi></a>'
+      + (splitTitle(cleanTitle(b.title)).sub ? '<span class="bk-sub"> — ' + esc(splitTitle(cleanTitle(b.title)).sub) + '</span>' : '')
     : esc(b.title);
   let copiesHtml = '';
   if (b.copies && b.copies.length > 1) {
