@@ -55,7 +55,7 @@ async function main() {
     '<article class="art-card"><h3><a href="book.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(b.title) + '</bdi></a></h3>'
     + '<p class="ab-auth"><bdi>' + esc(b.author || '') + '</bdi></p>'
     + '<p class="ab-meta"><bdi>' + esc([b.publisher, b.date].filter(Boolean).join(' · ')) + '</bdi></p></article>').join('')
-    || '<p class="bk-note">مفيش كتب تانية من نفس المكتبة في الفهرس.</p>';
+    || '<p class="bk-note">مفيش كتب تانية من نفس المكتبة في الفهرست.</p>';
 }
 
 main();

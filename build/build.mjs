@@ -208,7 +208,7 @@ function footer(rel) {
     <div><h3>النسخة الحالية</h3><p>${num(RECS.length + ART_TOTAL + BOOKS_TOTAL + PATENTS_TOTAL)} سجل في 5 عائلات.</p></div>
     <div><h3>تصفح</h3><nav class="footer-nav">${NAV.map(([h, l]) => `<a href="${rel}${h}">${l}</a>`).join('')}</nav></div>
   </div>
-  <div class="footer-bottom"><span>© الفهرست · ${esc(SLOGAN)}</span><span>آخر تحديث للفهرس: ${BUILD_DATE}</span></div>
+  <div class="footer-bottom"><span>© الفهرست · ${esc(SLOGAN)}</span><span>آخر تحديث للفهرست: ${BUILD_DATE}</span></div>
 </div></footer>
 <script src="${rel}assets/js/page.js?v=${ASSET_V}" defer></script>
 </body>
@@ -271,14 +271,14 @@ const home = head({
         <button type="button" class="search-clear" id="clear" aria-label="مسح البحث">×</button>
         <button type="submit">ابحث الآن</button>
       </form>
-      <p class="search-hint">جرّب: <a href="index.html?q=التربية">التربية والتعليم</a> · <a href="index.html?q=القدس">القدس</a> · <a href="index.html?q=الإدارة">الإدارة</a> · <a href="index.html?q=الهندسة">الهندسة</a></p>
+      <p class="search-hint">جرّب: <a href="books.html?q=شرح ديوان المتنبي">شرح ديوان المتنبي</a> · <a href="index.html?q=جامعة عين شمس">جامعة عين شمس</a> · <a href="topic/medicine.html">الطب والعلوم الصحية</a> · <a href="index.html?q=ماجستير">ماجستير</a></p>
     </div>
   </section>
 
   <section class="results-section" id="results" aria-live="polite">
     <div class="wrap">
       <div class="section-head">
-        <div><h2 id="res-title">أحدث ما في الفهرس</h2><p id="res-sub">سجلات حقيقية من قواعد البيانات الجامعية، الأحدث أولًا.</p></div>
+        <div><h2 id="res-title">أحدث ما في الفهرست</h2><p id="res-sub">سجلات حقيقية من قواعد البيانات الجامعية، الأحدث أولًا.</p></div>
         <a class="text-link" href="topics.html">تصفح كل التخصصات ←</a>
       </div>
       <div class="fam-row" id="families" hidden></div>
@@ -327,6 +327,14 @@ for (let n = 0; n < SHARDS; n++) fs.writeFileSync(path.join(ROOT, 'data', 'rec',
 const TP_SCRIPT = `(function(){
   var SHARDS = ${SHARDS};
   function hashId(s){ var h=0; for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))%100003; } return h%SHARDS; }
+  function loadGz(url){
+    function plain(){ return fetch(url).then(function(r){ if(!r.ok) return null; return r.text().then(function(t){ try{ return JSON.parse(t); }catch(e){ return null; } }); }); }
+    if (typeof DecompressionStream === 'undefined') return plain();
+    return fetch(url + '.gz').then(function(r){
+      if (!r.ok) return plain();
+      return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text().then(function(t){ return JSON.parse(t); }).catch(plain);
+    }).catch(plain);
+  }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function trim(s,n){ s=String(s||'').replace(/\\s+/g,' ').trim(); return s.length<=n?s:s.slice(0,n).replace(/[\\s،,.:;]+$/,'')+'…'; }
   var box=document.getElementById('tp');
@@ -334,7 +342,7 @@ const TP_SCRIPT = `(function(){
   if(!id){ box.innerHTML='<div class="dead-note">الرابط ناقص. <a href="index.html">ارجع للبحث</a>.</div>'; return; }
   loadGz('data/rec/'+hashId(id)+'.json').then(function(sh){
     var d=sh[id];
-    if(!d){ box.innerHTML='<div class="dead-note">الرسالة مش موجودة في الفهرس. <a href="index.html">ابحث من جديد</a>.</div>'; return; }
+    if(!d){ box.innerHTML='<div class="dead-note">الرسالة مش موجودة في الفهرست. <a href="index.html">ابحث من جديد</a>.</div>'; return; }
     var title=d[0], titleEn=d[1], author=d[2], sup=d[3], college=d[4], uni=d[5], year=d[6], deg=d[7], lang=d[8], isEn=d[9], subs=d[10], tSlug=d[11], tName=d[12], srcName=d[13], src=d[14], dl=d[15], handle=d[16], uniUrl=d[17], srcKey=d[18]||'';
     var canon='https://osamafwz.github.io/alfihrist/thesis.html?id='+encodeURIComponent(id);
     var citation=(author||'')+(year?' ('+year+').':'.')+' '+title+(deg?' [رسالة '+deg+'، '+uni+'].':' [رسالة جامعية، '+uni+'].')+' '+canon;
@@ -507,7 +515,7 @@ for (const [name, meta] of UNI_META) {
 <main class="wrap page">
   <nav class="crumbs"><a href="../index.html">الفهرست</a><span class="sep">/</span><a href="../universities.html">الجامعات</a><span class="sep">/</span><span class="here">${esc(name)}</span></nav>
   <h1 class="page-title">${esc(name)}</h1>
-  <p class="page-sub">${num(rows.length)} رسالة في الفهرس${span ? ` بين ${esc(span)}` : ''}${pages > 1 ? ` · صفحة ${num(p)} من ${num(pages)}` : ''}. كل سجل بيربطك بملف الرسالة على مستودع الجامعة.</p>
+  <p class="page-sub">${num(rows.length)} رسالة في الفهرست${span ? ` بين ${esc(span)}` : ''}${pages > 1 ? ` · صفحة ${num(p)} من ${num(pages)}` : ''}. كل سجل بيربطك بملف الرسالة على مستودع الجامعة.</p>
   <ol class="cards">${chunk.map(r => recordCard(r, '../')).join('')}</ol>
   ${pager(p, pages, hrefOf)}
   <p style="margin-top:26px"><a class="text-link" href="../universities.html">كل الجامعات ←</a></p>
@@ -529,7 +537,7 @@ const topicsHtml = head({
   <h1 class="page-title">تصفح حسب التخصص</h1>
   <p class="page-sub">${num(RECS.length)} رسالة موزعة على ${num(topics.length)} تخصصًا، مأخوذة من الكليات والأقسام والتصنيفات الموجودة في المستودعات نفسها.</p>
   <div class="topics big">${topics.map(t => `<a class="topic" href="${t.url}"><div class="symbol" aria-hidden="true">${t.icon}</div><strong>${esc(t.name)}</strong><small>${num(t.count)} رسالة</small></a>`).join('')}</div>
-  <div class="section-head" style="margin-top:44px"><div><h2>حسب الجامعة</h2><p>${num(UNIS.length)} جامعة ومصدرًا في الفهرس.</p></div><a class="text-link" href="universities.html">كل الجامعات ←</a></div>
+  <div class="section-head" style="margin-top:44px"><div><h2>حسب الجامعة</h2><p>${num(UNIS.length)} جامعة ومصدرًا في الفهرست.</p></div><a class="text-link" href="universities.html">كل الجامعات ←</a></div>
   <div class="topics big">${UNIS.slice(0, 24).map(([u, n]) => { const m = UNI_META.get(u); return `<a class="topic" href="${encodeURI(m.url)}"><div class="symbol" aria-hidden="true">⌂</div><strong>${esc(trim(u, 34))}</strong><small>${num(n)} رسالة</small></a>`; }).join('')}</div>
 </main>
 ` + footer('');
@@ -543,7 +551,7 @@ const universitiesHtml = head({
 <main class="wrap page">
   <nav class="crumbs"><a href="index.html">الفهرست</a><span class="sep">/</span><span class="here">الجامعات</span></nav>
   <h1 class="page-title">تصفح حسب الجامعة</h1>
-  <p class="page-sub">${num(UNIS.length)} جامعة ومصدرًا، ${num(RECS.length)} رسالة. كل جامعة لها صفحة بكل رسائلها في الفهرس.</p>
+  <p class="page-sub">${num(UNIS.length)} جامعة ومصدرًا، ${num(RECS.length)} رسالة. كل جامعة لها صفحة بكل رسائلها في الفهرست.</p>
   <ol class="list uni-list">${UNIS.map(([u, n]) => { const m = UNI_META.get(u); return `<li><a class="uni-row" href="${encodeURI(m.url)}"><span class="uni-name">${esc(u)}</span><span class="tag">${num(n)} رسالة</span></a></li>`; }).join('')}</ol>
 </main>
 ` + footer('');
@@ -559,7 +567,7 @@ const aboutHtml = head({
   <h1 class="page-title">عن الفهرست</h1>
   <p class="page-sub">${esc(SLOGAN)}</p>
   <div class="prose">
-    <h2>إيه اللي في الفهرس</h2>
+    <h2>إيه اللي في الفهرست</h2>
     <p>${num(RECS.length)} سجل رسالة جامعية (ماجستير ودكتوراه) من ${num(UNIS.length)} جامعة عربية، ${num(LANG_COUNT.ar)} بالعربية و${num(LANG_COUNT.en)} بالإنجليزية. كل سجل فيه العنوان والباحث والمشرف والجامعة والكلية والسنة والدرجة واللغة، ورابط مباشر لملف الرسالة في مستودع جامعتها.</p>
     <h2>من فين جات البيانات</h2>
     <p>كل السجلات مسحوبة من مستودعات جامعية مفتوحة الوصول عبر بروتوكول OAI-PMH أو واجهة DSpace العامة، ومن فهرس الرسائل العربية القديم اللي كان بيجمع مستودعات تانية. مفيش ملفات رسائل مستضافة هنا: زرار «فتح ملف الرسالة» بيوديك للملف عند الجامعة، والملف هناك على مسؤولية المستودع الأصلي.</p>
