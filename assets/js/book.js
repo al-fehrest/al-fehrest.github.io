@@ -1,5 +1,5 @@
 // صفحة تفاصيل كتاب واحد: book.html?id=...
-import { esc, nf, cleanTitle, cleanPublisher, cleanDate } from './bookdata.js';
+import { esc, nf, cleanTitle, cleanPublisher, cleanDate } from './bookdata.js?v=20261214u';
 
 const $ = id => document.getElementById(id);
 const id = new URLSearchParams(location.search).get('id') || '';

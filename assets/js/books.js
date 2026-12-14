@@ -2,7 +2,7 @@
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
-import { cleanPublisher, cleanDate } from './bookdata.js';
+import { cleanPublisher, cleanDate } from './bookdata.js?v=20261214u';
 
 const BASE = 'data/books/';
 const PAGE = 30;
