@@ -19,7 +19,7 @@ const BASE = 'https://osamafwz.github.io/alfihrist';
 const SLOGAN = 'الفهرست: مفتاح الرسالة';
 const LOGO = 'assets/logo-gold-96.png';
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
-const PER_PAGE = 50;
+const PER_PAGE = 30;
 
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/theses.json'), 'utf8'));
 const topicDefs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics.json'), 'utf8')).topics;
@@ -35,7 +35,11 @@ const AR = /[\u0600-\u06FF]/;
 /* ---------- prepare records ---------- */
 const SOURCE_NAME = { alquds: 'مستودع جامعة القدس', najah: 'مكتبة النجاح الرقمية', qspace: 'QSpace (جامعة قطر)',
   uaeu: 'Scholarworks@UAEU', auce: 'AUC Knowledge Fountain', ust: 'مستودع جامعة العلوم والتكنولوجيا', adu: 'مستودع جامعة أبوظبي',
-  sba: 'مستودع جامعة سيدي بلعباس', karbala: 'المستودع الرقمي العراقي (جامعة كربلاء)', old: 'فهرس الرسائل العربية' };
+  sba: 'مستودع جامعة سيدي بلعباس', karbala: 'المستودع الرقمي العراقي (جامعة كربلاء)', old: 'فهرس الرسائل العربية',
+  asu: 'مستودع جامعة عين شمس', sustech: 'مستودع جامعة السودان للعلوم والتكنولوجيا', bouira: 'مستودع جامعة البويرة',
+  biskra: 'مستودع جامعة بسكرة', bejaia: 'مستودع جامعة بجاية', setif: 'مستودع جامعة سطيف', mascara: 'مستودع جامعة معسكر',
+  alg1: 'مستودع جامعة الجزائر 1', tlemcen: 'مستودع جامعة تلمسان', bahrain: 'مستودع جامعة البحرين',
+  sharjah: 'مستودع جامعة الشارقة', damascus: 'مستودع جامعة دمشق' };
 let i = 0;
 for (const r of RECS) {
   r.i = i++;
@@ -47,8 +51,6 @@ for (const r of RECS) {
   r.titleAr = AR.test(r.title) ? r.title : '';
   r.titleEn = r.title_en || (AR.test(r.title) ? '' : r.title);
   r.collegeAr = cleanDept(r.college || '');
-  r.abstract_en = '';
-  r.abstractText = '';
   r.topicLinks = [];
   r.urlCanon = `${BASE}/thesis.html?id=${encodeURIComponent(r.id)}`;
   r.urlHref = sourceUrl || (r.handle ? `https://hdl.handle.net/${r.handle}` : (r.download || ''));
@@ -69,12 +71,34 @@ for (const r of RECS) { const u = canonUni(r.university); UNI_COUNT.set(u, (UNI_
 const UNIS = [...UNI_COUNT.entries()].sort((a, b) => b[1] - a[1]);
 const YEARS = [...new Set(RECS.map(r => r.year).filter(Boolean))].sort((a, b) => b - a);
 
+/* ---------- universities: slug + pages ---------- */
+const AR2LAT = { 'ا':'a','أ':'a','إ':'e','آ':'aa','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'e','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ى':'a','ة':'a','ء':'','ئ':'e','ؤ':'o','ﻻ':'la' };
+function uniSlug(name) {
+  let out = '';
+  for (const ch of String(name || '').normalize('NFKC')) {
+    if (AR2LAT[ch] != null) out += AR2LAT[ch];
+    else if (/[a-zA-Z0-9]/.test(ch)) out += ch.toLowerCase();
+    else out += '-';
+  }
+  out = out.replace(/-+/g, '-').replace(/^-|-$/g, '');
+  return (out || 'uni').slice(0, 44).replace(/-$/, '');
+}
+const UNI_META = new Map();
+UNIS.forEach(([name, count], n) => {
+  const slug = uniSlug(name);
+  const base = `${n + 1}-${slug}`;
+  UNI_META.set(name, { name, count, n, slug, first: `${base}.html`, url: `uni/${base}.html` });
+});
+const UNI_ID = new Map(UNIS.map(([name], n) => [name, n]));
+
 /* ---------- topics ---------- */
+const TOPIC_ICON = { business: '▤', social: '◉', education: '▧', engineering: '⌘', medicine: '✚', literature: '文',
+  science: '⚗', law: '§', sharia: '۞', computing: '⌨', psychology: '◌', agriculture: '♧', arts: '✧', sport: '◇', other: '＋' };
 const topics = [];
 for (const t of topicDefs) {
   const members = RECS.filter(r => r.topic === t.slug);
   if (!members.length) continue;
-  topics.push({ slug: t.slug, name: t.name, count: members.length, records: members, url: `topic/${t.slug}.html` });
+  topics.push({ slug: t.slug, name: t.name, count: members.length, records: members, url: `topic/${t.slug}.html`, icon: TOPIC_ICON[t.slug] || '◆' });
 }
 topics.sort((a, b) => ((a.slug === 'other') - (b.slug === 'other')) || b.count - a.count);
 const topicBySlug = new Map(topics.map(t => [t.slug, t]));
@@ -105,7 +129,8 @@ for (const r of RECS) {
 }
 
 /* ---------- html helpers ---------- */
-const NAV = [['topics.html', 'المواضيع'], ['about.html', 'عن الفهرس'], ['contact.html', 'تواصل']];
+const NAV = [['index.html', 'الرئيسية', ''], ['topics.html', 'التخصصات', ''], ['universities.html', 'الجامعات', ''],
+  ['about.html', 'عن الفهرست', 'opt'], ['contact.html', 'تواصل', 'opt']];
 function head({ title, desc, canonical, rel, ogType = 'website', jsonld = '', extra = '', ogTitle = '', titleExact = '' }) {
   const t = titleExact || (title ? `${title} · الفهرست` : 'الفهرست · فهرس الرسائل الجامعية العربية');
   return `<!doctype html>
@@ -116,6 +141,7 @@ function head({ title, desc, canonical, rel, ogType = 'website', jsonld = '', ex
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}">
+<meta name="theme-color" content="#112639">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="الفهرست">
 <meta property="og:title" content="${esc(ogTitle || t)}">
@@ -130,41 +156,63 @@ function head({ title, desc, canonical, rel, ogType = 'website', jsonld = '', ex
 <link rel="icon" type="image/png" sizes="32x32" href="${rel}assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="${rel}assets/favicon-16.png">
 <link rel="apple-touch-icon" href="${rel}assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="${rel}assets/fonts/plex-ar-400.woff2" crossorigin>
 <link rel="stylesheet" href="${rel}assets/css/site.css">
 ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
 ${extra}
 </head>
 <body>`;
 }
-function logoSlot(rel) {
-  if (!LOGO) return '';
-  return `<img class="logo-img" src="${rel}${LOGO}" alt="" width="38" height="34" decoding="async">`;
-}
-function header(rel, current, withSearch = true) {
-  const search = withSearch ? `<form class="head-search" role="search" action="${rel}index.html" method="get">
-    <input type="search" name="q" placeholder="ابحث في الرسائل" aria-label="ابحث في الرسائل" autocomplete="off">
-  </form>` : '';
-  return `<header class="site-head"><div class="wrap head-inner">
-  <a class="brand" href="${rel}index.html">${logoSlot(rel)}<span class="brand-mark">الفهرست</span><span class="brand-sub">Al-Fihrist</span></a>
-  ${search}
-  <nav class="head-nav">${NAV.map(([h, l]) => `<a href="${rel}${h}"${current === h ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
+function header(rel, current) {
+  const links = NAV.map(([h, l, cls]) => `<a href="${rel}${h}"${cls ? ` class="${cls}"` : ''}${current === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
+  return `<header class="topbar"><div class="wrap nav">
+  <a class="brand" href="${rel}index.html">
+    <img class="brand-logo" src="${rel}${LOGO}" alt="" width="40" height="36" decoding="async">
+    <span class="brand-name">الفهرست<small>ALFIHRIST</small></span>
+  </a>
+  <nav class="navlinks">${links}</nav>
+  <div class="nav-count">${num(RECS.length)} رسالة</div>
 </div></header>`;
 }
 function footer(rel) {
-  return `<footer class="site-foot"><div class="wrap foot-inner">
-  <div><span class="wm">الفهرست</span> · فهرس الرسائل الجامعية العربية</div>
-  <nav>${NAV.map(([h, l]) => `<a href="${rel}${h}">${l}</a>`).join('')}</nav>
-</div>
-<div class="wrap" style="margin-top:12px;font-size:12px;line-height:1.9">البيانات من مستودعات جامعية مفتوحة الوصول. النسخة الحالية: ${num(RECS.length)} سجل من ${num(UNIS.length)} جامعة.</div>
-</footer>
+  return `<footer class="footer"><div class="wrap">
+  <div class="footer-inner">
+    <div><h3>الفهرست</h3><p>مساحة عربية لاكتشاف الرسائل الجامعية<br>وتسهيل الوصول إلى النص الكامل من مصدره.</p></div>
+    <div><h3>النسخة الحالية</h3><p>${num(RECS.length)} سجل من ${num(UNIS.length)} جامعة و${num(topics.length)} تخصصًا.<br>البيانات من مستودعات جامعية مفتوحة الوصول.</p></div>
+    <div><h3>تصفح</h3><nav class="footer-nav">${NAV.map(([h, l]) => `<a href="${rel}${h}">${l}</a>`).join('')}</nav></div>
+  </div>
+  <div class="footer-bottom"><span>© الفهرست · ${esc(SLOGAN)}</span><span>آخر تحديث للفهرس: ${BUILD_DATE}</span></div>
+</div></footer>
 <script src="${rel}assets/js/page.js" defer></script>
 </body>
 </html>`;
 }
 const write = (rel, html) => { const p = path.join(ROOT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, html); };
+function pager(cur, total, hrefOf) {
+  if (total <= 1) return '';
+  const out = [];
+  if (cur > 1) out.push(`<a href="${hrefOf(cur - 1)}" rel="prev">السابق</a>`);
+  const wanted = new Set([1, total, cur, cur - 1, cur + 1, cur - 2, cur + 2].filter(n => n >= 1 && n <= total));
+  const list = [...wanted].sort((a, b) => a - b);
+  let prev = 0;
+  for (const n of list) {
+    if (n - prev > 1) out.push('<span class="gap">…</span>');
+    out.push(n === cur ? `<span class="on" aria-current="page">${num(n)}</span>` : `<a href="${hrefOf(n)}">${num(n)}</a>`);
+    prev = n;
+  }
+  if (cur < total) out.push(`<a href="${hrefOf(cur + 1)}" rel="next">التالي</a>`);
+  return `<nav class="pager" aria-label="ترقيم الصفحات">${out.join('')}</nav>`;
+}
+const recordCard = (r, rel = '') => `<li class="record">
+  <div>
+    <h3><a href="${rel}${r.url}" dir="auto">${esc(trim(r.title, 165))}</a></h3>
+    <p class="record-meta">${r.author ? `<span class="who">${esc(trim(r.author, 46))}</span>` : ''}<span>${esc(canonUni(r.university))}</span>${r.year ? `<span>${esc(r.year)}</span>` : ''}${r.collegeAr ? `<span>${esc(trim(r.collegeAr, 40))}</span>` : ''}</p>
+    <div class="tags">${r.topicLinks[0] ? `<span class="tag">${esc(r.topicLinks[0].name)}</span>` : ''}${r.degLabel ? `<span class="tag gold">${esc(r.degLabel)}</span>` : ''}<span class="tag">${esc(r.langLabel)}</span></div>
+  </div>
+  <a class="open-record" href="${rel}${r.url}" aria-label="افتح صفحة الرسالة">←</a>
+</li>`;
 
 /* ---------- home ---------- */
-const topTopics = topics.slice(0, 12);
 const arFirst = (a, b) => ((a.language === 'ar' ? 0 : 1) - (b.language === 'ar' ? 0 : 1));
 const latest = (() => {
   const pool = [...RECS].filter(r => r.year).sort((a, b) => arFirst(a, b) || b.year - a.year || a.i - b.i);
@@ -183,41 +231,53 @@ const home = head({
   desc: `${SLOGAN}. فهرس ${num(RECS.length)} رسالة جامعية من ${num(UNIS.length)} جامعة عربية: بحث فوري في العنوان والباحث والجامعة والكلية والمشرف، ورابط مباشر لملف كل رسالة من المصدر.`,
   canonical: BASE + '/', rel: '', jsonld: homeJson,
   extra: '<script type="module" src="assets/js/search.js"></script>',
-}) + header('', '', false) + `
-<main class="wrap">
-  <section class="home-hero">
-    <p class="eyebrow">فهرس الرسائل الجامعية العربية</p>
-    <h1 class="brand-hero">الفهرست</h1>
-    <p class="tagline">${SLOGAN}</p>
-    <form class="search-form" id="search-form" role="search" action="index.html" method="get">
-      <div class="search-box">
-        <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
-        <input id="q" name="q" type="search" placeholder="ابحث بالعنوان، الباحث، الجامعة، أو المشرف" autocomplete="off" spellcheck="false" aria-label="ابحث في الرسائل">
+}) + header('', '') + `
+<main>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">${esc(SLOGAN)}</p>
+      <h1>كل بحث يبدأ<br>بسؤال. <span>ابدأ من هنا.</span></h1>
+      <p class="lead">فهرس ${num(RECS.length)} رسالة جامعية من ${num(UNIS.length)} جامعة عربية. ابحث في العنوان والباحث والجامعة والمشرف، واستكشف التخصصات، وافتح النص الكامل من مستودع الجامعة نفسه.</p>
+      <form class="searchbox" id="search-form" role="search" action="index.html" method="get">
+        <span class="glass" aria-hidden="true">⌕</span>
+        <input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة..." autocomplete="off" spellcheck="false" aria-label="ابحث في الرسائل">
         <button type="button" class="search-clear" id="clear" aria-label="مسح البحث">×</button>
+        <button type="submit">ابحث الآن</button>
+      </form>
+      <p class="search-hint">جرّب: <a href="index.html?q=التربية">التربية والتعليم</a> · <a href="index.html?q=القدس">القدس</a> · <a href="index.html?q=الإدارة">الإدارة</a> · <a href="index.html?q=الهندسة">الهندسة</a></p>
+      <div class="stats">
+        <div class="stat"><strong>${num(RECS.length)}</strong><span>رسالة في الفهرس</span></div>
+        <div class="stat"><strong>${num(topics.length)}</strong><span>تخصصًا رئيسيًا</span></div>
+        <div class="stat"><strong>${num(UNIS.length)}</strong><span>جامعة ومصدرًا</span></div>
       </div>
-    </form>
-    <p class="hero-count"><b>${num(RECS.length)}</b> رسالة: <b>${num(LANG_COUNT.ar)}</b> عربي · <b>${num(LANG_COUNT.en)}</b> إنجليزي${LANG_COUNT.other ? ` · <b>${num(LANG_COUNT.other)}</b> غير محددة` : ''}<span class="hide-sm"> <span class="dot">·</span> من ${num(UNIS.length)} جامعة</span></p>
+    </div>
   </section>
 
-  <section class="results" id="results" aria-live="polite">
-    <div class="res-head"><p class="res-count" id="res-count"></p><span class="res-time" id="res-time"></span></div>
-    <div class="filters" id="filters"></div>
-    <div class="loading-bar" id="loadbar"><i></i></div>
-    <ol class="res-list" id="res-list"></ol>
-    <button class="res-more" id="res-more" style="display:none" type="button">المزيد</button>
+  <section class="results-section" id="results" aria-live="polite">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2 id="res-title">أحدث ما في الفهرس</h2><p id="res-sub">سجلات حقيقية من قواعد البيانات الجامعية، الأحدث أولًا.</p></div>
+        <a class="text-link" href="topics.html">تصفح كل التخصصات ←</a>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="loading-bar" id="loadbar"><i></i></div>
+      <div class="result-top"><span id="res-count"></span><span class="res-time" id="res-time"></span></div>
+      <ol class="cards" id="res-list">${latest.map(r => recordCard(r)).join('')}</ol>
+      <div class="more-wrap"><button class="res-more" id="res-more" style="display:none" type="button">المزيد</button></div>
+    </div>
   </section>
 
-  <section class="home-extra">
-    <div class="section-head"><h2>تصفح بالموضوع</h2><a href="topics.html">كل المواضيع (${num(topics.length)})</a></div>
-    <div class="topic-grid">${topTopics.map(t => `<a class="topic-card" href="${t.url}"><span>${esc(t.name)}</span><span class="n">${num(t.count)}</span></a>`).join('')}</div>
+  <section class="section" id="topics">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2>اكتشف حسب التخصص</h2><p>ابدأ من المجال الذي يثير اهتمامك.</p></div>
+        <a class="text-link" href="topics.html">كل التخصصات (${num(topics.length)}) ←</a>
+      </div>
+      <div class="topics">${topics.map(t => `<a class="topic" href="${t.url}"><div class="symbol" aria-hidden="true">${t.icon}</div><strong>${esc(t.name)}</strong><small>${num(t.count)} رسالة</small></a>`).join('')}</div>
+    </div>
   </section>
 
-  <section class="home-extra" style="padding-top:34px">
-    <div class="section-head"><h2>أحدث ما في الفهرس</h2><a href="topics.html">تصفح الكل</a></div>
-    <ul class="latest">${latest.map(r => `<li><a href="${r.url}" dir="auto">${esc(trim(r.title, 110))}</a><span class="y">${[r.author, r.collegeAr || canonUni(r.university), r.year].filter(Boolean).map(esc).join(' · ')}</span></li>`).join('')}</ul>
-  </section>
-
-  <noscript><div class="note-box"><p><strong>البحث محتاج جافاسكربت مفعّل.</strong> تقدر توصل للرسائل من <a href="topics.html">صفحة المواضيع</a>.</p></div></noscript>
+  <noscript><div class="wrap" style="padding-bottom:40px"><div class="note-box"><p><strong>البحث محتاج جافاسكربت مفعّل.</strong> تقدر توصل للرسائل من <a href="topics.html">صفحة التخصصات</a> أو <a href="universities.html">صفحة الجامعات</a>.</p></div></div></noscript>
 </main>
 ` + footer('');
 write('index.html', home);
@@ -233,7 +293,7 @@ const shardData = Array.from({ length: SHARDS }, () => ({}));
 let thesisCount = 0;
 for (const r of RECS) {
   const tl = r.topicLinks[0] || null;
-  shardData[hashId(r.id)][r.id] = [r.title, r.titleEn || '', r.author || '', r.supervisors.join('، '), r.collegeAr || '', canonUni(r.university), r.year || '', r.degLabel || '', r.langLabel, r.language === 'en' ? 1 : 0, r.subjects.slice(0, 6).join(' · '), tl ? tl.slug : (r.topic || 'other'), tl ? tl.name : 'مواضيع أخرى', r.sourceName, r.urlHref || '', r.fileHref || '', r.handle || ''];
+  shardData[hashId(r.id)][r.id] = [r.title, r.titleEn || '', r.author || '', r.supervisors.join('، '), r.collegeAr || '', canonUni(r.university), r.year || '', r.degLabel || '', r.langLabel, r.language === 'en' ? 1 : 0, r.subjects.slice(0, 6).join(' · '), tl ? tl.slug : (r.topic || 'other'), tl ? tl.name : 'مواضيع أخرى', r.sourceName, r.urlHref || '', r.fileHref || '', r.handle || '', (UNI_META.get(canonUni(r.university)) || {}).url || ''];
   const u = `../thesis.html?id=${encodeURIComponent(r.id)}`;
   const stubTitle = esc(trim(r.title, 60));
   fs.writeFileSync(path.join(ROOT, 'thesis', `${r.id}.html`), `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${stubTitle}</title><link rel="canonical" href="${r.urlCanon}"><meta http-equiv="refresh" content="0;url=${u}"></head><body><p><a href="${u}">${stubTitle}</a></p></body></html>`);
@@ -248,64 +308,81 @@ const TP_SCRIPT = `(function(){
   function trim(s,n){ s=String(s||'').replace(/\\s+/g,' ').trim(); return s.length<=n?s:s.slice(0,n).replace(/[\\s،,.:;]+$/,'')+'…'; }
   var box=document.getElementById('tp');
   var id=new URLSearchParams(location.search).get('id');
-  if(!id){ box.innerHTML='<p class="dead-note">الرابط ناقص. <a href="index.html">ارجع للبحث</a>.</p>'; return; }
+  if(!id){ box.innerHTML='<div class="dead-note">الرابط ناقص. <a href="index.html">ارجع للبحث</a>.</div>'; return; }
   fetch('data/rec/'+hashId(id)+'.json').then(function(r){ return r.json(); }).then(function(sh){
     var d=sh[id];
-    if(!d){ box.innerHTML='<p class="dead-note">الرسالة مش موجودة في الفهرس. <a href="index.html">ابحث من جديد</a>.</p>'; return; }
-    var title=d[0], titleEn=d[1], author=d[2], sup=d[3], college=d[4], uni=d[5], year=d[6], deg=d[7], lang=d[8], isEn=d[9], subs=d[10], tSlug=d[11], tName=d[12], srcName=d[13], src=d[14], dl=d[15], handle=d[16];
+    if(!d){ box.innerHTML='<div class="dead-note">الرسالة مش موجودة في الفهرس. <a href="index.html">ابحث من جديد</a>.</div>'; return; }
+    var title=d[0], titleEn=d[1], author=d[2], sup=d[3], college=d[4], uni=d[5], year=d[6], deg=d[7], lang=d[8], isEn=d[9], subs=d[10], tSlug=d[11], tName=d[12], srcName=d[13], src=d[14], dl=d[15], handle=d[16], uniUrl=d[17];
     var canon='https://osamafwz.github.io/alfihrist/thesis.html?id='+encodeURIComponent(id);
     var citation=(author||'')+(year?' ('+year+').':'.')+' '+title+(deg?' [رسالة '+deg+'، '+uni+'].':' [رسالة جامعية، '+uni+'].')+' '+canon;
     var h='';
-    h+='<nav class="crumbs"><a href="index.html">الفهرست</a><span class="sep">/</span><a class="crumb-topic" href="topic/'+esc(tSlug)+'.html">'+esc(tName)+'</a><span class="sep">/</span><span class="here">'+esc(trim(title,40))+'</span></nav>';
-    var langBadge = isEn ? 'رسالة بالإنجليزية' : (lang === 'الفرنسية' ? 'رسالة بالفرنسية' : (lang && lang !== 'العربية' ? 'رسالة بـ' + lang : 'رسالة بالعربية'));
-    h+='<p class="lang-badge">'+langBadge+'</p>';
-    h+='<h1 class="thesis-title" dir="auto">'+esc(title)+'</h1>';
-    if(titleEn && titleEn!==title) h+='<p class="thesis-title-en">'+esc(titleEn)+'</p>';
-    h+='<div class="actions">';
-    h+= dl? '<a class="btn btn-primary" href="'+esc(dl)+'" target="_blank" rel="noopener">افتح ملف الرسالة (PDF)</a>' : '<span class="btn btn-off" aria-disabled="true">الملف المباشر مش متاح</span>';
-    h+= src? '<a class="btn btn-ghost" href="'+esc(src)+'" target="_blank" rel="noopener">صفحة المصدر</a>' : '';
-    h+='<button class="btn" type="button" data-copy="cite-text">نسخ الاقتباس</button></div>';
-    h+='<dl class="meta-panel">';
-    h+='<div class="meta-row"><dt>الباحث</dt><dd>'+esc(author||'—')+'</dd></div>';
-    if(sup) h+='<div class="meta-row"><dt>المشرف</dt><dd>'+esc(sup)+'</dd></div>';
-    h+='<div class="meta-row"><dt>الجامعة</dt><dd>'+esc(uni||'—')+'</dd></div>';
-    if(college) h+='<div class="meta-row"><dt>الكلية / القسم</dt><dd>'+esc(college)+'</dd></div>';
-    h+='<div class="meta-row"><dt>السنة</dt><dd>'+esc(year||'—')+'</dd></div>';
-    h+='<div class="meta-row"><dt>الدرجة</dt><dd>'+esc(deg||'غير محددة في المصدر')+'</dd></div>';
-    h+='<div class="meta-row"><dt>اللغة</dt><dd>'+esc(lang)+'</dd></div>';
-    if(subs) h+='<div class="meta-row"><dt>الموضوعات</dt><dd class="chiprow"><a class="chip" href="topic/'+esc(tSlug)+'.html">'+esc(tName)+'</a><span class="chip">'+esc(subs)+'</span></dd></div>';
-    h+='</dl>';
-    h+='<section class="section" id="cite-sec"><h2>الاقتباس</h2><div class="cite"><p id="cite-text">'+esc(citation)+'</p><button class="btn copy" type="button" data-copy="cite-text">نسخ الاقتباس</button></div></section>';
+    h+='<nav class="crumbs"><a href="index.html">الفهرست</a><span class="sep">/</span><a href="topic/'+esc(tSlug)+'.html">'+esc(tName)+'</a>'+(uniUrl?'<span class="sep">/</span><a href="'+esc(uniUrl)+'">'+esc(uni)+'</a>':'')+'<span class="sep">/</span><span class="here">'+esc(trim(title,42))+'</span></nav>';
+    h+='<article class="detail-card">';
+    h+='<p class="detail-kicker">سجل أكاديمي · '+esc(id)+'</p>';
+    h+='<h1 dir="auto">'+esc(title)+'</h1>';
+    h+='<div class="tags"><span class="tag">'+esc(tName)+'</span>'+(deg?'<span class="tag gold">'+esc(deg)+'</span>':'')+(year?'<span class="tag gold">'+esc(year)+'</span>':'')+'<span class="tag">'+esc(lang)+'</span></div>';
+    if(titleEn && titleEn!==title) h+='<p class="english">'+esc(titleEn)+'</p>';
+    h+='<div class="detail-actions">';
+    h+= dl? '<a class="action" href="'+esc(dl)+'" target="_blank" rel="noopener">↓ فتح ملف الرسالة (PDF)</a>' : '<span class="action off">الملف المباشر مش متاح</span>';
+    h+= src? '<a class="action secondary" href="'+esc(src)+'" target="_blank" rel="noopener">↗ صفحة المصدر</a>' : '';
+    h+='<button class="action secondary" type="button" data-copy="cite-text">نسخ الاقتباس</button></div>';
+    h+='<div class="section-head"><div><h2>بيانات الرسالة</h2><p>المعلومات الواردة في السجل الأصلي.</p></div></div>';
+    h+='<div class="info-grid">';
+    h+='<div class="info"><small>الباحث</small><strong>'+esc(author||'غير مذكور')+'</strong></div>';
+    h+='<div class="info"><small>المشرف</small><strong>'+esc(sup||'غير مذكور')+'</strong></div>';
+    h+='<div class="info"><small>الجامعة</small><strong>'+esc(uni||'غير محددة')+'</strong></div>';
+    h+='<div class="info"><small>الكلية / القسم</small><strong>'+esc(college||'غير محددة في المصدر')+'</strong></div>';
+    h+='<div class="info"><small>السنة</small><strong>'+esc(year||'غير محددة')+'</strong></div>';
+    h+='<div class="info"><small>الدرجة العلمية</small><strong>'+esc(deg||'غير محددة في المصدر')+'</strong></div>';
+    h+='<div class="info"><small>لغة الرسالة</small><strong>'+esc(lang)+'</strong></div>';
+    h+='<div class="info"><small>التخصص</small><strong><a href="topic/'+esc(tSlug)+'.html">'+esc(tName)+'</a></strong></div>';
+    h+='<div class="info"><small>مستودع المصدر</small><strong>'+esc(srcName)+'</strong></div>';
+    h+='<div class="info"><small>معرّف السجل</small><strong dir="ltr" style="display:block;text-align:right">'+esc(handle||id)+'</strong></div>';
+    if(subs) h+='<div class="info" style="grid-column:1/-1"><small>موضوعات من المصدر</small><strong>'+esc(subs)+'</strong></div>';
+    h+='</div>';
+    h+='<p class="detail-source">رابط المصدر: '+(src?'<a href="'+esc(src)+'" target="_blank" rel="noopener">فتح السجل الجامعي ↗</a>':'غير متاح')+'. النص الكامل والملف على مسؤولية المستودع الأصلي. <a href="contact.html">بلّغ عن خطأ في البيانات</a>.</p>';
+    h+='</article>';
+    h+='<section class="section" id="abs-sec" style="display:none"><h2>الملخص</h2><p class="abstract" dir="auto" id="abs"></p></section>';
     h+='<section class="section" id="simsec" style="display:none"><h2>رسائل قريبة في الموضوع</h2><ul class="similar" id="sim"></ul></section>';
-    h+='<p class="source-note">المصدر: <a href="'+esc(src)+'" target="_blank" rel="noopener">'+esc(srcName)+'</a>'+(handle?' · رقم السجل '+esc(handle):'')+'. النص الكامل والملف على مسؤولية المستودع الأصلي. <a href="contact.html">بلّغ عن خطأ في البيانات</a>.</p>';
+    h+='<section class="section" id="cite-sec"><h2>الاقتباس</h2><div class="cite"><p id="cite-text">'+esc(citation)+'</p><button class="action" type="button" data-copy="cite-text">نسخ الاقتباس</button></div></section>';
     box.innerHTML=h;
     document.title=trim(title,70)+' · الفهرست';
     fetch('data/abs/'+hashId(id)+'.json').then(function(r){ return r.json(); }).then(function(ab){
       var txt=ab[id];
       if(!txt) return;
-      var sec=document.createElement('section');
-      sec.className='section';
-      sec.innerHTML='<h2>الملخص</h2><p class="abstract" dir="auto">'+esc(txt)+'</p>';
-      var cite=document.getElementById('cite-sec');
-      if(cite && cite.parentNode===box) box.insertBefore(sec,cite); else box.appendChild(sec);
+      document.getElementById('abs').textContent=txt;
+      document.getElementById('abs-sec').style.display='';
     }).catch(function(){});
     fetch('data/sim/'+hashId(id)+'.json').then(function(r){ return r.json(); }).then(function(sm){
       var list=(sm&&sm[id])||[];
       if(!list.length) return;
       document.getElementById('simsec').style.display='';
       document.getElementById('sim').innerHTML=list.map(function(o){
-        return '<li><a href="thesis.html?id='+encodeURIComponent(o[0])+'">'+esc(trim(o[1],90))+'</a><span class="m">'+esc(o[2])+' · '+esc(o[3])+' · '+esc(o[4])+'</span></li>';
+        return '<li><a href="thesis.html?id='+encodeURIComponent(o[0])+'">'+esc(trim(o[1],95))+'</a><span class="m">'+esc(o[2])+' · '+esc(o[3])+' · '+esc(o[4])+'</span></li>';
       }).join('');
     }).catch(function(){});
-  }).catch(function(){ box.innerHTML='<p class="dead-note">مش قادرين نحمّل بيانات الرسالة. جرّب تحديث الصفحة.</p>'; });
+  }).catch(function(){ box.innerHTML='<div class="dead-note">مش قادرين نحمّل بيانات الرسالة. جرّب تحديث الصفحة.</div>'; });
 })();`;
+
+const THESIS_SKELETON = `<div class="detail-card">
+  <div class="skel skel-line" style="width:120px;height:12px"></div>
+  <div class="skel skel-line" style="width:88%;height:30px;margin:18px 0"></div>
+  <div class="skel skel-line" style="width:62%;height:30px"></div>
+  <div class="tags" style="margin-top:20px"><span class="skel" style="width:96px;height:22px"></span><span class="skel" style="width:64px;height:22px"></span><span class="skel" style="width:70px;height:22px"></span></div>
+  <div class="skel skel-line" style="width:70%;height:14px;margin-top:26px"></div>
+  <div class="detail-actions"><span class="skel" style="width:190px;height:44px"></span><span class="skel" style="width:130px;height:44px"></span></div>
+  <div class="skel skel-line" style="width:100%;height:14px"></div>
+  <div class="skel skel-line" style="width:94%;height:14px"></div>
+  <div class="skel skel-line" style="width:76%;height:14px"></div>
+</div>
+<p class="page-sub" style="margin-top:14px">جارٍ تحميل بيانات الرسالة…</p>`;
 
 const thesisShell = head({
   title: 'صفحة الرسالة',
   desc: 'صفحة رسالة جامعية في الفهرست: العنوان والباحث والمشرف والجامعة وزر تحميل ملف PDF المباشر من المستودع.',
   canonical: BASE + '/thesis.html', rel: '', ogType: 'article',
 }) + header('', '') + `
-<main class="wrap page narrow" id="tp"><p class="page-sub">جارٍ تحميل بيانات الرسالة…</p></main>
+<main class="wrap page narrow" id="tp">${THESIS_SKELETON}</main>
 ` + footer('');
 write('thesis.html', thesisShell.replace('</body>', `<script>${TP_SCRIPT}</script>\n</body>`));
 
@@ -313,54 +390,109 @@ write('thesis.html', thesisShell.replace('</body>', `<script>${TP_SCRIPT}</scrip
 fs.rmSync(path.join(ROOT, 'topic'), { recursive: true, force: true });
 fs.mkdirSync(path.join(ROOT, 'topic'), { recursive: true });
 let topicPages = 0;
-const topicPageUrls = [];
-const rowOf = r => `<li><h3><a href="../${r.url}" dir="auto">${esc(trim(r.title, 120))}</a></h3><p class="m">${[r.author, r.collegeAr || canonUni(r.university), r.year, r.degLabel, r.langLabel].filter(Boolean).map(esc).join(' · ')}</p></li>`;
+const pageUrls = [];
+const orderRecords = rows => [...rows].sort((a, b) => arFirst(a, b) || (b.year || 0) - (a.year || 0) || a.title.localeCompare(b.title));
 for (const t of topics) {
-  const rows = [...t.records].sort((a, b) => arFirst(a, b) || (b.year || 0) - (a.year || 0) || a.title.localeCompare(b.title));
+  const rows = orderRecords(t.records);
   const pages = Math.ceil(rows.length / PER_PAGE);
-  for (let p = 0; p < pages; p++) {
-    const chunk = rows.slice(p * PER_PAGE, (p + 1) * PER_PAGE);
-    const file = p === 0 ? `topic/${t.slug}.html` : `topic/${t.slug}-${p + 1}.html`;
+  const hrefOf = n => (n === 1 ? `${t.slug}.html` : `${t.slug}-${n}.html`);
+  for (let p = 1; p <= pages; p++) {
+    const chunk = rows.slice((p - 1) * PER_PAGE, p * PER_PAGE);
+    const file = p === 1 ? `topic/${t.slug}.html` : `topic/${t.slug}-${p}.html`;
     const canon = `${BASE}/${file}`;
-    const title = p === 0 ? t.name : `${t.name} · صفحة ${num(p + 1)}`;
-    const prev = p === 0 ? null : (p === 1 ? `${t.slug}.html` : `${t.slug}-${p}.html`);
-    const next = p === pages - 1 ? null : `${t.slug}-${p + 2}.html`;
+    const title = p === 1 ? t.name : `${t.name} · صفحة ${num(p)}`;
+    const prev = p === 1 ? null : hrefOf(p - 1);
+    const next = p === pages ? null : hrefOf(p + 1);
     const html = head({
-      title, desc: `${num(rows.length)} رسالة جامعية في موضوع ${t.name}${p ? ` (صفحة ${num(p + 1)})` : ''}، من ${num(UNIS.length)} جامعة عربية، مع رابط مباشر للنص الكامل.`,
+      title, desc: `${num(rows.length)} رسالة جامعية في تخصص ${t.name}${p > 1 ? ` (صفحة ${num(p)})` : ''}، من ${num(UNIS.length)} جامعة عربية، مع رابط مباشر للنص الكامل.`,
       canonical: canon, rel: '../',
       jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.name, inLanguage: 'ar', url: canon, isPartOf: { '@type': 'WebSite', name: 'الفهرست', url: BASE + '/' } }),
       extra: (prev ? `<link rel="prev" href="${BASE}/topic/${prev}">` : '') + (next ? `<link rel="next" href="${BASE}/topic/${next}">` : ''),
     }) + header('../', 'topics.html') + `
 <main class="wrap page">
-  <nav class="crumbs"><a href="../index.html">الفهرست</a><span class="sep">/</span><a href="../topics.html">المواضيع</a><span class="sep">/</span><span>${esc(t.name)}</span></nav>
+  <nav class="crumbs"><a href="../index.html">الفهرست</a><span class="sep">/</span><a href="../topics.html">التخصصات</a><span class="sep">/</span><span class="here">${esc(t.name)}</span></nav>
   <h1 class="page-title">${esc(t.name)}</h1>
-  <p class="page-sub">${num(rows.length)} رسالة في هذا الموضوع (${num(t.records.filter(r => !r.language || r.language === 'ar').length)} عربي و${num(t.records.filter(r => r.language && r.language !== 'ar').length)} لغات أخرى). الترتيب: العربي أولًا ثم اللغات الأخرى، من الأحدث${pages > 1 ? ` · صفحة ${num(p + 1)} من ${num(pages)}` : ''}.</p>
-  <ol class="list">${chunk.map(rowOf).join('')}</ol>
-  <nav class="pager">${prev ? `<a href="${prev}">الصفحة السابقة</a>` : '<span></span>'}${next ? `<a href="${next}">الصفحة التالية</a>` : '<span></span>'}</nav>
-  <p style="margin-top:26px"><a href="../topics.html">كل المواضيع</a></p>
+  <p class="page-sub">${num(rows.length)} رسالة في هذا التخصص (${num(t.records.filter(r => !r.language || r.language === 'ar').length)} عربي و${num(t.records.filter(r => r.language && r.language !== 'ar').length)} لغات أخرى). الترتيب: العربي أولًا ثم اللغات الأخرى، من الأحدث${pages > 1 ? ` · صفحة ${num(p)} من ${num(pages)}` : ''}.</p>
+  <ol class="cards">${chunk.map(r => recordCard(r, '../')).join('')}</ol>
+  ${pager(p, pages, hrefOf)}
+  <p style="margin-top:26px"><a class="text-link" href="../topics.html">كل التخصصات ←</a></p>
 </main>
 ` + footer('../');
     write(file, html);
     topicPages++;
-    topicPageUrls.push([file, '0.6']);
+    pageUrls.push([file, '0.6']);
+  }
+}
+
+/* ---------- university pages (paginated) ---------- */
+fs.rmSync(path.join(ROOT, 'uni'), { recursive: true, force: true });
+fs.mkdirSync(path.join(ROOT, 'uni'), { recursive: true });
+let uniPages = 0;
+const UNI_RECS = new Map();
+for (const r of RECS) { const u = canonUni(r.university); if (!UNI_RECS.has(u)) UNI_RECS.set(u, []); UNI_RECS.get(u).push(r); }
+for (const [name, meta] of UNI_META) {
+  const rows = orderRecords(UNI_RECS.get(name) || []);
+  const pages = Math.ceil(rows.length / PER_PAGE);
+  const base = meta.url.replace(/\.html$/, '');
+  const hrefOf = n => (n === 1 ? `${base}.html` : `${base}-${n}.html`);
+  const yrs = rows.map(r => Number(r.year)).filter(y => y > 1900).sort((a, b) => a - b);
+  const span = yrs.length ? `${yrs[0]}–${yrs[yrs.length - 1]}` : '';
+  for (let p = 1; p <= pages; p++) {
+    const chunk = rows.slice((p - 1) * PER_PAGE, p * PER_PAGE);
+    const file = p === 1 ? meta.url : `${base}-${p}.html`;
+    const canon = `${BASE}/${encodeURI(file)}`;
+    const title = p === 1 ? name : `${name} · صفحة ${num(p)}`;
+    const html = head({
+      title,
+      desc: `${num(rows.length)} رسالة جامعية من ${name}${p > 1 ? ` (صفحة ${num(p)})` : ''} في الفهرست، مع رابط مباشر لكل ملف من مستودع الجامعة.`,
+      canonical: canon, rel: '../',
+      jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name, inLanguage: 'ar', url: canon, isPartOf: { '@type': 'WebSite', name: 'الفهرست', url: BASE + '/' } }),
+      extra: (p > 1 ? `<link rel="prev" href="${BASE}/${encodeURI(hrefOf(p - 1))}">` : '') + (p < pages ? `<link rel="next" href="${BASE}/${encodeURI(hrefOf(p + 1))}">` : ''),
+    }) + header('../', 'universities.html') + `
+<main class="wrap page">
+  <nav class="crumbs"><a href="../index.html">الفهرست</a><span class="sep">/</span><a href="../universities.html">الجامعات</a><span class="sep">/</span><span class="here">${esc(name)}</span></nav>
+  <h1 class="page-title">${esc(name)}</h1>
+  <p class="page-sub">${num(rows.length)} رسالة في الفهرس${span ? ` بين ${esc(span)}` : ''}${pages > 1 ? ` · صفحة ${num(p)} من ${num(pages)}` : ''}. كل سجل بيربطك بملف الرسالة على مستودع الجامعة.</p>
+  <ol class="cards">${chunk.map(r => recordCard(r, '../')).join('')}</ol>
+  ${pager(p, pages, hrefOf)}
+  <p style="margin-top:26px"><a class="text-link" href="../universities.html">كل الجامعات ←</a></p>
+</main>
+` + footer('../');
+    write(file, html);
+    uniPages++;
+    pageUrls.push([file, '0.6']);
   }
 }
 
 /* ---------- topics index ---------- */
 const topicsHtml = head({
-  title: 'المواضيع', desc: `تصفح ${num(RECS.length)} رسالة جامعية بالموضوع: ${topics.slice(0, 6).map(t => t.name).join('، ')}.`,
+  title: 'التخصصات', desc: `تصفح ${num(RECS.length)} رسالة جامعية بالتخصص: ${topics.slice(0, 6).map(t => t.name).join('، ')}.`,
   canonical: `${BASE}/topics.html`, rel: '',
 }) + header('', 'topics.html') + `
 <main class="wrap page">
-  <nav class="crumbs"><a href="index.html">الفهرست</a><span class="sep">/</span><span>المواضيع</span></nav>
-  <h1 class="page-title">تصفح بالموضوع</h1>
-  <p class="page-sub">${num(RECS.length)} رسالة موزعة على ${num(topics.length)} موضوع، مأخوذة من الكليات والأقسام والتصنيفات الموجودة في المستودعات نفسها.</p>
-  <div class="topic-grid big">${topics.map(t => `<a class="topic-card" href="${t.url}"><span>${esc(t.name)}</span><span class="n">${num(t.count)}</span></a>`).join('')}</div>
-  <h2 style="margin:40px 0 12px;font-size:19px">بالجامعة</h2>
-  <div class="uni-grid">${UNIS.slice(0, 60).map(([u, n]) => `<a class="uni-row" href="index.html?q=${encodeURIComponent(u)}"><span>${esc(u)}</span><span class="n">${num(n)}</span></a>`).join('')}</div>
+  <nav class="crumbs"><a href="index.html">الفهرست</a><span class="sep">/</span><span class="here">التخصصات</span></nav>
+  <h1 class="page-title">تصفح حسب التخصص</h1>
+  <p class="page-sub">${num(RECS.length)} رسالة موزعة على ${num(topics.length)} تخصصًا، مأخوذة من الكليات والأقسام والتصنيفات الموجودة في المستودعات نفسها.</p>
+  <div class="topics big">${topics.map(t => `<a class="topic" href="${t.url}"><div class="symbol" aria-hidden="true">${t.icon}</div><strong>${esc(t.name)}</strong><small>${num(t.count)} رسالة</small></a>`).join('')}</div>
+  <div class="section-head" style="margin-top:44px"><div><h2>حسب الجامعة</h2><p>${num(UNIS.length)} جامعة ومصدرًا في الفهرس.</p></div><a class="text-link" href="universities.html">كل الجامعات ←</a></div>
+  <div class="topics big">${UNIS.slice(0, 24).map(([u, n]) => { const m = UNI_META.get(u); return `<a class="topic" href="${encodeURI(m.url)}"><div class="symbol" aria-hidden="true">⌂</div><strong>${esc(trim(u, 34))}</strong><small>${num(n)} رسالة</small></a>`; }).join('')}</div>
 </main>
 ` + footer('');
 write('topics.html', topicsHtml);
+
+/* ---------- universities index ---------- */
+const universitiesHtml = head({
+  title: 'الجامعات', desc: `تصفح ${num(RECS.length)} رسالة جامعية حسب الجامعة: ${num(UNIS.length)} جامعة ومصدرًا في الفهرست.`,
+  canonical: `${BASE}/universities.html`, rel: '',
+}) + header('', 'universities.html') + `
+<main class="wrap page">
+  <nav class="crumbs"><a href="index.html">الفهرست</a><span class="sep">/</span><span class="here">الجامعات</span></nav>
+  <h1 class="page-title">تصفح حسب الجامعة</h1>
+  <p class="page-sub">${num(UNIS.length)} جامعة ومصدرًا، ${num(RECS.length)} رسالة. كل جامعة لها صفحة بكل رسائلها في الفهرس.</p>
+  <ol class="list uni-list">${UNIS.map(([u, n]) => { const m = UNI_META.get(u); return `<li><a class="uni-row" href="${encodeURI(m.url)}"><span class="uni-name">${esc(u)}</span><span class="tag">${num(n)} رسالة</span></a></li>`; }).join('')}</ol>
+</main>
+` + footer('');
+write('universities.html', universitiesHtml);
 
 /* ---------- about ---------- */
 const aboutHtml = head({
@@ -368,17 +500,21 @@ const aboutHtml = head({
   canonical: `${BASE}/about.html`, rel: '',
 }) + header('', 'about.html') + `
 <main class="wrap page narrow">
-  <nav class="crumbs"><a href="index.html">الفهرست</a><span class="sep">/</span><span>عن الفهرس</span></nav>
+  <nav class="crumbs"><a href="index.html">الفهرست</a><span class="sep">/</span><span class="here">عن الفهرست</span></nav>
   <h1 class="page-title">عن الفهرست</h1>
-  <p class="page-sub">${SLOGAN}</p>
-  <section class="section"><h2>إيه اللي في الفهرس</h2>
-  <p>${num(RECS.length)} سجل رسالة جامعية (ماجستير ودكتوراه) من ${num(UNIS.length)} جامعة عربية، ${num(LANG_COUNT.ar)} بالعربية و${num(LANG_COUNT.en)} بالإنجليزية. كل سجل فيه العنوان والباحث والمشرف والجامعة والكلية والسنة والدرجة واللغة، ورابط مباشر لملف الرسالة في مستودع جامعتها.</p></section>
-  <section class="section"><h2>من فين جات البيانات</h2>
-  <p>كل السجلات مسحوبة من مستودعات جامعية مفتوحة الوصول عبر بروتوكول OAI-PMH أو واجهة DSpace العامة، ومن فهرس الرسائل العربية القديم اللي كان بيجمع مستودعات تانية. مفيش ملفات رسائل مستضافة هنا: زرار «فتح المصدر والتحميل» بيوديك لصفحة الرسالة عند الجامعة، والملف هناك على مسؤولية المستودع الأصلي.</p></section>
-  <section class="section"><h2>المواضيع</h2>
-  <p>التقسيم بالتخصصات (${num(topics.length)} موضوع) مبني على الكليات والأقسام والتصنيفات الموجودة فعلاً في المستودعات، مش على كلمات مفتاحية مخترعة. صفحة كل رسالة بتعرض الكلية/القسم زي ما هو مكتوب في المصدر.</p></section>
-  <section class="section"><h2>البحث</h2>
-  <p>البحث بيشتغل في المتصفح نفسه على فهرس مبني مسبقًا، بيفهم التشكيل والهمزات والتاء المربوطة والألف المقصورة، وبيدور في العنوان والملخص والباحث والمشرف والجامعة والكلية والسنة، عربي وإنجليزي، من غير تسجيل ولا إعلانات.</p></section>
+  <p class="page-sub">${esc(SLOGAN)}</p>
+  <div class="prose">
+    <h2>إيه اللي في الفهرس</h2>
+    <p>${num(RECS.length)} سجل رسالة جامعية (ماجستير ودكتوراه) من ${num(UNIS.length)} جامعة عربية، ${num(LANG_COUNT.ar)} بالعربية و${num(LANG_COUNT.en)} بالإنجليزية. كل سجل فيه العنوان والباحث والمشرف والجامعة والكلية والسنة والدرجة واللغة، ورابط مباشر لملف الرسالة في مستودع جامعتها.</p>
+    <h2>من فين جات البيانات</h2>
+    <p>كل السجلات مسحوبة من مستودعات جامعية مفتوحة الوصول عبر بروتوكول OAI-PMH أو واجهة DSpace العامة، ومن فهرس الرسائل العربية القديم اللي كان بيجمع مستودعات تانية. مفيش ملفات رسائل مستضافة هنا: زرار «فتح ملف الرسالة» بيوديك للملف عند الجامعة، والملف هناك على مسؤولية المستودع الأصلي.</p>
+    <h2>التخصصات</h2>
+    <p>التقسيم لـ${num(topics.length)} تخصصًا مبني على الكليات والأقسام والتصنيفات الموجودة فعلاً في المستودعات، مش على كلمات مفتاحية مخترعة. صفحة كل رسالة بتعرض الكلية/القسم زي ما هو مكتوب في المصدر، ولو المصدر مش ذاكره بنسيبها «غير محددة».</p>
+    <h2>البحث</h2>
+    <p>البحث بيشتغل في المتصفح نفسه على فهرس مبني مسبقًا، بيفهم التشكيل والهمزات والتاء المربوطة والألف المقصورة، وبيدور في العنوان والموضوعات والباحث والمشرف والجامعة والكلية والسنة، عربي وإنجليزي، من غير تسجيل ولا إعلانات. الفلاتر كلها بتتحفظ في الرابط، فتقدر تشارك نتيجة بحث أو ترجع ليها بعدين.</p>
+    <h2>الملخصات</h2>
+    <p>الملخص بيظهر في صفحة الرسالة لو المستودع الأصلي بيوفّره. مش كل المستودعات بتوفر ملخصات، والسجلات اللي من غير ملخص بتظهر من غير القسم ده بدل ما نكتب حاجة من عندنا.</p>
+  </div>
 </main>
 ` + footer('');
 write('about.html', aboutHtml);
@@ -389,12 +525,12 @@ const contactHtml = head({
   canonical: `${BASE}/contact.html`, rel: '',
 }) + header('', 'contact.html') + `
 <main class="wrap page narrow">
-  <nav class="crumbs"><a href="index.html">الفهرست</a><span class="sep">/</span><span>تواصل</span></nav>
+  <nav class="crumbs"><a href="index.html">الفهرست</a><span class="sep">/</span><span class="here">تواصل</span></nav>
   <h1 class="page-title">تواصل</h1>
   <p class="page-sub">الفهرست مشروع فردي مستقل، ومفتوح لأي ملاحظة.</p>
   <div class="contact-box">
-    <p><strong>الإيميل</strong></p>
-    <a class="btn btn-primary" href="mailto:osamafwz@gmail.com?subject=%D8%A7%D9%84%D9%81%D9%87%D8%B1%D8%B3%D8%AA">osamafwz@gmail.com</a>
+    <p style="margin:0 0 14px"><strong>الإيميل</strong></p>
+    <a class="action" href="mailto:osamafwz@gmail.com?subject=%D8%A7%D9%84%D9%81%D9%87%D8%B1%D8%B3%D8%AA">osamafwz@gmail.com</a>
     <p class="hint">لو البلاغ عن رسالة موجودة، حط رقم السجل أو رابط صفحتها.</p>
   </div>
 </main>
@@ -408,7 +544,7 @@ const notFound = head({
   extra: `<base href="${BASE}/">`,
 }) + header('', '') + `
 <main class="wrap page narrow"><h1 class="page-title">الصفحة غير موجودة</h1>
-<p class="page-sub">الرابط ده مش موجود. جرّب البحث من <a href="index.html">الصفحة الرئيسية</a> أو تصفح <a href="topics.html">المواضيع</a>.</p></main>
+<p class="page-sub">الرابط ده مش موجود. جرّب البحث من <a href="index.html">الصفحة الرئيسية</a> أو تصفح <a href="topics.html">التخصصات</a> أو <a href="universities.html">الجامعات</a>.</p></main>
 ` + footer('');
 write('404.html', notFound);
 
@@ -419,8 +555,6 @@ fs.rmSync(path.join(ROOT, 'search'), { recursive: true, force: true });
 fs.mkdirSync(idxDir, { recursive: true });
 fs.mkdirSync(docsDir, { recursive: true });
 const MASK = { title: 1, author: 2, supervisor: 4, subjects: 8, college: 16, abstract: 32, year: 64 };
-const HOT_LIMIT = 220 * 1024;
-// pass 1: bucket by 2 chars to find hot prefixes
 const pre = new Map();
 const addField = (text, field, docId) => {
   for (const tok of indexTokens(text)) {
@@ -434,10 +568,12 @@ const addField = (text, field, docId) => {
 const DOC_SHARDS = 512;
 const docShards = Array.from({ length: DOC_SHARDS }, () => ({}));
 const topicIdx = new Map(topics.map((t, n) => [t.slug, n]));
+// mask layout: 0-6 fields · 7 lang=en · 8 deg=ma · 9 deg=phd · 10-13 topic · 14-20 year · 21-28 university id
 const docBits = RECS.map(r => {
   let m = (r.language === 'en' ? 128 : 0) | (r.degree === 'ma' ? 256 : r.degree === 'phd' ? 512 : 0);
   m |= ((topicIdx.get(r.topic) ?? 14) + 1) << 10;
   m |= (((r.year || 1970) - 1970) & 127) << 14;
+  m |= (UNI_ID.get(canonUni(r.university)) || 0) << 21;
   return m;
 });
 for (const r of RECS) {
@@ -446,25 +582,23 @@ for (const r of RECS) {
   addField(r.supervisors.join(' '), 'supervisor', r.i);
   addField(r.subjects.join(' '), 'subjects', r.i);
   addField([r.college, r.university].join(' '), 'college', r.i);
-  // abstract intentionally not indexed (removed from the site by user decision)
   addField(r.year, 'year', r.i);
-  docShards[r.i % DOC_SHARDS][r.i] = [r.title, r.author, r.collegeAr || '', r.year, r.degLabel, r.language, canonUni(r.university), r.url, r.subjects.slice(0, 6).join(' · ')];
+  docShards[r.i % DOC_SHARDS][r.i] = [r.title, r.author, r.collegeAr || '', r.year, r.degLabel, r.language, canonUni(r.university), r.url, r.subjects.slice(0, 6).join(' · '), r.topicLinks[0] ? r.topicLinks[0].name : 'مواضيع أخرى', r.langLabel];
 }
-// تفتيت تدريجي: أي مفتاح يتعدى الحد الأقصى بياخد حرف زيادة
 const LIMIT = 220 * 1024;
-const keyOf = new Map();          // token -> key
+const keyOf = new Map();
 const sizeOf = (b) => Buffer.byteLength(JSON.stringify(b));
 for (const [k, b] of pre) for (const tok in b) keyOf.set(tok, k);
-const split = [];                 // [prefix, depth]
+const split = [];
 for (let depth = 2; depth < 6; depth++) {
-  const groups = new Map();
+  const groups2 = new Map();
   for (const [tok, k] of keyOf) {
     if (k.length !== depth) continue;
-    if (!groups.has(k)) groups.set(k, {});
-    groups.get(k)[tok] = pre.get(tok.slice(0, 2))[tok];
+    if (!groups2.has(k)) groups2.set(k, {});
+    groups2.get(k)[tok] = pre.get(tok.slice(0, 2))[tok];
   }
   let changed = false;
-  for (const [k, b] of groups) {
+  for (const [k, b] of groups2) {
     if (sizeOf(b) <= LIMIT) continue;
     const deeper = depth + 1;
     split.push([k, deeper]);
@@ -481,7 +615,6 @@ for (const [k2, b] of pre) for (const tok in b) {
 }
 pre.clear();
 split.sort((a, b) => b[0].length - a[0].length);
-// ادمج بتات كل سجل (اللغة/الدرجة/الموضوع/السنة) في كل ظهور
 for (const b of buckets.values()) for (const tok in b) {
   const post = b[tok];
   for (const d in post) post[d] |= docBits[d];
@@ -503,24 +636,24 @@ docShards.forEach((s, n) => {
 const manifest = {
   count: RECS.length, built: BUILD_DATE, docShards: DOC_SHARDS, keys: [...buckets.keys()], split,
   topics: topics.map(t => ({ name: t.name, slug: t.slug, count: t.count })),
-  unis: UNIS.slice(0, 200).map(([name, count]) => [canonUni(name), count]),
+  unis: UNIS.map(([name, count]) => [name, count, encodeURI(UNI_META.get(name).url)]),
   years: YEARS,
   stats: { tokens: [...buckets.values()].reduce((a, b) => a + Object.keys(b).length, 0), indexBytes: idxBytes, docBytes, maxShard, maxKey },
 };
 fs.writeFileSync(path.join(ROOT, 'search/manifest.json'), JSON.stringify(manifest));
 
 /* ---------- sitemap + robots ---------- */
-const urls = [['', '1.0'], ['topics.html', '0.9'], ['about.html', '0.5'], ['contact.html', '0.5']]
-  .concat(topicPageUrls)
+const urls = [['', '1.0'], ['topics.html', '0.9'], ['universities.html', '0.9'], ['about.html', '0.5'], ['contact.html', '0.5']]
+  .concat(pageUrls)
   .concat(RECS.map(r => [r.url, '0.7']));
 let sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-sitemap += urls.map(([l, p]) => `  <url><loc>${BASE}/${l}</loc><lastmod>${BUILD_DATE}</lastmod><priority>${p}</priority></url>`).join('\n');
+sitemap += urls.map(([l, p]) => `  <url><loc>${BASE}/${encodeURI(l)}</loc><lastmod>${BUILD_DATE}</lastmod><priority>${p}</priority></url>`).join('\n');
 sitemap += `\n</urlset>\n`;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 
 console.log(JSON.stringify({
-  records: RECS.length, theses: thesisCount, topics: topics.length, topicPages,
+  records: RECS.length, theses: thesisCount, topics: topics.length, topicPages, uniPages, universities: UNIS.length,
   idxFiles: buckets.size, splits: split.length, idxMB: +(idxBytes / 1048576).toFixed(1), maxShardKB: +(maxShard / 1024).toFixed(0), maxKey,
   docMB: +(docBytes / 1048576).toFixed(1), sitemapUrls: urls.length,
   tokens: manifest.stats.tokens,

@@ -23,8 +23,9 @@ const maskWeight = m => {
 };
 const topicOfMask = m => ((m >> 10) & 15) - 1;
 const yearOfMask = m => ((m >> 14) & 127) + 1970;
+const uniOfMask = m => (m >> 21) & 255;
 
-const state = { q: '', lang: '', deg: '', topic: '', sort: 'rel', shown: 20, rows: [], cand: [], masks: new Map(), mode: 'all',
+const state = { q: '', lang: '', deg: '', topic: '', uni: '', year: '', sort: 'rel', page: 1, per: 20, rows: [], cand: [], masks: new Map(), mode: 'all',
   manifest: null, split: [], seq: 0, toks: [], t0: 0, docMap: {}, docShards: 512 };
 
 function wordsHighlight(text, toks) {
@@ -68,8 +69,11 @@ async function runSearch(q) {
   state.q = q;
   document.body.classList.toggle('searching', toks.length > 0);
   if (!toks.length) {
-    $('#res-list').innerHTML = ''; $('#res-count').textContent = ''; $('#filters').innerHTML = '';
-    $('#res-more').style.display = 'none';
+    $('#res-list').innerHTML = window.__DEFAULT_CARDS || ''; $('#res-count').textContent = ''; $('#filters').innerHTML = '';
+    const pg0 = $('#res-pager'); if (pg0) pg0.innerHTML = '';
+    const t0el = $('#res-title'), s0el = $('#res-sub');
+    if (t0el && window.__DEFAULT_TITLE) t0el.textContent = window.__DEFAULT_TITLE;
+    if (s0el && window.__DEFAULT_SUB) s0el.textContent = window.__DEFAULT_SUB;
     history.replaceState(null, '', location.pathname);
     return;
   }
@@ -145,7 +149,7 @@ async function runSearch(q) {
   state.cand = [...cand.entries()].map(([d, meta]) => ({ d, score: meta.score, m: masks.get(d) || 0 }));
   state.t0 = t0;
   state.toks = toks;
-  state.shown = 20;
+  state.page = 1;
   state.docMap = {};
   await applyPhraseBoost();
   buildFacets();
@@ -177,20 +181,24 @@ function renderNoAll() {
   $('#res-count').innerHTML = '0 نتيجة بكل الكلمات لـ <span class="q">«' + esc(words) + '»</span>';
   $('#res-time').textContent = '';
   $('#filters').innerHTML = '';
-  $('#res-more').style.display = 'none';
   const b = $('#try-any');
   if (b) b.addEventListener('click', () => { state.mode = 'any'; runSearch(state.q).then(syncURL); });
 }
 
 function buildFacets() {
-  const f = { lang: { ar: 0, en: 0 }, deg: { 'ماجستير': 0, 'دكتوراه': 0 }, topic: {} };
+  const f = { lang: { ar: 0, en: 0 }, deg: { 'ماجستير': 0, 'دكتوراه': 0 }, topic: {}, uni: {}, year: {} };
   const names = state.manifest.topics || [];
+  const unis = state.manifest.unis || [];
   for (const c of state.cand) {
     if (c.m & 128) f.lang.en++; else f.lang.ar++;
     if (c.m & 256) f.deg['ماجستير']++;
     if (c.m & 512) f.deg['دكتوراه']++;
     const t = topicOfMask(c.m);
     if (t >= 0 && names[t]) f.topic[names[t].name] = (f.topic[names[t].name] || 0) + 1;
+    const u = uniOfMask(c.m);
+    if (unis[u]) f.uni[u] = (f.uni[u] || 0) + 1;
+    const y = yearOfMask(c.m);
+    if (y > 1900) f.year[y] = (f.year[y] || 0) + 1;
   }
   state.facets = f;
 }
@@ -199,7 +207,9 @@ function filtered() {
   return state.cand.filter(c =>
     (!state.lang || ((c.m & 128) ? 'en' : 'ar') === state.lang) &&
     (!state.deg || (c.m & (state.deg === 'دكتوراه' ? 512 : 256))) &&
-    (!state.topic || (state.manifest.topics[topicOfMask(c.m)] || {}).name === state.topic));
+    (!state.topic || (state.manifest.topics[topicOfMask(c.m)] || {}).name === state.topic) &&
+    (!state.uni || String(uniOfMask(c.m)) === state.uni) &&
+    (!state.year || String(yearOfMask(c.m)) === state.year));
 }
 
 function renderFilters() {
@@ -215,17 +225,44 @@ function renderFilters() {
   const tops = Object.keys(f.topic).sort((a, b) => f.topic[b] - f.topic[a]);
   const topSel = tops.length > 1 ? '<select class="fselect" id="f-topic" aria-label="الموضوع"><option value="">كل المواضيع</option>' + tops.map(t => '<option value="' + esc(t) + '"' + (state.topic === t ? ' selected' : '') + '>' + esc(t) + ' (' + f.topic[t] + ')</option>').join('') + '</select>' : '';
   const sortSel = '<select class="fselect" id="f-sort" aria-label="الترتيب"><option value="rel"' + (state.sort === 'rel' ? ' selected' : '') + '>الأكثر صلة</option><option value="new"' + (state.sort === 'new' ? ' selected' : '') + '>الأحدث</option></select>';
-  el.innerHTML = langChips + degSel + topSel + sortSel;
+  const unis = state.manifest.unis || [];
+  const uniEntries = Object.keys(f.uni).map(i => [i, f.uni[i], (unis[i] || [])[0] || ''])
+    .filter(x => x[2]).sort((a, b) => b[1] - a[1]).slice(0, 80);
+  const uniSel = uniEntries.length > 1 ? '<select class="fselect" id="f-uni" aria-label="الجامعة"><option value="">كل الجامعات</option>' +
+    uniEntries.map(([i, n, name]) => '<option value="' + i + '"' + (state.uni === i ? ' selected' : '') + '>' + esc(name) + ' (' + n + ')</option>').join('') + '</select>' : '';
+  const yearEntries = Object.keys(f.year).map(Number).sort((a, b) => b - a);
+  const yearSel = yearEntries.length > 1 ? '<select class="fselect" id="f-year" aria-label="السنة"><option value="">كل السنوات</option>' +
+    yearEntries.map(y => '<option value="' + y + '"' + (state.year === String(y) ? ' selected' : '') + '>' + y + '</option>').join('') + '</select>' : '';
+  el.innerHTML = langChips + topSel + uniSel + yearSel + degSel + sortSel;
+}
+
+function pagerHTML(cur, total) {
+  if (total <= 1) return '';
+  const out = [];
+  if (cur > 1) out.push('<a href="#" data-page="' + (cur - 1) + '" rel="prev">السابق</a>');
+  const wanted = new Set([1, total, cur, cur - 1, cur + 1, cur - 2, cur + 2].filter(n => n >= 1 && n <= total));
+  const list = [...wanted].sort((a, b) => a - b);
+  let prev = 0;
+  for (const n of list) {
+    if (n - prev > 1) out.push('<span class="gap">…</span>');
+    out.push(n === cur ? '<span class="on" aria-current="page">' + n + '</span>' : '<a href="#" data-page="' + n + '">' + n + '</a>');
+    prev = n;
+  }
+  if (cur < total) out.push('<a href="#" data-page="' + (cur + 1) + '" rel="next">التالي</a>');
+  return '<nav class="pager" aria-label="ترقيم الصفحات">' + out.join('') + '</nav>';
 }
 
 async function renderResults() {
   const rows = filtered();
   if (state.sort === 'new') rows.sort((a, b) => yearOfMask(b.m) - yearOfMask(a.m) || b.score - a.score);
-  const slice = rows.slice(0, state.shown);
+  const pages = Math.max(1, Math.ceil(rows.length / state.per));
+  if (state.page > pages) state.page = pages;
+  const start = (state.page - 1) * state.per;
+  const slice = rows.slice(start, start + state.per);
   await ensureDocs(slice.map(r => r.d));
   const ms = Math.max(1, Math.round(performance.now() - state.t0));
   $('#res-count').innerHTML = rows.length
-    ? '<b>' + rows.length + '</b> نتيجة لـ <span class="q">«' + esc(state.q.trim()) + '»</span>'
+    ? '<b>' + rows.length.toLocaleString('en-US') + '</b> نتيجة لـ <span class="q">«' + esc(state.q.trim()) + '»</span>'
     : 'لا نتائج لـ <span class="q">«' + esc(state.q.trim()) + '»</span>';
   $('#res-time').textContent = (ms / 1000).toFixed(2) + ' ث';
   renderFilters();
@@ -233,19 +270,24 @@ async function renderResults() {
   const html = slice.map(r => {
     const rec = state.docMap[r.d];
     if (!rec) return '';
-    return '<li class="res-item"><h3><a href="' + esc(rec[7]) + '">' + wordsHighlight(rec[0], state.toks) + '</a></h3>' +
-      '<p class="res-meta">' + (rec[1] ? '<span class="who">' + esc(rec[1]) + '</span>' : '') +
-      (rec[2] ? '<span>' + esc(rec[2]) + '</span>' : '') +
-      (rec[3] ? '<span>' + esc(rec[3]) + '</span>' : '') +
+    const langLabel = rec[10] || (rec[5] === 'en' ? 'الإنجليزية' : 'العربية');
+    return '<li class="record"><div>' +
+      '<h3><a href="' + esc(rec[7]) + '">' + wordsHighlight(rec[0], state.toks) + '</a></h3>' +
+      '<p class="record-meta">' + (rec[1] ? '<span class="who">' + esc(rec[1]) + '</span>' : '') +
       (rec[6] ? '<span>' + esc(rec[6]) + '</span>' : '') +
-      (rec[4] ? '<span class="tag">' + esc(rec[4]) + '</span>' : '') +
-      '<span class="tag lang">' + (rec[5] === 'en' ? 'EN' : 'AR') + '</span></p>' +
-      '</li>';
+      (rec[3] ? '<span>' + esc(rec[3]) + '</span>' : '') +
+      (rec[2] ? '<span>' + esc(rec[2]) + '</span>' : '') + '</p>' +
+      '<div class="tags">' + (rec[9] ? '<span class="tag">' + esc(rec[9]) + '</span>' : '') +
+      (rec[4] ? '<span class="tag gold">' + esc(rec[4]) + '</span>' : '') +
+      '<span class="tag">' + esc(langLabel) + '</span></div>' +
+      '</div><a class="open-record" href="' + esc(rec[7]) + '" aria-label="افتح صفحة الرسالة">←</a></li>';
   }).join('');
-  list.innerHTML = html || '<li class="res-empty"><strong>مفيش رسائل بالكلمات دي</strong>جرّب كلمة أوسع، أو اكتب المصطلح بالإنجليزي، أو شيل الفلاتر.</li>';
+  list.innerHTML = html || '<li class="res-empty"><strong>مفيش رسائل بالكلمات دي</strong><span>جرّب كلمة أوسع، أو اكتب المصطلح بالإنجليزي، أو شيل الفلاتر.</span></li>';
+  let pg = $('#res-pager');
+  if (!pg) { pg = document.createElement('div'); pg.id = 'res-pager'; list.parentNode.insertBefore(pg, list.nextSibling); }
+  pg.innerHTML = pagerHTML(state.page, pages);
   const more = $('#res-more');
-  more.style.display = rows.length > state.shown ? 'block' : 'none';
-  more.textContent = 'المزيد (' + Math.min(20, rows.length - state.shown) + ')';
+  if (more) more.style.display = 'none';
   $('#loadbar').classList.remove('on');
 }
 
@@ -273,14 +315,20 @@ function syncURL() {
 function boot() {
   const input = $('#q');
   const form = $('#search-form');
-  const box = input.closest('.search-box');
+  const box = input.closest('.searchbox');
   const params = new URLSearchParams(location.search);
+  window.__DEFAULT_CARDS = $('#res-list').innerHTML;
+  window.__DEFAULT_TITLE = (($('#res-title') || {}).textContent || '').trim();
+  window.__DEFAULT_SUB = (($('#res-sub') || {}).textContent || '').trim();
   let timer = null;
   const kick = delay => {
     clearTimeout(timer);
     timer = setTimeout(async () => {
       box.classList.toggle('has-value', !!input.value);
       state.mode = 'all';
+      const rt = $('#res-title'), rs = $('#res-sub');
+      if (rt && input.value.trim()) rt.textContent = 'نتائج البحث';
+      if (rs && input.value.trim()) rs.textContent = 'مرتبة حسب الصلة، وتقدر تفلتر بالجامعة والسنة والتخصص واللغة.';
       await runSearch(input.value);
       syncURL();
     }, delay);
@@ -297,15 +345,28 @@ function boot() {
     const l = e.target.closest('[data-lang]');
     if (!l) return;
     state.lang = l.getAttribute('data-lang');
-    state.shown = 20; renderResults(); syncURL();
+    state.page = 1; renderResults(); syncURL();
   });
   $('#filters').addEventListener('change', e => {
     if (e.target.id === 'f-deg') state.deg = e.target.value;
     if (e.target.id === 'f-topic') state.topic = e.target.value;
+    if (e.target.id === 'f-uni') state.uni = e.target.value;
+    if (e.target.id === 'f-year') state.year = e.target.value;
     if (e.target.id === 'f-sort') state.sort = e.target.value;
-    state.shown = 20; renderResults(); syncURL();
+    state.page = 1; renderResults(); syncURL();
   });
-  $('#res-more').addEventListener('click', () => { state.shown += 20; renderResults(); });
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('#res-pager [data-page]');
+    if (!a) return;
+    e.preventDefault();
+    state.page = Number(a.getAttribute('data-page')) || 1;
+    renderResults().then(() => {
+      syncURL();
+      const sec = $('#results');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
 
   loadJSON('search/manifest.json').then(m => {
     state.manifest = m;
@@ -317,10 +378,16 @@ function boot() {
       state.lang = params.get('lang') || '';
       state.deg = params.get('deg') || '';
       state.topic = params.get('topic') || '';
+      state.uni = params.get('uni') || '';
+      state.year = params.get('year') || '';
+      state.page = Math.max(1, Number(params.get('page') || 1) || 1);
       state.sort = params.get('sort') === 'new' ? 'new' : 'rel';
       state.mode = params.get('mode') === 'any' ? 'any' : 'all';
       input.value = q0;
       box.classList.add('has-value');
+      const rt0 = $('#res-title'), rs0 = $('#res-sub');
+      if (rt0) rt0.textContent = 'نتائج البحث';
+      if (rs0) rs0.textContent = 'مرتبة حسب الصلة، وتقدر تفلتر بالجامعة والسنة والتخصص واللغة.';
       runSearch(q0).then(syncURL);
     } else if (window.innerWidth > 720) {
       input.focus({ preventScroll: true });
