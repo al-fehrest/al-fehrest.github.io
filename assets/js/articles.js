@@ -29,7 +29,7 @@ function card(a) {
   if (a.issn) badges += '<span class="ab-badge mint">ISSN ' + esc(a.issn) + '</span>';
   const btn = a.pdf
     ? '<a class="ab-pdf" href="' + esc(a.pdf) + '" target="_blank" rel="noopener">تحميل ملف PDF</a>'
-    : '<span class="ab-pdf off">ملف PDF غير متاح</span>';
+    : '<a class="ab-pdf alt" href="sheet.html?doi=' + encodeURIComponent(a.doi) + '&print=1" target="_blank" rel="noopener">ملف بيانات السجل (PDF)</a>';
   const url = 'article.html?doi=' + encodeURIComponent(a.doi);
   return '<article class="art-card"><h3><a href="' + url + '">' + esc(a.title) + '</a></h3>'
     + '<p class="ab-auth">' + esc(a.authors || '') + '</p>'

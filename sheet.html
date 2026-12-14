@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملف بيانات السجل · الفهرست</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  html,body{background:#fff;color:#16233a}
+  body{margin:0;font-family:'Plex Arabic',system-ui,sans-serif;font-size:12.5pt;line-height:1.85}
+  .sheet{max-width:760px;margin:0 auto;padding:26px 22px 40px}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    border-bottom:2px solid var(--gold,#c9a227);padding-bottom:12px;margin-bottom:22px}
+  .sheet-brand{display:flex;align-items:center;gap:10px}
+  .sheet-brand img{width:46px;height:42px}
+  .sheet-brand b{font-family:'Amiri',serif;font-size:22pt;color:#12224a;line-height:1}
+  .sheet-brand small{display:block;font-size:9pt;letter-spacing:.14em;color:#7a6a3a}
+  .sheet-tag{font-size:9.5pt;color:#5b6478;text-align:left}
+  h1.title, .auth, table.facts td{unicode-bidi:plaintext}
+h1.title{font-family:'Amiri',serif;font-size:19pt;line-height:1.45;margin:0 0 6px;color:#12224a}
+  .auth{color:#2c5f4f;font-size:11.5pt;margin:0 0 16px}
+  table.facts{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:11pt}
+  table.facts th{text-align:right;color:#5b6478;font-weight:500;width:32%;padding:5px 0;vertical-align:top}
+  table.facts td{padding:5px 0;color:#16233a;word-break:break-word;unicode-bidi:plaintext}
+  table.facts tr+tr th,table.facts tr+tr td{border-top:1px solid #e6e3d8}
+  h2.sec{font-family:'Amiri',serif;font-size:13.5pt;color:#12224a;margin:18px 0 8px;
+    border-right:4px solid var(--gold,#c9a227);padding-right:10px}
+  .abs{text-align:justify;margin:0 0 22px}
+  .sheet-foot{border-top:1px solid #e6e3d8;padding-top:10px;margin-top:26px;font-size:9.5pt;color:#5b6478}
+  .sheet-foot a{color:#12224a}
+  .printbar{max-width:760px;margin:14px auto 0;padding:0 22px;display:flex;gap:10px;flex-wrap:wrap}
+  .printbar button,.printbar a{background:#1d6b45;color:#fff;border:0;border-radius:10px;padding:10px 18px;
+    font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+  .printbar a{background:#eef3ee;color:#1d6b45}
+  @media print{.printbar{display:none}.sheet{padding:0}}
+</style>
+</head>
+<body>
+<div class="printbar">
+  <button id="dl" type="button">حفظ كـ PDF</button>
+  <a href="javascript:history.back()">رجوع</a>
+</div>
+<main class="sheet" id="sheet">
+  <div class="sheet-head">
+    <div class="sheet-brand">
+      <img src="assets/logo-gold-96.png" alt="">
+      <div><b>الفهرست</b><small>ALFIHRIST</small></div>
+    </div>
+    <div class="sheet-tag">ملف بيانات السجل<br>Record data sheet</div>
+  </div>
+  <h1 class="title" id="title">…</h1>
+  <p class="auth" id="auth"></p>
+  <table class="facts" id="facts"></table>
+  <h2 class="sec">الملخص</h2>
+  <p class="abs" id="abs">…</p>
+  <div class="sheet-foot" id="foot"></div>
+</main>
+<script type="module" src="assets/js/sheet.js?v=1"></script>
+</body>
+</html>

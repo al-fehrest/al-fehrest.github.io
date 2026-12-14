@@ -1,0 +1,169 @@
+// Books listing + search over the sharded book index (ACO).
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
+
+const BASE = 'data/books/';
+const PAGE = 30;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf = n => Number(n || 0).toLocaleString('ar-EG');
+
+const FIELDS = ['id', 'title', 'author', 'publisher', 'place', 'date', 'language', 'pages', 'subject', 'handle', 'pdfLo', 'pdfHi', 'provider', 'sizes'];
+const cache = new Map();
+const loadJSON = u => {
+  if (!cache.has(u)) cache.set(u, fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null));
+  return cache.get(u);
+};
+const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0 };
+
+function toObj(a) {
+  const o = {};
+  FIELDS.forEach((f, i) => { o[f] = a[i] === undefined ? '' : a[i]; });
+  return o;
+}
+
+function card(b) {
+  const meta = [];
+  if (b.publisher) meta.push(b.publisher);
+  if (b.place) meta.push(b.place);
+  if (b.date) meta.push(b.date);
+  if (b.pages) meta.push(b.pages + ' صفحة');
+  const badges = [];
+  if (b.provider) badges.push('<span class="ab-badge mint">' + esc(b.provider) + '</span>');
+  if (b.language) badges.push('<span class="ab-badge">' + esc(b.language) + '</span>');
+  if (b.subject) {
+    const first = String(b.subject).split(';')[0].trim();
+    if (first) badges.push('<span class="ab-badge mint">' + esc(first) + '</span>');
+  }
+  const lo = b.pdfLo ? '<a class="ab-pdf" href="' + esc(b.pdfLo) + '" target="_blank" rel="noopener">PDF (حجم صغير)</a>' : '';
+  const hi = b.pdfHi ? '<a class="ab-pdf alt" href="' + esc(b.pdfHi) + '" target="_blank" rel="noopener">PDF (جودة عالية)</a>' : '';
+  const none = (!b.pdfLo && !b.pdfHi) ? '<span class="ab-pdf off">ملف PDF غير متاح</span>' : '';
+  const title = b.handle
+    ? '<a href="' + esc(b.handle) + '" target="_blank" rel="noopener">' + esc(b.title) + '</a>'
+    : esc(b.title);
+  return '<article class="art-card"><h3>' + title + '</h3>'
+    + '<p class="ab-auth">' + esc(b.author || '') + '</p>'
+    + '<p class="ab-meta">' + meta.map(esc).join(' · ') + '</p>'
+    + '<div class="ab-badges">' + lo + hi + none + badges.join('') + '</div></article>';
+}
+
+function render() {
+  const rows = state.rows;
+  const shown = Math.min(state.page, rows.length);
+  $('list').innerHTML = rows.slice(0, shown).map(card).join('')
+    || '<p class="rescount">مفيش نتائج مطابقة.</p>';
+  const total = state.mf ? state.mf.count : 0;
+  $('rescount').textContent = state.mode === 'latest'
+    ? 'أحدث ' + rows.length + ' كتاب من إجمالي ' + nf(total) + ' كتاب'
+    : 'عدد الكتب المطابقة: ' + nf(rows.length) + ' من ' + nf(total);
+  $('more').style.display = rows.length > shown ? 'block' : 'none';
+}
+
+async function search(q) {
+  const seq = ++state.seq;
+  const toks = tokenize(q);
+  if (!toks.length) { state.mode = 'latest'; latest(); return; }
+  state.mode = 'search';
+  $('list').innerHTML = '<p class="rescount">بيبحث…</p>';
+  const N = state.mf.count;
+  const keys = new Set();
+  for (const t of toks) for (const v of variants(t)) keys.add(keyFor(v, state.split));
+  const list = [...keys];
+  const shards = await Promise.all(list.map(k => loadJSON(BASE + 'ix/' + shardFile(k) + '.json')));
+  if (seq !== state.seq) return;
+  const byKey = new Map(list.map((k, i) => [k, shards[i]]));
+  const sets = toks.map(t => {
+    const set = new Set();
+    for (const v of variants(t)) {
+      const b = byKey.get(keyFor(v, state.split));
+      if (!b) continue;
+      if (b[v]) { for (const p of b[v]) set.add(p[0] + ':' + p[1]); continue; }
+      for (const tk in b) if (tk.startsWith(v)) for (const p of b[tk]) set.add(p[0] + ':' + p[1]);
+    }
+    return set;
+  }).sort((a, b) => a.size - b.size);
+  let cur = sets[0] || new Set();
+  for (let i = 1; i < sets.length; i++) {
+    const next = new Set();
+    for (const d of cur) if (sets[i].has(d)) next.add(d);
+    cur = next;
+    if (!cur.size) break;
+  }
+  const refs = [...cur].slice(0, 300).map(d => d.split(':'));
+  const recs = await records(refs);
+  if (seq !== state.seq) return;
+  let rows = recs;
+  const pv = $('provider').value, lv = $('lang').value;
+  if (pv) rows = rows.filter(r => r.provider === pv);
+  if (lv) rows = rows.filter(r => r.language === lv);
+  sortRows(rows);
+  state.rows = rows; state.page = PAGE; render();
+}
+
+function sortRows(rows) {
+  const s = $('sort').value;
+  if (s === 'new') rows.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  if (s === 'old') rows.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  if (s === 'az') rows.sort((a, b) => String(a.title).localeCompare(String(b.title), 'ar'));
+}
+
+async function records(refs) {
+  const byShard = new Map();
+  for (const [s, i] of refs) {
+    if (!byShard.has(s)) byShard.set(s, []);
+    byShard.get(s).push(parseInt(i, 10));
+  }
+  const keys = [...byShard.keys()];
+  const loaded = await Promise.all(keys.map(k => loadJSON(BASE + 'meta/' + k + '.json')));
+  const map = new Map(keys.map((k, i) => [k, loaded[i] || []]));
+  const out = [];
+  for (const [s, i] of refs) {
+    const arr = map.get(s);
+    if (arr && arr[parseInt(i, 10)]) out.push(toObj(arr[parseInt(i, 10)]));
+  }
+  return out;
+}
+
+function latest() {
+  const pv = $('provider').value, lv = $('lang').value;
+  let rows = (state.mf.latest || []).map(r => ({
+    id: r[0], title: r[1], author: r[2], date: r[3], language: r[4], pages: r[5],
+    pdfLo: r[6] ? 'pending' : '', pdfHi: '', provider: r[7], publisher: '', place: '', subject: ''
+  }));
+  if (pv || lv) rows = rows.filter(r => (!pv || r.provider === pv) && (!lv || r.language === lv));
+  state.rows = rows; state.page = PAGE; render();
+}
+
+async function init() {
+  state.mf = await loadJSON(BASE + 'manifest.json');
+  if (!state.mf) { $('rescount').textContent = 'تعذر تحميل بيانات الكتب.'; return; }
+  state.split = state.mf.split || [];
+  $('nav-count').textContent = nf(state.mf.count) + ' كتاب';
+  for (const [name, n] of (state.mf.providers || [])) {
+    const o = document.createElement('option'); o.value = name; o.textContent = name + ' (' + n + ')';
+    $('provider').appendChild(o);
+  }
+  for (const [name, n] of (state.mf.languages || [])) {
+    const o = document.createElement('option'); o.value = name; o.textContent = name + ' (' + n + ')';
+    $('lang').appendChild(o);
+  }
+  const U = new URLSearchParams(location.search);
+  if (U.get('q')) $('q').value = U.get('q');
+  if (U.get('provider')) $('provider').value = U.get('provider');
+  if (U.get('q')) await search($('q').value); else latest();
+}
+
+let timer = null;
+['q', 'provider', 'lang', 'sort'].forEach(id => {
+  const el = $(id);
+  if (!el) return;
+  el.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { state.page = PAGE; $('q').value.trim() ? search($('q').value) : latest(); }, 220);
+  });
+});
+$('more').addEventListener('click', () => { state.page += PAGE; render(); });
+$('reset').addEventListener('click', () => {
+  $('q').value = ''; $('provider').value = ''; $('lang').value = ''; $('sort').value = 'new';
+  state.page = PAGE; latest();
+});
+init();

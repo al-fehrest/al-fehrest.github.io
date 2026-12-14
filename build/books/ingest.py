@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Merge ACO book batches (key = id) into data/books/ + shards.
+
+Store:  data/books/books.jsonl.gz
+Shards: data/books/meta/<2hex>.json   positional records
+        data/books/manifest.json      counts + facets + latest
+
+Record: [id, title, author, publisher, place, date, language, pages,
+         subject, handle, pdf_lo, pdf_hi, provider, sizes]
+"""
+import argparse, gzip, json, os, re, hashlib, html
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+BK = os.path.join(ROOT, 'data', 'books')
+MASTER = os.path.join(BK, 'books.jsonl.gz')
+WS = re.compile(r'\s+')
+
+
+def clean(s, n=0):
+    if not s:
+        return ''
+    s = html.unescape(str(s))
+    s = WS.sub(' ', s).strip()
+    return s[:n].rstrip() if n and len(s) > n else s
+
+
+def shard_of(i):
+    return hashlib.md5(i.encode('utf-8')).hexdigest()[:2]
+
+
+def rec(b):
+    sizes = b.get('pdf_sizes') or []
+    return [clean(b.get('id')), clean(b.get('title'), 600), clean(b.get('author'), 400),
+            clean(b.get('publisher'), 300), clean(b.get('place'), 120), clean(b.get('date'), 40),
+            clean(b.get('language'), 40), clean(b.get('pages'), 20), clean(b.get('subject'), 500),
+            clean(b.get('handle'), 300), clean(b.get('pdf_lo'), 400), clean(b.get('pdf_hi'), 400),
+            clean(b.get('provider'), 200), ';'.join(clean(x, 20) for x in sizes)]
+
+
+def load():
+    recs = {}
+    if os.path.exists(MASTER):
+        with gzip.open(MASTER, 'rt', encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    r = json.loads(line)
+                    recs[r[0]] = r
+    return recs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--batch', nargs='*', default=[])
+    a = ap.parse_args()
+    os.makedirs(BK, exist_ok=True)
+    recs = load()
+    before = len(recs)
+    for p in a.batch:
+        rows = json.load(open(p, encoding='utf-8'))
+        added = dup = 0
+        for b in rows:
+            i = clean(b.get('id'))
+            if not i:
+                continue
+            if i in recs:
+                dup += 1
+                continue
+            recs[i] = rec(b)
+            added += 1
+        print(f'{os.path.basename(p)}: rows={len(rows)} added={added} dup={dup}', flush=True)
+
+    # master
+    tmp = MASTER + '.tmp'
+    with gzip.open(tmp, 'wt', encoding='utf-8') as f:
+        for i in sorted(recs):
+            f.write(json.dumps(recs[i], ensure_ascii=False, separators=(',', ':')) + '\n')
+    os.replace(tmp, MASTER)
+
+    # shards
+    md = os.path.join(BK, 'meta')
+    os.makedirs(md, exist_ok=True)
+    for n in os.listdir(md):
+        os.remove(os.path.join(md, n))
+    shards = {}
+    for i in sorted(recs):
+        shards.setdefault(shard_of(i), []).append(recs[i])
+    for s, rows in shards.items():
+        json.dump(rows, open(os.path.join(md, s + '.json'), 'w', encoding='utf-8'),
+                  ensure_ascii=False, separators=(',', ':'))
+
+    # manifest
+    prov, lang, years = {}, {}, {}
+    with_pdf = 0
+    for r in recs.values():
+        prov[r[12]] = prov.get(r[12], 0) + 1
+        lang[r[6]] = lang.get(r[6], 0) + 1
+        y = (r[5] or '')[:4]
+        if y.isdigit():
+            years[y] = years.get(y, 0) + 1
+        if r[10] or r[11]:
+            with_pdf += 1
+    latest = sorted(recs.values(), key=lambda r: (r[5] or '', r[0]), reverse=True)[:120]
+    mf = {
+        'count': len(recs), 'withPdf': with_pdf, 'updated': '2026-12-14',
+        'providers': sorted(prov.items(), key=lambda kv: -kv[1]),
+        'languages': sorted(lang.items(), key=lambda kv: -kv[1]),
+        'years': dict(sorted(years.items())),
+        'latest': [[r[0], r[1], r[2], r[5], r[6], r[7], 1 if r[10] else 0, r[12], shard_of(r[0])] for r in latest],
+    }
+    json.dump(mf, open(os.path.join(BK, 'manifest.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, separators=(',', ':'))
+    print(json.dumps({'before': before, 'after': len(recs), 'added': len(recs) - before,
+                      'shards': len(shards), 'withPdf': with_pdf, 'providers': len(prov)}, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()

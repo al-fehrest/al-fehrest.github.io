@@ -51,7 +51,8 @@ async function init() {
   $('auth').textContent = a.authors || '';
   $('crumb').textContent = a.journal || 'مقالة';
   const pdf = $('pdf'), land = $('land');
-  if (a.pdf) { pdf.href = a.pdf; } else { pdf.style.display = 'none'; }
+  if (a.pdf) { pdf.href = a.pdf; }
+  else { pdf.href = 'sheet.html?doi=' + encodeURIComponent(a.doi) + '&print=1'; pdf.target = '_blank'; pdf.textContent = 'ملف بيانات السجل (PDF)'; pdf.classList.add('alt'); }
   land.href = a.landing || ('https://doi.org/' + a.doi);
   $('facts').innerHTML = facts(a);
   const ab = await abstractOf(a.doi);

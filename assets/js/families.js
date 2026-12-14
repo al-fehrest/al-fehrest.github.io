@@ -13,8 +13,8 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const nf = n => Number(n || 0).toLocaleString('ar-EG');
 const $ = id => document.getElementById(id);
 
-let mf = null, journals = null, split = [];
-const last = { q: '', theses: null, phd: null, ma: null, articles: null, magazines: null };
+let mf = null, journals = null, books = null, bookIx = null, split = [];
+const last = { q: '', theses: null, phd: null, ma: null, articles: null, magazines: null, books: null };
 
 function paint() {
   const el = $('families');
@@ -28,7 +28,7 @@ function paint() {
   const rows = [
     ['مقالات وأبحاث', last.articles, 'articles.html?q=' + enc, ''],
     ['رسائل جامعية', theses, 'theses.html?q=' + enc, sub],
-    ['كتب', 0, '', ''],
+    ['كتب', last.books, 'books.html?q=' + enc, ''],
     ['المجلات', last.magazines, 'magazines.html?q=' + enc, '']
   ];
   el.innerHTML = rows.map(([label, n, href, extra]) => {
@@ -75,6 +75,34 @@ async function articleCount(toks) {
   return cur.size;
 }
 
+async function bookCount(toks) {
+  if (!books) books = await loadJSON('data/books/manifest.json');
+  if (!books || !toks.length) return 0;
+  if (!bookIx) { bookIx = await loadJSON('data/books/ix/manifest.json'); }
+  const keyOf = v => keyFor(v, []);
+  const keys = [...new Set(toks.flatMap(t => variants(t).map(keyOf)))];
+  const shards = await Promise.all(keys.map(k => loadJSON('data/books/ix/' + shardFile(k) + '.json')));
+  const byKey = new Map(keys.map((k, i) => [k, shards[i]]));
+  const sets = toks.map(t => {
+    const set = new Set();
+    for (const v of variants(t)) {
+      const b = byKey.get(keyOf(v));
+      if (!b) continue;
+      if (b[v]) { for (const p of b[v]) set.add(p[0] + ':' + p[1]); continue; }
+      for (const tk in b) if (tk.startsWith(v)) for (const p of b[tk]) set.add(p[0] + ':' + p[1]);
+    }
+    return set;
+  }).sort((a, b) => a.size - b.size);
+  let cur = sets[0] || new Set();
+  for (let i = 1; i < sets.length; i++) {
+    const next = new Set();
+    for (const d of cur) if (sets[i].has(d)) next.add(d);
+    cur = next;
+    if (!cur.size) break;
+  }
+  return cur.size;
+}
+
 async function magazineCount(toks) {
   if (!journals) journals = await loadJSON(ART + 'journals.json');
   if (!journals || !toks.length) return 0;
@@ -92,14 +120,14 @@ async function update() {
   const q = (input && input.value || '').trim();
   const toks = tokenize(q);
   last.q = q;
-  if (!q) { last.theses = last.phd = last.ma = last.articles = last.magazines = null; paint(); return; }
+  if (!q) { last.theses = last.phd = last.ma = last.articles = last.magazines = last.books = null; paint(); return; }
   const my = ++seq;
-  last.articles = null; last.magazines = null;
+  last.articles = null; last.magazines = null; last.books = null;
   if (!window.__thesCounts || window.__thesCounts.q !== q) { last.theses = null; last.phd = null; last.ma = null; }
   paint();
-  const [a, m] = await Promise.all([articleCount(toks), magazineCount(toks)]);
+  const [a, m, bk] = await Promise.all([articleCount(toks), magazineCount(toks), bookCount(toks)]);
   if (my !== seq) return;
-  last.articles = a; last.magazines = m;
+  last.articles = a; last.magazines = m; last.books = bk;
   paint();
 }
 
