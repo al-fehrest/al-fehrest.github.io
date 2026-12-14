@@ -135,7 +135,7 @@ async function search(q, expanded) {
   if (seq !== state.seq) return;
   let rows = recs.filter(r => (!jv || r.journal === jv) && (!yv || r.year === yv));
   const s = stEl.value;
-  if (s === 'rand') return;
+  if (s === 'rand') rows = shuffled(rows, rows.length);
   if (s === 'new') rows.sort((a, b) => (b.year || 0) - (a.year || 0));
   if (s === 'old') rows.sort((a, b) => (a.year || 0) - (b.year || 0));
   if (s === 'az') rows.sort((a, b) => String(a.title).localeCompare(String(b.title), 'ar'));

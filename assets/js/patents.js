@@ -32,7 +32,7 @@ function card(b) {
   if (b.language) meta.push(esc(b.language));
   const pdfBtn = b.pdf
     ? '<a class="ab-pdf" href="' + esc(b.pdf) + '" target="_blank" rel="noopener">ملف البراءة (PDF)</a>'
-    : '<button type="button" class="ab-pdf alt" data-pt="' + esc(b.id) + '">ملف بيانات البراءة (PDF)</button>';
+    : '';
   const src = b.url ? '<a class="ab-badge mint" href="' + esc(b.url) + '" target="_blank" rel="noopener">صفحة البراءة</a>' : '';
   return '<article class="art-card"><h3><a href="patent.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(b.title || b.id) + '</bdi></a></h3>'
     + (b.inventors ? '<p class="ab-auth"><bdi>' + esc(b.inventors) + '</bdi></p>' : '')

@@ -69,15 +69,7 @@ else {
     ].join('');
   const b = [];
   if (rec.url) b.push('<a class="ab-pdf" href="' + esc(rec.url) + '" target="_blank" rel="noopener">صفحة البراءة على Google Patents</a>');
-  const hasContent = !!(rec.abstract || rec.description || rec.claims);
-  if (hasContent) {
-    b.push('<button type="button" class="ab-pdf alt" id="mkpdf">ملف بيانات البراءة (PDF)</button>');
-  }
   $('dl').innerHTML = b.join('');
-  if (hasContent) $('mkpdf').addEventListener('click', async () => {
-    const { downloadRecordPdf } = await import('./assets/js/pdfimg.js?v=20261214n');
-    await downloadRecordPdf(rec, rec.abstract);
-  });
   if (rec.abstract) { $('abswrap').hidden = false; $('abs').textContent = rec.abstract; }
 }
 </script>
