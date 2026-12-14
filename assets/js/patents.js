@@ -1,6 +1,7 @@
 // البراءات: قائمة + بحث على فهرس data/patents
 import { tokenize, variants, keyFor, shardFile } from './text.js';
 import { loadJSON } from './gz.js';
+import './patentdata.js';
 
 const BASE = 'data/patents/';
 const PAGE = 30;
