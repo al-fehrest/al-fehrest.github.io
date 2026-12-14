@@ -162,12 +162,12 @@ async function search(q, expanded) {
     sortRows(rows);
     return groupRows(rows);
   };
-  let recs = await records(allRefs.slice(0, 18));
+  let recs = await records(allRefs.slice(0, 10));
   if (seq !== state.seq) return;
   let rows = finish(recs);
   if (rows.length) { state.rows = rows; state.page = PAGE; render(); }
-  if (allRefs.length > 18) {
-    const more = await records(allRefs.slice(18));
+  if (allRefs.length > 10) {
+    const more = await records(allRefs.slice(10));
     if (seq !== state.seq) return;
     if (more.length) { recs = recs.concat(more); rows = finish(recs); }
   }
