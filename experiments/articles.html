@@ -21,7 +21,7 @@
 .art-card .ab-auth{color:var(--who-ink);font-size:14.5px;margin:0 0 8px}
 .art-card .ab-meta{color:var(--muted);font-size:14px;margin:0 0 10px}
 .art-card .meta b{color:var(--ink);font-weight:600}
-.art-card .ab-abs{color:var(--abs-ink);font-size:14.5px;margin:0 0 12px;max-height:3.5em;overflow:hidden}
+.art-card .ab-abs{color:var(--abs-ink);font-size:14.5px;line-height:1.9;margin:4px 0 16px;max-height:5.7em;overflow:hidden}
 .ab-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
 .ab-badge{background:var(--gold-wash);color:var(--gold-ink);border:1px solid var(--warn-line);border-radius:999px;padding:3px 10px;font-size:12.5px}
 .ab-badge.mint{background:var(--mint-soft);color:var(--mint-ink);border-color:var(--line-2)}
@@ -65,13 +65,14 @@
 <section class="page-head"><div class="wrap">
   <p class="eyebrow">الفهرست · المقالات</p>
   <h1>مقالات المجلات والدوريات</h1>
-  <p class="lead">٥٩٩ مقالة من ٣٥٩ مجلة عربية، من بنك المعرفة المصري. ابحث في العنوان والملخص والمؤلفين، وافلتر بالمجللة والسنة، وافتح ملف PDF من المصدر مباشرة.</p>
+  <p class="lead">٥٩٩ مقالة من ٣٥٩ مجلة عربية، من بنك المعرفة المصري. ابحث في العنوان والملخص والمؤلفين، وافلتر بالتخصص والمجلة والسنة، وافتح ملف PDF من المصدر مباشرة.</p>
   <form class="searchbox" id="f" role="search" onsubmit="return false">
     <span class="glass" aria-hidden="true">⌕</span>
     <input id="q" type="search" placeholder="ابحث بعنوان المقال أو المؤلف أو كلمة في الملخص..." autocomplete="off">
     <button type="submit">ابحث</button>
   </form>
   <div class="filters">
+    <select id="topic"><option value="">كل التخصصات</option></select>
     <select id="journal"><option value="">كل المجلات (٣٥٩)</option></select>
     <select id="year"><option value="">كل السنوات</option></select>
     <select id="sort">
@@ -107,17 +108,21 @@
 (function(){
   var A = window.ARTICLES || [];
   var PAGE = 40, shown = PAGE;
-  var q=document.getElementById('q'), js=document.getElementById('journal'), yr=document.getElementById('year'),
+  var q=document.getElementById('q'), tp=document.getElementById('topic'), js=document.getElementById('journal'), yr=document.getElementById('year'),
       st=document.getElementById('sort'), list=document.getElementById('list'), rc=document.getElementById('rescount'),
       more=document.getElementById('more');
+  var T=window.TOPICS||{};
+  var tcount={}; A.forEach(function(a){ tcount[a.tp]=(tcount[a.tp]||0)+1; });
+  Object.keys(T).forEach(function(k){ if(!tcount[k]) return; var o=document.createElement('option'); o.value=k; o.textContent=T[k]+' ('+tcount[k]+')'; tp.appendChild(o); });
   var journals={}, years={};
   A.forEach(function(a){ if(a.j) journals[a.j]=(journals[a.j]||0)+1; if(a.y) years[a.y]=(years[a.y]||0)+1; });
   Object.keys(journals).sort().forEach(function(j){ var o=document.createElement('option'); o.value=j; o.textContent=j+' ('+journals[j]+')'; js.appendChild(o); });
   Object.keys(years).sort(function(a,b){return b-a;}).forEach(function(y){ var o=document.createElement('option'); o.value=y; o.textContent=y+' ('+years[y]+')'; yr.appendChild(o); });
   function norm(s){ return (s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647'); }
   function filtered(){
-    var qq=norm(q.value.trim()), jv=js.value, yv=yr.value;
+    var qq=norm(q.value.trim()), jv=js.value, yv=yr.value, tv=tp.value;
     var out=A.filter(function(a){
+      if(tv && a.tp!==tv) return false;
       if(jv && a.j!==jv) return false;
       if(yv && a.y!==yv) return false;
       if(qq){ var hay=norm(a.t+' '+a.a+' '+a.ab+' '+a.j); if(hay.indexOf(qq)<0) return false; }
@@ -142,6 +147,7 @@
     if(a.doi) badges+='<a class="ab-badge doi" href="'+esc(a.land||('https://doi.org/'+a.doi))+'" target="_blank" rel="noopener">DOI '+esc(a.doi)+'</a>';
     if(a.cit && parseInt(a.cit,10)>0) badges+='<span class="ab-badge">'+esc(a.cit)+' استشهاد</span>';
     if(a.issn) badges+='<span class="ab-badge mint">ISSN '+esc(a.issn)+'</span>';
+    if(T[a.tp]) badges+='<span class="ab-badge mint">'+esc(T[a.tp])+'</span>';
     var btn = a.pdf ? '<a class="ab-pdf" href="'+esc(a.pdf)+'" target="_blank" rel="noopener">تحميل ملف PDF</a>'
                     : '<span class="ab-pdf off">ملف PDF غير متاح</span>';
     return '<article class="art-card"><h3><a href="article.html?id='+encodeURIComponent(a.id)+'">'+esc(a.t)+'</a></h3>'
@@ -157,8 +163,8 @@
     more.style.display = out.length>shown ? 'block':'none';
   }
   function reset(){ shown=PAGE; render(); }
-  [q,js,yr,st].forEach(function(el){ el.addEventListener('input',function(){ shown=PAGE; render(); }); });
-  document.getElementById('reset').addEventListener('click',function(){ q.value=''; js.value=''; yr.value=''; st.value='new'; reset(); });
+  [q,tp,js,yr,st].forEach(function(el){ el.addEventListener('input',function(){ shown=PAGE; render(); }); });
+  document.getElementById('reset').addEventListener('click',function(){ q.value=''; tp.value=''; js.value=''; yr.value=''; st.value='new'; reset(); });
   more.addEventListener('click',function(){ shown+=PAGE; render(); });
   reset();
 })();
