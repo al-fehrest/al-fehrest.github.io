@@ -78,7 +78,7 @@ mark{background:var(--gold-wash);color:inherit;border-radius:3px;padding:0 2px}
 .searchbox input{border:0;outline:0;flex:1;min-width:0;padding:12px 4px;font-size:15px;color:var(--ink);background:none}
 .searchbox button{background:var(--green);color:var(--on-prom);border:0;border-radius:9px;padding:13px 25px;font-weight:600}
 .searchbox button:hover{background:var(--green-2)}
-.search-clear{border:0;background:none;color:var(--muted);font-size:22px;line-height:1;padding:0 10px;display:none}
+.searchbox .search-clear,.search-clear{border:0!important;background:none!important;box-shadow:none!important;color:var(--muted)!important;font-size:22px;line-height:1;padding:0 10px;display:none;min-width:0;font-weight:400}
 .searchbox.has-value .search-clear{display:block}
 .search-hint{font-size:12px;color:var(--on-dark-muted);margin:14px 0 0}
 .search-hint a{color:var(--mint);border-bottom:1px dotted var(--mint-a60)}
