@@ -11,8 +11,8 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const nf = n => Number(n || 0).toLocaleString('ar-EG');
 const $ = id => document.getElementById(id);
 
-let mf = null, journals = null, books = null, bookIx = null, split = [];
-const last = { q: '', theses: null, phd: null, ma: null, articles: null, magazines: null, books: null };
+let mf = null, journals = null, books = null, bookIx = null, split = [], ptIx = null;
+const last = { q: '', theses: null, phd: null, ma: null, articles: null, magazines: null, books: null, patents: null };
 
 function paint() {
   const el = $('families');
@@ -27,7 +27,8 @@ function paint() {
     ['مقالات وأبحاث', last.articles, 'articles.html?q=' + enc, ''],
     ['رسائل جامعية', theses, 'theses.html?q=' + enc, sub],
     ['كتب', last.books, 'books.html?q=' + enc, ''],
-    ['المجلات', last.magazines, 'magazines.html?q=' + enc, '']
+    ['المجلات', last.magazines, 'magazines.html?q=' + enc, ''],
+    ['البراءات', last.patents, 'patents.html?q=' + enc, '']
   ];
   el.innerHTML = rows.map(([label, n, href, extra]) => {
     const inner = '<b>' + label + '</b>' + extra + '<span>' + (n === null || n === undefined ? '…' : nf(n)) + '</span>';
@@ -111,6 +112,34 @@ async function bookCount(toks, mode = 'all') {
   return cur.size;
 }
 
+async function patentCount(toks) {
+  if (!toks.length) return 0;
+  if (!ptIx) ptIx = await loadJSON('data/patents/manifest.json');
+  if (!ptIx) return 0;
+  const keyOf = v => keyFor(v, []);
+  const keys = [...new Set(toks.flatMap(t => variants(t).map(keyOf)))];
+  const shards = await Promise.all(keys.map(k => loadJSON('data/patents/ix/' + shardFile(k) + '.json')));
+  const byKey = new Map(keys.map((k, i) => [k, shards[i]]));
+  const sets = toks.map(t => {
+    const set = new Set();
+    for (const v of variants(t)) {
+      const b = byKey.get(keyOf(v));
+      if (!b) continue;
+      if (b[v]) { for (const p of b[v]) set.add(p[0] + ':' + p[1]); continue; }
+      for (const tk in b) if (tk.startsWith(v)) for (const p of b[tk]) set.add(p[0] + ':' + p[1]);
+    }
+    return set;
+  }).sort((a, b) => a.size - b.size);
+  let cur = sets[0] || new Set();
+  for (let i = 1; i < sets.length; i++) {
+    const next = new Set();
+    for (const d of cur) if (sets[i].has(d)) next.add(d);
+    cur = next;
+    if (!cur.size) break;
+  }
+  return cur.size;
+}
+
 async function magazineCount(toks) {
   if (!journals) journals = await loadJSON(ART + 'journals.json');
   if (!journals || !toks.length) return 0;
@@ -147,7 +176,7 @@ async function update() {
       if (a2 || b2) { a = a2; bk = b2; }
     }
   }
-  last.articles = a; last.magazines = m; last.books = bk;
+  last.articles = a; last.magazines = m; last.books = bk; last.patents = pt;
   paint();
   paintFacetNote(facet && (a || bk) ? facet : null, used);
 }

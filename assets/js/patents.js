@@ -1,0 +1,154 @@
+// البراءات: قائمة + بحث على فهرس data/patents
+import { tokenize, variants, keyFor, shardFile } from './text.js';
+import { loadJSON } from './gz.js';
+
+const BASE = 'data/patents/';
+const PAGE = 30;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf = n => Number(n || 0).toLocaleString('ar-EG');
+const FIELDS = ['id', 'title', 'inventors', 'assignee', 'pubdate', 'priority', 'filing', 'language', 'abstract', 'ipc', 'url', 'pdf', 'source', 'country'];
+const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, facet: null, q: '' };
+const toObj = a => { const o = {}; FIELDS.forEach((f, i) => { o[f] = a[i] === undefined ? '' : a[i]; }); return o; };
+
+function card(b) {
+  const meta = [];
+  if (b.assignee) meta.push('<bdi>' + esc(b.assignee) + '</bdi>');
+  if (b.pubdate) meta.push('نشر ' + esc(b.pubdate));
+  if (b.filing) meta.push('إيداع ' + esc(b.filing));
+  if (b.language) meta.push(esc(b.language));
+  const pdfBtn = b.pdf
+    ? '<a class="ab-pdf" href="' + esc(b.pdf) + '" target="_blank" rel="noopener">ملف البراءة (PDF)</a>'
+    : '<button type="button" class="ab-pdf alt" data-pt="' + esc(b.id) + '">ملف بيانات البراءة (PDF)</button>';
+  const src = b.url ? '<a class="ab-badge mint" href="' + esc(b.url) + '" target="_blank" rel="noopener">صفحة البراءة</a>' : '';
+  return '<article class="art-card"><h3><a href="patent.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(b.title || b.id) + '</bdi></a></h3>'
+    + (b.inventors ? '<p class="ab-auth"><bdi>' + esc(b.inventors) + '</bdi></p>' : '')
+    + '<p class="ab-meta">' + meta.join(' · ') + '</p>'
+    + '<div class="ab-badges">' + pdfBtn + src + (b.id ? '<span class="ab-badge">' + esc(b.id) + '</span>' : '') + '</div></article>';
+}
+
+function render() {
+  const rows = state.rows;
+  const shown = Math.min(state.page, rows.length);
+  $('list').innerHTML = rows.slice(0, shown).map(card).join('') || '<p class="rescount">مفيش نتائج مطابقة.</p>';
+  const total = state.mf ? state.mf.count : 0;
+  const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي براءات مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
+  $('rescount').innerHTML = (state.mode === 'latest'
+    ? 'أحدث ' + rows.length + ' براءة من إجمالي ' + nf(total) + ' براءة'
+    : 'عدد البراءات المطابقة: ' + nf(rows.length) + ' من ' + nf(total)) + fac;
+  $('more').style.display = rows.length > shown ? 'block' : 'none';
+}
+
+async function records(refs) {
+  const byShard = new Map();
+  for (const [s, i] of refs) {
+    if (!byShard.has(s)) byShard.set(s, []);
+    byShard.get(s).push(parseInt(i, 10));
+  }
+  const keys = [...byShard.keys()];
+  const loaded = await Promise.all(keys.map(k => loadJSON(BASE + 'meta/' + k + '.json')));
+  const out = [];
+  keys.forEach((k, n) => { const d = loaded[n] || []; for (const i of byShard.get(k)) if (d[i]) out.push(toObj(d[i])); });
+  return out;
+}
+
+function sortRows(rows) {
+  const s = $('sort').value;
+  if (s === 'new') rows.sort((a, b) => String(b.pubdate).localeCompare(String(a.pubdate)));
+  if (s === 'old') rows.sort((a, b) => String(a.pubdate).localeCompare(String(b.pubdate)));
+  if (s === 'az') rows.sort((a, b) => String(a.title).localeCompare(String(b.title), 'ar'));
+}
+
+async function latest() {
+  state.mode = 'latest';
+  const pool = (state.mf && state.mf.latest) || [];
+  let rows = pool.map(r => (Array.isArray(r) ? toObj(r) : r));
+  const pv = $('provider').value, lv = $('lang').value;
+  if (pv) rows = rows.filter(r => r.assignee === pv);
+  if (lv) rows = rows.filter(r => r.language === lv);
+  sortRows(rows);
+  state.rows = rows; state.page = PAGE; render();
+}
+
+async function search(q) {
+  const seq = ++state.seq;
+  state.facet = null; state.q = q;
+  const toks = tokenize(q);
+  if (!toks.length) { await latest(); return; }
+  state.mode = 'search';
+  $('list').innerHTML = '<p class="rescount">بيبحث…</p>';
+  const keys = new Set();
+  for (const t of toks) for (const v of variants(t)) keys.add(keyFor(v, state.split));
+  const list = [...keys];
+  const shards = await Promise.all(list.map(k => loadJSON(BASE + 'ix/' + shardFile(k) + '.json')));
+  if (seq !== state.seq) return;
+  const byKey = new Map(list.map((k, i) => [k, shards[i]]));
+  const sets = toks.map(t => {
+    const set = new Set();
+    for (const v of variants(t)) {
+      const b = byKey.get(keyFor(v, state.split));
+      if (!b) continue;
+      if (b[v]) { for (const p of b[v]) set.add(p[0] + ':' + p[1]); continue; }
+      for (const tk in b) if (tk.startsWith(v)) for (const p of b[tk]) set.add(p[0] + ':' + p[1]);
+    }
+    return set;
+  }).sort((a, b) => a.size - b.size);
+  let cur = sets[0] || new Set();
+  for (let i = 1; i < sets.length; i++) {
+    const next = new Set();
+    for (const d of cur) if (sets[i].has(d)) next.add(d);
+    cur = next;
+    if (!cur.size) break;
+  }
+  const refs = [...cur].slice(0, 300).map(d => d.split(':'));
+  const recs = await records(refs);
+  if (seq !== state.seq) return;
+  let rows = recs;
+  const pv = $('provider').value, lv = $('lang').value;
+  if (pv) rows = rows.filter(r => r.assignee === pv);
+  if (lv) rows = rows.filter(r => r.language === lv);
+  sortRows(rows);
+  state.rows = rows; state.page = PAGE; render();
+}
+
+async function init() {
+  state.mf = await loadJSON(BASE + 'manifest.json');
+  if (!state.mf) return;
+  state.split = state.mf.split || [];
+  const counts = {};
+  for (const r of (state.mf.latest || [])) {
+    const o = Array.isArray(r) ? toObj(r) : r;
+    if (o.assignee) counts[o.assignee] = (counts[o.assignee] || 0) + 1;
+  }
+  for (const [name, n] of Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 40)) {
+    const o = document.createElement('option'); o.value = name; o.textContent = name;
+    $('provider').appendChild(o);
+  }
+  for (const l of (state.mf.languages || [])) {
+    const o = document.createElement('option'); o.value = l; o.textContent = l;
+    $('lang').appendChild(o);
+  }
+  const U = new URLSearchParams(location.search);
+  if (U.get('q')) $('q').value = U.get('q');
+  if (U.get('q')) await search($('q').value); else await latest();
+}
+
+let timer = null;
+['q', 'provider', 'lang', 'sort'].forEach(id => {
+  const el = $(id); if (!el) return;
+  el.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { state.page = PAGE; $('q').value.trim() ? search($('q').value) : latest(); }, 220);
+  });
+});
+$('more').addEventListener('click', () => { state.page += PAGE; render(); });
+$('reset').addEventListener('click', () => { $('q').value = ''; $('provider').value = ''; $('lang').value = ''; $('sort').value = 'new'; state.page = PAGE; latest(); });
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-pt]');
+  if (!b) return;
+  const rec = await window.__patentById(b.getAttribute('data-pt'));
+  if (!rec) return;
+  const { downloadRecordPdf } = await import('./pdfimg.js');
+  await downloadRecordPdf(rec, rec.abstract);
+});
+init();

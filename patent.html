@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيانات البراءة · الفهرست</title>
+<meta name="description" content="بيانات براءة اختراع مصرية: العنوان والمخترعون والجهة المالكة وتواريخ النشر والإيداع، مع رابط البراءة عند المصدر وتحميل ملف بياناتها.">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+.bk{max-width:860px;margin:0 auto;padding:26px 0 40px}
+.bk .crumbs{font-size:13.5px;color:var(--muted);margin:18px 0 10px}
+.bk h1{font-size:clamp(22px,3vw,32px);line-height:1.6;color:var(--navy);margin:0 0 10px}
+.bk .who{color:var(--who-ink);font-size:16px;margin:0 0 18px}
+.bk-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px}
+.bk-row{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bk-row:last-child{border-bottom:0}
+.bk-row dt{color:var(--muted);font-size:13.5px;min-width:130px}
+.bk-row dd{margin:0;color:var(--ink);text-align:left;flex:1}
+.bk-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ab-pdf{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--white);border-radius:10px;padding:11px 18px;font-weight:600;font-size:15px}
+.ab-pdf.alt{background:var(--mint);color:var(--mint-ink)}
+.bk-note{color:var(--muted);font-size:13.5px;margin-top:14px;line-height:1.8}
+.bk-abs{margin-top:22px}
+.bk-abs h2{font-size:19px;color:var(--navy);margin:0 0 8px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+  <a class="brand" href="index.html">
+    <img class="brand-logo" src="assets/logo-gold-96.png" alt="" width="40" height="36" decoding="async">
+    <span class="brand-name">الفهرست<small>ALFIHRIST</small></span>
+  </a>
+  <nav class="navlinks"><a href="index.html">الرئيسية</a><a href="books.html">الكتب</a><a href="theses.html">الرسائل العلمية</a><a href="articles.html">المقالات</a><a href="magazines.html">المجلات</a><a href="patents.html">البراءات</a><a href="about.html" class="opt">عن الفهرست</a><a href="contact.html" class="opt">تواصل</a></nav>
+  <div class="nav-actions">
+    <div class="nav-count">328,412 سجل</div>
+    <button class="share-btn" type="button" data-share aria-label="مشاركة الصفحة" title="مشاركة الصفحة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8 15.6 6.4M8.4 13.2l7.2 4.4"/></svg>
+      <span class="share-label">مشاركة</span>
+    </button>
+  </div>
+</div></header>
+<main>
+<section class="wrap bk">
+  <p class="crumbs"><a href="index.html">الفهرست</a> / <a href="patents.html">البراءات</a> / <span id="crumb">بيانات البراءة</span></p>
+  <h1 id="title">…</h1>
+  <p class="who" id="who"></p>
+  <div class="bk-card"><dl class="bk-rows" id="rows"></dl><div class="bk-badges" id="dl"></div>
+    <p class="bk-note">الفهرست مش بيستضيف ملفات. «صفحة البراءة» بتفتح البراءة على Google Patents، و«ملف بيانات البراءة» بيتولّد جوه متصفحك من بيانات السجل.</p>
+  </div>
+  <div class="bk-abs" id="abswrap" hidden><h2>الملخص</h2><p id="abs"></p></div>
+</section>
+</main>
+<script src="assets/js/page.js" defer></script>
+<script type="module">
+import { esc } from './assets/js/patentdata.js';
+const $ = id => document.getElementById(id);
+const id = new URLSearchParams(location.search).get('id') || '';
+const row = (l, v) => v ? '<div class="bk-row"><dt>' + l + '</dt><dd><bdi>' + esc(v) + '</bdi></dd></div>' : '';
+const rec = await window.__patentById(id);
+if (!rec) { $('title').textContent = 'البراءة مش موجودة'; }
+else {
+  document.title = rec.title + ' · الفهرست';
+  $('crumb').textContent = rec.id;
+  $('title').innerHTML = '<bdi>' + esc(rec.title || rec.id) + '</bdi>';
+  $('who').innerHTML = rec.inventors ? '<bdi>' + esc(rec.inventors) + '</bdi>' : '';
+  $('rows').innerHTML = [row('رقم النشر', rec.id), row('المخترعون', rec.inventors), row('الجهة المالكة', rec.assignee),
+    row('تاريخ النشر', rec.pubdate), row('تاريخ الأسبقية', rec.priority), row('تاريخ الإيداع', rec.filing),
+    row('اللغة', rec.language), row('التصنيف الدولي', rec.ipc), row('المصدر', rec.source)].join('')
+    || '<div class="bk-row"><dt>ملاحظة</dt><dd>المصدر مش بيوفّر تفاصيل زيادة.</dd></div>';
+  const b = [];
+  if (rec.url) b.push('<a class="ab-pdf" href="' + esc(rec.url) + '" target="_blank" rel="noopener">صفحة البراءة على Google Patents</a>');
+  b.push('<button type="button" class="ab-pdf alt" id="mkpdf">ملف بيانات البراءة (PDF)</button>');
+  $('dl').innerHTML = b.join('');
+  $('mkpdf').addEventListener('click', async () => {
+    const { downloadRecordPdf } = await import('./assets/js/pdfimg.js');
+    await downloadRecordPdf(rec, rec.abstract);
+  });
+  if (rec.abstract) { $('abswrap').hidden = false; $('abs').textContent = rec.abstract; }
+}
+</script>
+</body>
+</html>
