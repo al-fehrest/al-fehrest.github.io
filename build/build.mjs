@@ -257,7 +257,7 @@ const home = head({
   title: SLOGAN, ogTitle: SLOGAN, titleExact: `${SLOGAN} · فهرس الرسائل الجامعية العربية`,
   desc: `${SLOGAN}. فهرس ${num(RECS.length)} رسالة جامعية من ${num(UNIS.length)} جامعة عربية: بحث فوري في العنوان والباحث والجامعة والكلية والمشرف، ورابط مباشر لملف كل رسالة من المصدر.`,
   canonical: BASE + '/', rel: '', jsonld: homeJson,
-  extra: `<script type="module" src="assets/js/search.js?v=${ASSET_V}"></script><script type="module" src="assets/js/families.js?v=${ASSET_V}"></script>`,
+  extra: `<script type="module" src="assets/js/search.js?v=${ASSET_V}"></script><script type="module" src="assets/js/families.js?v=${ASSET_V}"></script><script type="module" src="assets/js/picks.js?v=${ASSET_V}"></script>`,
 }) + header('', '') + `
 <main>
   <section class="hero">
@@ -269,6 +269,17 @@ const home = head({
         <button type="button" class="search-clear" id="clear" aria-label="مسح البحث">×</button>
         <button type="submit">ابحث الآن</button>
       </form>
+    </div>
+  </section>
+
+  <section class="picks" id="picks" hidden aria-label="مختارات من العائلات">
+    <div class="wrap">
+      <div class="picks-grid">
+        <div class="picks-group" id="picks-books"><h3>مختارات من الكتب</h3><ul></ul></div>
+        <div class="picks-group" id="picks-theses"><h3>مختارات من الرسائل العلمية</h3><ul></ul></div>
+        <div class="picks-group" id="picks-articles"><h3>مختارات من المقالات</h3><ul></ul></div>
+        <div class="picks-group" id="picks-magazines"><h3>مختارات من المجلات</h3><ul></ul></div>
+      </div>
     </div>
   </section>
 
