@@ -3,7 +3,7 @@
 // correctly) and embedded as JPEG images in a hand-built PDF.
 
 const A4 = { w: 595.28, h: 841.89 };          // pt
-const SCALE = 2;                               // px per pt
+const SCALE = 3;                               // px per pt (3x = crisp text in the PDF)
 const PW = Math.round(A4.w * SCALE);
 const PH = Math.round(A4.h * SCALE);
 const M = 42 * SCALE;
@@ -113,23 +113,52 @@ class Sheet {
 
   header() {
     const ctx = this.ctx;
-    const h = 74 * SCALE;
+    const h = 76 * SCALE;
     ctx.fillStyle = NAVY;
     ctx.fillRect(0, 0, PW, h);
     ctx.fillStyle = GOLD;
     ctx.fillRect(0, h, PW, 3 * SCALE);
-    ctx.font = font(20, 700);
+
+    // gold mark (book icon, same idea as the site header)
+    const bw = 16 * SCALE, bh = 22 * SCALE;
+    const bx = PW - M - bw, by = 20 * SCALE;
+    ctx.fillStyle = GOLD;
+    ctx.beginPath();
+    if (ctx.roundRect) { ctx.roundRect(bx, by, bw, bh, 3 * SCALE); ctx.fill(); }
+    else { ctx.fillRect(bx, by, bw, bh); }
+    ctx.strokeStyle = NAVY;
+    ctx.lineWidth = 1.6 * SCALE;
+    for (let i = 1; i <= 3; i++) {
+      ctx.beginPath();
+      ctx.moveTo(bx + 4 * SCALE, by + i * 5 * SCALE);
+      ctx.lineTo(bx + bw - 4 * SCALE, by + i * 5 * SCALE);
+      ctx.stroke();
+    }
+
+    // wordmark: drawn as text with the site font at 3x, so it stays sharp
+    ctx.font = font(23, 700);
     ctx.fillStyle = '#ffffff';
     ctx.direction = 'rtl';
     ctx.textAlign = 'right';
-    ctx.fillText('الفهرست', PW - M, 36 * SCALE);
-    ctx.font = font(9, 400);
-    ctx.fillStyle = '#cbd3e0';
-    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('الفهرست', bx - 7 * SCALE, 40 * SCALE);
+    ctx.font = font(7.5, 600);
+    ctx.fillStyle = GOLD;
+    ctx.textAlign = 'right';
     ctx.direction = 'ltr';
-    ctx.fillText('ALFIHRIST · Record data sheet', M, 32 * SCALE);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = (1.6 * SCALE) + 'px';
+    ctx.fillText('ALFIHRIST', bx - 7 * SCALE, 52 * SCALE);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+    ctx.textAlign = 'left';
+    ctx.font = font(9, 600);
+    ctx.fillStyle = '#e8edf6';
+    ctx.fillText('ورقة بيانات سجل', M, 32 * SCALE);
+    ctx.font = font(8, 400);
+    ctx.fillStyle = '#9fb0cc';
+    ctx.fillText('Record data sheet', M, 44 * SCALE);
     ctx.fillStyle = '#8fa0bd';
-    ctx.fillText('https://osamafwz.github.io/alfihrist/', M, 48 * SCALE);
+    ctx.fillText('https://osamafwz.github.io/alfihrist/', M, 58 * SCALE);
     this.y = h + 26 * SCALE;
   }
 
@@ -229,7 +258,7 @@ export async function renderSheet(rec, abstract, site) {
     s.footer(`${site || 'https://osamafwz.github.io/alfihrist/'}  ·  page ${i + 1} / ${s.pages.length}`);
     s.ctx = prev;
   }
-  return s.pages.map(c => c.toDataURL('image/jpeg', 0.9));
+  return s.pages.map(c => c.toDataURL('image/jpeg', 0.93));
 }
 
 function b64ToBytes(b64) {

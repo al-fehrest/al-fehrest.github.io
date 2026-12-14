@@ -2,6 +2,7 @@
 // Theses numbers come from search.js (it owns the theses index and knows the
 // final filtered count); articles and magazines are counted here.
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
+import { loadFacets, detect, noteFor } from './facets.js';
 
 const ART = 'data/art/';
 const cache = new Map();
@@ -47,7 +48,7 @@ window.__famSetTheses = t => {
   paint();
 };
 
-async function articleCount(toks) {
+async function articleCount(toks, mode = 'all') {
   if (!toks.length) return 0;
   if (!mf) { mf = await loadJSON(ART + 'ix/manifest.json'); split = (mf && mf.split) || []; }
   if (!mf) return 0;
@@ -65,6 +66,11 @@ async function articleCount(toks) {
     }
     return set;
   }).sort((a, b) => a.size - b.size);
+  if (mode === 'any') {
+    const u = new Set();
+    for (const s of sets) for (const d of s) u.add(d);
+    return u.size;
+  }
   let cur = sets[0] || new Set();
   for (let i = 1; i < sets.length; i++) {
     const next = new Set();
@@ -75,7 +81,7 @@ async function articleCount(toks) {
   return cur.size;
 }
 
-async function bookCount(toks) {
+async function bookCount(toks, mode = 'all') {
   if (!books) books = await loadJSON('data/books/manifest.json');
   if (!books || !toks.length) return 0;
   if (!bookIx) { bookIx = await loadJSON('data/books/ix/manifest.json'); }
@@ -93,6 +99,11 @@ async function bookCount(toks) {
     }
     return set;
   }).sort((a, b) => a.size - b.size);
+  if (mode === 'any') {
+    const u = new Set();
+    for (const s of sets) for (const d of s) u.add(d);
+    return u.size;
+  }
   let cur = sets[0] || new Set();
   for (let i = 1; i < sets.length; i++) {
     const next = new Set();
@@ -125,10 +136,33 @@ async function update() {
   last.articles = null; last.magazines = null; last.books = null;
   if (!window.__thesCounts || window.__thesCounts.q !== q) { last.theses = null; last.phd = null; last.ma = null; }
   paint();
-  const [a, m, bk] = await Promise.all([articleCount(toks), magazineCount(toks), bookCount(toks)]);
+  let [a, m, bk] = await Promise.all([articleCount(toks), magazineCount(toks), bookCount(toks)]);
   if (my !== seq) return;
+  // لو مفيش نتايج حرفية، نوسّع البحث على التخصص/الجامعة في نفس اللحظة
+  let facet = null, used = null;
+  if (!a && !bk && !m) {
+    await loadFacets();
+    facet = detect(q);
+    if (facet) {
+      used = facet.terms.slice(0, 8);
+      const [a2, b2] = await Promise.all([articleCount(used, 'any'), bookCount(used, 'any')]);
+      if (my !== seq) return;
+      if (a2 || b2) { a = a2; bk = b2; }
+    }
+  }
   last.articles = a; last.magazines = m; last.books = bk;
   paint();
+  paintFacetNote(facet && (a || bk) ? facet : null, used);
+}
+
+function paintFacetNote(facet, terms) {
+  const el = $('families');
+  if (!el) return;
+  let n = document.getElementById('fam-note');
+  if (!n) { n = document.createElement('p'); n.id = 'fam-note'; n.className = 'fam-note'; el.after(n); }
+  if (!facet) { n.hidden = true; n.textContent = ''; return; }
+  n.hidden = false;
+  n.textContent = noteFor(facet, terms);
 }
 
 const input = $('q');

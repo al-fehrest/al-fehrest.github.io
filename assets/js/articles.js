@@ -2,10 +2,11 @@
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
 import { manifest, records, loadJSON, abstractOf } from './artdata.js';
 import { downloadRecordPdf } from './pdfimg.js';
+import { loadFacets, detect } from './facets.js';
 
 const BASE = 'data/art/';
 const PAGE = 40;
-const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, cand: [], t0: 0 };
+const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, cand: [], t0: 0, facet: null, q: '' };
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const weightOf = m => m & 15;
@@ -44,9 +45,10 @@ function render() {
   listEl.innerHTML = rows.slice(0, shown).map(card).join('')
     || '<p class="rescount">مفيش نتائج مطابقة. جرّب كلمة أقصر أو شيل الفلاتر.</p>';
   const total = state.mf ? state.mf.count : 0;
-  rcEl.textContent = state.mode === 'latest'
+  const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي مقالات مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
+  rcEl.innerHTML = (state.mode === 'latest'
     ? 'أحدث ' + rows.length + ' مقالة من إجمالي ' + total.toLocaleString('ar-EG') + ' مقالة'
-    : 'عدد المقالات المطابقة: ' + rows.length.toLocaleString('ar-EG') + ' من ' + total.toLocaleString('ar-EG');
+    : 'عدد المقالات المطابقة: ' + rows.length.toLocaleString('ar-EG') + ' من ' + total.toLocaleString('ar-EG')) + fac;
   moreEl.style.display = rows.length > shown ? 'block' : 'none';
 }
 
@@ -58,8 +60,9 @@ async function ensureShards(keys) {
   return out;
 }
 
-async function search(q) {
+async function search(q, expanded) {
   const seq = ++state.seq;
+  if (!expanded) { state.facet = null; state.q = q; }
   const toks = tokenize(q);
   if (!toks.length) { state.mode = 'latest'; await latest(); return; }
   state.mode = 'search';
@@ -116,6 +119,14 @@ async function search(q) {
   if (s === 'new') rows.sort((a, b) => (b.year || 0) - (a.year || 0));
   if (s === 'old') rows.sort((a, b) => (a.year || 0) - (b.year || 0));
   if (s === 'az') rows.sort((a, b) => String(a.title).localeCompare(String(b.title), 'ar'));
+  if (!rows.length && !expanded) {
+    await loadFacets();
+    const f = detect(q);
+    if (f) {
+      state.facet = { label: f.label, terms: f.terms.slice(0, 6) };
+      return search(f.terms.slice(0, 6).join(' '), true);
+    }
+  }
   state.rows = rows; state.page = PAGE; render();
 }
 

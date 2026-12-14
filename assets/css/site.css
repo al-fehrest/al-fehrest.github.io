@@ -319,3 +319,7 @@ main.page:has(> .band:first-child){padding-top:0}
 .band .msearch input{background:rgba(255,255,255,.08);border-color:var(--on-dark-line);color:var(--white)}
 .band .msearch input::placeholder{color:var(--on-dark-muted)}
 .band .msearch a{background:transparent!important;border-color:var(--on-dark-line)!important;color:var(--white)!important}
+
+/* بحث موسّع: التخصص/الجامعة */
+.fam-note{margin:12px auto 0;max-width:760px;font-size:.82rem;line-height:1.7;color:#5b6478;text-align:center}
+.facet-note{margin-top:10px;font-size:.85rem;line-height:1.7;color:#4a5468;background:#f7f5ec;border:1px solid #e6e3d8;border-radius:10px;padding:9px 13px}

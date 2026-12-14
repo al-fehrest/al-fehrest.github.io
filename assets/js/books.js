@@ -1,5 +1,6 @@
 // Books listing + search over the sharded book index (ACO).
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
+import { loadFacets, detect } from './facets.js';
 
 const BASE = 'data/books/';
 const PAGE = 30;
@@ -13,7 +14,7 @@ const loadJSON = u => {
   if (!cache.has(u)) cache.set(u, fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null));
   return cache.get(u);
 };
-const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0 };
+const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, facet: null, q: '' };
 
 function toObj(a) {
   const o = {};
@@ -66,14 +67,16 @@ function render() {
   $('list').innerHTML = rows.slice(0, shown).map(card).join('')
     || '<p class="rescount">مفيش نتائج مطابقة.</p>';
   const total = state.mf ? state.mf.count : 0;
-  $('rescount').textContent = state.mode === 'latest'
+  const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي كتب مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
+  $('rescount').innerHTML = (state.mode === 'latest'
     ? 'أحدث ' + rows.length + ' كتاب من إجمالي ' + nf(total) + ' كتاب'
-    : 'عدد الكتب المطابقة: ' + nf(rows.length) + ' من ' + nf(total);
+    : 'عدد الكتب المطابقة: ' + nf(rows.length) + ' من ' + nf(total)) + fac;
   $('more').style.display = rows.length > shown ? 'block' : 'none';
 }
 
-async function search(q) {
+async function search(q, expanded) {
   const seq = ++state.seq;
+  if (!expanded) { state.facet = null; state.q = q; }
   const toks = tokenize(q);
   if (!toks.length) { state.mode = 'latest'; latest(); return; }
   state.mode = 'search';
@@ -110,6 +113,18 @@ async function search(q) {
   if (pv) rows = rows.filter(r => r.provider === pv);
   if (lv) rows = rows.filter(r => r.language === lv);
   sortRows(rows);
+  if (!rows.length && !expanded) {
+    await loadFacets();
+    const f = detect(q);
+    if (f) {
+      for (const t of f.terms.slice(0, 8)) {
+        state.facet = { label: f.label, terms: [t] };
+        await search(t, true);
+        if (state.rows.length) return;
+      }
+      state.facet = null;
+    }
+  }
   state.rows = rows; state.page = PAGE; render();
 }
 

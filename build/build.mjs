@@ -149,7 +149,7 @@ for (const r of RECS) {
 
 /* ---------- html helpers ---------- */
 const NAV = [['index.html', 'الرئيسية', ''], ['theses.html', 'الرسائل', ''], ['articles.html', 'المقالات', ''], ['books.html', 'الكتب', ''],
-  ['topics.html', 'التخصصات', ''], ['universities.html', 'الجامعات', ''], ['magazines.html', 'المجلات', ''],
+  ['magazines.html', 'المجلات', ''],
   ['about.html', 'عن الفهرست', 'opt'], ['contact.html', 'تواصل', 'opt']];
 function head({ title, desc, canonical, rel, ogType = 'website', jsonld = '', extra = '', ogTitle = '', titleExact = '' }) {
   const t = titleExact || (title ? `${title} · الفهرست` : 'الفهرست · فهرس الرسائل الجامعية العربية');

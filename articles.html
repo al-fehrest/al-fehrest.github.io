@@ -68,7 +68,7 @@
     <img class="brand-logo" src="assets/logo-gold-96.png" alt="" width="40" height="36" decoding="async">
     <span class="brand-name">الفهرست<small>ALFIHRIST</small></span>
   </a>
-  <nav class="navlinks"><a href="index.html">الرئيسية</a><a href="theses.html">الرسائل</a><a href="articles.html" aria-current="page">المقالات</a><a href="books.html">الكتب</a><a href="topics.html">التخصصات</a><a href="universities.html">الجامعات</a><a href="magazines.html">المجلات</a><a href="about.html" class="opt">عن الفهرست</a><a href="contact.html" class="opt">تواصل</a></nav>
+  <nav class="navlinks"><a href="index.html">الرئيسية</a><a href="theses.html">الرسائل</a><a href="articles.html" aria-current="page">المقالات</a><a href="books.html">الكتب</a><a href="magazines.html">المجلات</a><a href="about.html" class="opt">عن الفهرست</a><a href="contact.html" class="opt">تواصل</a></nav>
   <div class="nav-actions"><div class="nav-count" id="nav-count">المقالات</div></div>
 </div></header>
 <main>
@@ -98,18 +98,7 @@
 
 <section class="wrap"><div class="art-list" id="list"></div><button class="more" id="more" type="button">عرض المزيد</button></section>
 
-<section class="wrap"><div class="plan">
-  <h2>إزاي الفهرست بيحمّل المقالات</h2>
-  <p>قاعدة المقالات مفيش صفحة HTML ثابتة لكل مقال فيها، لأن ٥٠٠ ألف صفحة مش هتستحمل على GitHub Pages. بدلها:</p>
-  <table>
-    <tr><th>الطبقة</th><th>الشكل</th><th>الاستخدام</th></tr>
-    <tr><td>بطاقات المقالات</td><td><code>data/art/meta/&lt;shard&gt;.json</code> — ٤٠٩٦ شريحة بالمفتاح DOI</td><td>بتتحمّل لما حد يفتح صفحة مقال أو نتيجة بحث بس</td></tr>
-    <tr><td>فهرس البحث</td><td><code>data/art/ix/&lt;حرفان&gt;.json</code> — مفتاح الشريحة أول حرفين من الكلمة</td><td>البحث بيروح لشريحة الكلمة، مش للقاعدة كلها</td></tr>
-    <tr><td>الملخصات</td><td><code>data/art/abs/&lt;shard&gt;.json</code> — مفتاحها DOI</td><td>بتتحمّل عند فتح صفحة المقال بس، وبتتحدّث من غير إعادة بناء</td></tr>
-    <tr><td>فهارس المجلات والسنين</td><td><code>data/art/f/*.json</code></td><td>عشان تتصفح مجلة أو سنة معيّنة</td></tr>
-  </table>
-  <p><b>الرابط:</b> كل مقال ليه رابط ثابت <code>article.html?doi=…</code> بيفتح صفحة المقال بالعنوان والمجلة والسنة وزر ملف الـPDF من المصدر.</p>
-</div></section>
+
 </main>
 <script type="module" src="assets/js/articles.js?v=8"></script>
 </body></html>
