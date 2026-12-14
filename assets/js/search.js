@@ -66,7 +66,9 @@ async function runSearch(q) {
   const toks = tokenize(q);
   state.q = q;
   document.body.classList.toggle('searching', toks.length > 0);
-  const rsEl = document.getElementById('results'); if (rsEl) rsEl.hidden = toks.length === 0;
+  const rsEl = document.getElementById('results');
+  const isHome = !!document.getElementById('picks');
+  if (rsEl) rsEl.hidden = isHome ? true : toks.length === 0;
   try { renderFamCards(q); } catch (e) {}
   if (!toks.length) {
     $('#res-list').innerHTML = window.__DEFAULT_CARDS || ''; $('#res-count').textContent = ''; $('#filters').innerHTML = '';
