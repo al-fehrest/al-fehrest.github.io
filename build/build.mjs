@@ -264,7 +264,6 @@ const home = head({
     <div class="wrap hero-inner">
       <p class="eyebrow">${esc(SLOGAN)}</p>
       <h1>كل بحث يبدأ<br>بسؤال. <span>ابدأ من هنا.</span></h1>
-      <p class="lead">فهرس ${num(RECS.length)} رسالة جامعية من ${num(UNIS.length)} جامعة عربية. ابحث في العنوان والباحث والجامعة والمشرف، واستكشف التخصصات، وافتح النص الكامل من مستودع الجامعة نفسه.</p>
       <form class="searchbox" id="search-form" role="search" action="index.html" method="get">
         <span class="glass" aria-hidden="true">⌕</span>
         <input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة..." autocomplete="off" spellcheck="false" aria-label="ابحث في الرسائل">

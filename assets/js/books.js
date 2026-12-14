@@ -108,11 +108,11 @@ function card(b) {
     + (st.sub ? '<span class="bk-sub"> — ' + esc(st.sub) + '</span>' : '');
   let copiesHtml = '';
   if (b.copies && b.copies.length > 1) {
-    copiesHtml = '<ul class="bk-copies">' + b.copies.map(c =>
+    copiesHtml = '<details class="bk-copies-wrap"><summary>' + b.copies.length + ' نسخ في مكتبات مختلفة</summary><ul class="bk-copies">' + b.copies.map(c =>
       '<li><span>' + esc(c.provider || '') + '</span>'
       + (c.pdfLo ? ' <a href="' + esc(c.pdfLo) + '" target="_blank" rel="noopener">PDF</a>' : '')
       + (c.handle ? ' <a href="' + esc(c.handle) + '" target="_blank" rel="noopener">المصدر</a>' : '')
-      + ' <a href="book.html?id=' + encodeURIComponent(c.id) + '">تفاصيل</a></li>').join('') + '</ul>';
+      + ' <a href="book.html?id=' + encodeURIComponent(c.id) + '">تفاصيل</a></li>').join('') + '</ul></details>';
   }
   return '<article class="art-card"><h3>' + title + '</h3>'
     + '<p class="ab-auth"><bdi>' + esc(b.author || '') + '</bdi></p>'
