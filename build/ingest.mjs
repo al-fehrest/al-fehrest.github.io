@@ -133,19 +133,51 @@ async function pool(items, size, fn) {
   return out;
 }
 
-const data = JSON.parse(zlib.gunzipSync(fs.readFileSync(DATA)).toString('utf8'));
+
+async function* iterRecords() {
+  const stream = fs.createReadStream(DATA).pipe(zlib.createGunzip());
+  const dec = new TextDecoder('utf-8');
+  let buf = '', started = false;
+  for await (const chunk of stream) {
+    buf += dec.decode(chunk, { stream: true });
+    if (!started) {
+      const i = buf.indexOf('"records"');
+      if (i < 0) continue;
+      const j = buf.indexOf('[', i);
+      if (j < 0) continue;
+      buf = buf.slice(j + 1); started = true;
+    }
+    let k = 0, depth = 0, inStr = false, esc = false, start = -1;
+    const done = [], n = buf.length;
+    while (k < n) {
+      const c = buf[k];
+      if (inStr) {
+        if (esc) esc = false;
+        else if (c === '\\') esc = true;
+        else if (c === '"') inStr = false;
+      } else if (c === '"') inStr = true;
+      else if (c === '{') { if (depth === 0) start = k; depth++; }
+      else if (c === '}') { depth--; if (depth === 0 && start >= 0) { done.push(buf.slice(start, k + 1)); start = -1; } }
+      else if (c === ']' && depth === 0) { for (const o of done) yield o; return; }
+      k++;
+    }
+    for (const o of done) yield o;
+    buf = start >= 0 ? buf.slice(start) : '';
+  }
+}
+const baseCount = await (async () => { let n = 0; for await (const _ of iterRecords()) n++; return n; })();
+
 const batch = JSON.parse(fs.readFileSync(batchPath, 'utf8'));
 const rows = Array.isArray(batch) ? batch : (batch.records || []);
 console.log(`batch ${path.basename(batchPath)}: ${rows.length} records`);
 
-const seenUrl = new Set(data.records.map(r => norm(r.url)));
+const seenUrl = new Set(); const seenPdf = new Set(); const seenId = new Set();
+for await (const t of iterRecords()) { const r = JSON.parse(t); seenUrl.add(norm(r.url)); seenPdf.add(norm(r.download)); seenId.add(r.id); }
 // records removed as duplicates must never come back through a later batch
 try {
   const dups = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'removed-duplicates.json'), 'utf8'));
   for (const r of dups.records || []) if (r.url) seenUrl.add(norm(r.url));
 } catch {}
-const seenPdf = new Set(data.records.map(r => norm(r.download)));
-const seenId = new Set(data.records.map(r => r.id));
 
 const prepared = [];
 let dup = 0, invalid = 0;
@@ -195,8 +227,22 @@ if (doVerify && prepared.length) {
   console.log(`pdf verified ${verified.length} | rejected ${rejectedPdf.length}`);
 }
 
-data.records.push(...verified);
-fs.writeFileSync(DATA, zlib.gzipSync(Buffer.from(JSON.stringify(data), 'utf8'), { level: 9 }));
+const tmpData = DATA + '.tmp';
+{
+  const gz = zlib.createGzip({ level: 9 });
+  const out = fs.createWriteStream(tmpData);
+  gz.pipe(out);
+  const w = (str) => new Promise(res => { if (gz.write(str)) res(); else gz.once('drain', res); });
+  await w('{"meta":' + JSON.stringify({ generated: new Date().toISOString().slice(0, 10), count: baseCount + verified.length }) + ',"records":[');
+  let first = true;
+  for await (const t of iterRecords()) { await w((first ? '' : ',') + t); first = false; }
+  for (const r of verified) { await w((first ? '' : ',') + JSON.stringify(r)); first = false; }
+  await w(']}');
+  await new Promise(res => gz.end(res));
+  await new Promise(res => out.on('close', res));
+}
+fs.renameSync(tmpData, DATA);
+const totalAfter = baseCount + verified.length;
 
 // abstracts live only in data/abs/<n>.json (lazy-loaded by the thesis page, never in search)
 const ABS_DIR = path.join(ROOT, 'data', 'abs');
@@ -227,12 +273,12 @@ try { state = JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch {}
 const entry = {
   at: new Date().toISOString(), file: path.basename(batchPath), source, university, country,
   received: rows.length, prepared: prepared.length, added: verified.length,
-  duplicates: dup, invalid, rejectedNotPdf: rejectedPdf.length, totalAfter: data.records.length,
+  duplicates: dup, invalid, rejectedNotPdf: rejectedPdf.length, totalAfter,
 };
 state.lastSource = source;
 state.lastBatch = entry;
 state.updated = entry.at;
-state.totalRecords = data.records.length;
+state.totalRecords = totalAfter;
 state.batches = (state.batches || []).concat(entry);
 fs.writeFileSync(STATE, JSON.stringify(state, null, 1));
 
@@ -244,7 +290,7 @@ if (doPush) {
   const token = fs.existsSync(tokenFile) ? fs.readFileSync(tokenFile, 'utf8').trim() : '';
   if (!token) { console.error('no github token at ' + tokenFile + ' — build done, not pushed'); }
   else {
-    const msg = `ingest ${source}: +${verified.length} (${data.records.length} total)`;
+    const msg = `ingest ${source}: +${verified.length} (${totalAfter} total)`;
     execFileSync('git', ['add', '-A'], { cwd: ROOT });
     execFileSync('git', ['-c', 'user.name=Al-Fihrist Bot', '-c', 'user.email=osamafwz@gmail.com', 'commit', '-q', '-m', msg], { cwd: ROOT });
     execFileSync('git', ['push', `https://x-access-token:${token}@github.com/osamafwz/alfihrist.git`, 'main'], { cwd: ROOT, stdio: 'inherit' });

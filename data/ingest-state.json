@@ -2393,24 +2393,52 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 158161
+  },
+  {
+   "at": "2026-12-14T12:56:00.868Z",
+   "file": "effat_b2_norm.json",
+   "source": "effat",
+   "university": "جامعة عفت",
+   "country": "السعودية",
+   "received": 105,
+   "prepared": 105,
+   "added": 105,
+   "duplicates": 0,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 158265
+  },
+  {
+   "at": "2026-12-14T12:56:19.594Z",
+   "file": "effat_b3_norm.json",
+   "source": "effat",
+   "university": "جامعة عفت",
+   "country": "السعودية",
+   "received": 8,
+   "prepared": 8,
+   "added": 8,
+   "duplicates": 0,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 158273
   }
  ],
  "lastSource": "effat",
  "lastBatch": {
-  "at": "2026-12-14T12:18:46.706Z",
-  "file": "effat_b1_norm.json",
+  "at": "2026-12-14T12:56:19.594Z",
+  "file": "effat_b3_norm.json",
   "source": "effat",
   "university": "جامعة عفت",
   "country": "السعودية",
-  "received": 61,
-  "prepared": 61,
-  "added": 61,
+  "received": 8,
+  "prepared": 8,
+  "added": 8,
   "duplicates": 0,
   "invalid": 0,
   "rejectedNotPdf": 0,
-  "totalAfter": 158161
+  "totalAfter": 158273
  },
- "updated": "2026-12-14T12:18:46.706Z",
- "totalRecords": 158161,
+ "updated": "2026-12-14T12:56:19.594Z",
+ "totalRecords": 158273,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
