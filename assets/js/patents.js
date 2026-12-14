@@ -20,7 +20,7 @@ function decodeEnt(v) {
   return t;
 }
 const esc = s => decodeEnt(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nf = n => Number(n || 0).toLocaleString('ar-EG');
+const nf = n => Number(n || 0).toLocaleString('en-US');
 const FIELDS = ['id', 'title', 'inventors', 'assignee', 'pubdate', 'priority', 'filing', 'language', 'abstract', 'ipc', 'url', 'pdf', 'source', 'country'];
 const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, facet: null, q: '' };
 const toObj = a => { const o = {}; FIELDS.forEach((f, i) => { o[f] = a[i] === undefined ? '' : a[i]; }); return o; };

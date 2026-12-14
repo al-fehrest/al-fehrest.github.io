@@ -13,7 +13,7 @@ export function decodeEnt(v) {
   return t;
 }
 export const esc = s => decodeEnt(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const nf = n => Number(n || 0).toLocaleString('ar-EG');
+export const nf = n => Number(n || 0).toLocaleString('en-US');
 const FIELDS = ['id', 'title', 'author', 'publisher', 'place', 'date', 'language', 'pages', 'subject', 'handle', 'pdfLo', 'pdfHi', 'provider', 'sizes'];
 
 const load = loadJSON;

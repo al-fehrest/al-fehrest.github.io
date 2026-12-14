@@ -69,8 +69,8 @@ function render() {
   const total = state.mf ? state.mf.count : 0;
   const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي مقالات مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
   rcEl.innerHTML = (state.mode === 'latest'
-    ? rows.length.toLocaleString('ar-EG') + ' مقالة عشوائية من إجمالي ' + total.toLocaleString('ar-EG') + ' مقالة'
-    : 'عدد المقالات المطابقة: ' + rows.length.toLocaleString('ar-EG') + ' من ' + total.toLocaleString('ar-EG')) + fac;
+    ? rows.length.toLocaleString('en-US') + ' مقالة عشوائية من إجمالي ' + total.toLocaleString('en-US') + ' مقالة'
+    : 'عدد المقالات المطابقة: ' + rows.length.toLocaleString('en-US') + ' من ' + total.toLocaleString('en-US')) + fac;
   moreEl.style.display = rows.length > shown ? 'block' : 'none';
 }
 
@@ -183,12 +183,12 @@ async function init() {
   state.split = state.mf.split || [];
   const years = Object.entries(state.mf.years || {}).filter(([y]) => y).sort((a, b) => b[0].localeCompare(a[0]));
   for (const [y, c] of years) {
-    const o = document.createElement('option'); o.value = y; o.textContent = y + ' (' + c.toLocaleString('ar-EG') + ')';
+    const o = document.createElement('option'); o.value = y; o.textContent = y + ' (' + c.toLocaleString('en-US') + ')';
     yrEl.appendChild(o);
   }
-  if (jsEl && jsEl.options[0]) jsEl.options[0].textContent = 'كل المجلات (' + (state.mf.journalCount || 0).toLocaleString('ar-EG') + ')';
+  if (jsEl && jsEl.options[0]) jsEl.options[0].textContent = 'كل المجلات (' + (state.mf.journalCount || 0).toLocaleString('en-US') + ')';
   for (const [j, c] of (state.mf.journals || [])) {
-    const o = document.createElement('option'); o.value = j; o.textContent = j + ' (' + c.toLocaleString('ar-EG') + ')';
+    const o = document.createElement('option'); o.value = j; o.textContent = j + ' (' + c.toLocaleString('en-US') + ')';
     jsEl.appendChild(o);
   }
   if (tpEl) { tpEl.disabled = true; tpEl.title = 'تصنيفات المقالات هتيجي في تحديث جاي'; }

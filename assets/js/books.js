@@ -9,7 +9,7 @@ const BASE = 'data/books/';
 const PAGE = 30;
 const $ = id => document.getElementById(id);
 const esc = s => decodeEnt(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nf = n => Number(n || 0).toLocaleString('ar-EG');
+const nf = n => Number(n || 0).toLocaleString('en-US');
 
 const FIELDS = ['id', 'title', 'author', 'publisher', 'place', 'date', 'language', 'pages', 'subject', 'handle', 'pdfLo', 'pdfHi', 'provider', 'sizes'];
 const cache = new Map();

@@ -94,7 +94,7 @@ export function phrase(n, forms) {
   if (n === 1) return forms[0];
   if (n === 2) return forms[1];
   const w = n >= 3 && n <= 10 ? forms[2] : forms[3];
-  return n.toLocaleString('ar-EG') + ' ' + w;
+  return n.toLocaleString('en-US') + ' ' + w;
 }
 
 function esc(s) {
@@ -224,7 +224,7 @@ export async function renderGroups(q) {
     const rows = await titlesFor(f, refs);
     const items = rows.map(r => '<li><a href="' + f.link(r) + '"><bdi>' + esc(f.titleOf(r)) + '</bdi></a>'
       + (f.subOf(r) ? ' <small>' + esc(String(f.subOf(r)).slice(0, 60)) + '</small>' : '') + '</li>').join('');
-    parts.push({ n: refs.length, html: '<div class="xgroup"><h3>' + f.title + ' <span>(' + refs.length.toLocaleString('ar-EG') + ')</span></h3>'
+    parts.push({ n: refs.length, html: '<div class="xgroup"><h3>' + f.title + ' <span>(' + refs.length.toLocaleString('en-US') + ')</span></h3>'
       + '<ul>' + items + '</ul>'
       + '<a class="xall" href="' + f.url + '?q=' + encodeURIComponent(query) + '">كل نتايج ' + f.title + '</a></div>', order: refs.length });
   }));
@@ -236,7 +236,7 @@ export async function renderGroups(q) {
       const nt = toks.map(norm);
       const hits = list.filter(r => nt.some(t => norm(r[0] || '').includes(t)));
       if (hits.length) {
-        parts.push({ n: hits.length, html: '<div class="xgroup"><h3>المجلات <span>(' + hits.length.toLocaleString('ar-EG') + ')</span></h3><ul>'
+        parts.push({ n: hits.length, html: '<div class="xgroup"><h3>المجلات <span>(' + hits.length.toLocaleString('en-US') + ')</span></h3><ul>'
           + hits.slice(0, 3).map(r => '<li><a href="articles.html?journal=' + encodeURIComponent(r[0]) + '">' + esc(r[0]) + '</a> <small>' + r[1] + ' مقالة</small></li>').join('')
           + '</ul><a class="xall" href="magazines.html?q=' + encodeURIComponent(query) + '">كل نتايج المجلات</a></div>', order: hits.length });
       }

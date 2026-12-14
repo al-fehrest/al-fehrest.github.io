@@ -8,7 +8,7 @@ import { loadFacets, detect, noteFor } from './facets.js';
 const ART = 'data/art/';
 const cache = new Map();
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nf = n => Number(n || 0).toLocaleString('ar-EG');
+const nf = n => Number(n || 0).toLocaleString('en-US');
 const $ = id => document.getElementById(id);
 
 let mf = null, journals = null, books = null, bookIx = null, split = [], ptIx = null;

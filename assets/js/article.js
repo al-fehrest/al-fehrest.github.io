@@ -83,7 +83,7 @@ async function init() {
   if (same) {
     const mf = await manifest();
     same.innerHTML = mf
-      ? '<p class="ab-meta">إجمالي المقالات المفهرسة: ' + mf.count.toLocaleString('ar-EG') + ' في ' + mf.journalCount.toLocaleString('ar-EG') + ' مجلة. <a href="articles.html?journal=' + encodeURIComponent(a.journal || '') + '">كل مقالات ' + esc(a.journal || 'المجلة') + '</a></p>'
+      ? '<p class="ab-meta">إجمالي المقالات المفهرسة: ' + mf.count.toLocaleString('en-US') + ' في ' + mf.journalCount.toLocaleString('en-US') + ' مجلة. <a href="articles.html?journal=' + encodeURIComponent(a.journal || '') + '">كل مقالات ' + esc(a.journal || 'المجلة') + '</a></p>'
       : '';
   }
 }
