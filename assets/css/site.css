@@ -10,31 +10,32 @@
 @font-face{font-family:'Plex Arabic';src:url('../fonts/plex-lat-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 
 :root{
-  --navy:#112639; --navy-2:#0C1B29;
-  --gold:#E0AA09; --gold-wash:#FDF3D4; --gold-ink:#8A6A10;
-  --green:#436904; --green-2:#335003;
-  --mint:#D0E0D3; --mint-soft:#EAF1EC; --mint-ink:#22402C;
-  --paper:#FFFEFA; --cream:#FAF8F2;
-  --ink:#1E2A24; --muted:#6E7A73; --line:#E7E4D9; --line-2:#CFD8CE;
-  --shadow:0 8px 30px rgba(17,38,57,.07);
+  /* لوحة المولى: أسود / أبيض / أخضر راديوأكتيف / ذهبي عباد الشمس / كرزي / رمادي حديد */
+  --navy:#000000; --navy-2:#000000;
+  --gold:#f2af29; --gold-wash:rgba(242,175,41,.16); --gold-ink:#ad343e;
+  --green:#59D903; --green-2:#59D903;
+  --mint:#59D903; --mint-soft:#ffffff; --mint-ink:#000000;
+  --paper:#ffffff; --cream:#ffffff;
+  --ink:#000000; --muted:#474747; --line:#474747; --line-2:#474747;
+  --shadow:0 8px 30px rgba(0,0,0,.08);
   --radius:12px;
-  /* derived role tokens (values match the four-colour palette) */
-  --white:#FFFFFF; --on-dark:#CBD7CF; --on-dark-muted:#A9BCAE; --on-dark-3:#93A89A;
-  --ink-2:#2F4034; --who-ink:#41544A; --abs-ink:#243029; --prose-ink:#2A3730; --tag-ink:#2F4A37; --cite-ink:#1F3226; --warn-bg:#FDF3D4; --warn-line:#EAD79B; --warn-ink:#4A3D12;
-  --line-3:#B9CDBF; --mint-hover:#C2D5C6; --green-wash:#EDF3E6; --on-green-soft:#D6E4D8;
-  --skel-1:#EFEDE3; --skel-2:#F8F6EF;
-  --ring-1:rgba(224,170,9,.16); --ring-2:rgba(224,170,9,.06); --ring-3:rgba(208,224,211,.05);
-  --on-dark-line:rgba(255,255,255,.12);
-  --mint-a14:rgba(208,224,211,.14); --mint-a60:rgba(208,224,211,.6);
-  --on-prom:#FFFFFF;}
+  --white:#ffffff; --on-dark:#ffffff; --on-dark-muted:#ffffff; --on-dark-3:#ffffff;
+  --ink-2:#000000; --who-ink:#000000; --abs-ink:#000000; --prose-ink:#000000; --tag-ink:#000000; --cite-ink:#000000;
+  --warn-bg:rgba(173,52,62,.10); --warn-line:#ad343e; --warn-ink:#ad343e;
+  --line-3:#474747; --mint-hover:#59D903; --green-wash:#ffffff; --on-green-soft:#000000;
+  --skel-1:#ffffff; --skel-2:#ffffff;
+  --ring-1:rgba(242,175,41,.20); --ring-2:rgba(242,175,41,.10); --ring-3:rgba(89,217,3,.08);
+  --on-dark-line:rgba(255,255,255,.22);
+  --mint-a14:rgba(89,217,3,.14); --mint-a60:rgba(89,217,3,.60);
+  --on-prom:#000000;}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);
   font-family:'Plex Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
   font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
-a{color:var(--green);text-decoration:none}
-a:hover{color:var(--green-2)}
+a{color:#000000;text-decoration:none}
+a:hover{color:var(--gold)}
 button,input,select{font:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
@@ -95,8 +96,8 @@ mark{background:var(--gold-wash);color:inherit;border-radius:3px;padding:0 2px}
 .xgroup li a{color:var(--ink);text-decoration:none}
 .xgroup li a:hover{color:var(--gold)}
 .xgroup li small{color:var(--muted);font-size:12px}
-.xgroup .xall{font-size:12.5px;color:#0f766e;font-weight:600;text-decoration:none}
-.xgroup .xall:hover{text-decoration:underline}
+.xgroup .xall{display:inline-block;font-size:12.5px;font-weight:600;text-decoration:none;background:var(--green);color:#000000;padding:7px 14px;border-radius:9px}
+.xgroup .xall:hover{text-decoration:none;filter:brightness(.94)}
 .stats{display:flex;gap:44px;margin-top:40px;flex-wrap:wrap}
 .stat strong{display:block;font-size:27px;color:var(--gold);font-weight:700;line-height:1.4}
 .stat span{font-size:12px;color:var(--mint)}
@@ -366,3 +367,17 @@ main.page:has(> .band:first-child){padding-top:0}
   .filters select{min-width:0;width:100%}
   .filters{flex-direction:column;align-items:stretch}
 }
+
+/* ---------- لوحة المولى: كل الأزرار الأساسية أخضر راديوأكتيف ---------- */
+.searchbox button[type="submit"],
+.ab-pdf, .ab-pdf.alt, .res-more, .xgroup .xall, .more, .filters .on, .chip.on {
+  background:#59D903 !important; color:#000000 !important;
+  border:1px solid #000000 !important; box-shadow:0 1px 2px rgba(0,0,0,.18) !important;
+  font-weight:600 !important; text-decoration:none !important;
+}
+.searchbox button[type="submit"]:hover,
+.ab-pdf:hover, .ab-pdf.alt:hover, .res-more:hover, .xgroup .xall:hover, .more:hover {
+  filter:brightness(.94); color:#000000 !important;
+}
+.ab-meta, .ab-auth, .rescount, .res-time, small, .xfam-cross, .xgroup li small { color:#474747 !important; }
+.res-empty, .facet-note, .preview-note { color:#ad343e !important; }
