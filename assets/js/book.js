@@ -10,6 +10,8 @@ function row(label, value) {
 }
 
 async function main() {
+  const r0 = document.getElementById('rows');
+  if (r0 && !r0.children.length) r0.innerHTML = '<div class="bk-row"><dt>الحالة</dt><dd>جارٍ تحميل بيانات الكتاب…</dd></div>';
   if (!id) { $('title').textContent = 'مفيش كتاب محدد'; return; }
   const book = await window.__bookById(id);
   if (!book) {
