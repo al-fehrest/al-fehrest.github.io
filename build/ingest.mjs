@@ -36,6 +36,7 @@ const university = arg('university', '');
 const country = arg('country', '');
 const doPush = flag('push');
 const doVerify = !flag('no-verify');
+const doBuild = !flag('no-build');
 const CONCURRENCY = parseInt(arg('concurrency', '6'), 10) || 6;
 
 const DEGREE = {
@@ -236,7 +237,7 @@ state.batches = (state.batches || []).concat(entry);
 fs.writeFileSync(STATE, JSON.stringify(state, null, 1));
 
 console.log('building…');
-execFileSync(process.execPath, [path.join(ROOT, 'build', 'build.mjs')], { cwd: ROOT, stdio: 'inherit' });
+if (doBuild) execFileSync(process.execPath, [path.join(ROOT, 'build', 'build.mjs')], { cwd: ROOT, stdio: 'inherit' });
 
 if (doPush) {
   const tokenFile = process.env.GITHUB_TOKEN_FILE || '/home/sandbox/.vault/github-token-mazazeek-deploy-953122/password';
