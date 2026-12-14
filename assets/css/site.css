@@ -85,9 +85,18 @@ mark{background:var(--gold-wash);color:inherit;border-radius:3px;padding:0 2px}
 .xfam-hint{font-size:12px!important;color:var(--on-dark);margin:14px 0 0!important;line-height:inherit}
 .xfam-hint a{color:var(--gold);text-decoration:none;font-weight:600}
 .xfam-hint a:hover{text-decoration:underline}
-.xfam-cross{margin:6px 0 0;font-size:13px;color:var(--muted)}
-.xfam-cross a{color:#0f766e;font-weight:600;text-decoration:none}
-.xfam-cross a:hover{text-decoration:underline}
+.xgroups{padding-top:8px}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.xgroup{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.xgroup h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
+.xgroup h3 span{color:var(--muted);font-weight:500;font-size:13px}
+.xgroup ul{margin:0 0 10px;padding:0;list-style:none}
+.xgroup li{margin:0 0 6px;font-size:13.5px;line-height:1.6}
+.xgroup li a{color:var(--ink);text-decoration:none}
+.xgroup li a:hover{color:var(--gold)}
+.xgroup li small{color:var(--muted);font-size:12px}
+.xgroup .xall{font-size:12.5px;color:#0f766e;font-weight:600;text-decoration:none}
+.xgroup .xall:hover{text-decoration:underline}
 .stats{display:flex;gap:44px;margin-top:40px;flex-wrap:wrap}
 .stat strong{display:block;font-size:27px;color:var(--gold);font-weight:700;line-height:1.4}
 .stat span{font-size:12px;color:var(--mint)}

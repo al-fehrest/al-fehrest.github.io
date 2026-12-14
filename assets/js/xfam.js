@@ -155,3 +155,97 @@ export async function showCrossLine(q) {
     '<a href="' + r.url + '?q=' + encodeURIComponent(query) + '">' + phrase(r.n, r.forms) + '</a>').join(' · ');
   el.hidden = false;
 }
+
+// ---------- مجموعات الرئيسية ----------
+const GROUPS = [
+  { key: 'books', title: 'الكتب', url: 'books.html', base: 'data/books/ix/', meta: 'data/books/meta/', kind: 'arr',
+    link: r => 'book.html?id=' + encodeURIComponent(r[0]), titleOf: r => r[1], subOf: r => r[2] || '' },
+  { key: 'articles', title: 'المقالات', url: 'articles.html', base: 'data/art/ix/', meta: 'data/art/meta/', kind: 'arr',
+    link: r => 'article.html?doi=' + encodeURIComponent(r[0]), titleOf: r => r[1], subOf: r => (r[3] || '') },
+  { key: 'patents', title: 'البراءات', url: 'patents.html', base: 'data/patents/ix/', meta: 'data/patents/meta/', kind: 'arr',
+    link: r => 'patent.html?id=' + encodeURIComponent(r[0]), titleOf: r => r[1], subOf: r => (r[3] || '') },
+];
+
+async function refsArr(base, toks) {
+  const sets = [];
+  for (const t of toks) {
+    const d = await loadJSON(base + shardKeyOf(t) + '.json');
+    if (!d) return [];
+    let post = d[t];
+    if (!post) { for (const k in d) { if (k.startsWith(t)) { post = d[k]; break; } } }
+    if (!post) return [];
+    sets.push(post.map(p => p[0] + ':' + p[1]));
+  }
+  sets.sort((a, b) => a.length - b.length);
+  let cur = new Set(sets[0]);
+  for (let i = 1; i < sets.length; i++) {
+    const nx = new Set(sets[i]);
+    cur = new Set([...cur].filter(x => nx.has(x)));
+    if (!cur.size) break;
+  }
+  return [...cur];
+}
+
+async function titlesFor(fam, refs) {
+  const want = refs.slice(0, 3);
+  const out = [];
+  for (const ref of want) {
+    const [s, i] = ref.split(':');
+    const rows = await loadJSON(fam.meta + s + '.json');
+    const r = rows && rows[parseInt(i, 10)];
+    if (r) out.push(r);
+  }
+  return out;
+}
+
+function groupsEl() {
+  let el = document.getElementById('xgroups');
+  if (el) return el;
+  const sec = document.querySelector('.results-section');
+  if (!sec) return null;
+  el = document.createElement('section');
+  el.id = 'xgroups';
+  el.className = 'section xgroups';
+  sec.insertAdjacentElement('afterend', el);
+  return el;
+}
+
+export async function renderGroups(q) {
+  const el = groupsEl();
+  if (!el) return;
+  const query = String(q || '').trim();
+  const toks = [...new Set(tokenize(query))].filter(Boolean);
+  if (!toks.length) { el.innerHTML = ''; el.hidden = true; return; }
+  const parts = [];
+  await Promise.all(GROUPS.map(async f => {
+    let refs = [];
+    try { refs = await refsArr(f.base, toks); } catch (e) { refs = []; }
+    if (!refs.length) return;
+    const rows = await titlesFor(f, refs);
+    const items = rows.map(r => '<li><a href="' + f.link(r) + '"><bdi>' + esc(f.titleOf(r)) + '</bdi></a>'
+      + (f.subOf(r) ? ' <small>' + esc(String(f.subOf(r)).slice(0, 60)) + '</small>' : '') + '</li>').join('');
+    parts.push({ n: refs.length, html: '<div class="xgroup"><h3>' + f.title + ' <span>(' + refs.length.toLocaleString('ar-EG') + ')</span></h3>'
+      + '<ul>' + items + '</ul>'
+      + '<a class="xall" href="' + f.url + '?q=' + encodeURIComponent(query) + '">كل نتايج ' + f.title + '</a></div>', order: refs.length });
+  }));
+  // مجلات
+  try {
+    if (!journalsP) journalsP = loadJSON('data/art/journals.json');
+    const list = await journalsP;
+    if (Array.isArray(list)) {
+      const nt = toks.map(norm);
+      const hits = list.filter(r => nt.some(t => norm(r[0] || '').includes(t)));
+      if (hits.length) {
+        parts.push({ n: hits.length, html: '<div class="xgroup"><h3>المجلات <span>(' + hits.length.toLocaleString('ar-EG') + ')</span></h3><ul>'
+          + hits.slice(0, 3).map(r => '<li><a href="articles.html?journal=' + encodeURIComponent(r[0]) + '">' + esc(r[0]) + '</a> <small>' + r[1] + ' مقالة</small></li>').join('')
+          + '</ul><a class="xall" href="magazines.html?q=' + encodeURIComponent(query) + '">كل نتايج المجلات</a></div>', order: hits.length });
+      }
+    }
+  } catch (e) { /* تجاهل */ }
+  if (!parts.length) { el.innerHTML = ''; el.hidden = true; return; }
+  parts.sort((a, b) => b.order - a.order);
+  el.innerHTML = '<div class="wrap"><div class="section-head"><div><h2>نتايج في عائلات تانية</h2>'
+    + '<p>نفس الكلمة في باقي الفهرست.</p></div></div><div class="xgrid">'
+    + parts.map(p => p.html).join('') + '</div></div>';
+  el.hidden = false;
+}
