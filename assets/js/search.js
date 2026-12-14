@@ -2,7 +2,7 @@ import { tokenize, variants, shardFile, norm, keyFor } from './text.js';
 import { loadJSON } from './gz.js';
 import { showZeroHint, clearHint, renderGroups } from './xfam.js';
 
-const $ = s => document.querySelector(s) || document.createElement("div");
+const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cache = new Map();
 const WEIGHT = { title: 8, subjects: 4, author: 3, supervisor: 3, college: 2, year: 2, abstract: 1 };
