@@ -86,7 +86,8 @@ function card(b) {
   });
   const meta = [];
   const yr = (cleanDate(b.date).match(/\d{4}/) || [])[0];
-  if (yr) meta.push(yr);
+  if (yr && Number(yr) <= 2026) meta.push(yr);
+  if (b.pages) meta.push(esc(b.pages) + ' صفحة');
   if (b.language) meta.push(esc(b.language));
   if (b.copies && b.copies.length > 1) meta.push('<b>' + b.copies.length + ' نسخ</b>');
   const badges = [];
