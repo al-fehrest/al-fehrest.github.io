@@ -304,3 +304,18 @@ mark{background:var(--gold-wash);color:inherit;border-radius:3px;padding:0 2px}
 .fam b{order:1}.fam span{order:2}
 
 .filters[hidden]{display:none!important}
+
+/* بانر داخلي كحلي موحّد زي الرئيسية */
+body{overflow-x:hidden}
+section.band,div.band{background:var(--navy)!important;box-shadow:0 0 0 100vmax var(--navy);clip-path:inset(0 -100vmax);
+  padding:34px 0 28px;margin-bottom:10px}
+main.page:has(> .band:first-child){padding-top:0}
+.band .page-title,.band h1,.band .art-head h1{color:var(--white)!important}
+.band .page-sub,.band .lead,.band p{color:var(--on-dark)!important}
+.band .eyebrow{color:var(--gold)!important}
+.band .crumbs a,.band .crumbs .here,.band .crumbs .sep{color:var(--on-dark-3)}
+.band .crumbs a:hover{color:var(--white)}
+.band .rescount{color:var(--on-dark-muted)}
+.band .msearch input{background:rgba(255,255,255,.08);border-color:var(--on-dark-line);color:var(--white)}
+.band .msearch input::placeholder{color:var(--on-dark-muted)}
+.band .msearch a{background:transparent!important;border-color:var(--on-dark-line)!important;color:var(--white)!important}
