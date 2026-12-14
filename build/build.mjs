@@ -262,15 +262,13 @@ const home = head({
 <main>
   <section class="hero">
     <div class="wrap hero-inner">
-      <p class="eyebrow">${esc(SLOGAN)}</p>
-      <h1>كل بحث يبدأ<br>بسؤال. <span>ابدأ من هنا.</span></h1>
+      <p class="hero-lead">ابدأ من هنا.</p>
       <form class="searchbox" id="search-form" role="search" action="index.html" method="get">
         <span class="glass" aria-hidden="true">⌕</span>
         <input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة..." autocomplete="off" spellcheck="false" aria-label="ابحث في الرسائل">
         <button type="button" class="search-clear" id="clear" aria-label="مسح البحث">×</button>
         <button type="submit">ابحث الآن</button>
       </form>
-      <p class="search-hint">جرّب: <a href="books.html?q=شرح ديوان المتنبي">شرح ديوان المتنبي</a> · <a href="index.html?q=جامعة عين شمس">جامعة عين شمس</a> · <a href="topic/medicine.html">الطب والعلوم الصحية</a> · <a href="index.html?q=ماجستير">ماجستير</a></p>
     </div>
   </section>
 

@@ -104,7 +104,17 @@ function esc(s) {
 let savedHint = null;
 
 function slot() {
-  return document.querySelector('.hero .search-hint');
+  const inHero = document.querySelector('.hero .search-hint');
+  if (inHero) return inHero;
+  let el = document.getElementById('xfam-hint');
+  if (el) return el;
+  const top = document.querySelector('.result-top');
+  if (!top || !top.parentElement) return null;
+  el = document.createElement('p');
+  el.id = 'xfam-hint';
+  el.className = 'search-hint';
+  top.insertAdjacentElement('afterend', el);
+  return el;
 }
 
 export function clearHint() {
