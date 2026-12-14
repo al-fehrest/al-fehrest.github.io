@@ -258,7 +258,7 @@ const home = head({
   title: SLOGAN, ogTitle: SLOGAN, titleExact: `${SLOGAN} · فهرس الرسائل الجامعية العربية`,
   desc: `${SLOGAN}. فهرس ${num(RECS.length)} رسالة جامعية من ${num(UNIS.length)} جامعة عربية: بحث فوري في العنوان والباحث والجامعة والكلية والمشرف، ورابط مباشر لملف كل رسالة من المصدر.`,
   canonical: BASE + '/', rel: '', jsonld: homeJson,
-  extra: `<script type="module" src="assets/js/search.js?v=${ASSET_V}"></script>`,
+  extra: `<script type="module" src="assets/js/search.js?v=${ASSET_V}"></script><script type="module" src="assets/js/families.js?v=${ASSET_V}"></script>`,
 }) + header('', '') + `
 <main>
   <section class="hero">
@@ -287,6 +287,7 @@ const home = head({
         <div><h2 id="res-title">أحدث ما في الفهرس</h2><p id="res-sub">سجلات حقيقية من قواعد البيانات الجامعية، الأحدث أولًا.</p></div>
         <a class="text-link" href="topics.html">تصفح كل التخصصات ←</a>
       </div>
+      <div class="fam-row" id="families" hidden></div>
       <div class="filters" id="filters"></div>
       <div class="loading-bar" id="loadbar"><i></i></div>
       <div class="result-top"><span id="res-count"></span><span class="res-time" id="res-time"></span></div>

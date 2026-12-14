@@ -382,4 +382,6 @@ document.getElementById('mq').addEventListener('input',function(){
   var q=this.value.trim().toLowerCase();
   document.querySelectorAll('.mag-row').forEach(function(r){ r.style.display = r.textContent.toLowerCase().indexOf(q)>=0 ? '' : 'none'; });
 });
-</script></body></html>
+</script>
+<script id="mq-prefill">(function(){var q=new URLSearchParams(location.search).get('q');if(!q)return;var mq=document.getElementById('mq');if(!mq)return;mq.value=q;mq.dispatchEvent(new Event('input'));})();</script>
+</body></html>

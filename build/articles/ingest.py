@@ -130,6 +130,23 @@ def load_legacy(recs):
     return added
 
 ABS = {}
+JNAMES = {}
+
+
+def load_jnames():
+    p = os.path.join(ART, 'jnames.json')
+    if os.path.exists(p):
+        try:
+            JNAMES.update(json.load(open(p, encoding='utf-8')))
+        except Exception:
+            pass
+
+
+def fix_journal(doi, journal):
+    """Replace a source-truncated container name with Crossref's full title."""
+    if ('...' in journal or '…' in journal) and doi in JNAMES:
+        return JNAMES[doi]
+    return journal
 
 def add_csv(path, recs, stats):
     rows = dup = 0
@@ -149,7 +166,7 @@ def add_csv(path, recs, stats):
             title = clean(r.get('title'), 600)
             ab = clean_abs(r.get('abstract'))
             recs[doi] = make_rec(
-                doi, title, clean(r.get('authors'), 600), clean(r.get('journal'), 300),
+                doi, title, clean(r.get('authors'), 600), fix_journal(doi, clean(r.get('journal'), 300)),
                 clean(r.get('issn')), clean(r.get('volume')), clean(r.get('issue')),
                 clean(r.get('pages')), clean(r.get('year'))[:4], lang_of(title, r.get('authors')),
                 clean(r.get('pdf_url'), 500), clean(r.get('landing_url'), 300),
@@ -256,6 +273,7 @@ def main():
     ap.add_argument('--no-legacy', action='store_true')
     a = ap.parse_args()
     stats = {'rows': 0, 'dup': 0, 'no_doi': 0, 'batches': []}
+    load_jnames()
     recs = load_master()
     before = len(recs)
     if not a.no_legacy:
@@ -264,6 +282,9 @@ def main():
         rows, dup = add_csv(p, recs, stats)
         stats['batches'].append({'file': os.path.basename(p), 'rows': rows, 'dup': dup})
         print(f'{os.path.basename(p)}: rows={rows} dup={dup}', flush=True)
+    for _doi, _r in recs.items():
+        if '...' in _r[3] or '…' in _r[3]:
+            _r[3] = fix_journal(_doi, _r[3])
     shards = write_all(recs)
     write_master(recs)
     jf, yf = build_facets(recs)

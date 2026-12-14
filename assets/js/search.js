@@ -147,6 +147,10 @@ async function runSearch(q) {
   }
   state.masks = masks;
   state.cand = [...cand.entries()].map(([d, meta]) => ({ d, score: meta.score, m: masks.get(d) || 0 }));
+  let ma = 0, phd = 0;
+  for (const c of state.cand) { if (c.m & 256) ma++; else if (c.m & 512) phd++; }
+  window.__thesCounts = { q: state.q, total: state.cand.length, ma, phd };
+  document.dispatchEvent(new CustomEvent('thes-counts'));
   state.t0 = t0;
   state.toks = toks;
   state.page = 1;
