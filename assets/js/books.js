@@ -1,5 +1,6 @@
 // Books listing + search over the sharded book index (ACO).
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
+import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
 
 const BASE = 'data/books/';
@@ -10,10 +11,6 @@ const nf = n => Number(n || 0).toLocaleString('ar-EG');
 
 const FIELDS = ['id', 'title', 'author', 'publisher', 'place', 'date', 'language', 'pages', 'subject', 'handle', 'pdfLo', 'pdfHi', 'provider', 'sizes'];
 const cache = new Map();
-const loadJSON = u => {
-  if (!cache.has(u)) cache.set(u, fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null));
-  return cache.get(u);
-};
 const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, facet: null, q: '' };
 
 function toObj(a) {
@@ -166,7 +163,6 @@ async function init() {
   state.mf = await loadJSON(BASE + 'manifest.json');
   if (!state.mf) { $('rescount').textContent = 'تعذر تحميل بيانات الكتب.'; return; }
   state.split = state.mf.split || [];
-  $('nav-count').textContent = nf(state.mf.count) + ' كتاب';
   for (const [name, n] of (state.mf.providers || [])) {
     const o = document.createElement('option'); o.value = name; o.textContent = name + ' (' + n + ')';
     $('provider').appendChild(o);

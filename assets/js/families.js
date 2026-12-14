@@ -2,14 +2,11 @@
 // Theses numbers come from search.js (it owns the theses index and knows the
 // final filtered count); articles and magazines are counted here.
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
+import { loadJSON } from './gz.js';
 import { loadFacets, detect, noteFor } from './facets.js';
 
 const ART = 'data/art/';
 const cache = new Map();
-const loadJSON = u => {
-  if (!cache.has(u)) cache.set(u, fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null));
-  return cache.get(u);
-};
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = n => Number(n || 0).toLocaleString('ar-EG');
 const $ = id => document.getElementById(id);

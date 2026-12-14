@@ -246,7 +246,8 @@ export async function renderSheet(rec, abstract, site) {
   for (const [ar, en, v] of rows) s.row(ar, en, v);
   s.y += 10 * SCALE;
   s.line('الملخص', { size: 12, weight: 700, color: NAVY, gap: 4 });
-  s.paragraph(abstract || 'الملخص غير متاح لهذا السجل في الفهرس.', { size: 10.5 });
+  const isIeee = String(rec.doi || '').toLowerCase().startsWith('10.1109/');
+  s.paragraph(abstract || (isIeee ? 'الملخص عند المصدر — الورقة الكاملة على صفحة الناشر.' : 'الملخص غير متاح لهذا السجل في الفهرس.'), { size: 10.5 });
   s.y += 8 * SCALE;
   s.line('ده ملف بيانات السجل، مش النص الكامل — النص الكامل غير متاح للعامة لهذا السجل.',
     { size: 8.5, color: MUTED });

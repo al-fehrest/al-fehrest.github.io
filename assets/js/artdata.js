@@ -1,14 +1,9 @@
 // Shared article data access: manifest, meta shards, abstract shards.
 import { shardOf } from './md5.js';
+import { loadJSON } from './gz.js';
 
 const BASE = 'data/art/';
-const cache = new Map();
-export function loadJSON(url) {
-  if (!cache.has(url)) {
-    cache.set(url, fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null));
-  }
-  return cache.get(url);
-}
+export { loadJSON };
 
 export async function manifest() {
   return loadJSON(BASE + 'manifest.json');

@@ -1,5 +1,6 @@
 // Articles listing + search over the sharded index.
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
+import { loadJSON } from './gz.js';
 import { manifest, records, loadJSON, abstractOf } from './artdata.js';
 import { downloadRecordPdf } from './pdfimg.js';
 import { loadFacets, detect } from './facets.js';
@@ -168,8 +169,6 @@ async function init() {
     const o = document.createElement('option'); o.value = j; o.textContent = j + ' (' + c.toLocaleString('ar-EG') + ')';
     jsEl.appendChild(o);
   }
-  const nc = document.getElementById('nav-count');
-  if (nc) nc.textContent = state.mf.count.toLocaleString('ar-EG') + ' مقالة';
   if (tpEl) { tpEl.disabled = true; tpEl.title = 'تصنيفات المقالات هتيجي في تحديث جاي'; }
   const U = new URLSearchParams(location.search);
   if (U.get('q')) qEl.value = U.get('q');

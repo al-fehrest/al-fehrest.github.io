@@ -68,7 +68,17 @@ async function init() {
   land.href = a.landing || ('https://doi.org/' + a.doi);
   $('facts').innerHTML = facts(a);
   const ab = await abstractOf(a.doi);
-  $('abs').textContent = ab || 'الملخص لسه مش متاح للمقالة دي — بيتضاف على دفعات من OpenAlex.';
+  const isIeee = String(a.doi || '').toLowerCase().startsWith('10.1109/');
+  if (ab) {
+    $('abs').textContent = ab;
+  } else {
+    const pub = a.landing || ('https://doi.org/' + (a.doi || ''));
+    $('abs').innerHTML = (isIeee
+      ? '<span class="abs-src">الملخص عند المصدر.</span>'
+      : '<span class="abs-src">الملخص مش متاح في الفهرس.</span>')
+      + ' <a class="ab-pdf alt" style="display:inline-flex;margin-top:12px" href="' + esc(pub) + '" target="_blank" rel="noopener">'
+      + (isIeee ? 'افتح الورقة عند الناشر' : 'افتح الصفحة عند الناشر') + '</a>';
+  }
   const same = $('same');
   if (same) {
     const mf = await manifest();

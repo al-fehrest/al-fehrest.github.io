@@ -1,12 +1,9 @@
 import { tokenize, variants, shardFile, norm, keyFor } from './text.js';
+import { loadJSON } from './gz.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cache = new Map();
-const loadJSON = url => {
-  if (!cache.has(url)) cache.set(url, fetch(url).then(r => r.ok ? r.json() : null).catch(() => null));
-  return cache.get(url);
-};
 const WEIGHT = { title: 8, subjects: 4, author: 3, supervisor: 3, college: 2, year: 2, abstract: 1 };
 const FIELD = 0x7f;
 const maskWeight = m => {
