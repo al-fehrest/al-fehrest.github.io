@@ -86,10 +86,12 @@ function card(b) {
   if (!b.pdfLo && !b.pdfHi) lo = '<button type="button" class="ab-pdf alt" data-bk="' + esc(b.id) + '">ملف بيانات الكتاب (PDF)</button>';
   const hi = b.pdfHi ? '<a class="ab-pdf alt" href="' + esc(b.pdfHi) + '" target="_blank" rel="noopener">PDF (جودة عالية)</a>' : '';
   const none = (!b.pdfLo && !b.pdfHi) ? '<span class="ab-pdf off">ملف PDF غير متاح</span>' : '';
+  const st = splitTitle(cleanTitle(b.title));
+  const mainTitle = st.main || String(b.title || '').trim() || String(b.handle || b.id || '');
   const title = b.handle
-    ? '<a href="book.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(splitTitle(cleanTitle(b.title)).main) + '</bdi></a>'
-      + (splitTitle(cleanTitle(b.title)).sub ? '<span class="bk-sub"> — ' + esc(splitTitle(cleanTitle(b.title)).sub) + '</span>' : '')
-    : esc(b.title);
+    ? '<a href="book.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(mainTitle) + '</bdi></a>'
+      + (st.sub ? '<span class="bk-sub"> — ' + esc(st.sub) + '</span>' : '')
+    : esc(mainTitle);
   let copiesHtml = '';
   if (b.copies && b.copies.length > 1) {
     copiesHtml = '<ul class="bk-copies">' + b.copies.map(c =>
@@ -151,15 +153,24 @@ async function search(q, expanded) {
     cur = next;
     if (!cur.size) break;
   }
-  const refs = [...cur].slice(0, 90).map(d => d.split(':'));
-  const recs = await records(refs);
+  const allRefs = [...cur].slice(0, 45).map(d => d.split(':'));
+  const finish = (recs) => {
+    let rows = recs;
+    const pv = $('provider').value, lv = $('lang').value;
+    if (pv) rows = rows.filter(r => r.provider === pv);
+    if (lv) rows = rows.filter(r => r.language === lv);
+    sortRows(rows);
+    return groupRows(rows);
+  };
+  let recs = await records(allRefs.slice(0, 18));
   if (seq !== state.seq) return;
-  let rows = recs;
-  const pv = $('provider').value, lv = $('lang').value;
-  if (pv) rows = rows.filter(r => r.provider === pv);
-  if (lv) rows = rows.filter(r => r.language === lv);
-  sortRows(rows);
-  rows = groupRows(rows);
+  let rows = finish(recs);
+  if (rows.length) { state.rows = rows; state.page = PAGE; render(); }
+  if (allRefs.length > 18) {
+    const more = await records(allRefs.slice(18));
+    if (seq !== state.seq) return;
+    if (more.length) { recs = recs.concat(more); rows = finish(recs); }
+  }
   if (!rows.length && !expanded) {
     await loadFacets();
     const f = detect(q);
