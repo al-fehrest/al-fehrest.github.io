@@ -22,7 +22,13 @@ function toObj(a) {
 
 
 // تنظيف العنوان: نشيل الرموز المعلقة في الآخر ونفصل العنوان الفرعي بعد النقطتين
+function decodeEnt(v) {
+  return String(v == null ? '' : v).replace(/&#(\d+);/g, (m, d) => { try { return String.fromCodePoint(Number(d)); } catch (e) { return m; } })
+    .replace(/&amp;/g, '&');
+}
+
 function cleanTitle(t) {
+  t = decodeEnt(t);
   let x = String(t || '').replace(/[\s=:،,.;·\-–—]+$/u, '').trim();
   return x;
 }
@@ -117,7 +123,7 @@ function render() {
   const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي كتب مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
   $('rescount').innerHTML = (state.mode === 'latest'
     ? 'عرض ' + rows.length + ' كتابًا عشوائيًا من إجمالي ' + nf(total) + ' كتاب'
-    : 'عدد الكتب المطابقة: ' + nf(rows.length) + ' من ' + nf(total)
+    : 'عدد الكتب المطابقة: ' + nf(state.matchTotal || rows.length) + ' من ' + nf(total)
       + (copies > rows.length ? ' · ' + nf(copies) + ' نسخة' : '')) + fac;
   $('more').style.display = rows.length > shown ? 'block' : 'none';
 }
@@ -153,6 +159,7 @@ async function search(q, expanded) {
     cur = next;
     if (!cur.size) break;
   }
+  state.matchTotal = cur.size;
   const allRefs = [...cur].slice(0, 45).map(d => d.split(':'));
   const finish = (recs) => {
     let rows = recs;
