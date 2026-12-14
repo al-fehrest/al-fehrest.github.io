@@ -114,7 +114,7 @@ function render() {
   const copies = rows.reduce((n, b) => n + ((b.copies && b.copies.length) || 1), 0);
   const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي كتب مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
   $('rescount').innerHTML = (state.mode === 'latest'
-    ? 'أحدث ' + rows.length + ' كتاب من إجمالي ' + nf(total) + ' كتاب'
+    ? 'عرض ' + rows.length + ' كتابًا عشوائيًا من إجمالي ' + nf(total) + ' كتاب'
     : 'عدد الكتب المطابقة: ' + nf(rows.length) + ' من ' + nf(total)
       + (copies > rows.length ? ' · ' + nf(copies) + ' نسخة' : '')) + fac;
   $('more').style.display = rows.length > shown ? 'block' : 'none';
