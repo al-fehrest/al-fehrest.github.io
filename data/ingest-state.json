@@ -2351,24 +2351,38 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 157995
+  },
+  {
+   "at": "2026-12-14T10:58:05.240Z",
+   "file": "ust_b1_norm.json",
+   "source": "ust",
+   "university": "جامعة العلوم والتكنولوجيا - صنعاء",
+   "country": "اليمن",
+   "received": 335,
+   "prepared": 325,
+   "added": 325,
+   "duplicates": 10,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 158320
   }
  ],
- "lastSource": "uob",
+ "lastSource": "ust",
  "lastBatch": {
-  "at": "2026-12-14T10:54:51.537Z",
-  "file": "uob_b1_norm.json",
-  "source": "uob",
-  "university": "جامعة البحرين",
-  "country": "البحرين",
-  "received": 1315,
-  "prepared": 10,
-  "added": 10,
-  "duplicates": 1305,
+  "at": "2026-12-14T10:58:05.240Z",
+  "file": "ust_b1_norm.json",
+  "source": "ust",
+  "university": "جامعة العلوم والتكنولوجيا - صنعاء",
+  "country": "اليمن",
+  "received": 335,
+  "prepared": 325,
+  "added": 325,
+  "duplicates": 10,
   "invalid": 0,
   "rejectedNotPdf": 0,
-  "totalAfter": 157995
+  "totalAfter": 158320
  },
- "updated": "2026-12-14T10:54:51.537Z",
- "totalRecords": 157995,
+ "updated": "2026-12-14T10:58:05.240Z",
+ "totalRecords": 158320,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
