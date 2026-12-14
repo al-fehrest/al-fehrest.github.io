@@ -98,7 +98,8 @@ function card(b) {
     if (first) badges.push('<span class="ab-badge mint">' + esc(first) + '</span>');
   }
   let lo = b.pdfLo ? '<a class="ab-pdf read" href="' + esc(b.pdfLo) + '" target="_blank" rel="noopener" style="font-size:15px;padding:10px 18px;font-weight:700">اقرأ الكتاب</a>' : '';
-  if (!b.pdfLo && !b.pdfHi) lo = '<button type="button" class="ab-pdf alt" data-bk="' + esc(b.id) + '">ملف بيانات الكتاب (PDF)</button>';
+  if (!b.pdfLo && !b.pdfHi) lo = '<button type="button" class="ab-pdf read" data-read="' + esc(b.id) + '" style="font-size:15px;padding:10px 18px;font-weight:700">اقرأ الكتاب</button>'
+    + '<button type="button" class="ab-pdf alt" data-bk="' + esc(b.id) + '">ملف بيانات الكتاب (PDF)</button>';
   const hi = b.pdfHi ? '<a class="ab-pdf alt" href="' + esc(b.pdfHi) + '" target="_blank" rel="noopener">PDF (جودة عالية)</a>' : '';
   const none = '';
   const st = splitTitle(cleanTitle(b.title));
@@ -284,6 +285,12 @@ $('reset').addEventListener('click', () => {
   state.page = PAGE; latest();
 });
 document.addEventListener('click', async e => {
+  const rd = e.target.closest('button[data-read]');
+  if (rd) {
+    const rec = await window.__bookById(rd.getAttribute('data-read'));
+    if (rec && (rec.pdfLo || rec.pdfHi)) window.open(rec.pdfLo || rec.pdfHi, '_blank', 'noopener');
+    return;
+  }
   const btn = e.target.closest('button[data-bk]');
   if (!btn) return;
   const rec = await window.__bookById(btn.getAttribute('data-bk'));
