@@ -23,6 +23,10 @@ const LOGO = 'assets/logo-gold-96.png';
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const PER_PAGE = 30;
 // cache-busting version for static assets: changes whenever css/js change
+const OG_IMAGE = (() => {
+  const files = fs.readdirSync(path.join(ROOT, 'assets')).filter(f => /^og-cover-[0-9a-f]+\.png$/.test(f)).sort();
+  return files.length ? 'assets/' + files[files.length - 1] : 'assets/og.png';
+})();
 const ASSET_V = (() => {
   const h = crypto.createHash('sha1');
   for (const f of ['assets/css/site.css', 'assets/js/search.js', 'assets/js/page.js', 'assets/js/text.js']) {
@@ -157,11 +161,16 @@ function head({ title, desc, canonical, rel, ogType = 'website', jsonld = '', ex
 <meta property="og:title" content="${esc(ogTitle || t)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(canonical)}">
-<meta property="og:image" content="${BASE}/assets/og.png">
+<meta property="og:image" content="${BASE}/${OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="الفهرست — فهرس الرسائل الجامعية العربية">
+<meta name="twitter:image" content="${BASE}/${OG_IMAGE}">
+<meta name="twitter:image:alt" content="الفهرست — فهرس الرسائل الجامعية العربية">
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(ogTitle || t)}">
+<meta name="twitter:description" content="${esc(desc)}">
 <link rel="icon" href="${rel}assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="${rel}assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="${rel}assets/favicon-16.png">
