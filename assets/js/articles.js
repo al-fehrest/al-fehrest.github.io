@@ -1,6 +1,7 @@
 // Articles listing + search over the sharded index.
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
-import { manifest, records, loadJSON } from './artdata.js';
+import { manifest, records, loadJSON, abstractOf } from './artdata.js';
+import { downloadRecordPdf, hasArabic } from './pdf.js';
 
 const BASE = 'data/art/';
 const PAGE = 40;
@@ -16,7 +17,7 @@ const qEl = $('#q'), tpEl = $('#topic'), jsEl = $('#journal'), yrEl = $('#year')
 
 function card(a) {
   const meta = [];
-  if (a.journal) meta.push('<b>' + esc(a.journal) + '</b>');
+  if (a.journal) meta.push('<b><bdi>' + esc(a.journal) + '</bdi></b>');
   const vi = [];
   if (a.volume) vi.push('مجلد ' + esc(a.volume));
   if (a.issue) vi.push('عدد ' + esc(a.issue));
@@ -29,10 +30,10 @@ function card(a) {
   if (a.issn) badges += '<span class="ab-badge mint">ISSN ' + esc(a.issn) + '</span>';
   const btn = a.pdf
     ? '<a class="ab-pdf" href="' + esc(a.pdf) + '" target="_blank" rel="noopener">تحميل ملف PDF</a>'
-    : '<a class="ab-pdf alt" href="sheet.html?doi=' + encodeURIComponent(a.doi) + '&print=1" target="_blank" rel="noopener">ملف بيانات السجل (PDF)</a>';
+    : '<button type="button" class="ab-pdf alt" data-doi="' + esc(a.doi) + '">ملف بيانات السجل (PDF)</button>';
   const url = 'article.html?doi=' + encodeURIComponent(a.doi);
   return '<article class="art-card"><h3><a href="' + url + '">' + esc(a.title) + '</a></h3>'
-    + '<p class="ab-auth">' + esc(a.authors || '') + '</p>'
+    + '<p class="ab-auth"><bdi>' + esc(a.authors || '') + '</bdi></p>'
     + '<p class="ab-meta">' + meta.join(' · ') + '</p>'
     + '<div class="ab-badges">' + btn + badges + '</div></article>';
 }
@@ -181,4 +182,29 @@ if (resetEl) resetEl.addEventListener('click', () => {
   qEl.value = ''; if (tpEl) tpEl.value = ''; jsEl.value = ''; yrEl.value = ''; stEl.value = 'new';
   state.page = PAGE; latest();
 });
+document.addEventListener('click', async ev => {
+  const btn = ev.target.closest('button[data-doi]');
+  if (!btn) return;
+  const doi = btn.getAttribute('data-doi');
+  btn.disabled = true;
+  const prev = btn.textContent;
+  btn.textContent = 'بنجهّز الملف…';
+  try {
+    const rec = await byDoiLite(doi);
+    const ab = await abstractOf(doi);
+    if (!rec) throw new Error('no record');
+    if (hasArabic(rec.title, rec.authors, ab)) { window.open('sheet.html?doi=' + encodeURIComponent(doi) + '&print=1', '_blank'); }
+    else downloadRecordPdf(rec, ab);
+  } catch (e) {
+    window.open('sheet.html?doi=' + encodeURIComponent(doi) + '&print=1', '_blank');
+  } finally {
+    btn.disabled = false; btn.textContent = prev;
+  }
+});
+
+async function byDoiLite(doi) {
+  const { byDoi } = await import('./artdata.js');
+  return byDoi(doi);
+}
+
 init();

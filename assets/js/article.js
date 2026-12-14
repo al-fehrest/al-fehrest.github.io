@@ -1,5 +1,6 @@
 // Single article page: article.html?doi=...
 import { byDoi, abstractOf, manifest } from './artdata.js';
+import { downloadRecordPdf, hasArabic } from './pdf.js';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = id => document.getElementById(id);
@@ -48,11 +49,23 @@ async function init() {
   setMeta(head, [a.title, a.authors, a.journal, a.year].filter(Boolean).join(' — '));
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://osamafwz.github.io/alfihrist/article.html?doi=' + encodeURIComponent(a.doi));
   $('title').textContent = a.title;
-  $('auth').textContent = a.authors || '';
+  $('auth').innerHTML = '<bdi>' + esc(a.authors || '') + '</bdi>';
   $('crumb').textContent = a.journal || 'مقالة';
   const pdf = $('pdf'), land = $('land');
   if (a.pdf) { pdf.href = a.pdf; }
-  else { pdf.href = 'sheet.html?doi=' + encodeURIComponent(a.doi) + '&print=1'; pdf.target = '_blank'; pdf.textContent = 'ملف بيانات السجل (PDF)'; pdf.classList.add('alt'); }
+  else {
+    pdf.textContent = 'ملف بيانات السجل (PDF)';
+    pdf.classList.add('alt');
+    pdf.removeAttribute('href');
+    pdf.setAttribute('role', 'button');
+    pdf.style.cursor = 'pointer';
+    pdf.addEventListener('click', async ev => {
+      ev.preventDefault();
+      const ab = await abstractOf(a.doi);
+      if (hasArabic(a.title, a.authors, ab)) { window.open('sheet.html?doi=' + encodeURIComponent(a.doi) + '&print=1', '_blank'); return; }
+      downloadRecordPdf(a, ab);
+    });
+  }
   land.href = a.landing || ('https://doi.org/' + a.doi);
   $('facts').innerHTML = facts(a);
   const ab = await abstractOf(a.doi);

@@ -23,10 +23,10 @@ function toObj(a) {
 
 function card(b) {
   const meta = [];
-  if (b.publisher) meta.push(b.publisher);
-  if (b.place) meta.push(b.place);
-  if (b.date) meta.push(b.date);
-  if (b.pages) meta.push(b.pages + ' صفحة');
+  if (b.publisher) meta.push('<bdi>' + esc(b.publisher) + '</bdi>');
+  if (b.place) meta.push('<bdi>' + esc(b.place) + '</bdi>');
+  if (b.date) meta.push('<bdi>' + esc(b.date) + '</bdi>');
+  if (b.pages) meta.push(esc(b.pages) + ' صفحة');
   const badges = [];
   if (b.provider) badges.push('<span class="ab-badge mint">' + esc(b.provider) + '</span>');
   if (b.language) badges.push('<span class="ab-badge">' + esc(b.language) + '</span>');
@@ -38,11 +38,11 @@ function card(b) {
   const hi = b.pdfHi ? '<a class="ab-pdf alt" href="' + esc(b.pdfHi) + '" target="_blank" rel="noopener">PDF (جودة عالية)</a>' : '';
   const none = (!b.pdfLo && !b.pdfHi) ? '<span class="ab-pdf off">ملف PDF غير متاح</span>' : '';
   const title = b.handle
-    ? '<a href="' + esc(b.handle) + '" target="_blank" rel="noopener">' + esc(b.title) + '</a>'
+    ? '<a href="' + esc(b.handle) + '" target="_blank" rel="noopener"><bdi>' + esc(b.title) + '</bdi></a>'
     : esc(b.title);
   return '<article class="art-card"><h3>' + title + '</h3>'
-    + '<p class="ab-auth">' + esc(b.author || '') + '</p>'
-    + '<p class="ab-meta">' + meta.map(esc).join(' · ') + '</p>'
+    + '<p class="ab-auth"><bdi>' + esc(b.author || '') + '</bdi></p>'
+    + '<p class="ab-meta">' + meta.join(' · ') + '</p>'
     + '<div class="ab-badges">' + lo + hi + none + badges.join('') + '</div></article>';
 }
 
