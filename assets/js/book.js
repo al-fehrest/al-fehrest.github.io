@@ -38,7 +38,7 @@ async function main() {
 
   const btns = [];
   if (book.pdfLo) btns.push('<a class="ab-pdf" href="' + esc(book.pdfLo) + '" target="_blank" rel="noopener">تحميل PDF (حجم صغير)</a>');
-  if (book.pdfHi) btns.push('<a class="ab-pdf alt" href="' + esc(book.pdfHi) + '" target="_blank" rel="noopener">تحميل PDF (جودة عالية)</a>');
+
 
   if (book.handle) btns.push('<a class="ab-badge mint" href="' + esc(book.handle) + '" target="_blank" rel="noopener">صفحة الكتاب في المكتبة</a>');
   $('dl').innerHTML = btns.join('');

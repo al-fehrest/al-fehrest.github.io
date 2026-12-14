@@ -98,7 +98,7 @@ function card(b) {
   }
   let lo = b.pdfLo ? '<a class="ab-pdf" href="' + esc(b.pdfLo) + '" target="_blank" rel="noopener">تحميل PDF</a>' : '';
   if (!b.pdfLo && !b.pdfHi) lo = '<button type="button" class="ab-pdf" data-read="' + esc(b.id) + '">تحميل PDF</button>';
-  const hi = b.pdfHi ? '<a class="ab-pdf alt" href="' + esc(b.pdfHi) + '" target="_blank" rel="noopener">PDF (جودة عالية)</a>' : '';
+  const hi = '';
   const none = '';
   const st = splitTitle(cleanTitle(b.title));
   const mainTitle = st.main || String(b.title || '').trim() || String(b.handle || b.id || '');
