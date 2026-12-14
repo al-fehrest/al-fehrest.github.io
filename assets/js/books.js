@@ -102,10 +102,10 @@ function card(b) {
   const none = (!b.pdfLo && !b.pdfHi) ? '<span class="ab-pdf off">ملف PDF غير متاح</span>' : '';
   const st = splitTitle(cleanTitle(b.title));
   const mainTitle = st.main || String(b.title || '').trim() || String(b.handle || b.id || '');
-  const title = b.handle
+  const title = (b.id
     ? '<a href="book.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(mainTitle) + '</bdi></a>'
-      + (st.sub ? '<span class="bk-sub"> — ' + esc(st.sub) + '</span>' : '')
-    : esc(mainTitle);
+    : esc(mainTitle))
+    + (st.sub ? '<span class="bk-sub"> — ' + esc(st.sub) + '</span>' : '');
   let copiesHtml = '';
   if (b.copies && b.copies.length > 1) {
     copiesHtml = '<ul class="bk-copies">' + b.copies.map(c =>
@@ -236,7 +236,7 @@ function latest() {
   const pv = $('provider').value, lv = $('lang').value;
   let rows = shuffled(state.mf.latest || [], 20).map(r => ({
     id: r[0], title: r[1], author: r[2], date: r[3], language: r[4], pages: r[5],
-    pdfLo: r[6] ? 'pending' : '', pdfHi: '', provider: r[7], publisher: '', place: '', subject: ''
+    pdfLo: '', pdfHi: '', provider: r[7], publisher: '', place: '', subject: ''
   }));
   if (pv || lv) rows = rows.filter(r => (!pv || r.provider === pv) && (!lv || r.language === lv));
   state.rows = rows; state.page = PAGE; render();
