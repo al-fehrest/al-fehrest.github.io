@@ -1,0 +1,52 @@
+// صفحة تفاصيل كتاب واحد: book.html?id=...
+import { esc, nf } from './bookdata.js';
+
+const $ = id => document.getElementById(id);
+const id = new URLSearchParams(location.search).get('id') || '';
+
+function row(label, value) {
+  if (!value) return '';
+  return '<div class="bk-row"><dt>' + label + '</dt><dd><bdi>' + esc(value) + '</bdi></dd></div>';
+}
+
+async function main() {
+  if (!id) { $('title').textContent = 'مفيش كتاب محدد'; return; }
+  const book = await window.__bookById(id);
+  if (!book) {
+    $('title').textContent = 'الكتاب مش موجود';
+    $('who').textContent = '';
+    $('rows').innerHTML = '<div class="bk-row"><dt>ملاحظة</dt><dd>مفيش سجل بالمعرّف ده. جرّب ترجع لصفحة الكتب وتفتح الكتاب من نتايج البحث.</dd></div>';
+    return;
+  }
+  document.title = book.title + ' · الفهرست';
+  $('crumb').textContent = book.title.slice(0, 40);
+  $('title').innerHTML = '<bdi>' + esc(book.title) + '</bdi>';
+  $('who').innerHTML = book.author ? '<bdi>' + esc(book.author) + '</bdi>' : '';
+  $('rows').innerHTML = [
+    row('المؤلف', book.author),
+    row('الناشر', book.publisher),
+    row('مكان النشر', book.place),
+    row('تاريخ النشر', book.date),
+    row('اللغة', book.language),
+    row('الموضوع', book.subject),
+    row('عدد الصفحات', book.pages),
+    row('المكتبة المزوّدة', book.provider),
+    row('المعرّف', book.id)
+  ].join('') || '<div class="bk-row"><dt>ملاحظة</dt><dd>المصدر مش بيوفّر تفاصيل زيادة.</dd></div>';
+
+  const btns = [];
+  if (book.pdfLo) btns.push('<a class="ab-pdf" href="' + esc(book.pdfLo) + '" target="_blank" rel="noopener">تحميل PDF (حجم صغير)</a>');
+  if (book.pdfHi) btns.push('<a class="ab-pdf alt" href="' + esc(book.pdfHi) + '" target="_blank" rel="noopener">تحميل PDF (جودة عالية)</a>');
+  if (book.handle) btns.push('<a class="ab-badge mint" href="' + esc(book.handle) + '" target="_blank" rel="noopener">صفحة الكتاب في المكتبة</a>');
+  $('dl').innerHTML = btns.join('') || '<span class="bk-note">المصدر مش بيوفّر ملف PDF مباشر لهذا الكتاب.</span>';
+
+  // كتب تانية من نفس المكتبة
+  const more = await window.__booksByProvider(book.provider, book.id, 6);
+  $('more').innerHTML = more.map(b =>
+    '<article class="art-card"><h3><a href="book.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(b.title) + '</bdi></a></h3>'
+    + '<p class="ab-auth"><bdi>' + esc(b.author || '') + '</bdi></p>'
+    + '<p class="ab-meta"><bdi>' + esc([b.publisher, b.date].filter(Boolean).join(' · ')) + '</bdi></p></article>').join('')
+    || '<p class="bk-note">مفيش كتب تانية من نفس المكتبة في الفهرس.</p>';
+}
+
+main();

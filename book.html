@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيانات الكتاب · الفهرست</title>
+<meta name="description" content="بيانات كتاب مرقمن من Arabic Collections Online: العنوان والمؤلف والناشر والتاريخ والموضوع، مع روابط تحميل الملف من مصدره.">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+.bk{max-width:860px;margin:0 auto;padding:26px 0 40px}
+.bk .crumbs{font-size:13.5px;color:var(--muted);margin:18px 0 10px}
+.bk h1{font-size:clamp(24px,3.2vw,34px);line-height:1.5;color:var(--navy);margin:0 0 10px}
+.bk .who{color:var(--who-ink);font-size:16px;margin:0 0 18px}
+.bk-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px}
+.bk-rows{display:grid;gap:0;margin:0}
+.bk-row{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bk-row:last-child{border-bottom:0}
+.bk-row dt{color:var(--muted);font-size:13.5px;min-width:120px}
+.bk-row dd{margin:0;color:var(--ink);text-align:left;flex:1}
+.bk-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.bk-note{color:var(--muted);font-size:13.5px;margin-top:14px;line-height:1.8}
+.bk-more{margin-top:34px}
+.bk-more h2{font-size:20px;color:var(--navy);margin:0 0 12px}
+.bk-more .art-list{display:grid;gap:12px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+  <a class="brand" href="index.html">
+    <img class="brand-logo" src="assets/logo-gold-96.png" alt="" width="40" height="36" decoding="async">
+    <span class="brand-name">الفهرست<small>ALFIHRIST</small></span>
+  </a>
+  <nav class="navlinks"><a href="index.html">الرئيسية</a><a href="theses.html">الرسائل</a><a href="articles.html">المقالات</a><a href="books.html" aria-current="page">الكتب</a><a href="magazines.html">المجلات</a><a href="about.html" class="opt">عن الفهرست</a><a href="contact.html" class="opt">تواصل</a></nav>
+  <div class="nav-actions"><div class="nav-count" id="nav-count">الكتب</div></div>
+</div></header>
+<main>
+<section class="wrap bk">
+  <p class="crumbs"><a href="index.html">الفهرست</a> / <a href="books.html">الكتب</a> / <span id="crumb">بيانات الكتاب</span></p>
+  <h1 id="title">…</h1>
+  <p class="who" id="who"></p>
+  <div class="bk-card">
+    <dl class="bk-rows" id="rows"></dl>
+    <div class="bk-badges" id="dl"></div>
+    <p class="bk-note">الفهرست مش بيستضيف أي ملف: الزرارين بيفتحوا نسخة الكتاب على سيرفر المكتبة اللي رقمنته.</p>
+  </div>
+  <section class="bk-more"><h2>كتب تانية من نفس المكتبة</h2><div class="art-list" id="more"></div></section>
+</main>
+<script type="module" src="assets/js/book.js?v=1"></script>
+<footer class="footer"><div class="wrap">
+  <div class="footer-inner">
+    <div><h3>الفهرست</h3><p>مساحة عربية لاكتشاف الرسائل الجامعية والكتب<br>وتسهيل الوصول إلى النص الكامل من مصدره.</p></div>
+    <div><h3>النسخة الحالية</h3><p>كتب مرقمنة من Arabic Collections Online.<br>البيانات من مستودعات مفتوحة الوصول.</p></div>
+    <div><h3>تصفح</h3><nav class="footer-nav"><a href="index.html">الرئيسية</a><a href="theses.html">الرسائل</a><a href="articles.html">المقالات</a><a href="books.html">الكتب</a><a href="magazines.html">المجلات</a><a href="about.html">عن الفهرست</a><a href="contact.html">تواصل</a></nav></div>
+  </div>
+  <div class="footer-bottom"><span>© الفهرست · الفهرست: مفتاح الرسالة</span><span>آخر تحديث للفهرس: 2026-12-14</span></div>
+</div></footer>
+<script src="assets/js/page.js" defer></script>
+
+
+</body>
+</html>

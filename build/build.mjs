@@ -481,8 +481,10 @@ for (const r of RECS) { const u = canonUni(r.university); if (!UNI_RECS.has(u)) 
 for (const [name, meta] of UNI_META) {
   const rows = orderRecords(UNI_RECS.get(name) || []);
   const pages = Math.ceil(rows.length / PER_PAGE);
+  // الملفات بتتكتب جوه uni/ (base)، واللينك من داخل الصفحة لازم يكون نسبي (fileBase)
   const base = meta.url.replace(/\.html$/, '');
-  const hrefOf = n => (n === 1 ? `${base}.html` : `${base}-${n}.html`);
+  const fileBase = base.replace(/^uni\//, '');
+  const hrefOf = n => (n === 1 ? `${fileBase}.html` : `${fileBase}-${n}.html`);
   const yrs = rows.map(r => Number(r.year)).filter(y => y > 1900).sort((a, b) => a - b);
   const span = yrs.length ? `${yrs[0]}–${yrs[yrs.length - 1]}` : '';
   for (let p = 1; p <= pages; p++) {

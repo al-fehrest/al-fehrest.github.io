@@ -53,7 +53,7 @@ function card(b) {
   const hi = b.pdfHi ? '<a class="ab-pdf alt" href="' + esc(b.pdfHi) + '" target="_blank" rel="noopener">PDF (جودة عالية)</a>' : '';
   const none = (!b.pdfLo && !b.pdfHi) ? '<span class="ab-pdf off">ملف PDF غير متاح</span>' : '';
   const title = b.handle
-    ? '<a href="' + esc(b.handle) + '" target="_blank" rel="noopener"><bdi>' + esc(b.title) + '</bdi></a>'
+    ? '<a href="book.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(b.title) + '</bdi></a>'
     : esc(b.title);
   return '<article class="art-card"><h3>' + title + '</h3>'
     + '<p class="ab-auth"><bdi>' + esc(b.author || '') + '</bdi></p>'
