@@ -185,7 +185,7 @@ const home = head({
         <button type="button" class="search-clear" id="clear" aria-label="مسح البحث">×</button>
       </div>
     </form>
-    <p class="hero-count"><b>${num(RECS.length)}</b> رسالة: <b>${num(LANG_COUNT.ar)}</b> عربي و<b>${num(LANG_COUNT.en)}</b> إنجليزي<span class="hide-sm"> <span class="dot">·</span> من ${num(UNIS.length)} جامعة</span></p>
+    <p class="hero-count"><b>${num(RECS.length)}</b> رسالة: <b>${num(LANG_COUNT.ar)}</b> عربي · <b>${num(LANG_COUNT.en)}</b> إنجليزي${LANG_COUNT.other ? ` · <b>${num(LANG_COUNT.other)}</b> غير محددة` : ''}<span class="hide-sm"> <span class="dot">·</span> من ${num(UNIS.length)} جامعة</span></p>
   </section>
 
   <section class="results" id="results" aria-live="polite">
@@ -514,3 +514,14 @@ console.log(JSON.stringify({
   docMB: +(docBytes / 1048576).toFixed(1), sitemapUrls: urls.length,
   tokens: manifest.stats.tokens,
 }, null, 1));
+
+// single source of truth for public counts
+try {
+  fs.writeFileSync(path.join(ROOT, 'data', 'stats.json'), JSON.stringify({
+    total: RECS.length,
+    languages: LANG_COUNT,
+    universities: UNIS.length,
+    topics: topics.length,
+    updated: new Date().toISOString().slice(0, 10)
+  }, null, 1));
+} catch (e) { console.error('stats.json failed', e.message); }
