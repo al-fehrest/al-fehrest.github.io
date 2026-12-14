@@ -233,23 +233,41 @@ export async function renderSheet(rec, abstract, site) {
   s.y += 4 * SCALE;
   if (rec.authors) s.paragraph(rec.authors, { size: 10.5, color: '#2c5f4f' });
   s.y += 6 * SCALE;
+  const sane = (k, v) => {
+    const t = String(v == null ? '' : v).trim();
+    if (!t) return false;
+    if (/^0\s*[-–]\s*0$/.test(t) || /^0+$/.test(t)) return false;
+    if (k === 'السنة' || k === 'تاريخ النشر') {
+      const y = parseInt((t.match(/\d{4}/) || [t])[0], 10);
+      if (Number.isFinite(y) && (y < 1000 || y > 2026)) return false;
+    }
+    return true;
+  };
   const rows = [
-    ['المجلة أو المؤتمر', 'Journal / Conference', rec.journal],
+    ['المؤلف', 'Author', rec.author || rec.authors],
+    ['الناشر', 'Publisher', rec.publisher],
+    ['مكان النشر', 'Place', rec.place],
+    ['تاريخ النشر', 'Date', rec.date],
     ['السنة', 'Year', rec.year],
-    ['الصفحات', 'Pages', rec.pages],
+    ['اللغة', 'Language', rec.language],
+    ['الموضوع', 'Subject', rec.subject],
+    ['عدد الصفحات', 'Pages', rec.pages],
+    ['المكتبة المزوّدة', 'Provider', rec.provider],
+    ['المعرّف', 'Identifier', rec.id || rec.handle],
+    ['المجلة أو المؤتمر', 'Journal / Conference', rec.journal],
     ['المجلد / العدد', 'Volume / Issue', [rec.volume, rec.issue].filter(Boolean).join(' / ')],
     ['النوع', 'Type', rec.type],
     ['ISSN', 'ISSN', rec.issn],
     ['الاستشهادات', 'Citations', rec.citations],
     ['المعرّف الرقمي', 'DOI', rec.doi]
-  ].filter(r => r[2]);
+  ].filter(r => sane(r[0], r[2]));
   for (const [ar, en, v] of rows) s.row(ar, en, v);
   if (abstract) {
     s.y += 10 * SCALE;
     s.line('الملخص', { size: 12, weight: 700, color: NAVY, gap: 4 });
     s.paragraph(abstract, { size: 10.5 });
   }
-  const src = rec.landing || rec.url || (rec.doi ? 'https://doi.org/' + rec.doi : '');
+  const src = rec.landing || rec.url || rec.handle || (rec.doi ? 'https://doi.org/' + rec.doi : '');
   if (src) { s.y += 8 * SCALE; s.line('المصدر: ' + src, { size: 8.5, color: MUTED }); }
   for (let i = 0; i < s.pages.length; i++) {
     const prev = s.ctx;

@@ -45,7 +45,7 @@ async function main() {
 
   const mk = document.getElementById('mkpdf');
   if (mk) mk.addEventListener('click', async () => {
-    const { downloadRecordPdf } = await import('./pdfimg.js');
+    const { downloadRecordPdf } = await import('./pdfimg.js?v=20261214n');
     await downloadRecordPdf(book, '');
   });
 

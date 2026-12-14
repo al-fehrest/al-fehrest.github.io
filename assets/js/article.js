@@ -1,6 +1,6 @@
 // Single article page: article.html?doi=...
 import { byDoi, abstractOf, manifest } from './artdata.js';
-import { downloadRecordPdf } from './pdfimg.js';
+import { downloadRecordPdf } from './pdfimg.js?v=20261214n';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = id => document.getElementById(id);

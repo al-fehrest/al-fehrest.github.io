@@ -99,7 +99,7 @@ function card(b) {
   let lo = b.pdfLo ? '<a class="ab-pdf" href="' + esc(b.pdfLo) + '" target="_blank" rel="noopener">PDF (حجم صغير)</a>' : '';
   if (!b.pdfLo && !b.pdfHi) lo = '<button type="button" class="ab-pdf alt" data-bk="' + esc(b.id) + '">ملف بيانات الكتاب (PDF)</button>';
   const hi = b.pdfHi ? '<a class="ab-pdf alt" href="' + esc(b.pdfHi) + '" target="_blank" rel="noopener">PDF (جودة عالية)</a>' : '';
-  const none = (!b.pdfLo && !b.pdfHi) ? '<span class="ab-pdf off">ملف PDF غير متاح</span>' : '';
+  const none = '';
   const st = splitTitle(cleanTitle(b.title));
   const mainTitle = st.main || String(b.title || '').trim() || String(b.handle || b.id || '');
   const title = (b.id
@@ -287,7 +287,7 @@ document.addEventListener('click', async e => {
   if (!btn) return;
   const rec = await window.__bookById(btn.getAttribute('data-bk'));
   if (!rec) return;
-  const { downloadRecordPdf } = await import('./pdfimg.js');
+  const { downloadRecordPdf } = await import('./pdfimg.js?v=20261214n');
   await downloadRecordPdf(rec, '');
 });
 init();

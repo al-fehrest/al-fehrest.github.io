@@ -163,7 +163,7 @@ document.addEventListener('click', async e => {
   if (!rec) return;
   const hasContent = !!(rec.abstract || rec.description || rec.claims);
   if (!hasContent) { if (rec.url) window.open(rec.url, '_blank', 'noopener'); return; }
-  const { downloadRecordPdf } = await import('./pdfimg.js');
+  const { downloadRecordPdf } = await import('./pdfimg.js?v=20261214n');
   await downloadRecordPdf(rec, rec.abstract);
 });
 init();

@@ -2,7 +2,7 @@
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
 import { loadJSON } from './gz.js';
 import { manifest, records, abstractOf } from './artdata.js';
-import { downloadRecordPdf } from './pdfimg.js';
+import { downloadRecordPdf } from './pdfimg.js?v=20261214n';
 import { loadFacets, detect } from './facets.js';
 
 const BASE = 'data/art/';

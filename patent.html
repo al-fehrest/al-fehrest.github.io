@@ -75,7 +75,7 @@ else {
   }
   $('dl').innerHTML = b.join('');
   if (hasContent) $('mkpdf').addEventListener('click', async () => {
-    const { downloadRecordPdf } = await import('./assets/js/pdfimg.js');
+    const { downloadRecordPdf } = await import('./assets/js/pdfimg.js?v=20261214n');
     await downloadRecordPdf(rec, rec.abstract);
   });
   if (rec.abstract) { $('abswrap').hidden = false; $('abs').textContent = rec.abstract; }
