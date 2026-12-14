@@ -50,6 +50,16 @@
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
 .ghost{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line-2);border-radius:10px;padding:9px 16px;color:var(--ink);font-weight:600;font-size:14.5px}
 .note{background:var(--gold-wash);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:10px;padding:10px 14px;font-size:13.5px;margin:0 0 18px}
+@media(max-width:900px){
+  .plan table{display:block;overflow-x:auto;white-space:nowrap}
+  .art-facts dl{grid-template-columns:1fr;gap:4px}
+  .art-facts dt{margin-top:8px}
+  .filters select{min-width:0;flex:1 1 140px}
+  .filters .reset{flex:1 1 100%}
+  .art-head h1{font-size:26px}
+  .page-head h1{font-size:30px}
+  code{word-break:break-all}
+}
 </style>
 </head>
 <body>

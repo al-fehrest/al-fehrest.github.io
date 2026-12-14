@@ -2561,24 +2561,38 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 161109
+  },
+  {
+   "at": "2026-12-14T15:01:27.765Z",
+   "file": "kaust_thesis_batch4-8fc66aef.json",
+   "source": "kaust",
+   "university": "King Abdullah University of Science and Technology (KAUST)",
+   "country": "السعودية",
+   "received": 380,
+   "prepared": 380,
+   "added": 380,
+   "duplicates": 0,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 161489
   }
  ],
  "lastSource": "kaust",
  "lastBatch": {
-  "at": "2026-12-14T14:40:22.687Z",
-  "file": "kaust_thesis_batch3-74bfdaf4.json",
+  "at": "2026-12-14T15:01:27.765Z",
+  "file": "kaust_thesis_batch4-8fc66aef.json",
   "source": "kaust",
   "university": "King Abdullah University of Science and Technology (KAUST)",
   "country": "السعودية",
-  "received": 360,
-  "prepared": 360,
-  "added": 360,
+  "received": 380,
+  "prepared": 380,
+  "added": 380,
   "duplicates": 0,
   "invalid": 0,
   "rejectedNotPdf": 0,
-  "totalAfter": 161109
+  "totalAfter": 161489
  },
- "updated": "2026-12-14T14:40:22.687Z",
- "totalRecords": 161109,
+ "updated": "2026-12-14T15:01:27.765Z",
+ "totalRecords": 161489,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
