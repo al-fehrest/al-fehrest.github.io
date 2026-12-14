@@ -1,5 +1,5 @@
 // عدّ نتائج كلمة بحث في العائلات التانية — بيشتغل وقت الصفر بس.
-import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js';
+import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js?v=2837d3bfa2';
 import { loadJSON } from './gz.js';
 
 const FAM = [

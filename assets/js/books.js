@@ -1,9 +1,9 @@
 // Books listing + search over the sharded book index (ACO).
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=2837d3bfa2';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
 import { cleanPublisher, cleanDate } from './bookdata.js?v=20261214u';
-import { showZeroHint, clearHint, phrase } from './xfam.js?v=76667191ea';
+import { showZeroHint, clearHint, phrase } from './xfam.js?v=fae0e8c289';
 
 const BASE = 'data/books/';
 const PAGE = 30;

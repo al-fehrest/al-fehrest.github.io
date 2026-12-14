@@ -1,9 +1,9 @@
 // Articles listing + search over the sharded index.
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=2837d3bfa2';
 import { loadJSON } from './gz.js';
 import { manifest, records, abstractOf } from './artdata.js';
 import { loadFacets, detect } from './facets.js';
-import { showZeroHint, clearHint } from './xfam.js?v=76667191ea';
+import { showZeroHint, clearHint } from './xfam.js?v=fae0e8c289';
 
 const BASE = 'data/art/';
 const PAGE = 40;
