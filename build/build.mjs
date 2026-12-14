@@ -148,9 +148,9 @@ for (const r of RECS) {
 }
 
 /* ---------- html helpers ---------- */
-const NAV = [['index.html', 'الرئيسية', ''], ['theses.html', 'الرسائل', ''], ['articles.html', 'المقالات', ''], ['books.html', 'الكتب', ''],
-  ['magazines.html', 'المجلات', ''],
-  ['about.html', 'عن الفهرست', 'opt'], ['contact.html', 'تواصل', 'opt']];
+// الهيدر قالب واحد مشترك: build/partials/header.html + nav.json
+const NAV = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/partials/nav.json'), 'utf8'));
+const HEADER_TPL = fs.readFileSync(path.join(ROOT, 'build/partials/header.html'), 'utf8');
 function head({ title, desc, canonical, rel, ogType = 'website', jsonld = '', extra = '', ogTitle = '', titleExact = '' }) {
   const t = titleExact || (title ? `${title} · الفهرست` : 'الفهرست · فهرس الرسائل الجامعية العربية');
   return `<!doctype html>
@@ -190,20 +190,10 @@ ${extra}
 }
 function header(rel, current) {
   const links = NAV.map(([h, l, cls]) => `<a href="${rel}${h}"${cls ? ` class="${cls}"` : ''}${current === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
-  return `<header class="topbar"><div class="wrap nav">
-  <a class="brand" href="${rel}index.html">
-    <img class="brand-logo" src="${rel}${LOGO}" alt="" width="40" height="36" decoding="async">
-    <span class="brand-name">الفهرست<small>ALFIHRIST</small></span>
-  </a>
-  <nav class="navlinks">${links}</nav>
-  <div class="nav-actions">
-    <div class="nav-count">${num(RECS.length + ART_TOTAL)} سجل</div>
-    <button class="share-btn" type="button" data-share aria-label="مشاركة الصفحة" title="مشاركة الصفحة">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8 15.6 6.4M8.4 13.2l7.2 4.4"/></svg>
-      <span class="share-label">مشاركة</span>
-    </button>
-  </div>
-</div></header>`;
+  return HEADER_TPL
+    .replace(/\{\{REL\}\}/g, rel)
+    .replace('{{NAV}}', links)
+    .replace('{{COUNT}}', num(RECS.length + ART_TOTAL));
 }
 function footer(rel) {
   return `<footer class="footer"><div class="wrap">
