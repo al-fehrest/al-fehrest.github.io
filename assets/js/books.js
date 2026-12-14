@@ -151,7 +151,7 @@ async function search(q, expanded) {
     cur = next;
     if (!cur.size) break;
   }
-  const refs = [...cur].slice(0, 300).map(d => d.split(':'));
+  const refs = [...cur].slice(0, 90).map(d => d.split(':'));
   const recs = await records(refs);
   if (seq !== state.seq) return;
   let rows = recs;
