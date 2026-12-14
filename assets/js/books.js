@@ -140,7 +140,7 @@ async function search(q, expanded) {
       const b = byKey.get(keyFor(v, state.split));
       if (!b) continue;
       if (b[v]) { for (const p of b[v]) set.add(p[0] + ':' + p[1]); continue; }
-      for (const tk in b) if (tk.startsWith(v)) for (const p of b[tk]) set.add(p[0] + ':' + p[1]);
+      for (const tk in b) if (!state.strict && tk.startsWith(v)) for (const p of b[tk]) set.add(p[0] + ':' + p[1]);
     }
     return set;
   }).sort((a, b) => a.size - b.size);
@@ -239,8 +239,16 @@ let timer = null;
   if (!el) return;
   el.addEventListener('input', () => {
     clearTimeout(timer);
+    state.strict = false;
     timer = setTimeout(() => { state.page = PAGE; $('q').value.trim() ? search($('q').value) : latest(); }, 220);
   });
+});
+document.addEventListener('submit', e => {
+  const q = document.getElementById('q');
+  if (!q || !e.target.contains(q)) return;
+  e.preventDefault();
+  state.strict = true; state.page = PAGE;
+  q.value.trim() ? search(q.value) : latest();
 });
 $('more').addEventListener('click', () => { state.page += PAGE; render(); });
 $('reset').addEventListener('click', () => {

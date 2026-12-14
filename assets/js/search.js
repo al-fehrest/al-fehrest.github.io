@@ -101,7 +101,7 @@ async function runSearch(q) {
       if ((!b[v] || p.last) && vi === 0) {
         let extra = 0;
         for (const tk in b) {
-          if (tk !== v && tk.startsWith(v) && extra < 80) { list.push([tk, b[tk]]); extra++; }
+          if (!state.strict && tk !== v && tk.startsWith(v) && extra < 80) { list.push([tk, b[tk]]); extra++; }
         }
       }
       for (const [tk, post] of list) {
@@ -328,9 +328,10 @@ function boot() {
   window.__DEFAULT_TITLE = (($('#res-title') || {}).textContent || '').trim();
   window.__DEFAULT_SUB = (($('#res-sub') || {}).textContent || '').trim();
   let timer = null;
-  const kick = delay => {
+  const kick = (delay, strict) => {
     clearTimeout(timer);
     timer = setTimeout(async () => {
+      state.strict = !!strict;
       box.classList.toggle('has-value', !!input.value);
       state.mode = 'all';
       const rt = $('#res-title'), rs = $('#res-sub');
@@ -340,8 +341,8 @@ function boot() {
       syncURL();
     }, delay);
   };
-  input.addEventListener('input', () => kick(130));
-  form.addEventListener('submit', e => { e.preventDefault(); kick(0); });
+  input.addEventListener('input', () => kick(130, false));
+  form.addEventListener('submit', e => { e.preventDefault(); kick(0, true); });
   const clear = $('#clear');
   if (clear) clear.addEventListener('click', () => { input.value = ''; kick(0); input.focus(); });
   document.addEventListener('keydown', e => {

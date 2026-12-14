@@ -91,7 +91,7 @@ async function search(q, expanded) {
       if (!b) continue;
       const list = [];
       if (b[v]) list.push([v, b[v]]);
-      else for (const tk in b) if (tk.startsWith(v)) list.push([tk, b[tk]]);
+      else if (!state.strict) for (const tk in b) if (tk.startsWith(v)) list.push([tk, b[tk]]);
       for (const [tk, post] of list) {
         if (seen.has(tk)) continue;
         seen.add(tk);
@@ -190,7 +190,13 @@ async function init() {
 }
 
 let timer = null;
-const debounce = () => { clearTimeout(timer); timer = setTimeout(() => { state.page = PAGE; qEl.value.trim() ? search(qEl.value) : latest(); }, 220); };
+const debounce = () => { state.strict = false; clearTimeout(timer); timer = setTimeout(() => { state.page = PAGE; qEl.value.trim() ? search(qEl.value) : latest(); }, 220); };
+document.addEventListener('submit', e => {
+  if (!qEl || !e.target.contains(qEl)) return;
+  e.preventDefault();
+  state.strict = true; state.page = PAGE;
+  qEl.value.trim() ? search(qEl.value) : latest();
+});
 [qEl, jsEl, yrEl, stEl].forEach(el => el && el.addEventListener('input', debounce));
 if (moreEl) moreEl.addEventListener('click', () => { state.page += PAGE; render(); });
 const resetEl = document.getElementById('reset');
