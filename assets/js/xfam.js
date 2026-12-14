@@ -3,10 +3,10 @@ import { tokenize, norm, shardFile } from './text.js';
 import { loadJSON } from './gz.js';
 
 const FAM = [
-  { key: 'books', url: 'books.html', base: 'data/books/ix/', kind: 'arr', forms: ['كتاب واحد', 'كتابان', 'كتب', 'كتاب'] },
-  { key: 'theses', url: 'theses.html', base: 'search/idx/', kind: 'dict', forms: ['رسالة علمية واحدة', 'رسالتان علميتان', 'رسائل علمية', 'رسالة علمية'] },
-  { key: 'articles', url: 'articles.html', base: 'data/art/ix/', kind: 'arr', forms: ['مقال واحد', 'مقالان', 'مقالات', 'مقال'] },
-  { key: 'magazines', url: 'magazines.html', base: null, kind: 'mag', forms: ['مجلة واحدة', 'مجلتان', 'مجلات', 'مجلة'] },
+  { key: 'books', url: 'books.html', title: 'الكتب', base: 'data/books/ix/', kind: 'arr', forms: ['كتاب واحد', 'كتابان', 'كتب', 'كتاب'] },
+  { key: 'theses', url: 'theses.html', title: 'الرسائل العلمية', base: 'search/idx/', kind: 'dict', forms: ['رسالة علمية واحدة', 'رسالتان علميتان', 'رسائل علمية', 'رسالة علمية'] },
+  { key: 'articles', url: 'articles.html', title: 'المقالات العلمية', base: 'data/art/ix/', kind: 'arr', forms: ['مقال واحد', 'مقالان', 'مقالات', 'مقال'] },
+  { key: 'magazines', url: 'magazines.html', title: 'المجلات العلمية', base: null, kind: 'mag', forms: ['مجلة واحدة', 'مجلتان', 'مجلات', 'مجلة'] },
   { key: 'patents', url: 'patents.html', base: 'data/patents/ix/', kind: 'arr', forms: ['براءة واحدة', 'براءتان', 'براءات', 'براءة'] },
 ];
 
@@ -258,4 +258,63 @@ export async function renderGroups(q) {
     + '<p>نفس الكلمة في باقي الفهرست.</p></div></div><div class="xgrid">'
     + parts.map(p => p.html).join('') + '</div></div>';
   el.hidden = false;
+}
+
+// ---------- كروت أعداد العائلات تحت خانة البحث ----------
+const CARD_KEYS = ['books', 'theses', 'articles', 'magazines'];
+const ZERO_TEXT = {
+  books: 'لا توجد كتب في هذا الموضوع',
+  theses: 'لا توجد رسائل علمية في هذا الموضوع',
+  articles: 'لا توجد مقالات علمية في هذا الموضوع',
+  magazines: 'لا توجد مجلات علمية في هذا الموضوع'
+};
+
+export async function countsAll(q) {
+  const toks = [...new Set(tokenize(q))].filter(Boolean);
+  const out = CARD_KEYS.map(k => ({ ...FAM.find(f => f.key === k), n: 0 }));
+  if (!toks.length) return out;
+  await Promise.all(out.map(async f => {
+    try {
+      if (f.kind === 'arr') f.n = await countArr(f.base, toks);
+      else if (f.kind === 'dict') f.n = await countDict(f.base, toks);
+      else f.n = await countMagazines(toks);
+    } catch (e) { f.n = 0; }
+  }));
+  return out;
+}
+
+function cardsEl() {
+  let el = document.getElementById('fam-cards');
+  if (el) return el;
+  const hero = document.querySelector('.hero');
+  if (!hero) return null;
+  el = document.createElement('section');
+  el.id = 'fam-cards';
+  el.className = 'famcards';
+  el.hidden = true;
+  hero.insertAdjacentElement('afterend', el);
+  return el;
+}
+
+export async function renderFamCards(q) {
+  const el = cardsEl();
+  if (!el) return;
+  const query = String(q || '').trim();
+  const picks = document.getElementById('picks');
+  if (!query) {
+    el.hidden = true; el.innerHTML = '';
+    if (picks) picks.hidden = false;
+    return;
+  }
+  const rows = await countsAll(query);
+  el.innerHTML = '<div class="wrap"><div class="famcards-grid">' + rows.map(r => {
+    const label = r.title || r.key;
+    if (!r.n) {
+      return '<div class="famcard empty"><b>' + label + '</b><span>' + (ZERO_TEXT[r.key] || 'لا نتائج') + '</span></div>';
+    }
+    return '<a class="famcard" href="' + r.url + '?q=' + encodeURIComponent(query) + '"><b>' + label
+      + '</b><span>' + phrase(r.n, r.forms) + '</span></a>';
+  }).join('') + '</div></div>';
+  el.hidden = false;
+  if (picks) picks.hidden = true;
 }

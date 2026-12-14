@@ -446,3 +446,13 @@ body{background:#FBEDD2 !important}
 .picks-group{margin-bottom:22px}
 .picks-group .cards{margin-top:10px}
 .record h3 a:hover{color:#21a4f6 !important}
+
+.famcards{background:transparent;padding:16px 0 4px}
+.famcards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.famcard{display:flex;flex-direction:column;gap:4px;background:#ffffff;border:1px solid rgba(71,71,71,.55);border-radius:12px;padding:14px 16px;text-decoration:none;color:#000000}
+.famcard b{font-size:14px;font-weight:600;color:#ad343e}
+.famcard span{font-size:13px;color:#474747}
+a.famcard:hover{border-color:#21a4f6;color:#21a4f6}
+a.famcard:hover b{color:#21a4f6}
+.famcard.empty{opacity:.75;cursor:default}
+@media(max-width:760px){.famcards-grid{grid-template-columns:repeat(2,1fr)}}

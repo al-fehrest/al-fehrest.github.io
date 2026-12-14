@@ -42,5 +42,6 @@ function keyOf(t) {
     filled++;
   }
   const sec = document.getElementById('picks');
-  if (sec && filled) sec.hidden = false;
+  const hasQ = new URLSearchParams(location.search).get('q');
+  if (sec && filled) sec.hidden = !!hasQ;
 })();

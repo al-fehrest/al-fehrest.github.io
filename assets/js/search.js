@@ -1,6 +1,6 @@
 import { tokenize, variants, shardFile, norm, keyFor } from './text.js';
 import { loadJSON } from './gz.js';
-import { showZeroHint, clearHint, renderGroups } from './xfam.js';
+import { showZeroHint, clearHint, renderGroups, renderFamCards } from './xfam.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -67,6 +67,7 @@ async function runSearch(q) {
   state.q = q;
   document.body.classList.toggle('searching', toks.length > 0);
   const rsEl = document.getElementById('results'); if (rsEl) rsEl.hidden = toks.length === 0;
+  try { renderFamCards(q); } catch (e) {}
   if (!toks.length) {
     $('#res-list').innerHTML = window.__DEFAULT_CARDS || ''; $('#res-count').textContent = ''; $('#filters').innerHTML = '';
     const pg0 = $('#res-pager'); if (pg0) pg0.innerHTML = '';
