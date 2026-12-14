@@ -277,3 +277,12 @@ mark{background:var(--gold-wash);color:inherit;border-radius:3px;padding:0 2px}
 .uni-row:hover{color:var(--green)}
 .uni-row .tag{flex:none;font-size:11px;padding:4px 9px}
 @media(max-width:640px){.uni-row{font-size:13px}}
+
+/* ---------- mobile nav & overflow guard (added with articles release) ---------- */
+@media(max-width:900px){
+  html,body{overflow-x:hidden;max-width:100%}
+  .nav{flex-wrap:wrap;min-height:auto;padding:10px 0;gap:8px}
+  .navlinks{flex-wrap:wrap;gap:6px 12px;font-size:14px}
+  .nav-count{display:none}
+  .wrap{width:94%}
+}
