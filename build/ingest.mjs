@@ -40,7 +40,7 @@ const doBuild = !flag('no-build');
 const CONCURRENCY = parseInt(arg('concurrency', '6'), 10) || 6;
 
 const DEGREE = {
-  doctorat: 'phd', docteur: 'phd', doctorate: 'phd', phd: 'phd', دكتوراه: 'phd', 'دكتوراة': 'phd', thesis: 'phd', thèse: 'phd',
+  doctorat: 'phd', docteur: 'phd', doctorate: 'phd', phd: 'phd', dissertation: 'phd', دكتوراه: 'phd', 'دكتوراة': 'phd', thesis: 'phd', thèse: 'phd',
   magister: 'ma', master: 'ma', mastere: 'ma', mastère: 'ma', ماجستير: 'ma', magistère: 'ma',
   licence: 'diploma', license: 'diploma', diplome: 'diploma', diplôme: 'diploma', 'دبلوم': 'diploma', 'دبلوم عالي': 'diploma',
 };
