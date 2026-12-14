@@ -2421,24 +2421,38 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 158273
+  },
+  {
+   "at": "2026-12-14T13:19:45.275Z",
+   "file": "kaust_b1_norm.json",
+   "source": "kaust",
+   "university": "King Abdullah University of Science and Technology (KAUST)",
+   "country": "السعودية",
+   "received": 357,
+   "prepared": 357,
+   "added": 0,
+   "duplicates": 0,
+   "invalid": 0,
+   "rejectedNotPdf": 357,
+   "totalAfter": 158269
   }
  ],
- "lastSource": "effat",
+ "lastSource": "kaust",
  "lastBatch": {
-  "at": "2026-12-14T12:56:19.594Z",
-  "file": "effat_b3_norm.json",
-  "source": "effat",
-  "university": "جامعة عفت",
+  "at": "2026-12-14T13:19:45.275Z",
+  "file": "kaust_b1_norm.json",
+  "source": "kaust",
+  "university": "King Abdullah University of Science and Technology (KAUST)",
   "country": "السعودية",
-  "received": 8,
-  "prepared": 8,
-  "added": 8,
+  "received": 357,
+  "prepared": 357,
+  "added": 0,
   "duplicates": 0,
   "invalid": 0,
-  "rejectedNotPdf": 0,
-  "totalAfter": 158273
+  "rejectedNotPdf": 357,
+  "totalAfter": 158269
  },
- "updated": "2026-12-14T12:56:19.594Z",
- "totalRecords": 158273,
+ "updated": "2026-12-14T13:19:45.275Z",
+ "totalRecords": 158269,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
