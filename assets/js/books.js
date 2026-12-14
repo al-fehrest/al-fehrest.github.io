@@ -97,7 +97,7 @@ function card(b) {
     const first = String(b.subject).split(';')[0].trim();
     if (first) badges.push('<span class="ab-badge mint">' + esc(first) + '</span>');
   }
-  let lo = b.pdfLo ? '<a class="ab-pdf" href="' + esc(b.pdfLo) + '" target="_blank" rel="noopener">PDF (حجم صغير)</a>' : '';
+  let lo = b.pdfLo ? '<a class="ab-pdf read" href="' + esc(b.pdfLo) + '" target="_blank" rel="noopener" style="font-size:15px;padding:10px 18px;font-weight:700">اقرأ الكتاب</a>' : '';
   if (!b.pdfLo && !b.pdfHi) lo = '<button type="button" class="ab-pdf alt" data-bk="' + esc(b.id) + '">ملف بيانات الكتاب (PDF)</button>';
   const hi = b.pdfHi ? '<a class="ab-pdf alt" href="' + esc(b.pdfHi) + '" target="_blank" rel="noopener">PDF (جودة عالية)</a>' : '';
   const none = '';

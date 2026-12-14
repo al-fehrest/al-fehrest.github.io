@@ -38,7 +38,7 @@
   </a>
   <nav class="navlinks"><a href="index.html">الرئيسية</a><a href="books.html">الكتب</a><a href="theses.html">الرسائل العلمية</a><a href="articles.html">المقالات</a><a href="magazines.html">المجلات</a><a href="about.html" class="opt">عن الفهرست</a><a href="contact.html" class="opt">تواصل</a></nav>
   <div class="nav-actions">
-    <div class="nav-count">365,231 سجل</div>
+    <div class="nav-count">367,043 سجل</div>
     <button class="share-btn" type="button" data-share aria-label="مشاركة الصفحة" title="مشاركة الصفحة">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8 15.6 6.4M8.4 13.2l7.2 4.4"/></svg>
       <span class="share-label">مشاركة</span>
@@ -60,7 +60,7 @@
 <footer class="footer"><div class="wrap">
   <div class="footer-inner">
     <div><h3>الفهرست</h3><p>مساحة عربية لاكتشاف المعرفة العلمية.</p></div>
-    <div><h3>النسخة الحالية</h3><p>365,231 سجل في 5 عائلات.</p></div>
+    <div><h3>النسخة الحالية</h3><p>367,043 سجل في 5 عائلات.</p></div>
     <div><h3>تصفح</h3><nav class="footer-nav"><a href="index.html">الرئيسية</a><a href="books.html">الكتب</a><a href="theses.html">الرسائل العلمية</a><a href="articles.html">المقالات</a><a href="magazines.html">المجلات</a><a href="about.html">عن الفهرست</a><a href="contact.html">تواصل</a></nav></div>
   </div>
   <div class="footer-bottom"><span>© الفهرست · الفهرست: مفتاح الرسالة</span><span>آخر تحديث للفهرس: ديسمبر 2026</span></div>
@@ -107,7 +107,7 @@
     h+='<div class="info"><small>معرّف السجل</small><strong dir="ltr" style="display:block;text-align:right">'+esc(handle||id)+'</strong></div>';
     if(subs) h+='<div class="info" style="grid-column:1/-1"><small>موضوعات من المصدر</small><strong>'+esc(subs)+'</strong></div>';
     h+='</div>';
-    h+='<p class="detail-source">'+(src?'رابط المصدر: <a href="'+esc(src)+'" target="_blank" rel="noopener">فتح السجل الجامعي ↗</a>. ':'')+'<a href="contact.html">بلّغ عن خطأ في البيانات</a>.</p>';
+    h+='<p class="detail-source">رابط المصدر: '+(src?'<a href="'+esc(src)+'" target="_blank" rel="noopener">فتح السجل الجامعي ↗</a>':'غير متاح')+'. النص الكامل والملف على مسؤولية المستودع الأصلي. <a href="contact.html">بلّغ عن خطأ في البيانات</a>.</p>';
     h+='</article>';
     h+='<section class="section" id="abs-sec" style="display:none"><h2>الملخص</h2><p class="abstract" dir="auto" id="abs"></p></section>';
     h+='<section class="section" id="simsec" style="display:none"><h2>رسائل قريبة في الموضوع</h2><ul class="similar" id="sim"></ul></section>';
@@ -119,7 +119,7 @@
       if(!note || !dl) return;
       var slot=document.getElementById('dl-slot');
       if(!slot) return;
-      slot.innerHTML='';
+      slot.innerHTML='<span class="action off" title="'+esc(note.note||'')+'">الملف غير متاح مؤقتًا من المستودع</span>';
     }).catch(function(){});
     function loadGz(url){
       return fetch(url+'.gz').then(function(r){ if(!r.ok) throw new Error('nogz'); return r.arrayBuffer(); }).then(function(buf){
