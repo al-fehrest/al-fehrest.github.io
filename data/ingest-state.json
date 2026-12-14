@@ -867,24 +867,38 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 71650
+  },
+  {
+   "at": "2026-12-14T01:42:47.975Z",
+   "file": "sustech_batch3-norm.json",
+   "source": "sustech",
+   "university": "جامعة السودان للعلوم والتكنولوجيا",
+   "country": "السودان",
+   "received": 2274,
+   "prepared": 1960,
+   "added": 1960,
+   "duplicates": 314,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 73609
   }
  ],
- "lastSource": "asu",
+ "lastSource": "sustech",
  "lastBatch": {
-  "at": "2026-12-14T01:39:50.129Z",
-  "file": "asu_b17-5deb61ef.json",
-  "source": "asu",
-  "university": "جامعة عين شمس",
-  "country": "مصر",
-  "received": 731,
-  "prepared": 731,
-  "added": 731,
-  "duplicates": 0,
+  "at": "2026-12-14T01:42:47.975Z",
+  "file": "sustech_batch3-norm.json",
+  "source": "sustech",
+  "university": "جامعة السودان للعلوم والتكنولوجيا",
+  "country": "السودان",
+  "received": 2274,
+  "prepared": 1960,
+  "added": 1960,
+  "duplicates": 314,
   "invalid": 0,
   "rejectedNotPdf": 0,
-  "totalAfter": 71650
+  "totalAfter": 73609
  },
- "updated": "2026-12-14T01:39:50.129Z",
- "totalRecords": 71650,
+ "updated": "2026-12-14T01:42:47.975Z",
+ "totalRecords": 73609,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
