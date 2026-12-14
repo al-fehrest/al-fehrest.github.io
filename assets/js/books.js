@@ -3,6 +3,7 @@ import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
 import { cleanPublisher, cleanDate } from './bookdata.js?v=20261214u';
+import { showZeroHint, clearHint } from './xfam.js';
 
 const BASE = 'data/books/';
 const PAGE = 30;
@@ -124,6 +125,8 @@ function card(b) {
 function render() {
   const rows = state.rows;
   const shown = Math.min(state.page, rows.length);
+  const qv = ($('q') && $('q').value || '').trim();
+  if (rows.length || !qv) clearHint(); else showZeroHint(qv, 'books');
   $('list').innerHTML = rows.slice(0, shown).map(card).join('')
     || '<p class="rescount">مفيش نتائج مطابقة.</p>';
   const total = state.mf ? (state.mf.groups || state.mf.count) : 0;

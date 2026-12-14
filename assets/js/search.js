@@ -1,5 +1,6 @@
 import { tokenize, variants, shardFile, norm, keyFor } from './text.js';
 import { loadJSON } from './gz.js';
+import { showZeroHint, clearHint } from './xfam.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -291,10 +292,13 @@ async function renderResults() {
   const more = $('#res-more');
   if (more) more.style.display = 'none';
   $('#loadbar').classList.remove('on');
+  clearHint();
 }
 
 function renderEmpty() {
   $('#loadbar').classList.remove('on');
+  const onHome = /(^\/|index\.html)$/.test(location.pathname);
+  showZeroHint(state.q, onHome ? null : 'theses');
   $('#res-list').innerHTML = '<li class="res-empty"><strong>مفيش نتائج لـ «' + esc(state.q) + '»</strong>جرّب كلمة تانية أو شوف المواضيع.</li>';
   $('#res-count').innerHTML = '0 نتيجة لـ <span class="q">«' + esc(state.q) + '»</span>';
   $('#res-time').textContent = '';

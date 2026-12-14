@@ -3,6 +3,7 @@ import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
 import { loadJSON } from './gz.js';
 import { manifest, records, abstractOf } from './artdata.js';
 import { loadFacets, detect } from './facets.js';
+import { showZeroHint, clearHint } from './xfam.js';
 
 const BASE = 'data/art/';
 const PAGE = 40;
@@ -61,6 +62,8 @@ function card(a) {
 function render() {
   const rows = state.rows;
   const shown = Math.min(state.page, rows.length);
+  const qv = (qEl && qEl.value || '').trim();
+  if (rows.length || !qv) clearHint(); else showZeroHint(qv, 'articles');
   listEl.innerHTML = rows.slice(0, shown).map(card).join('')
     || '<p class="rescount">مفيش نتائج مطابقة. جرّب كلمة أقصر أو شيل الفلاتر.</p>';
   const total = state.mf ? state.mf.count : 0;
