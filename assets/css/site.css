@@ -388,3 +388,16 @@ main.page:has(> .band:first-child){padding-top:0}
 
 #xfam-hint{color:#474747 !important;font-size:12.5px;margin:10px 0 0;line-height:1.9}
 #xfam-hint a{color:#ad343e !important;border-bottom:1px dotted rgba(173,52,62,.55)}
+
+/* الأحمر #ad343e كلون مميز: عناوين فرعية، روابط، حدود، شارات، أيقونات */
+.section-head h2, .results-section .section-head h2, .xgroup h3, .band h2{color:#ad343e !important}
+.section-head p{color:#474747 !important}
+.text-link{color:#ad343e !important}
+.text-link:hover{color:#000000 !important;text-decoration:underline !important}
+.xgroup li a:hover{color:#ad343e !important}
+.tag{background:rgba(173,52,62,.10) !important;color:#ad343e !important}
+.topic .symbol{background:#ffffff !important;color:#ad343e !important;border:1px solid rgba(173,52,62,.30) !important}
+.action.secondary, .ab-pdf.alt{background:#ffffff !important;color:#ad343e !important;border:1px solid #ad343e !important}
+.action.secondary:hover, .ab-pdf.alt:hover{background:rgba(173,52,62,.08) !important;color:#ad343e !important}
+.section + .section, .results-section{border-top:1px solid rgba(173,52,62,.28) !important}
+.info-grid{border-top-color:rgba(173,52,62,.28) !important}
