@@ -48,7 +48,13 @@ for (const r of RECS) {
 }
 const LANG_COUNT = { ar: RECS.filter(r => !r.language || r.language === 'ar').length, en: RECS.filter(r => r.language === 'en').length, other: RECS.filter(r => r.language && r.language !== 'ar' && r.language !== 'en').length };
 const UNI_COUNT = new Map();
-for (const r of RECS) { const u = r.university || 'غير محددة'; UNI_COUNT.set(u, (UNI_COUNT.get(u) || 0) + 1); }
+const uniKey = s => String(s || 'غير محددة').replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/\s+/g, ' ').trim();
+const UNI_VARIANTS = new Map();
+for (const r of RECS) { const u = r.university || 'غير محددة'; const k = uniKey(u); if (!UNI_VARIANTS.has(k)) UNI_VARIANTS.set(k, new Map()); const m = UNI_VARIANTS.get(k); m.set(u, (m.get(u) || 0) + 1); }
+const UNI_CANON = new Map();
+for (const [k, m] of UNI_VARIANTS) { const best = [...m.entries()].sort((a, b) => b[1] - a[1])[0][0]; for (const name of m.keys()) UNI_CANON.set(name, best); }
+const canonUni = u => UNI_CANON.get(u || 'غير محددة') || (u || 'غير محددة');
+for (const r of RECS) { const u = canonUni(r.university); UNI_COUNT.set(u, (UNI_COUNT.get(u) || 0) + 1); }
 const UNIS = [...UNI_COUNT.entries()].sort((a, b) => b[1] - a[1]);
 const YEARS = [...new Set(RECS.map(r => r.year).filter(Boolean))].sort((a, b) => b - a);
 
@@ -59,7 +65,7 @@ for (const t of topicDefs) {
   if (!members.length) continue;
   topics.push({ slug: t.slug, name: t.name, count: members.length, records: members, url: `topic/${t.slug}.html` });
 }
-topics.sort((a, b) => b.count - a.count);
+topics.sort((a, b) => ((a.slug === 'other') - (b.slug === 'other')) || b.count - a.count);
 const topicBySlug = new Map(topics.map(t => [t.slug, t]));
 for (const r of RECS) { const t = topicBySlug.get(r.topic); if (t) r.topicLinks = [t]; }
 
@@ -149,7 +155,13 @@ const write = (rel, html) => { const p = path.join(ROOT, rel); fs.mkdirSync(path
 /* ---------- home ---------- */
 const topTopics = topics.slice(0, 12);
 const arFirst = (a, b) => ((a.language === 'ar' ? 0 : 1) - (b.language === 'ar' ? 0 : 1));
-const latest = [...RECS].filter(r => r.year).sort((a, b) => arFirst(a, b) || b.year - a.year || a.i - b.i).slice(0, 8);
+const latest = (() => {
+  const pool = [...RECS].filter(r => r.year).sort((a, b) => arFirst(a, b) || b.year - a.year || a.i - b.i);
+  const seenU = new Set(), seenT = new Set(), out = [];
+  for (const r of pool) { const u = canonUni(r.university), t = r.topic || 'other'; if (seenU.has(u) || seenT.has(t)) continue; seenU.add(u); seenT.add(t); out.push(r); if (out.length >= 10) break; }
+  for (const r of pool) { if (out.length >= 10) break; if (!out.includes(r)) out.push(r); }
+  return out;
+})();
 const homeJson = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'WebSite', name: 'الفهرست', alternateName: 'Al-Fihrist',
   url: BASE + '/', inLanguage: 'ar',
@@ -210,7 +222,7 @@ const shardData = Array.from({ length: SHARDS }, () => ({}));
 let thesisCount = 0;
 for (const r of RECS) {
   const tl = r.topicLinks[0] || null;
-  shardData[hashId(r.id)][r.id] = [r.title, r.titleEn || '', r.author || '', r.supervisors.join('، '), r.collegeAr || '', r.university || '', r.year || '', r.degLabel || '', r.langLabel, r.language === 'en' ? 1 : 0, r.subjects.slice(0, 6).join(' · '), tl ? tl.slug : (r.topic || 'other'), tl ? tl.name : 'مواضيع أخرى', r.sourceName, r.urlHref || '', r.fileHref || '', r.handle || ''];
+  shardData[hashId(r.id)][r.id] = [r.title, r.titleEn || '', r.author || '', r.supervisors.join('، '), r.collegeAr || '', canonUni(r.university), r.year || '', r.degLabel || '', r.langLabel, r.language === 'en' ? 1 : 0, r.subjects.slice(0, 6).join(' · '), tl ? tl.slug : (r.topic || 'other'), tl ? tl.name : 'مواضيع أخرى', r.sourceName, r.urlHref || '', r.fileHref || '', r.handle || ''];
   const u = `../thesis.html?id=${encodeURIComponent(r.id)}`;
   const stubTitle = esc(trim(r.title, 60));
   fs.writeFileSync(path.join(ROOT, 'thesis', `${r.id}.html`), `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${stubTitle}</title><link rel="canonical" href="${r.urlCanon}"><meta http-equiv="refresh" content="0;url=${u}"></head><body><p><a href="${u}">${stubTitle}</a></p></body></html>`);
@@ -425,7 +437,7 @@ for (const r of RECS) {
   addField([r.college, r.university].join(' '), 'college', r.i);
   // abstract intentionally not indexed (removed from the site by user decision)
   addField(r.year, 'year', r.i);
-  docShards[r.i % DOC_SHARDS][r.i] = [r.title, r.author, r.collegeAr || r.university, r.year, r.degLabel, r.language, '', r.url, r.subjects.slice(0, 6).join(' · ')];
+  docShards[r.i % DOC_SHARDS][r.i] = [r.title, r.author, r.collegeAr || '', r.year, r.degLabel, r.language, canonUni(r.university), r.url, r.subjects.slice(0, 6).join(' · ')];
 }
 // تفتيت تدريجي: أي مفتاح يتعدى الحد الأقصى بياخد حرف زيادة
 const LIMIT = 220 * 1024;
@@ -480,7 +492,7 @@ docShards.forEach((s, n) => {
 const manifest = {
   count: RECS.length, built: BUILD_DATE, docShards: DOC_SHARDS, keys: [...buckets.keys()], split,
   topics: topics.map(t => ({ name: t.name, slug: t.slug, count: t.count })),
-  unis: UNIS.slice(0, 200).map(([name, count]) => [name, count]),
+  unis: UNIS.slice(0, 200).map(([name, count]) => [canonUni(name), count]),
   years: YEARS,
   stats: { tokens: [...buckets.values()].reduce((a, b) => a + Object.keys(b).length, 0), indexBytes: idxBytes, docBytes, maxShard, maxKey },
 };

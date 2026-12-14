@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نسيج الفهرس — تجربة</title>
+<style>
+:root{--gold:#E0AA09;--green:#436904;--mint:#D0E0D3;--navy:#112639;--wash:#E9F1EA;--line:#DCE6DE}
+*{box-sizing:border-box}
+body{margin:0;background:#F5F9F6;color:var(--navy);font-family:'Plex Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.7}
+.wrap{max-width:1400px;margin:0 auto;padding:0 28px}
+header{background:var(--navy);color:#fff;border-bottom:1px solid var(--gold)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+header a{color:#fff;text-decoration:none;font-size:14px;opacity:.9}
+header a:hover{color:var(--gold)}
+h1{font-size:20px;margin:0;font-weight:600}
+h1 span{color:var(--gold)}
+.lead{margin:26px 0 10px;font-size:15px;color:#3A4C5C}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--mint);border-color:var(--green);font-weight:600}
+.chip.gold{border-color:var(--gold)}
+#map{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.topic{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 1px 2px rgba(17,38,57,.05),0 14px 30px -24px rgba(17,38,57,.4);transition:opacity .2s,border-color .2s,transform .2s;cursor:pointer;min-width:210px}
+.topic:hover{border-color:var(--gold);transform:translateY(-2px)}
+.topic h3{margin:0 0 2px;font-size:15px;font-weight:600}
+.topic .n{font-size:12.5px;color:var(--green);font-weight:600}
+.nodes{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.node{border:0;background:var(--mint);color:var(--navy);border-radius:999px;padding:3px 9px;font:inherit;font-size:11.5px;cursor:pointer;white-space:nowrap}
+.node:hover{outline:2px solid var(--gold);outline-offset:1px}
+.node b{color:var(--green);font-weight:700}
+.dim{opacity:.32}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(17,38,57,.05),0 16px 34px -26px rgba(17,38,57,.45);margin-bottom:30px}
+.panel h2{font-size:15px;margin:0 0 12px;padding-inline-start:12px;border-inline-start:4px solid var(--gold)}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:10px 0;border-bottom:1px solid var(--wash)}
+.list li:last-child{border-bottom:0}
+.list a{color:var(--navy);text-decoration:none;font-size:14.5px}
+.list a:hover{color:var(--green)}
+.list .m{display:block;font-size:12px;color:#5A6B7A}
+.foot{padding:26px 0 40px;color:#5A6B7A;font-size:12.5px;border-top:3px solid var(--gold);margin-top:10px}
+@media (max-width:720px){.wrap{padding:0 16px}.topic{min-width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>نسيج <span>الفهرس</span></h1><a href="./index.html">كل التجارب</a></div></header>
+<div class="wrap">
+  <p class="lead">كل موضوع مساحة، وجوّاه الجامعات اللي عندها رسائل فيه. دوس على موضوع يبرز جامعاته، ودوس على جامعة تشوف رسائلها.</p>
+  <div class="bar" id="sel"></div>
+  <div id="map"></div>
+  <div class="panel"><h2 id="pt">اختر موضوع أو جامعة</h2><ul class="list" id="pl"></ul></div>
+  <p class="foot" id="ft"></p>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+let M=null, curT=null, curU=null, cache={};
+const fmt=n=>n.toLocaleString('ar-EG');
+async function loadT(slug,k){const key=slug+'.'+k; if(cache[key])return cache[key]; const r=await fetch('data/t/'+key+'.json'); const d=await r.json(); cache[key]=d; return d;}
+function uniName(i){return M.unis[i]?M.unis[i].name:''}
+fetch('data/meta.json').then(r=>r.json()).then(m=>{M=m; $('#ft').textContent='بيانات حقيقية: '+fmt(M.total)+' رسالة · '+M.topics.length+' موضوع · '+M.unis.length+' جامعة · محدّث '+M.generated; render();});
+
+function render(){
+  const map=$('#map'); map.innerHTML='';
+  const maxc=Math.max(...M.topics.map(t=>t.count));
+  M.topics.forEach(t=>{
+    const el=document.createElement('div');
+    el.className='topic'; el.dataset.slug=t.slug;
+    el.style.flex='1 1 '+Math.round(180+260*Math.sqrt(t.count/maxc))+'px';
+    const rel=(M.cross[t.slug]||[]);
+    el.innerHTML='<h3>'+t.name+'</h3><span class="n">'+fmt(t.count)+' رسالة</span><div class="nodes">'+
+      rel.slice(0,6).map(([ui,c])=>'<button class="node" data-t="'+t.slug+'" data-u="'+ui+'">'+uniName(ui).replace('جامعة ','')+' <b>'+fmt(c)+'</b></button>').join('')+'</div>';
+    el.addEventListener('click',e=>{
+      if(e.target.classList.contains('node')){ pick(t.slug, +e.target.dataset.u); }
+      else { pick(t.slug, null); }
+    });
+    map.appendChild(el);
+  });
+  paint();
+}
+
+function paint(){
+  document.querySelectorAll('.topic').forEach(el=>{
+    const t=el.dataset.slug;
+    const on = (!curT || t===curT) && (!curU || (M.cross[t]||[]).some(([ui])=>ui===curU));
+    el.classList.toggle('dim', !on);
+  });
+  const chips=$('#sel'); chips.innerHTML='';
+  if(curT){const t=M.topics.find(x=>x.slug===curT);
+    const b=document.createElement('button'); b.className='chip gold'; b.textContent='الموضوع: '+t.name+' ✕';
+    b.onclick=()=>{curT=null;curU=null;show();paint();}; chips.appendChild(b);}
+  if(curU!==null){
+    const b=document.createElement('button'); b.className='chip gold'; b.textContent='الجامعة: '+uniName(curU)+' ✕';
+    b.onclick=()=>{curU=null;show();paint();}; chips.appendChild(b);}
+}
+
+async function pick(t,u){
+  curT=t; curU=u; paint();
+  const tObj=M.topics.find(x=>x.slug===t);
+  $('#pt').textContent=u===null? tObj.name : uniName(u)+' — داخل '+tObj.name;
+  $('#pl').innerHTML='<li><span class="m">جارٍ التحميل…</span></li>';
+  let rows=[];
+  for(let k=0;k<tObj.chunks;k++){ const part=await loadT(t,k); rows=rows.concat(part); }
+  let out = rows.filter(r=>u===null? true : r[2]===u);
+  const unisIn=new Set(rows.map(r=>r[2]));
+  if(u===null){
+    const by={}; rows.forEach(r=>{by[r[2]]=(by[r[2]]||0)+1;});
+    const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    $('#pl').innerHTML=top.map(([ui,c])=>'<li><a href="#" data-u="'+ui+'">'+uniName(+ui)+'</a><span class="m">'+fmt(c)+' رسالة في '+tObj.name+'</span></li>').join('');
+    document.querySelectorAll('#pl a').forEach(a=>a.onclick=e=>{e.preventDefault();pick(t,+a.dataset.u);});
+    return;
+  }
+  out=out.slice(0,40);
+  $('#pl').innerHTML=out.map(r=>'<li><a href="../thesis.html?id='+encodeURIComponent(r[0])+'">'+r[1]+'</a><span class="m">'+uniName(r[2])+' · '+r[3]+'</span></li>').join('') || '<li><span class="m">مفيش رسائل بالتقاطع ده.</span></li>';
+}
+function show(){$('#pt').textContent='اختر موضوع أو جامعة';$('#pl').innerHTML='';}
+</script>
+</body>
+</html>

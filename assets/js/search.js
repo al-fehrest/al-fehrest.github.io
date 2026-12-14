@@ -237,9 +237,10 @@ async function renderResults() {
       '<p class="res-meta">' + (rec[1] ? '<span class="who">' + esc(rec[1]) + '</span>' : '') +
       (rec[2] ? '<span>' + esc(rec[2]) + '</span>' : '') +
       (rec[3] ? '<span>' + esc(rec[3]) + '</span>' : '') +
+      (rec[6] ? '<span>' + esc(rec[6]) + '</span>' : '') +
       (rec[4] ? '<span class="tag">' + esc(rec[4]) + '</span>' : '') +
       '<span class="tag lang">' + (rec[5] === 'en' ? 'EN' : 'AR') + '</span></p>' +
-      '<p class="res-snippet">' + snippet(rec[6], state.toks) + '</p></li>';
+      '</li>';
   }).join('');
   list.innerHTML = html || '<li class="res-empty"><strong>مفيش رسائل بالكلمات دي</strong>جرّب كلمة أوسع، أو اكتب المصطلح بالإنجليزي، أو شيل الفلاتر.</li>';
   const more = $('#res-more');

@@ -396,3 +396,19 @@ body{font-size:16.5px}
   body{font-size:16px}
   .res-item{padding:14px 15px}
 }
+
+/* ---------- thesis loading skeleton ---------- */
+.skel{animation:skelpulse 1.4s ease-in-out infinite}
+.skel-line,.skel-badge,.skel-btn,.skel-row,.skel-block{background:var(--sky-wash); border:1px solid var(--line); border-radius:8px}
+.skel-badge{height:22px; width:120px; border-radius:999px; margin:0 0 16px}
+.skel-line{height:22px; margin:0 0 12px}
+.skel-line.w70{width:70%; height:34px}
+.skel-line.w45{width:45%}
+.skel-line.w30{width:30%; margin-top:26px}
+.skel-panel{border-radius:16px; border:1px solid var(--line); padding:8px 18px; margin:22px 0}
+.skel-row{height:16px; margin:14px 0; border:0}
+.skel-actions{display:flex; gap:10px; margin:18px 0}
+.skel-btn{height:46px; flex:0 0 190px; border-radius:12px}
+.skel-block{height:180px; border-radius:16px; margin-top:12px}
+@keyframes skelpulse{0%,100%{opacity:.75}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
