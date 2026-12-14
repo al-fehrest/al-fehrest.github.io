@@ -19,3 +19,37 @@ document.addEventListener('click', function (e) {
     document.body.removeChild(ta);
   }
 });
+
+// header share button: native sheet on mobile, copy + confirm on desktop
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-share]');
+  if (!b) return;
+  var url = location.href, title = document.title;
+  var mobile = /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent) ||
+    (window.matchMedia && window.matchMedia('(max-width: 820px)').matches);
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.className = 'share-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 2200);
+  }
+  function copy() {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () { toast('تم نسخ اللينك'); }, fallback);
+    } else { fallback(); }
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta);
+    toast(ok ? 'تم نسخ اللينك' : 'اللينك: ' + url);
+  }
+  if (mobile && navigator.share) {
+    navigator.share({ title: title, url: url }).catch(function () {});
+    return;
+  }
+  copy();
+});

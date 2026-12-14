@@ -55,6 +55,15 @@ mark{background:var(--gold-wash);color:inherit;border-radius:3px;padding:0 2px}
 .navlinks a:hover{color:var(--gold)}
 .navlinks a[aria-current="page"]{color:var(--white);font-weight:600}
 .nav-count{background:var(--mint-a14);padding:9px 15px;border-radius:9px;color:var(--mint);font-size:13px;white-space:nowrap}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.share-btn{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--mint-a60);
+  color:var(--mint);border-radius:9px;padding:8px 12px;font-family:inherit;font-size:13px;line-height:1;cursor:pointer;white-space:nowrap}
+.share-btn:hover{border-color:var(--mint);color:var(--white);background:var(--mint-a14)}
+.share-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.share-btn svg{width:16px;height:16px;flex:none}
+.share-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--navy);color:var(--white);
+  border:1px solid var(--gold);border-radius:10px;padding:11px 18px;font-size:14px;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+@media(max-width:640px){.share-label{display:none}.share-btn{padding:9px}}
 
 /* ---------- hero ---------- */
 .hero{background:var(--navy);color:var(--white);position:relative;overflow:hidden}
