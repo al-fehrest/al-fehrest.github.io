@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>الفهرست · المقالات (موك-أب)</title>
+<title>الفهرست · المقالات</title>
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
 .page-head{background:var(--cream);border-bottom:1px solid var(--line);padding:34px 0 26px}
@@ -69,13 +69,13 @@
     <span class="brand-name">الفهرست<small>ALFIHRIST</small></span>
   </a>
   <nav class="navlinks"><a href="index.html">الرئيسية</a><a href="theses.html">الرسائل</a><a href="articles.html" aria-current="page">المقالات</a><a href="topics.html">التخصصات</a><a href="universities.html">الجامعات</a><a href="magazines.html">المجلات</a><a href="about.html" class="opt">عن الفهرست</a><a href="contact.html" class="opt">تواصل</a></nav>
-  <div class="nav-actions"><div class="nav-count">٥٩٩ مقالة (عيّنة)</div></div>
+  <div class="nav-actions"><div class="nav-count" id="nav-count">المقالات</div></div>
 </div></header>
 <main>
 <section class="page-head"><div class="wrap">
   <p class="eyebrow">الفهرست · المقالات</p>
   <h1>مقالات المجلات والدوريات</h1>
-  <p class="lead">٥٩٩ مقالة من ٣٥٩ مجلة عربية، من بنك المعرفة المصري. ابحث في العنوان والملخص والمؤلفين، وافلتر بالتخصص والمجلة والسنة، وافتح ملف PDF من المصدر مباشرة.</p>
+  <p class="lead">مقالات المجلات والدوريات العربية من بنك المعرفة المصري. ابحث في العنوان والمؤلفين، وافلتر بالمجلة والسنة، وافتح ملف PDF من المصدر مباشرة.</p>
   <form class="searchbox" id="f" role="search" onsubmit="return false">
     <span class="glass" aria-hidden="true">⌕</span>
     <input id="q" type="search" placeholder="ابحث بعنوان المقال أو المؤلف أو كلمة في الملخص..." autocomplete="off">
@@ -99,18 +99,16 @@
 <section class="wrap"><div class="art-list" id="list"></div><button class="more" id="more" type="button">عرض المزيد</button></section>
 
 <section class="wrap"><div class="plan">
-  <h2>خطة التخزين والبحث لما بعد ٦٥٠ ألف سجل</h2>
-  <p>الموقع اليوم بيحمّل ملف واحد (<code>theses.json.gz</code>) ويعمل بحث في المتصفح. مع ٦٥٠ ألف سجل ده مستحيل: التحميل هيبقى عشرات الميجا والبحث هيتلخبط. الخطة المقترحة:</p>
+  <h2>إزاي الفهرست بيحمّل المقالات</h2>
+  <p>قاعدة المقالات مفيش صفحة HTML ثابتة لكل مقال فيها، لأن ٥٠٠ ألف صفحة مش هتستحمل على GitHub Pages. بدلها:</p>
   <table>
-    <tr><th>الطبقة</th><th>الشكل</th><th>الحجم المتوقع</th><th>الاستخدام</th></tr>
-    <tr><td>فهرس بحث مسبق التجهيز</td><td><code>data/ix/*.json</code> مقسّم على ٢٥٦ شريحة بالحرف الأول من كل كلمة</td><td>~٢٥–٣٠ ميجا مضغوط</td><td>البحث بيروح لشريحة الكلمة بس، مش للملف كله</td></tr>
-    <tr><td>بطاقات النتائج</td><td><code>data/rec/&lt;shard&gt;.json</code> (العنوان/المؤلف/السنة/المجلة/الرابط)</td><td>~٦٠ ميجا</td><td>بتتحمّل لما المستخدم يفتح صفحة نتائج</td></tr>
-    <tr><td>الملخصات</td><td><code>data/abs/&lt;id&gt;.json</code> ملف لكل سجل</td><td>~٢٢٠ ميجا</td><td>بتتحمّل عند فتح صفحة المقال بس (مش في البحث)</td></tr>
-    <tr><td>المقالات المتشابهة</td><td><code>data/sim/&lt;id&gt;.json.gz</code></td><td>~٣٠ ميجا</td><td>محسوبة مسبقًا، مش وقت الطلب</td></tr>
+    <tr><th>الطبقة</th><th>الشكل</th><th>الاستخدام</th></tr>
+    <tr><td>بطاقات المقالات</td><td><code>data/art/meta/&lt;shard&gt;.json</code> — ٤٠٩٦ شريحة بالمفتاح DOI</td><td>بتتحمّل لما حد يفتح صفحة مقال أو نتيجة بحث بس</td></tr>
+    <tr><td>فهرس البحث</td><td><code>data/art/ix/&lt;حرفان&gt;.json</code> — مفتاح الشريحة أول حرفين من الكلمة</td><td>البحث بيروح لشريحة الكلمة، مش للقاعدة كلها</td></tr>
+    <tr><td>الملخصات</td><td><code>data/art/abs/&lt;shard&gt;.json</code> — مفتاحها DOI</td><td>بتتحمّل عند فتح صفحة المقال بس، وبتتحدّث من غير إعادة بناء</td></tr>
+    <tr><td>فهارس المجلات والسنين</td><td><code>data/art/f/*.json</code></td><td>عشان تتصفح مجلة أو سنة معيّنة</td></tr>
   </table>
-  <p><b>الحساب على GitHub Pages:</b> حد الموقع ١ جيجا، والخطة فوق بتوصل ~٣٤٠ ميجا مع الملخصات — مقبول لكن مش مريح. الحل: الملخصات تتقسم على مستودعين (المقالات لوحدها)، أو نبدأ من غير ملخصات في فهرس المقالات (٧٤ ميجا بس) ونضيفها بعدين.</p>
-  <p><b>السرعة:</b> البحث هيفضل فوري لأن كل شريحة صغيرة (~١٠٠ كيلو)، والنتيجة بتترسم من بطاقات جاهزة بدون تحميل قاعدة كاملة.</p>
-  <p class="note">ده موك-أب للعرض بس: البيانات ٥٩٩ مقالة عيّنة، والصفحة مش موجودة على الموقع الأساسي.</p>
+  <p><b>الرابط:</b> كل مقال ليه رابط ثابت <code>article.html?doi=…</code> بيفتح صفحة المقال بالعنوان والمجلة والسنة وزر ملف الـPDF من المصدر.</p>
 </div></section>
 </main>
 <script type="module" src="assets/js/articles.js?v=3"></script>

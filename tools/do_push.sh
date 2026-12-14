@@ -1,4 +1,4 @@
-cd /downloads/al-fihrist
+cd /downloads/alfihrist
 TOKEN_FILE=/home/sandbox/.vault/github-token-mazazeek-deploy-953122/password
 if [ ! -f "$TOKEN_FILE" ]; then
   echo "NO_TOKEN_FILE: اطلب نسخة جديدة بـ tools vault write-file --name \"GitHub token (mazazeek deploy)\" --key password"

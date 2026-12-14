@@ -106,7 +106,7 @@ async function search(q) {
   const withAll = arr.filter(c => c.hit === plan.length);
   if (withAll.length) arr = withAll;
   arr.sort((a, b) => b.score - a.score || b.hit - a.hit);
-  arr = arr.slice(0, 600);
+  arr = arr.slice(0, 160);
   const refs = arr.map(c => { const [s, i] = c.id.split(':'); return [s, parseInt(i, 10)]; });
   const recs = await records(refs);
   if (seq !== state.seq) return;
@@ -155,6 +155,8 @@ async function init() {
     const o = document.createElement('option'); o.value = j; o.textContent = j + ' (' + c.toLocaleString('ar-EG') + ')';
     jsEl.appendChild(o);
   }
+  const nc = document.getElementById('nav-count');
+  if (nc) nc.textContent = state.mf.count.toLocaleString('ar-EG') + ' مقالة';
   if (tpEl) { tpEl.disabled = true; tpEl.title = 'تصنيفات المقالات هتيجي في تحديث جاي'; }
   const U = new URLSearchParams(location.search);
   if (U.get('q')) qEl.value = U.get('q');
