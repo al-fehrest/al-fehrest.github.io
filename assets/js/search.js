@@ -147,10 +147,6 @@ async function runSearch(q) {
   }
   state.masks = masks;
   state.cand = [...cand.entries()].map(([d, meta]) => ({ d, score: meta.score, m: masks.get(d) || 0 }));
-  let ma = 0, phd = 0;
-  for (const c of state.cand) { if (c.m & 256) ma++; else if (c.m & 512) phd++; }
-  window.__thesCounts = { q: state.q, total: state.cand.length, ma, phd };
-  document.dispatchEvent(new CustomEvent('thes-counts'));
   state.t0 = t0;
   state.toks = toks;
   state.page = 1;
@@ -260,6 +256,7 @@ async function renderResults() {
   const rows = filtered();
   window.__thesCounts = { q: state.q, total: rows.length,
     ma: rows.filter(r => r.m & 256).length, phd: rows.filter(r => r.m & 512).length };
+  if (window.__famSetTheses) window.__famSetTheses(window.__thesCounts);
   document.dispatchEvent(new CustomEvent('thes-counts'));
   if (state.sort === 'new') rows.sort((a, b) => yearOfMask(b.m) - yearOfMask(a.m) || b.score - a.score);
   const pages = Math.max(1, Math.ceil(rows.length / state.per));

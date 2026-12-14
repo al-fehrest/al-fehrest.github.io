@@ -38,6 +38,9 @@ const ASSET_V = (() => {
 const data = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'data/theses.json.gz'))).toString('utf8'));
 const topicDefs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics.json'), 'utf8')).topics;
 const RECS = data.records;
+const ART_TOTAL = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/art/manifest.json'), 'utf8')).count || 0; } catch { return 0; }
+})();
 let DEAD_LINKS = new Set();
 try { DEAD_LINKS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dead-links.json'), 'utf8')).ids || []); } catch {}
 
@@ -194,7 +197,7 @@ function header(rel, current) {
   </a>
   <nav class="navlinks">${links}</nav>
   <div class="nav-actions">
-    <div class="nav-count">${num(RECS.length)} رسالة</div>
+    <div class="nav-count">${num(RECS.length + ART_TOTAL)} سجل</div>
     <button class="share-btn" type="button" data-share aria-label="مشاركة الصفحة" title="مشاركة الصفحة">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8 15.6 6.4M8.4 13.2l7.2 4.4"/></svg>
       <span class="share-label">مشاركة</span>

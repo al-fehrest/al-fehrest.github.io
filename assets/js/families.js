@@ -1,6 +1,6 @@
 // One search box on the homepage -> results grouped by family with counts.
-// Theses counts come from search.js (it owns the theses index); articles and
-// magazines are counted here from their own sharded data.
+// Theses numbers come from search.js (it owns the theses index and knows the
+// final filtered count); articles and magazines are counted here.
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
 
 const ART = 'data/art/';
@@ -11,10 +11,41 @@ const loadJSON = u => {
 };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = n => Number(n || 0).toLocaleString('ar-EG');
+const $ = id => document.getElementById(id);
 
 let mf = null, journals = null, split = [];
-const box = () => document.getElementById('families');
-const input = () => document.getElementById('q');
+const last = { q: '', theses: null, phd: null, ma: null, articles: null, magazines: null };
+
+function paint() {
+  const el = $('families');
+  if (!el) return;
+  const q = last.q;
+  if (!q) { el.hidden = true; el.innerHTML = ''; return; }
+  const enc = encodeURIComponent(q);
+  const theses = last.theses;
+  const sub = (last.phd === null || last.ma === null) ? '' :
+    '<small>منها دكتوراه ' + nf(last.phd) + ' · ماجستير ' + nf(last.ma) + '</small>';
+  const rows = [
+    ['مقالات وأبحاث', last.articles, 'articles.html?q=' + enc, ''],
+    ['رسائل جامعية', theses, 'theses.html?q=' + enc, sub],
+    ['كتب', 0, '', ''],
+    ['المجلات', last.magazines, 'magazines.html?q=' + enc, '']
+  ];
+  el.innerHTML = rows.map(([label, n, href, extra]) => {
+    const inner = '<b>' + label + '</b>' + extra + '<span>' + (n === null || n === undefined ? '…' : nf(n)) + '</span>';
+    return href
+      ? '<a class="fam' + (n ? '' : ' off') + '" href="' + href + '">' + inner + '</a>'
+      : '<div class="fam off">' + inner + '</div>';
+  }).join('');
+  el.hidden = false;
+}
+
+// search.js calls this with the final, filtered theses count.
+window.__famSetTheses = t => {
+  if (!t || !t.q) return;
+  last.q = t.q; last.theses = t.total; last.phd = t.phd; last.ma = t.ma;
+  paint();
+};
 
 async function articleCount(toks) {
   if (!toks.length) return 0;
@@ -55,62 +86,41 @@ async function magazineCount(toks) {
   return n;
 }
 
-function paint(counts, q) {
-  const el = box();
-  if (!el) return;
-  if (!q) { el.hidden = true; el.innerHTML = ''; return; }
-  const enc = encodeURIComponent(q);
-  const theses = (counts.total === null || counts.total === undefined) ? null : counts.total;
-  const sub = (counts.phd === null || counts.ma === null) ? '' :
-    '<small>منها دكتوراه ' + nf(counts.phd) + ' · ماجستير ' + nf(counts.ma) + '</small>';
-  const rows = [
-    ['مقالات وأبحاث', counts.articles, 'articles.html?q=' + enc, ''],
-    ['رسائل جامعية', theses, 'theses.html?q=' + enc, sub],
-    ['كتب', 0, '', ''],
-    ['المجلات', counts.magazines, 'magazines.html?q=' + enc, '']
-  ];
-  el.innerHTML = rows.map(([label, n, href, extra]) => {
-    const inner = '<b>' + label + '</b>' + extra + '<span>' + (n === null ? '…' : nf(n)) + '</span>';
-    return href
-      ? '<a class="fam' + (n ? '' : ' off') + '" href="' + href + '">' + inner + '</a>'
-      : '<div class="fam off">' + inner + '</div>';
-  }).join('');
-  el.hidden = false;
-}
-
 let seq = 0, timer = null;
 async function update() {
-  const q = (input() && input().value || '').trim();
+  const input = $('q');
+  const q = (input && input.value || '').trim();
   const toks = tokenize(q);
-  if (!q) { paint({}, ''); return; }
+  last.q = q;
+  if (!q) { last.theses = last.phd = last.ma = last.articles = last.magazines = null; paint(); return; }
   const my = ++seq;
-  const tc = window.__thesCounts && window.__thesCounts.q === q ? window.__thesCounts : null;
-  const counts = { total: tc ? tc.total : null, phd: tc ? tc.phd : null, ma: tc ? tc.ma : null, articles: null, magazines: null };
-  paint(counts, q);
+  last.articles = null; last.magazines = null;
+  if (!window.__thesCounts || window.__thesCounts.q !== q) { last.theses = null; last.phd = null; last.ma = null; }
+  paint();
   const [a, m] = await Promise.all([articleCount(toks), magazineCount(toks)]);
   if (my !== seq) return;
-  counts.articles = a; counts.magazines = m;
-  const tc2 = window.__thesCounts && window.__thesCounts.q === q ? window.__thesCounts : null;
-  if (tc2) { counts.total = tc2.total; counts.phd = tc2.phd; counts.ma = tc2.ma; }
-  paint(counts, q);
+  last.articles = a; last.magazines = m;
+  paint();
 }
 
-document.addEventListener('thes-counts', () => { if (input() && input().value.trim()) update(); });
-const i = input();
-if (i) i.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(update, 260); });
+const input = $('q');
+if (input) input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(update, 240); });
 const params = new URLSearchParams(location.search);
-if (params.get('q') && i) { i.value = params.get('q'); update(); }
+if (params.get('q') && input) { input.value = params.get('q'); update(); }
+document.addEventListener('thes-counts', () => {
+  const t = window.__thesCounts;
+  if (t && t.q && t.q === last.q) { last.theses = t.total; last.phd = t.phd; last.ma = t.ma; paint(); }
+});
 
 // بعد أي بحث، ننزّل الصفحة على صف العائلات عشان يبان تحت خانة البحث.
 function reveal() {
-  const el = box();
+  const el = $('families');
   if (!el || el.hidden) return;
   const top = el.getBoundingClientRect().top + window.scrollY - 96;
   if (top > window.scrollY + 8) window.scrollTo({ top, behavior: 'auto' });
 }
-const form = document.getElementById('search-form');
+const form = $('search-form');
 if (form) form.addEventListener('submit', () => setTimeout(reveal, 420));
-const clr = document.getElementById('clear');
-if (clr) clr.addEventListener('click', () => setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60));
-window.addEventListener('load', () => { if (params.get('q')) { setTimeout(reveal, 500); setTimeout(reveal, 1400); } });
-setTimeout(() => { if (params.get('q')) reveal(); }, 1200);
+const clr = $('clear');
+if (clr) clr.addEventListener('click', () => setTimeout(() => window.scrollTo({ top: 0, behavior: 'auto' }), 60));
+if (params.get('q')) { setTimeout(reveal, 500); setTimeout(reveal, 1400); }
