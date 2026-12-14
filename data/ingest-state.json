@@ -839,24 +839,38 @@
    "invalid": 1,
    "rejectedNotPdf": 0,
    "totalAfter": 70306
+  },
+  {
+   "at": "2026-12-14T01:34:35.845Z",
+   "file": "asu_b16-8d6ecbe9.json",
+   "source": "asu",
+   "university": "جامعة عين شمس",
+   "country": "مصر",
+   "received": 731,
+   "prepared": 730,
+   "added": 730,
+   "duplicates": 0,
+   "invalid": 1,
+   "rejectedNotPdf": 0,
+   "totalAfter": 70920
   }
  ],
  "lastSource": "asu",
  "lastBatch": {
-  "at": "2026-12-14T01:29:10.750Z",
-  "file": "asu_b15-b62844f5.json",
+  "at": "2026-12-14T01:34:35.845Z",
+  "file": "asu_b16-8d6ecbe9.json",
   "source": "asu",
   "university": "جامعة عين شمس",
   "country": "مصر",
-  "received": 982,
-  "prepared": 981,
-  "added": 981,
+  "received": 731,
+  "prepared": 730,
+  "added": 730,
   "duplicates": 0,
   "invalid": 1,
   "rejectedNotPdf": 0,
-  "totalAfter": 70306
+  "totalAfter": 70920
  },
- "updated": "2026-12-14T01:29:10.750Z",
- "totalRecords": 70306,
+ "updated": "2026-12-14T01:34:35.845Z",
+ "totalRecords": 70920,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
