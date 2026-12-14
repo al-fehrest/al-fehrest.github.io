@@ -3,6 +3,17 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { norm, indexTokens, shardKey, shardFile } from '../assets/js/text.js';
 
+const DEPT_JUNK = /^(?:theses?|'?s\s+theses|doctoral\s+dissertations?|masters?\s+dissertations?|master'?s\s+theses|research|articles?|papers?|رسائل|رسائل الماجستير|رسائل الدكتوراه)$/i;
+function cleanDept(v) {
+  let s = String(v || '').replace(/\u0640/g, '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  s = s.replace(/^\s*\d+\s*[\.\)\-:]\s*/, '').trim();
+  const m = s.match(/^(?:masters?|doctoral)\s+dissertations?\s*:\s*(.+?)(?:\s*[—–-]\s*college of .*)?$/i);
+  if (m) s = m[1].trim();
+  s = s.replace(/\s*[—–-]\s*college of .*$/i, '').trim();
+  if (DEPT_JUNK.test(s)) return '';
+  return s;
+}
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://osamafwz.github.io/alfihrist';
 const SLOGAN = 'الفهرست: مفتاح الرسالة';
@@ -35,7 +46,7 @@ for (const r of RECS) {
   r.degLabel = DEG[r.degree] || '';
   r.titleAr = AR.test(r.title) ? r.title : '';
   r.titleEn = r.title_en || (AR.test(r.title) ? '' : r.title);
-  r.collegeAr = r.college || '';
+  r.collegeAr = cleanDept(r.college || '');
   r.abstract_en = '';
   r.abstractText = '';
   r.topicLinks = [];
@@ -203,7 +214,7 @@ const home = head({
 
   <section class="home-extra" style="padding-top:34px">
     <div class="section-head"><h2>أحدث ما في الفهرس</h2><a href="topics.html">تصفح الكل</a></div>
-    <ul class="latest">${latest.map(r => `<li><a href="${r.url}" dir="auto">${esc(trim(r.title, 110))}</a><span class="y">${esc(r.author)} · ${esc(r.collegeAr || r.university)} · ${esc(r.year)}</span></li>`).join('')}</ul>
+    <ul class="latest">${latest.map(r => `<li><a href="${r.url}" dir="auto">${esc(trim(r.title, 110))}</a><span class="y">${[r.author, r.collegeAr || canonUni(r.university), r.year].filter(Boolean).map(esc).join(' · ')}</span></li>`).join('')}</ul>
   </section>
 
   <noscript><div class="note-box"><p><strong>البحث محتاج جافاسكربت مفعّل.</strong> تقدر توصل للرسائل من <a href="topics.html">صفحة المواضيع</a>.</p></div></noscript>
@@ -303,7 +314,7 @@ fs.rmSync(path.join(ROOT, 'topic'), { recursive: true, force: true });
 fs.mkdirSync(path.join(ROOT, 'topic'), { recursive: true });
 let topicPages = 0;
 const topicPageUrls = [];
-const rowOf = r => `<li><h3><a href="../${r.url}" dir="auto">${esc(trim(r.title, 120))}</a></h3><p class="m">${esc(r.author)} · ${esc(r.collegeAr || r.university)} · ${esc(r.year)}${r.degLabel ? ` · ${esc(r.degLabel)}` : ''} · ${esc(r.langLabel)}</p></li>`;
+const rowOf = r => `<li><h3><a href="../${r.url}" dir="auto">${esc(trim(r.title, 120))}</a></h3><p class="m">${[r.author, r.collegeAr || canonUni(r.university), r.year, r.degLabel, r.langLabel].filter(Boolean).map(esc).join(' · ')}</p></li>`;
 for (const t of topics) {
   const rows = [...t.records].sort((a, b) => arFirst(a, b) || (b.year || 0) - (a.year || 0) || a.title.localeCompare(b.title));
   const pages = Math.ceil(rows.length / PER_PAGE);
