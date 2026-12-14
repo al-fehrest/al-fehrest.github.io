@@ -82,9 +82,12 @@ mark{background:var(--gold-wash);color:inherit;border-radius:3px;padding:0 2px}
 .searchbox.has-value .search-clear{display:block}
 .search-hint{font-size:12px;color:var(--on-dark-muted);margin:14px 0 0}
 .search-hint a{color:var(--mint);border-bottom:1px dotted var(--mint-a60)}
-.xfam-hint{font-size:13px;color:var(--on-dark);margin:10px 0 0;line-height:1.85}
+.xfam-hint{font-size:12px!important;color:var(--on-dark);margin:14px 0 0!important;line-height:inherit}
 .xfam-hint a{color:var(--gold);text-decoration:none;font-weight:600}
 .xfam-hint a:hover{text-decoration:underline}
+.xfam-cross{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.xfam-cross a{color:#0f766e;font-weight:600;text-decoration:none}
+.xfam-cross a:hover{text-decoration:underline}
 .stats{display:flex;gap:44px;margin-top:40px;flex-wrap:wrap}
 .stat strong{display:block;font-size:27px;color:var(--gold);font-weight:700;line-height:1.4}
 .stat span{font-size:12px;color:var(--mint)}

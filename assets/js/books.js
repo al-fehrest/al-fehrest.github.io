@@ -134,7 +134,7 @@ function render() {
   const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي كتب مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
   $('rescount').innerHTML = (state.mode === 'latest'
     ? 'عرض ' + rows.length + ' كتابًا عشوائيًا من إجمالي ' + nf(total) + ' كتاب'
-    : 'عدد الكتب المطابقة: ' + nf(state.matchTotal || rows.length) + ' من ' + nf(total)
+    : 'عدد الكتب المطابقة: ' + nf(rows.length ? (state.matchTotal || rows.length) : 0) + ' من ' + nf(total)
       + (copies > rows.length ? ' · ' + nf(copies) + ' نسخة' : '')) + fac;
   $('more').style.display = rows.length > shown ? 'block' : 'none';
 }

@@ -1,6 +1,6 @@
 import { tokenize, variants, shardFile, norm, keyFor } from './text.js';
 import { loadJSON } from './gz.js';
-import { showZeroHint, clearHint } from './xfam.js';
+import { showZeroHint, clearHint, showCrossLine } from './xfam.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -268,6 +268,7 @@ async function renderResults() {
     ? '<b>' + rows.length.toLocaleString('en-US') + '</b> نتيجة لـ <span class="q">«' + esc(state.q.trim()) + '»</span>'
     : 'لا نتائج لـ <span class="q">«' + esc(state.q.trim()) + '»</span>';
   $('#res-time').textContent = (ms / 1000).toFixed(2) + ' ث';
+  showCrossLine(state.q);
   renderFilters();
   const list = $('#res-list');
   const html = slice.map(r => {

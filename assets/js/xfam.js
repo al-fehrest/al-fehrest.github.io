@@ -101,37 +101,57 @@ function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function mount() {
-  let el = document.getElementById('xfam');
-  if (el) return el;
-  const box = document.querySelector('.hero .searchbox');
-  if (!box) return null;
-  el = document.createElement('p');
-  el.id = 'xfam';
-  el.className = 'xfam-hint';
-  el.hidden = true;
-  box.insertAdjacentElement('afterend', el);
-  return el;
+let savedHint = null;
+
+function slot() {
+  return document.querySelector('.hero .search-hint');
 }
 
 export function clearHint() {
-  const el = document.getElementById('xfam');
-  if (el) { el.hidden = true; el.innerHTML = ''; }
+  const el = slot();
+  if (el && savedHint !== null) {
+    el.innerHTML = savedHint;
+    el.classList.remove('xfam-hint');
+    savedHint = null;
+  }
 }
 
 // q: كلمة البحث، exclude: العائلة الحالية (أو null للرئيسية)
 export async function showZeroHint(q, exclude) {
-  const el = mount();
+  const el = slot();
   if (!el) return;
   const query = String(q || '').trim();
   if (!query) { clearHint(); return; }
+  if (savedHint === null) savedHint = el.innerHTML;
   const rows = await countsFor(query, exclude);
   const parts = rows.map(r => '<a href="' + r.url + '?q=' + encodeURIComponent(query) + '">' + phrase(r.n, r.forms) + '</a>');
-  if (!parts.length) {
-    el.innerHTML = 'مفيش نتايج في الفهرست كله. جرّب كلمات أقل أو اسم المؤلف.';
-  } else {
-    const lead = exclude ? 'مفيش نتائج هنا، لكن فيه ' : 'مفيش نتايج في الرسائل، لكن فيه ';
-    el.innerHTML = lead + parts.join(' و') + ' بنفس الكلمة.';
-  }
+  el.classList.add('xfam-hint');
+  el.innerHTML = parts.length
+    ? 'مفيش هنا، لكن فيه ' + parts.join(' · ')
+    : 'مفيش نتايج في الفهرست كله. جرّب كلمات أقل.';
+}
+
+function crossEl() {
+  let el = document.getElementById('xfam-cross');
+  if (el) return el;
+  const top = document.querySelector('.result-top');
+  if (!top) return null;
+  el = document.createElement('p');
+  el.id = 'xfam-cross';
+  el.className = 'xfam-cross';
+  el.hidden = true;
+  top.insertAdjacentElement('afterend', el);
+  return el;
+}
+
+export async function showCrossLine(q) {
+  const el = crossEl();
+  if (!el) return;
+  const query = String(q || '').trim();
+  if (!query) { el.hidden = true; el.innerHTML = ''; return; }
+  const rows = await countsFor(query, 'theses');
+  if (!rows.length) { el.hidden = true; el.innerHTML = ''; return; }
+  el.innerHTML = 'وفيه كمان ' + rows.map(r =>
+    '<a href="' + r.url + '?q=' + encodeURIComponent(query) + '">' + phrase(r.n, r.forms) + '</a>').join(' · ');
   el.hidden = false;
 }
