@@ -11,15 +11,16 @@
  *   2. normalises degree / language, classifies into one of the 15 topics
  *   3. drops duplicates against the existing index (key: record_url, then pdf url)
  *   4. verifies every remaining record's pdf with a real request (application/pdf)
- *   5. appends the verified ones to data/theses.json, updates data/ingest-state.json
+ *   5. appends the verified ones to data/theses.json.gz, updates data/ingest-state.json
  *   6. rebuilds the site, and with --push commits + pushes to GitHub Pages
  */
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const DATA = path.join(ROOT, 'data', 'theses.json');
+const DATA = path.join(ROOT, 'data', 'theses.json.gz');
 const STATE = path.join(ROOT, 'data', 'ingest-state.json');
 const REMOVED = path.join(ROOT, 'data', 'removed-no-pdf.json');
 const REPO = 'https://github.com/osamafwz/alfihrist.git';
@@ -131,7 +132,7 @@ async function pool(items, size, fn) {
   return out;
 }
 
-const data = JSON.parse(fs.readFileSync(DATA, 'utf8'));
+const data = JSON.parse(zlib.gunzipSync(fs.readFileSync(DATA)).toString('utf8'));
 const batch = JSON.parse(fs.readFileSync(batchPath, 'utf8'));
 const rows = Array.isArray(batch) ? batch : (batch.records || []);
 console.log(`batch ${path.basename(batchPath)}: ${rows.length} records`);
@@ -194,7 +195,7 @@ if (doVerify && prepared.length) {
 }
 
 data.records.push(...verified);
-fs.writeFileSync(DATA, JSON.stringify(data));
+fs.writeFileSync(DATA, zlib.gzipSync(Buffer.from(JSON.stringify(data), 'utf8'), { level: 9 }));
 
 // abstracts live only in data/abs/<n>.json (lazy-loaded by the thesis page, never in search)
 const ABS_DIR = path.join(ROOT, 'data', 'abs');

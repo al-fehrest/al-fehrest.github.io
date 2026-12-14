@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { norm, indexTokens, shardKey, shardFile } from '../assets/js/text.js';
@@ -21,7 +22,7 @@ const LOGO = 'assets/logo-gold-96.png';
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const PER_PAGE = 30;
 
-const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/theses.json'), 'utf8'));
+const data = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'data/theses.json.gz'))).toString('utf8'));
 const topicDefs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics.json'), 'utf8')).topics;
 const RECS = data.records;
 
