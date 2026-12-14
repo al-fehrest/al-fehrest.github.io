@@ -1,5 +1,13 @@
-import { loadJSON } from './gz.js';
+// تحميل مستقل لبيانات المختارات (مع كسر كاش)
 const PICKV = 'e3d3c1be';
+async function loadPicks() {
+  const url = 'data/picks.json.gz?v=' + PICKV;
+  const r = await fetch(url);
+  if (!r.ok) return null;
+  if (typeof DecompressionStream === 'undefined') return null;
+  const txt = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();
+  return JSON.parse(txt);
+}
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const FAM = ['books', 'theses', 'articles', 'magazines'];
@@ -14,7 +22,7 @@ function keyOf(t) {
 
 (async () => {
   let data = null;
-  try { data = await loadJSON('data/picks.json', PICKV); } catch (e) { return; }
+  try { data = await loadPicks(); } catch (e) { return; }
   if (!data) return;
   const used = new Set();
   let filled = 0;
