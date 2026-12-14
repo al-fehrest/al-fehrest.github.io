@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>الفهرست · المقالات (موك-أب)</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+.page-head{background:var(--cream);border-bottom:1px solid var(--line);padding:34px 0 26px}
+.page-head h1{font-family:'Amiri',serif;font-size:38px;line-height:1.25;margin:6px 0 8px;color:var(--navy)}
+.page-head .lead{color:var(--muted);margin:0 0 18px;max-width:760px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.filters select{background:var(--white);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;color:var(--ink);min-width:180px}
+.filters .reset{background:var(--mint-soft);border:1px solid var(--line-2);border-radius:10px;padding:10px 14px;color:var(--mint-ink)}
+.rescount{color:var(--muted);font-size:14px;margin:12px 0 0}
+.art-list{display:grid;gap:14px;padding:26px 0 10px}
+.art-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+.art-card h3{margin:0 0 6px;font-size:19px;line-height:1.5}
+.art-card h3 a{color:var(--navy)}
+.art-card .auth{color:var(--who-ink);font-size:14.5px;margin:0 0 8px}
+.art-card .meta{color:var(--muted);font-size:14px;margin:0 0 10px}
+.art-card .meta b{color:var(--ink);font-weight:600}
+.art-card .abs{color:var(--abs-ink);font-size:14.5px;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.badge{background:var(--gold-wash);color:var(--gold-ink);border:1px solid var(--warn-line);border-radius:999px;padding:3px 10px;font-size:12.5px}
+.badge.mint{background:var(--mint-soft);color:var(--mint-ink);border-color:var(--line-2)}
+.badge.doi{background:var(--green-wash);color:var(--green-2);border-color:var(--line-3);font-family:'Plex Arabic',monospace;direction:ltr}
+.pdf-btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--white);border-radius:10px;padding:9px 16px;font-weight:600;font-size:14.5px}
+.pdf-btn:hover{background:var(--green-2);color:var(--white)}
+.pdf-btn.off{background:var(--line-2);color:var(--muted)}
+.more{display:block;margin:6px auto 40px;background:var(--mint);border:1px solid var(--line-3);border-radius:10px;padding:12px 26px;color:var(--mint-ink);font-weight:600}
+.plan{margin:10px 0 50px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+.plan h2{font-family:'Amiri',serif;font-size:24px;margin:0 0 10px;color:var(--navy)}
+.plan p,.plan li{color:var(--prose-ink);font-size:14.5px}
+.plan code{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;display:inline-block}
+.plan table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+.plan th,.plan td{border:1px solid var(--line);padding:8px 10px;text-align:right}
+.plan th{background:var(--cream);color:var(--navy)}
+.art-head{padding:30px 0 20px}
+.art-head h1{font-family:'Amiri',serif;font-size:32px;line-height:1.35;margin:8px 0 10px;color:var(--navy)}
+.art-head .auth{color:var(--who-ink);margin:0 0 14px}
+.art-facts{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin:18px 0}
+.art-facts dl{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin:0}
+.art-facts dt{color:var(--muted);font-size:14px}
+.art-facts dd{margin:0;color:var(--ink);font-size:14.5px}
+.art-abs{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:18px 0 40px}
+.art-abs h2{font-family:'Amiri',serif;font-size:22px;margin:0 0 10px;color:var(--navy)}
+.art-abs p{color:var(--abs-ink);line-height:1.95;margin:0}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.ghost{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line-2);border-radius:10px;padding:9px 16px;color:var(--ink);font-weight:600;font-size:14.5px}
+.note{background:var(--gold-wash);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:10px;padding:10px 14px;font-size:13.5px;margin:0 0 18px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+  <a class="brand" href="../index.html">
+    <img class="brand-logo" src="../assets/logo-gold-96.png" alt="" width="40" height="36" decoding="async">
+    <span class="brand-name">الفهرست<small>ALFIHRIST</small></span>
+  </a>
+  <nav class="navlinks"><a href="../index.html">الرئيسية</a><a href="articles.html">المقالات</a><a href="../topics.html">التخصصات</a><a href="../universities.html">الجامعات</a></nav>
+  <div class="nav-actions"><div class="nav-count">٥٩٩ مقالة (عيّنة)</div></div>
+</div></header>
+<main>
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">الفهرست · المقالات</p>
+  <h1>مقالات المجلات والدوريات</h1>
+  <p class="lead">٥٩٩ مقالة من ٣٥٩ مجلة عربية، من بنك المعرفة المصري. ابحث في العنوان والملخص والمؤلفين، وافلتر بالمجللة والسنة، وافتح ملف PDF من المصدر مباشرة.</p>
+  <form class="searchbox" id="f" role="search" onsubmit="return false">
+    <span class="glass" aria-hidden="true">⌕</span>
+    <input id="q" type="search" placeholder="ابحث بعنوان المقال أو المؤلف أو كلمة في الملخص..." autocomplete="off">
+    <button type="submit">ابحث</button>
+  </form>
+  <div class="filters">
+    <select id="journal"><option value="">كل المجلات (٣٥٩)</option></select>
+    <select id="year"><option value="">كل السنوات</option></select>
+    <select id="sort">
+      <option value="new">الأحدث أولاً</option>
+      <option value="cit">الأكثر استشهادًا</option>
+      <option value="old">الأقدم أولاً</option>
+      <option value="az">أبجديًا بالعنوان</option>
+    </select>
+    <button class="reset" id="reset" type="button">مسح الفلاتر</button>
+  </div>
+  <p class="rescount" id="rescount"></p>
+</div></section>
+
+<section class="wrap"><div class="art-list" id="list"></div><button class="more" id="more" type="button">عرض المزيد</button></section>
+
+<section class="wrap"><div class="plan">
+  <h2>خطة التخزين والبحث لما بعد ٦٥٠ ألف سجل</h2>
+  <p>الموقع اليوم بيحمّل ملف واحد (<code>theses.json.gz</code>) ويعمل بحث في المتصفح. مع ٦٥٠ ألف سجل ده مستحيل: التحميل هيبقى عشرات الميجا والبحث هيتلخبط. الخطة المقترحة:</p>
+  <table>
+    <tr><th>الطبقة</th><th>الشكل</th><th>الحجم المتوقع</th><th>الاستخدام</th></tr>
+    <tr><td>فهرس بحث مسبق التجهيز</td><td><code>data/ix/*.json</code> مقسّم على ٢٥٦ شريحة بالحرف الأول من كل كلمة</td><td>~٢٥–٣٠ ميجا مضغوط</td><td>البحث بيروح لشريحة الكلمة بس، مش للملف كله</td></tr>
+    <tr><td>بطاقات النتائج</td><td><code>data/rec/&lt;shard&gt;.json</code> (العنوان/المؤلف/السنة/المجلة/الرابط)</td><td>~٦٠ ميجا</td><td>بتتحمّل لما المستخدم يفتح صفحة نتائج</td></tr>
+    <tr><td>الملخصات</td><td><code>data/abs/&lt;id&gt;.json</code> ملف لكل سجل</td><td>~٢٢٠ ميجا</td><td>بتتحمّل عند فتح صفحة المقال بس (مش في البحث)</td></tr>
+    <tr><td>المقالات المتشابهة</td><td><code>data/sim/&lt;id&gt;.json.gz</code></td><td>~٣٠ ميجا</td><td>محسوبة مسبقًا، مش وقت الطلب</td></tr>
+  </table>
+  <p><b>الحساب على GitHub Pages:</b> حد الموقع ١ جيجا، والخطة فوق بتوصل ~٣٤٠ ميجا مع الملخصات — مقبول لكن مش مريح. الحل: الملخصات تتقسم على مستودعين (المقالات لوحدها)، أو نبدأ من غير ملخصات في فهرس المقالات (٧٤ ميجا بس) ونضيفها بعدين.</p>
+  <p><b>السرعة:</b> البحث هيفضل فوري لأن كل شريحة صغيرة (~١٠٠ كيلو)، والنتيجة بتترسم من بطاقات جاهزة بدون تحميل قاعدة كاملة.</p>
+  <p class="note">ده موك-أب للعرض بس: البيانات ٥٩٩ مقالة عيّنة، والصفحة مش موجودة على الموقع الأساسي.</p>
+</div></section>
+</main>
+<script src="articles-data.js"></script>
+<script>
+(function(){
+  var A = window.ARTICLES || [];
+  var PAGE = 40, shown = PAGE;
+  var q=document.getElementById('q'), js=document.getElementById('journal'), yr=document.getElementById('year'),
+      st=document.getElementById('sort'), list=document.getElementById('list'), rc=document.getElementById('rescount'),
+      more=document.getElementById('more');
+  var journals={}, years={};
+  A.forEach(function(a){ if(a.j) journals[a.j]=(journals[a.j]||0)+1; if(a.y) years[a.y]=(years[a.y]||0)+1; });
+  Object.keys(journals).sort().forEach(function(j){ var o=document.createElement('option'); o.value=j; o.textContent=j+' ('+journals[j]+')'; js.appendChild(o); });
+  Object.keys(years).sort(function(a,b){return b-a;}).forEach(function(y){ var o=document.createElement('option'); o.value=y; o.textContent=y+' ('+years[y]+')'; yr.appendChild(o); });
+  function norm(s){ return (s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647'); }
+  function filtered(){
+    var qq=norm(q.value.trim()), jv=js.value, yv=yr.value;
+    var out=A.filter(function(a){
+      if(jv && a.j!==jv) return false;
+      if(yv && a.y!==yv) return false;
+      if(qq){ var hay=norm(a.t+' '+a.a+' '+a.ab+' '+a.j); if(hay.indexOf(qq)<0) return false; }
+      return true;
+    });
+    var s=st.value;
+    if(s==='new') out.sort(function(a,b){return (b.y||0)-(a.y||0);});
+    if(s==='old') out.sort(function(a,b){return (a.y||0)-(b.y||0);});
+    if(s==='cit') out.sort(function(a,b){return (parseInt(b.cit||0,10)||0)-(parseInt(a.cit||0,10)||0);});
+    if(s==='az') out.sort(function(a,b){return String(a.t).localeCompare(String(b.t),'ar');});
+    return out;
+  }
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function card(a){
+    var meta=[];
+    if(a.j) meta.push('<b>'+esc(a.j)+'</b>');
+    var vi=[]; if(a.vol) vi.push('مجلد '+esc(a.vol)); if(a.iss) vi.push('عدد '+esc(a.iss));
+    if(vi.length) meta.push(vi.join(' · '));
+    if(a.pp) meta.push('ص '+esc(a.pp));
+    if(a.y) meta.push('سنة '+esc(a.y));
+    var badges='';
+    if(a.doi) badges+='<a class="badge doi" href="'+esc(a.land||('https://doi.org/'+a.doi))+'" target="_blank" rel="noopener">DOI '+esc(a.doi)+'</a>';
+    if(a.cit && parseInt(a.cit,10)>0) badges+='<span class="badge">'+esc(a.cit)+' استشهاد</span>';
+    if(a.issn) badges+='<span class="badge mint">ISSN '+esc(a.issn)+'</span>';
+    var btn = a.pdf ? '<a class="pdf-btn" href="'+esc(a.pdf)+'" target="_blank" rel="noopener">تحميل ملف PDF</a>'
+                    : '<span class="pdf-btn off">ملف PDF غير متاح</span>';
+    return '<article class="art-card"><h3><a href="article.html?id='+encodeURIComponent(a.id)+'">'+esc(a.t)+'</a></h3>'
+      +'<p class="auth">'+esc(a.a||'')+'</p>'
+      +'<p class="meta">'+meta.join(' · ')+'</p>'
+      +(a.ab?'<p class="abs">'+esc(a.ab)+'</p>':'')
+      +'<div class="badges">'+btn+badges+'</div></article>';
+  }
+  function render(){
+    var out=filtered(); shown=Math.min(shown,PAGE*Math.ceil(out.length/PAGE)||PAGE);
+    list.innerHTML=out.slice(0,shown).map(card).join('');
+    rc.textContent='عدد المقالات المطابقة: '+out.length.toLocaleString('ar-EG')+' من '+A.length.toLocaleString('ar-EG');
+    more.style.display = out.length>shown ? 'block':'none';
+  }
+  function reset(){ shown=PAGE; render(); }
+  [q,js,yr,st].forEach(function(el){ el.addEventListener('input',function(){ shown=PAGE; render(); }); });
+  document.getElementById('reset').addEventListener('click',function(){ q.value=''; js.value=''; yr.value=''; st.value='new'; reset(); });
+  more.addEventListener('click',function(){ shown+=PAGE; render(); });
+  reset();
+})();
+</script>
+</body></html>
