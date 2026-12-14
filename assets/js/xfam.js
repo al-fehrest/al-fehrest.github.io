@@ -221,6 +221,12 @@ function groupsEl() {
 }
 
 export async function renderGroups(q) {
+  // الرئيسية بقت بتعرض كروت الأعداد بس — مفيش مجموعات
+  if (document.getElementById('picks')) {
+    const g0 = document.getElementById('xgroups');
+    if (g0) { g0.innerHTML = ''; g0.hidden = true; }
+    return;
+  }
   const el = groupsEl();
   if (!el) return;
   const query = String(q || '').trim();
