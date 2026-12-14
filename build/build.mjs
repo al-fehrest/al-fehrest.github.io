@@ -353,7 +353,7 @@ const TP_SCRIPT = `(function(){
     h+= '<span id="dl-slot">'+(dl? '<a class="action" href="'+esc(dl)+'" target="_blank" rel="noopener">↓ فتح ملف الرسالة (PDF)</a>' : '<span class="action off">الملف المباشر مش متاح</span>')+'</span>';
     h+= src? '<a class="action secondary" href="'+esc(src)+'" target="_blank" rel="noopener">↗ صفحة المصدر</a>' : '';
     h+='<button class="action secondary" type="button" data-copy="cite-text">نسخ الاقتباس</button></div>';
-    if(srcKey==='asu' && /\.pdf(\?|$)/i.test(dl)) h+='<p class="preview-note">معاينة: أول ١٥ صفحة</p>';
+    if(srcKey==='asu' && dl.slice(-4).toLowerCase()==='.pdf') h+='<p class="preview-note">معاينة: أول ١٥ صفحة</p>';
     h+='<div class="section-head"><div><h2>بيانات الرسالة</h2><p>المعلومات الواردة في السجل الأصلي.</p></div></div>';
     h+='<div class="info-grid">';
     h+='<div class="info"><small>الباحث</small><strong>'+esc(author||'غير مذكور')+'</strong></div>';
