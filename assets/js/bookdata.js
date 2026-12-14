@@ -70,12 +70,10 @@ export function cleanDate(v) {
   if (!t) return '';
   const nums = (t.match(/\d{3,4}/g) || []).map(Number).filter(n => n > 500 && n < 2100);
   const uniq = [...new Set(nums)];
-  if (uniq.length >= 2) {
-    const a = uniq[0], b = uniq[1];
-    const hijri = a < 1500 ? a : (b < 1500 ? b : null);
-    const greg = a >= 1500 ? a : (b >= 1500 ? b : null);
-    if (hijri && greg) return hijri + ' هـ / ' + greg + ' م';
-  }
-  if (uniq.length === 1) return uniq[0] < 1500 ? uniq[0] + ' هـ' : uniq[0] + ' م';
+  const hijri = uniq.find(n => n < 1500);
+  const greg = uniq.find(n => n >= 1500 && n <= 2026);
+  if (hijri && greg) return hijri + ' هـ / ' + greg + ' م';
+  if (hijri) return hijri + ' هـ';
+  if (greg) return greg + ' م';
   return t;
 }

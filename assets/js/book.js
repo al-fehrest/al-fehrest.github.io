@@ -37,7 +37,7 @@ async function main() {
   ].join('');
 
   const btns = [];
-  if (book.pdfLo) btns.push('<a class="ab-pdf read" href="' + esc(book.pdfLo) + '" target="_blank" rel="noopener" style="font-size:16px;padding:12px 22px;font-weight:700">اقرأ الكتاب</a>');
+  if (book.pdfLo) btns.push('<a class="ab-pdf" href="' + esc(book.pdfLo) + '" target="_blank" rel="noopener">تحميل PDF (حجم صغير)</a>');
   if (book.pdfHi) btns.push('<a class="ab-pdf alt" href="' + esc(book.pdfHi) + '" target="_blank" rel="noopener">تحميل PDF (جودة عالية)</a>');
   if (!book.pdfLo && !book.pdfHi) btns.push('<button type="button" class="ab-pdf alt" id="mkpdf">ملف بيانات الكتاب (PDF)</button>');
   if (book.handle) btns.push('<a class="ab-badge mint" href="' + esc(book.handle) + '" target="_blank" rel="noopener">صفحة الكتاب في المكتبة</a>');

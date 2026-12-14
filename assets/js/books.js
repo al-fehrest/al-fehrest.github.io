@@ -85,9 +85,8 @@ function card(b) {
     return !uniq.some((o, j) => j !== i && String(o).trim().toLowerCase().includes(low));
   });
   const meta = [];
-  const yr = (cleanDate(b.date).match(/\d{4}/) || [])[0];
-  if (yr && Number(yr) <= 2026) meta.push(yr);
-  if (b.pages) meta.push(esc(b.pages) + ' صفحة');
+  const dateTxt = cleanDate(b.date);
+  if (dateTxt) meta.push(esc(dateTxt));
   if (b.language) meta.push(esc(b.language));
   if (b.copies && b.copies.length > 1) meta.push('<b>' + b.copies.length + ' نسخ</b>');
   const badges = [];
@@ -97,8 +96,8 @@ function card(b) {
     const first = String(b.subject).split(';')[0].trim();
     if (first) badges.push('<span class="ab-badge mint">' + esc(first) + '</span>');
   }
-  let lo = b.pdfLo ? '<a class="ab-pdf read" href="' + esc(b.pdfLo) + '" target="_blank" rel="noopener" style="font-size:15px;padding:10px 18px;font-weight:700">اقرأ الكتاب</a>' : '';
-  if (!b.pdfLo && !b.pdfHi) lo = '<button type="button" class="ab-pdf read" data-read="' + esc(b.id) + '" style="font-size:15px;padding:10px 18px;font-weight:700">اقرأ الكتاب</button>'
+  let lo = b.pdfLo ? '<a class="ab-pdf" href="' + esc(b.pdfLo) + '" target="_blank" rel="noopener">تحميل PDF</a>' : '';
+  if (!b.pdfLo && !b.pdfHi) lo = '<button type="button" class="ab-pdf" data-read="' + esc(b.id) + '">تحميل PDF</button>'
     + '<button type="button" class="ab-pdf alt" data-bk="' + esc(b.id) + '">ملف بيانات الكتاب (PDF)</button>';
   const hi = b.pdfHi ? '<a class="ab-pdf alt" href="' + esc(b.pdfHi) + '" target="_blank" rel="noopener">PDF (جودة عالية)</a>' : '';
   const none = '';
@@ -111,7 +110,7 @@ function card(b) {
   let copiesHtml = '';
   if (b.copies && b.copies.length > 1) {
     copiesHtml = '<ul class="bk-copies">' + b.copies.map(c =>
-      '<li><span>' + esc(c.provider || '') + (c.pages ? ' · ' + esc(c.pages) + ' صفحة' : '') + '</span>'
+      '<li><span>' + esc(c.provider || '') + '</span>'
       + (c.pdfLo ? ' <a href="' + esc(c.pdfLo) + '" target="_blank" rel="noopener">PDF</a>' : '')
       + (c.handle ? ' <a href="' + esc(c.handle) + '" target="_blank" rel="noopener">المصدر</a>' : '')
       + ' <a href="book.html?id=' + encodeURIComponent(c.id) + '">تفاصيل</a></li>').join('') + '</ul>';
