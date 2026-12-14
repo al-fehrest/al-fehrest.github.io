@@ -32,7 +32,7 @@
   </a>
   <nav class="navlinks"><a href="index.html">الرئيسية</a><a href="books.html">الكتب</a><a href="theses.html">الرسائل العلمية</a><a href="articles.html">المقالات</a><a href="magazines.html">المجلات</a><a href="patents.html">البراءات</a><a href="about.html" class="opt">عن الفهرست</a><a href="contact.html" class="opt">تواصل</a></nav>
   <div class="nav-actions">
-    <div class="nav-count">357,670 سجل</div>
+    <div class="nav-count">361342 سجل</div>
     <button class="share-btn" type="button" data-share aria-label="مشاركة الصفحة" title="مشاركة الصفحة">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8 15.6 6.4M8.4 13.2l7.2 4.4"/></svg>
       <span class="share-label">مشاركة</span>
@@ -64,13 +64,19 @@ else {
   $('who').innerHTML = rec.inventors ? '<bdi>' + esc(rec.inventors) + '</bdi>' : '';
   $('rows').innerHTML = [row('رقم النشر', rec.id), row('المخترعون', rec.inventors), row('الجهة المالكة', rec.assignee),
     row('تاريخ النشر', rec.pubdate), row('تاريخ الأسبقية', rec.priority), row('تاريخ الإيداع', rec.filing),
-    row('اللغة', rec.language), row('التصنيف الدولي', rec.ipc), row('المصدر', rec.source)].join('')
-    || '<div class="bk-row"><dt>ملاحظة</dt><dd>المصدر مش بيوفّر تفاصيل زيادة.</dd></div>';
+    row('اللغة', rec.language), row('التصنيف الدولي', rec.ipc),
+    rec.url ? '<div class="bk-row"><dt>المصدر</dt><dd><a href="' + esc(rec.url) + '" target="_blank" rel="noopener" dir="ltr">Google Patents</a></dd></div>' : ''
+    ].join('');
   const b = [];
   if (rec.url) b.push('<a class="ab-pdf" href="' + esc(rec.url) + '" target="_blank" rel="noopener">صفحة البراءة على Google Patents</a>');
-  b.push('<button type="button" class="ab-pdf alt" id="mkpdf">ملف بيانات البراءة (PDF)</button>');
+  const hasContent = !!(rec.abstract || rec.description || rec.claims);
+  if (hasContent) {
+    b.push('<button type="button" class="ab-pdf alt" id="mkpdf">ملف بيانات البراءة (PDF)</button>');
+  } else if (rec.url) {
+    b.push('<a class="ab-pdf alt" href="' + esc(rec.url) + '" target="_blank" rel="noopener">المحتوى الكامل على Google Patents</a>');
+  }
   $('dl').innerHTML = b.join('');
-  $('mkpdf').addEventListener('click', async () => {
+  if (hasContent) $('mkpdf').addEventListener('click', async () => {
     const { downloadRecordPdf } = await import('./assets/js/pdfimg.js');
     await downloadRecordPdf(rec, rec.abstract);
   });

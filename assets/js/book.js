@@ -32,14 +32,14 @@ async function main() {
     row('عدد الصفحات', book.pages),
     row('المكتبة المزوّدة', book.provider),
     row('المعرّف', book.id)
-  ].join('') || '<div class="bk-row"><dt>ملاحظة</dt><dd>المصدر مش بيوفّر تفاصيل زيادة.</dd></div>';
+  ].join('');
 
   const btns = [];
   if (book.pdfLo) btns.push('<a class="ab-pdf" href="' + esc(book.pdfLo) + '" target="_blank" rel="noopener">تحميل PDF (حجم صغير)</a>');
   if (book.pdfHi) btns.push('<a class="ab-pdf alt" href="' + esc(book.pdfHi) + '" target="_blank" rel="noopener">تحميل PDF (جودة عالية)</a>');
   if (!book.pdfLo && !book.pdfHi) btns.push('<button type="button" class="ab-pdf alt" id="mkpdf">ملف بيانات الكتاب (PDF)</button>');
   if (book.handle) btns.push('<a class="ab-badge mint" href="' + esc(book.handle) + '" target="_blank" rel="noopener">صفحة الكتاب في المكتبة</a>');
-  $('dl').innerHTML = btns.join('') || '<span class="bk-note">المصدر مش بيوفّر ملف PDF مباشر لهذا الكتاب.</span>';
+  $('dl').innerHTML = btns.join('');
 
   const mk = document.getElementById('mkpdf');
   if (mk) mk.addEventListener('click', async () => {

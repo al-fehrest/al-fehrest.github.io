@@ -108,20 +108,21 @@ export function buildRecordPdf(rec, abstract, meta) {
     ops.push(`0.90 0.89 0.85 RG 0.6 w ${M} ${(y - 4).toFixed(2)} m ${PAGE_W - M} ${(y - 4).toFixed(2)} l S`);
   }
 
-  y -= 18;
-  need(24);
-  y -= 14;
-  text('Abstract', 11.5, true);
-  y -= 4;
-  para(abstract || 'No abstract available for this record in the index.', 10, false, 4);
+  if (abstract) {
+    y -= 18;
+    need(24);
+    y -= 14;
+    text('Abstract', 11.5, true);
+    y -= 4;
+    para(abstract, 10, false, 4);
+  }
 
   y -= 14;
   need(40);
   ops.push(`0.90 0.89 0.85 RG 0.6 w ${M} ${(y + 4).toFixed(2)} m ${PAGE_W - M} ${(y + 4).toFixed(2)} l S`);
   y -= 10;
-  const source = rec.landing || ('https://doi.org/' + (rec.doi || ''));
-  para('This is a record data sheet, not the full text. The full text is not openly available for this record.', 8.5, false, 3);
-  para('Source: ' + source, 8.5, false, 3);
+  const source = rec.landing || rec.url || (rec.doi ? 'https://doi.org/' + rec.doi : '');
+  if (source) para('Source: ' + source, 8.5, false, 3);
   para('Al-Fihrist: https://osamafwz.github.io/alfihrist/  |  ' + (meta && meta.date ? meta.date : ''), 8.5, false, 3);
 
   pages.push(ops.join('\n'));

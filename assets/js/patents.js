@@ -149,6 +149,8 @@ document.addEventListener('click', async e => {
   if (!b) return;
   const rec = await window.__patentById(b.getAttribute('data-pt'));
   if (!rec) return;
+  const hasContent = !!(rec.abstract || rec.description || rec.claims);
+  if (!hasContent) { if (rec.url) window.open(rec.url, '_blank', 'noopener'); return; }
   const { downloadRecordPdf } = await import('./pdfimg.js');
   await downloadRecordPdf(rec, rec.abstract);
 });

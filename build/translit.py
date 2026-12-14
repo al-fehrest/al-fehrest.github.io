@@ -11,13 +11,13 @@ MAP = [
     ('kh', 'خ'), ('sh', 'ش'), ('th', 'ث'), ('dh', 'ذ'), ('gh', 'غ'), ('ch', 'تش'),
     ('ā', 'ا'), ('ī', 'ي'), ('ū', 'و'), ('á', 'ا'), ('í', 'ي'), ('ú', 'و'),
     ('ḥ', 'ح'), ('ṣ', 'ص'), ('ṭ', 'ط'), ('ẓ', 'ظ'), ('ḍ', 'ض'), ('ġ', 'غ'), ('ṯ', 'ث'), ('ḏ', 'ذ'),
-    ("ʿ", 'ع'), ("ʾ", 'ء'), ("‘", 'ع'), ("’", 'ء'), ("ʼ", 'ء'), ("'", 'ء'),
+    ("ʿ", 'ع'), ("\u02bb", 'ع'), ("\u02bc", 'ء'), ("ʾ", 'ء'), ("‘", 'ع'), ("’", 'ء'), ("ʼ", 'ء'), ("'", 'ء'),
     ('b', 'ب'), ('t', 'ت'), ('j', 'ج'), ('ḥ', 'ح'), ('d', 'د'), ('r', 'ر'), ('z', 'ز'),
     ('s', 'س'), ('f', 'ف'), ('q', 'ق'), ('k', 'ك'), ('l', 'ل'), ('m', 'م'), ('n', 'ن'),
     ('h', 'ه'), ('w', 'و'), ('y', 'ي'),
 ]
 VOWEL_SHORT = {'a', 'i', 'u'}
-ARABIC_MARKERS = re.compile('[ḥṣṭẓḍġṯḏāīūʿʾ]|kh|sh|th|dh|gh')
+ARABIC_MARKERS = re.compile('[ḥṣṭẓḍġṯḏāīūʿʾ\u02bb\u02bc\u2018\u2019]|kh|sh|th|dh|gh')
 FOREIGN = re.compile('[vpgcoe]')
 AR = re.compile('[\u0600-\u06FF]')
 
@@ -106,7 +106,7 @@ def phrase(text):
     for tok in re.split(r'(\s+)', str(text or '')):
         if not tok.strip():
             out.append(tok); continue
-        core = re.sub(r'[^\w\u0600-\u06FF\u0300-\u036f\u2018\u2019\'\u02bcʿʾāīūḥṣṭẓḍġ]', '', tok)
+        core = re.sub(r'[^\w\u0600-\u06FF\u0300-\u036f\u2018\u2019\'\u02bb\u02bcʿʾāīūḥṣṭẓḍġ]', '', tok)
         ar, st = word(core) if core else (None, 'فاضي')
         if ar:
             out.append(ar); conv += 1
@@ -132,3 +132,64 @@ CITIES = {
 def city(text):
     key = re.sub(r'[^a-z ]', '', str(text or '').lower()).strip()
     return CITIES.get(key)
+
+
+PUBLEX = {
+ 'dar': 'دار', 'maktabat': 'مكتبة', 'maktab': 'مكتب', 'maktabah': 'مكتبة',
+ 'matbaat': 'مطبعة', 'matbaah': 'مطبعة', 'matba': 'مطبعة',
+ 'hayah': 'هيئة', 'muassasat': 'مؤسسة', 'muassasah': 'مؤسسة', 'sharikat': 'شركة',
+ 'wizarat': 'وزارة', 'manshurat': 'منشورات', 'majma': 'مجمع', 'idarat': 'إدارة',
+ 'lajnat': 'لجنة', 'lajnah': 'لجنة', 'jamiat': 'جامعة', 'markaz': 'مركز',
+ 'bayt': 'بيت', 'kutub': 'كتب', 'kitab': 'كتاب', 'fikr': 'فكر', 'nashr': 'نشر',
+ 'tawzi': 'توزيع', 'arabi': 'عربي', 'arabiyah': 'عربية', 'islami': 'إسلامي',
+ 'islamiyah': 'إسلامية', 'misri': 'مصري', 'misriyah': 'مصرية', 'ilmi': 'علمي',
+ 'ilmiyah': 'علمية', 'adabi': 'أدبي', 'adabiyah': 'أدبية', 'thaqafah': 'ثقافة',
+ 'nahdah': 'نهضة', 'ulum': 'علوم', 'funun': 'فنون', 'tarikh': 'تاريخ', 'turath': 'تراث',
+ 'qalam': 'قلم', 'shuruq': 'شروق', 'sadir': 'صادر', 'andalus': 'أندلس', 'maghrib': 'مغرب',
+ 'lubnan': 'لبنان', 'bayrut': 'بيروت', 'qahirah': 'قاهرة', 'press': 'صحافة',
+ 'university': 'جامعة', 'general': 'عامة', 'books': 'كتب', 'publishing': 'نشر',
+ 'house': 'دار', 'quran': 'القرآن', 'ayat': 'آية', 'allah': 'الله', 'uzma': 'العظمى', 'muthanna': 'المثنى', 'amiriyah': 'أميرية', 'adab': 'أدب', 'for': '', 'and': '', 'of': '', 'the': '', 'al': '',
+}
+
+
+_FOLD = str.maketrans({'ā':'a','ī':'i','ū':'u','ḥ':'h','ṣ':'s','ṭ':'t','ẓ':'z','ḍ':'d','ġ':'g','ṯ':'t','ḏ':'d','á':'a','í':'i','ú':'u','ē':'e','š':'s','ḵ':'k'})
+
+
+def pub_word(w):
+    k = pre(w).lower().translate(_FOLD).replace('\u02bb', '').replace('\u02bf', '').replace('\u02bc', '').replace("'", '')
+    k = re.sub(r'[^a-z\u0600-\u06ff-]', '', k)
+    for key in (k, k.replace('-', ''), k[3:] if k.startswith('al-') else k, 'al-' + k if k.startswith('al-') else k):
+        if key in PUBLEX:
+            return PUBLEX[key]
+    return None
+
+
+def _fix_madda(t):
+    return t.replace('ءا', 'آ')
+
+
+def pub_phrase(text):
+    out, conv, left = [], 0, 0
+    for tok in re.split(r'(\s+)', str(text or '')):
+        if not tok.strip():
+            out.append(' '); continue
+        low = pre(tok).lower()
+        if low.startswith('al-') and len(low) > 3:
+            rest = tok[3:]
+            pw = pub_word(rest)
+            if pw:
+                out.append(pw if pw.startswith('ال') else 'ال' + pw); conv += 1
+                continue
+        pw = pub_word(tok)
+        if pw is not None:
+            if pw:
+                out.append(pw); conv += 1
+            continue
+        core = re.sub(r'[^\w\u0600-\u06FF\u0300-\u036f\u2018\u2019\u02bb\u02bc\u02bf\u02be\'ʿʾāīūḥṣṭẓḍġ]', '', tok)
+        ar, st = word(core) if core else (None, '')
+        if ar:
+            out.append(ar); conv += 1
+        else:
+            out.append(tok); left += 1
+    txt = ''.join(out).strip().replace('ءا', 'آ')
+    return txt, conv, left

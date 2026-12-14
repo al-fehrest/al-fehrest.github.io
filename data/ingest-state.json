@@ -2603,24 +2603,38 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 162306
+  },
+  {
+   "at": "2026-12-14T17:44:57.430Z",
+   "file": "toubkal_all.json",
+   "source": "toubkal",
+   "university": "",
+   "country": "المغرب",
+   "received": 3801,
+   "prepared": 3672,
+   "added": 3672,
+   "duplicates": 129,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 165170
   }
  ],
- "lastSource": "qspace",
+ "lastSource": "toubkal",
  "lastBatch": {
-  "at": "2026-12-14T15:49:54.812Z",
-  "file": "qspace_batch2-b8f36cbb.json",
-  "source": "qspace",
-  "university": "Qatar University",
-  "country": "قطر",
-  "received": 453,
-  "prepared": 453,
-  "added": 453,
-  "duplicates": 0,
+  "at": "2026-12-14T17:44:57.430Z",
+  "file": "toubkal_all.json",
+  "source": "toubkal",
+  "university": "",
+  "country": "المغرب",
+  "received": 3801,
+  "prepared": 3672,
+  "added": 3672,
+  "duplicates": 129,
   "invalid": 0,
   "rejectedNotPdf": 0,
-  "totalAfter": 162306
+  "totalAfter": 165170
  },
- "updated": "2026-12-14T15:49:54.812Z",
- "totalRecords": 162306,
+ "updated": "2026-12-14T17:44:57.430Z",
+ "totalRecords": 165170,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }

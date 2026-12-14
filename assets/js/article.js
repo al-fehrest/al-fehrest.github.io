@@ -75,7 +75,7 @@ async function init() {
     const pub = a.landing || ('https://doi.org/' + (a.doi || ''));
     $('abs').innerHTML = (isIeee
       ? '<span class="abs-src">الملخص عند المصدر.</span>'
-      : '<span class="abs-src">الملخص مش متاح في الفهرس.</span>')
+      : '')
       + ' <a class="ab-pdf alt" style="display:inline-flex;margin-top:12px" href="' + esc(pub) + '" target="_blank" rel="noopener">'
       + (isIeee ? 'افتح الورقة عند الناشر' : 'افتح الصفحة عند الناشر') + '</a>';
   }

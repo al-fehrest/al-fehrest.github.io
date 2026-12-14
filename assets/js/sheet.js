@@ -31,10 +31,11 @@ async function init() {
   $('auth').textContent = a.authors || '';
   $('facts').innerHTML = factsRows(a);
   const ab = await abstractOf(doi);
-  $('abs').textContent = ab || 'الملخص غير متاح لهذا السجل في الفهرس.';
-  const link = a.landing || ('https://doi.org/' + a.doi);
-  $('foot').innerHTML = 'ده <b>ملف بيانات السجل</b> مش النص الكامل — النص الكامل مش منشور للعامة لهذا السجل. '
-    + 'المصدر: <a href="' + esc(link) + '">' + esc(link) + '</a> · '
+  const absEl = $('abs');
+  if (abs) { absEl.textContent = ab; if (absEl.parentElement) absEl.parentElement.hidden = false; }
+  else { absEl.textContent = ''; if (absEl.parentElement) absEl.parentElement.hidden = true; }
+  const link = a.landing || (a.doi ? 'https://doi.org/' + a.doi : '');
+  $('foot').innerHTML = (link ? 'المصدر: <a href="' + esc(link) + '">' + esc(link) + '</a> · ' : '')
     + 'الفهرست: <a href="' + SITE + '">' + SITE + '</a>';
   $('dl').addEventListener('click', () => window.print());
   if (p.get('print') === '1') setTimeout(() => window.print(), 700);
