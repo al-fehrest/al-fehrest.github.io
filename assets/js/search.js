@@ -318,6 +318,12 @@ function boot() {
   const form = $('#search-form');
   const box = input.closest('.searchbox');
   const params = new URLSearchParams(location.search);
+  const rl = $('#res-list');
+  if (rl && !params.get('q')) {
+    const cards = Array.from(rl.children);
+    for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+    rl.replaceChildren(...cards.slice(0, 20));
+  }
   window.__DEFAULT_CARDS = $('#res-list').innerHTML;
   window.__DEFAULT_TITLE = (($('#res-title') || {}).textContent || '').trim();
   window.__DEFAULT_SUB = (($('#res-sub') || {}).textContent || '').trim();

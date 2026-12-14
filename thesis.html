@@ -27,7 +27,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plex-ar-400.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=0410493289">
+<link rel="stylesheet" href="assets/css/site.css?v=bead6d7b65">
 
 
 </head>
@@ -36,7 +36,7 @@
     <img class="brand-logo" src="assets/logo-gold-96.png" alt="" width="40" height="36" decoding="async">
     <span class="brand-name">الفهرست<small>ALFIHRIST</small></span>
   </a>
-  <nav class="navlinks"><a href="index.html">الرئيسية</a><a href="books.html">الكتب</a><a href="theses.html">الرسائل العلمية</a><a href="articles.html">المقالات</a><a href="magazines.html">المجلات</a><a href="patents.html">البراءات</a><a href="about.html" class="opt">عن الفهرست</a><a href="contact.html" class="opt">تواصل</a></nav>
+  <nav class="navlinks"><a href="index.html">الرئيسية</a><a href="books.html">الكتب</a><a href="theses.html">الرسائل العلمية</a><a href="articles.html">المقالات</a><a href="magazines.html">المجلات</a><a href="about.html" class="opt">عن الفهرست</a><a href="contact.html" class="opt">تواصل</a></nav>
   <div class="nav-actions">
     <div class="nav-count">361,342 سجل</div>
     <button class="share-btn" type="button" data-share aria-label="مشاركة الصفحة" title="مشاركة الصفحة">
@@ -61,25 +61,15 @@
   <div class="footer-inner">
     <div><h3>الفهرست</h3><p>مساحة عربية لاكتشاف المعرفة العلمية.</p></div>
     <div><h3>النسخة الحالية</h3><p>361,342 سجل في 5 عائلات.</p></div>
-    <div><h3>تصفح</h3><nav class="footer-nav"><a href="index.html">الرئيسية</a><a href="books.html">الكتب</a><a href="theses.html">الرسائل العلمية</a><a href="articles.html">المقالات</a><a href="magazines.html">المجلات</a><a href="patents.html">البراءات</a><a href="about.html">عن الفهرست</a><a href="contact.html">تواصل</a></nav></div>
+    <div><h3>تصفح</h3><nav class="footer-nav"><a href="index.html">الرئيسية</a><a href="books.html">الكتب</a><a href="theses.html">الرسائل العلمية</a><a href="articles.html">المقالات</a><a href="magazines.html">المجلات</a><a href="about.html">عن الفهرست</a><a href="contact.html">تواصل</a></nav></div>
   </div>
   <div class="footer-bottom"><span>© الفهرست · الفهرست: مفتاح الرسالة</span><span>آخر تحديث للفهرس: ديسمبر 2026</span></div>
 </div></footer>
 
-
-<script src="assets/js/page.js?v=0410493289" defer></script>
+<script src="assets/js/page.js?v=bead6d7b65" defer></script>
 <script>(function(){
   var SHARDS = 256;
   function hashId(s){ var h=0; for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))%100003; } return h%SHARDS; }
-  function loadGz(url){
-    function plain(){ return fetch(url).then(function(r){ if(!r.ok) return null; return r.text().then(function(t){ try{ return JSON.parse(t); }catch(e){ return null; } }); }); }
-    if (typeof DecompressionStream === 'undefined') return plain();
-    return fetch(url + '.gz').then(function(r){
-      if (!r.ok) return plain();
-      return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text()
-        .then(function(t){ return JSON.parse(t); }).catch(plain);
-    }).catch(plain);
-  }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function trim(s,n){ s=String(s||'').replace(/\s+/g,' ').trim(); return s.length<=n?s:s.slice(0,n).replace(/[\s،,.:;]+$/,'')+'…'; }
   var box=document.getElementById('tp');

@@ -7,6 +7,12 @@ import { loadFacets, detect } from './facets.js';
 
 const BASE = 'data/art/';
 const PAGE = 40;
+function shuffled(a, n) {
+  const c = a.slice();
+  for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+  return c.slice(0, n);
+}
+
 const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, cand: [], t0: 0, facet: null, q: '' };
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -139,7 +145,7 @@ async function latest() {
     const recs = await records(refs.slice(0, 400));
     state.rows = recs; state.page = PAGE; render(); return;
   }
-  state.rows = (mf.latest || []).map(r => ({
+  state.rows = shuffled(mf.latest || [], 20).map(r => ({
     doi: r[0], title: r[1], authors: r[2], journal: r[3], year: r[4],
     pdf: r[7] || '', landing: '', issn: '', volume: '', issue: '', pages: '', citations: ''
   }));

@@ -199,9 +199,15 @@ async function records(refs) {
   return out;
 }
 
+function shuffled(a, n) {
+  const c = a.slice();
+  for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+  return c.slice(0, n);
+}
+
 function latest() {
   const pv = $('provider').value, lv = $('lang').value;
-  let rows = (state.mf.latest || []).map(r => ({
+  let rows = shuffled(state.mf.latest || [], 20).map(r => ({
     id: r[0], title: r[1], author: r[2], date: r[3], language: r[4], pages: r[5],
     pdfLo: r[6] ? 'pending' : '', pdfHi: '', provider: r[7], publisher: '', place: '', subject: ''
   }));
