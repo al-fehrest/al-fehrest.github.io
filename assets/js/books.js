@@ -2,6 +2,7 @@
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
+import './bookdata.js';
 
 const BASE = 'data/books/';
 const PAGE = 30;
@@ -46,7 +47,8 @@ function card(b) {
     const first = String(b.subject).split(';')[0].trim();
     if (first) badges.push('<span class="ab-badge mint">' + esc(first) + '</span>');
   }
-  const lo = b.pdfLo ? '<a class="ab-pdf" href="' + esc(b.pdfLo) + '" target="_blank" rel="noopener">PDF (حجم صغير)</a>' : '';
+  let lo = b.pdfLo ? '<a class="ab-pdf" href="' + esc(b.pdfLo) + '" target="_blank" rel="noopener">PDF (حجم صغير)</a>' : '';
+  if (!b.pdfLo && !b.pdfHi) lo = '<button type="button" class="ab-pdf alt" data-bk="' + esc(b.id) + '">ملف بيانات الكتاب (PDF)</button>';
   const hi = b.pdfHi ? '<a class="ab-pdf alt" href="' + esc(b.pdfHi) + '" target="_blank" rel="noopener">PDF (جودة عالية)</a>' : '';
   const none = (!b.pdfLo && !b.pdfHi) ? '<span class="ab-pdf off">ملف PDF غير متاح</span>' : '';
   const title = b.handle
@@ -190,5 +192,13 @@ $('more').addEventListener('click', () => { state.page += PAGE; render(); });
 $('reset').addEventListener('click', () => {
   $('q').value = ''; $('provider').value = ''; $('lang').value = ''; $('sort').value = 'new';
   state.page = PAGE; latest();
+});
+document.addEventListener('click', async e => {
+  const btn = e.target.closest('button[data-bk]');
+  if (!btn) return;
+  const rec = await window.__bookById(btn.getAttribute('data-bk'));
+  if (!rec) return;
+  const { downloadRecordPdf } = await import('./pdfimg.js');
+  await downloadRecordPdf(rec, '');
 });
 init();
