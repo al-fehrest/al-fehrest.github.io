@@ -59,3 +59,15 @@ export function keyFor(tok, split) {
 export function shardFile(key) {
   return [...key].map(c => c.codePointAt(0).toString(16)).join('_');
 }
+
+// مفتاح تجميع نسخ الكتب — نفس منطق books.js (عنوان رئيسي مطبع + أول مؤلف)
+export function bookGroupKey(title, author) {
+  let t = String(title || '');
+  t = t.replace(/&[a-z#0-9]+;/gi, ' ');
+  t = t.replace(/[\s=:،,.;·\-–—]+$/u, '').trim();
+  const m = t.match(/^(.*?)\s*[:：]\s*(.+)$/);
+  const main = m ? m[1].trim() : t;
+  const tt = norm(main).replace(/\s+/g, '');
+  const aa = norm(String(author || '').split(/[;,،]/)[0]).replace(/\s+/g, '');
+  return (tt || norm(t)) + '|' + aa;
+}

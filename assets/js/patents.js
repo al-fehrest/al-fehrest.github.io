@@ -2,7 +2,7 @@
 import { tokenize, variants, keyFor, shardFile } from './text.js';
 import { loadJSON } from './gz.js';
 import './patentdata.js';
-import { showZeroHint, clearHint } from './xfam.js?v=0eee532e87';
+import { showZeroHint, clearHint } from './xfam.js?v=76667191ea';
 
 const BASE = 'data/patents/';
 const PAGE = 30;

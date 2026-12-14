@@ -1,5 +1,5 @@
 // عدّ نتائج كلمة بحث في العائلات التانية — بيشتغل وقت الصفر بس.
-import { tokenize, norm, shardFile, variants, keyFor } from './text.js';
+import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js';
 import { loadJSON } from './gz.js';
 
 const FAM = [
@@ -44,21 +44,51 @@ async function postingsUnion(f, split, tok) {
   return set;
 }
 
-async function countFam(f, toks) {
+async function refsFam(f, toks) {
   const split = await splitFor(f.splitUrl);
   const sets = [];
   for (const t of toks) {
     const st = await postingsUnion(f, split, t);
-    if (!st.size) return 0;
+    if (!st.size) return [];
     sets.push(st);
   }
   sets.sort((a, b) => a.size - b.size);
   let res = sets[0];
   for (let i = 1; i < sets.length; i++) {
     res = new Set([...res].filter(x => sets[i].has(x)));
-    if (!res.size) return 0;
+    if (!res.size) return [];
   }
-  return res.size;
+  return [...res];
+}
+
+async function countFam(f, toks) {
+  return (await refsFam(f, toks)).length;
+}
+
+// كتب: نجمّع النسخ في أعمال بنفس مفتاح books.js
+const META_CAP = 1200;
+async function booksCounts(f, toks) {
+  const refs = await refsFam(f, toks);
+  if (!refs.length) return { n: 0, copies: 0 };
+  if (refs.length > META_CAP) return { n: refs.length, copies: refs.length, rough: true };
+  const byShard = new Map();
+  for (const ref of refs) {
+    const i = ref.lastIndexOf(':');
+    const sh = ref.slice(0, i), idx = parseInt(ref.slice(i + 1), 10);
+    if (!byShard.has(sh)) byShard.set(sh, []);
+    byShard.get(sh).push(idx);
+  }
+  const works = new Set();
+  for (const [sh, idxs] of byShard) {
+    const rows = await loadJSON('data/books/meta/' + sh + '.json');
+    if (!rows) continue;
+    for (const i of idxs) {
+      const b = rows[i];
+      if (!b) continue;
+      works.add(bookGroupKey(b.title, b.author));
+    }
+  }
+  return { n: works.size, copies: refs.length };
 }
 
 async function countMagazines(toks) {
@@ -83,7 +113,9 @@ export async function countsFor(q, exclude) {
     if (f.key === exclude) return;
     let n = 0;
     try {
-      if (f.kind === 'mag') n = await countMagazines(toks); else n = await countFam(f, toks);
+      if (f.kind === 'mag') n = await countMagazines(toks);
+      else if (f.key === 'books') { n = (await booksCounts(f, toks)).n; }
+      else n = await countFam(f, toks);
     } catch (e) { n = 0; }
     if (n > 0) out.push({ ...f, n });
   }));
@@ -281,7 +313,9 @@ export async function countsAll(q) {
   if (!toks.length) return out;
   await Promise.all(out.map(async f => {
     try {
-      if (f.kind === 'mag') f.n = await countMagazines(toks); else f.n = await countFam(f, toks);
+      if (f.kind === 'mag') f.n = await countMagazines(toks);
+      else if (f.key === 'books') { const bc = await booksCounts(f, toks); f.n = bc.n; f.copies = bc.copies; }
+      else f.n = await countFam(f, toks);
     } catch (e) { f.n = 0; }
   }));
   return out;
@@ -316,8 +350,10 @@ export async function renderFamCards(q) {
     if (!r.n) {
       return '<div class="famcard empty"><b>' + label + '</b><span>' + (ZERO_TEXT[r.key] || 'لا نتائج') + '</span></div>';
     }
+    let txt = phrase(r.n, r.forms);
+    if (r.key === 'books' && r.copies && r.copies > r.n) txt += ' · ' + phrase(r.copies, ['نسخة واحدة', 'نسختان', 'نسخ', 'نسخة']);
     return '<a class="famcard" href="' + r.url + '?q=' + encodeURIComponent(query) + '"><b>' + label
-      + '</b><span>' + phrase(r.n, r.forms) + '</span></a>';
+      + '</b><span>' + txt + '</span></a>';
   }).join('') + '</div></div>';
   el.hidden = false;
   if (picks) picks.hidden = true;
