@@ -72,8 +72,6 @@ else {
   const hasContent = !!(rec.abstract || rec.description || rec.claims);
   if (hasContent) {
     b.push('<button type="button" class="ab-pdf alt" id="mkpdf">ملف بيانات البراءة (PDF)</button>');
-  } else if (rec.url) {
-    b.push('<a class="ab-pdf alt" href="' + esc(rec.url) + '" target="_blank" rel="noopener">المحتوى الكامل على Google Patents</a>');
   }
   $('dl').innerHTML = b.join('');
   if (hasContent) $('mkpdf').addEventListener('click', async () => {
