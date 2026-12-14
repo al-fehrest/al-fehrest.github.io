@@ -28,9 +28,16 @@ function card(b) {
   if (b.date) raw.push(b.date);
   // ACO repeats the place inside the publisher ("Cairo" / "Maktabat ... Cairo"):
   // keep one copy so the line does not read CairoCairo.
-  const parts = raw.filter((v, i) => {
-    const low = String(v).toLowerCase();
-    return !raw.some((o, j) => j !== i && String(o).toLowerCase().includes(low));
+  const seen = new Set();
+  const uniq = raw.filter(v => {
+    const k = String(v).trim().toLowerCase();
+    if (!k || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  const parts = uniq.filter((v, i) => {
+    const low = String(v).trim().toLowerCase();
+    return !uniq.some((o, j) => j !== i && String(o).trim().toLowerCase().includes(low));
   });
   const meta = parts.map(v => '<bdi>' + esc(v) + '</bdi>');
   if (b.pages) meta.push(esc(b.pages) + ' صفحة');
