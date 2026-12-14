@@ -11,9 +11,8 @@ UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, l
 f=open(OUT,'a')
 n=0
 for t in iter_records('/downloads/alfihrist/data/theses.json.gz'):
-    i=t.find('"source":"old"')
-    if i<0: continue
     r=json.loads(t)
+    if r.get('source')!='old': continue
     if r['id'] in done: continue
     u=(r.get('download') or '').strip(); page=(r.get('url') or '').strip()
     status=0; kind='dead'

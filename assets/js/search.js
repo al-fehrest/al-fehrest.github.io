@@ -258,6 +258,9 @@ function pagerHTML(cur, total) {
 
 async function renderResults() {
   const rows = filtered();
+  window.__thesCounts = { q: state.q, total: rows.length,
+    ma: rows.filter(r => r.m & 256).length, phd: rows.filter(r => r.m & 512).length };
+  document.dispatchEvent(new CustomEvent('thes-counts'));
   if (state.sort === 'new') rows.sort((a, b) => yearOfMask(b.m) - yearOfMask(a.m) || b.score - a.score);
   const pages = Math.max(1, Math.ceil(rows.length / state.per));
   if (state.page > pages) state.page = pages;
