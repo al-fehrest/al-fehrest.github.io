@@ -2267,24 +2267,38 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 156170
+  },
+  {
+   "at": "2026-12-14T10:21:44.855Z",
+   "file": "buid_b1_norm.json",
+   "source": "buid",
+   "university": "The British University in Dubai (BUiD)",
+   "country": "الإمارات",
+   "received": 1068,
+   "prepared": 1068,
+   "added": 1068,
+   "duplicates": 0,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 157218
   }
  ],
- "lastSource": "asu",
+ "lastSource": "buid",
  "lastBatch": {
-  "at": "2026-12-14T10:17:59.590Z",
-  "file": "asu_b90_norm.json",
-  "source": "asu",
-  "university": "جامعة عين شمس",
-  "country": "مصر",
-  "received": 37,
-  "prepared": 37,
-  "added": 37,
+  "at": "2026-12-14T10:21:44.855Z",
+  "file": "buid_b1_norm.json",
+  "source": "buid",
+  "university": "The British University in Dubai (BUiD)",
+  "country": "الإمارات",
+  "received": 1068,
+  "prepared": 1068,
+  "added": 1068,
   "duplicates": 0,
   "invalid": 0,
   "rejectedNotPdf": 0,
-  "totalAfter": 156170
+  "totalAfter": 157218
  },
- "updated": "2026-12-14T10:17:59.590Z",
- "totalRecords": 156170,
+ "updated": "2026-12-14T10:21:44.855Z",
+ "totalRecords": 157218,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
