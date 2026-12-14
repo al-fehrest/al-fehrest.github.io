@@ -318,7 +318,7 @@ const shardData = Array.from({ length: SHARDS }, () => ({}));
 let thesisCount = 0;
 for (const r of RECS) {
   const tl = r.topicLinks[0] || null;
-  shardData[hashId(r.id)][r.id] = [r.title, r.titleEn || '', r.author || '', r.supervisors.join('، '), r.collegeAr || '', canonUni(r.university), r.year || '', r.degLabel || '', r.langLabel, r.language === 'en' ? 1 : 0, r.subjects.slice(0, 6).join(' · '), tl ? tl.slug : (r.topic || 'other'), tl ? tl.name : 'مواضيع أخرى', r.sourceName, r.urlHref || '', r.fileHref || '', r.handle || '', (UNI_META.get(canonUni(r.university)) || {}).url || ''];
+  shardData[hashId(r.id)][r.id] = [r.title, r.titleEn || '', r.author || '', r.supervisors.join('، '), r.collegeAr || '', canonUni(r.university), r.year || '', r.degLabel || '', r.langLabel, r.language === 'en' ? 1 : 0, r.subjects.slice(0, 6).join(' · '), tl ? tl.slug : (r.topic || 'other'), tl ? tl.name : 'مواضيع أخرى', r.sourceName, r.urlHref || '', r.fileHref || '', r.handle || '', (UNI_META.get(canonUni(r.university)) || {}).url || '', r.source || ''];
   const u = `../thesis.html?id=${encodeURIComponent(r.id)}`;
   const stubTitle = esc(trim(r.title, 60));
   fs.writeFileSync(path.join(ROOT, 'thesis', `${r.id}.html`), `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${stubTitle}</title><link rel="canonical" href="${r.urlCanon}"><meta http-equiv="refresh" content="0;url=${u}"></head><body><p><a href="${u}">${stubTitle}</a></p></body></html>`);
@@ -337,7 +337,7 @@ const TP_SCRIPT = `(function(){
   fetch('data/rec/'+hashId(id)+'.json').then(function(r){ return r.json(); }).then(function(sh){
     var d=sh[id];
     if(!d){ box.innerHTML='<div class="dead-note">الرسالة مش موجودة في الفهرس. <a href="index.html">ابحث من جديد</a>.</div>'; return; }
-    var title=d[0], titleEn=d[1], author=d[2], sup=d[3], college=d[4], uni=d[5], year=d[6], deg=d[7], lang=d[8], isEn=d[9], subs=d[10], tSlug=d[11], tName=d[12], srcName=d[13], src=d[14], dl=d[15], handle=d[16], uniUrl=d[17];
+    var title=d[0], titleEn=d[1], author=d[2], sup=d[3], college=d[4], uni=d[5], year=d[6], deg=d[7], lang=d[8], isEn=d[9], subs=d[10], tSlug=d[11], tName=d[12], srcName=d[13], src=d[14], dl=d[15], handle=d[16], uniUrl=d[17], srcKey=d[18]||'';
     var canon='https://osamafwz.github.io/alfihrist/thesis.html?id='+encodeURIComponent(id);
     var citation=(author||'')+(year?' ('+year+').':'.')+' '+title+(deg?' [رسالة '+deg+'، '+uni+'].':' [رسالة جامعية، '+uni+'].')+' '+canon;
     var h='';
@@ -348,7 +348,7 @@ const TP_SCRIPT = `(function(){
     h+='<div class="tags"><span class="tag">'+esc(tName)+'</span>'+(deg?'<span class="tag gold">'+esc(deg)+'</span>':'')+(year?'<span class="tag gold">'+esc(year)+'</span>':'')+'<span class="tag">'+esc(lang)+'</span></div>';
     if(titleEn && titleEn!==title) h+='<p class="english">'+esc(titleEn)+'</p>';
     h+='<div class="detail-actions">';
-    h+= dl? '<a class="action" href="'+esc(dl)+'" target="_blank" rel="noopener">↓ فتح ملف الرسالة (PDF)</a>' : '<span class="action off">الملف المباشر مش متاح</span>';
+    h+= '<span id="dl-slot">'+(dl? '<a class="action" href="'+esc(dl)+'" target="_blank" rel="noopener">↓ فتح ملف الرسالة (PDF)</a>' : '<span class="action off">الملف المباشر مش متاح</span>')+'</span>';
     h+= src? '<a class="action secondary" href="'+esc(src)+'" target="_blank" rel="noopener">↗ صفحة المصدر</a>' : '';
     h+='<button class="action secondary" type="button" data-copy="cite-text">نسخ الاقتباس</button></div>';
     h+='<div class="section-head"><div><h2>بيانات الرسالة</h2><p>المعلومات الواردة في السجل الأصلي.</p></div></div>';
@@ -372,6 +372,13 @@ const TP_SCRIPT = `(function(){
     h+='<section class="section" id="cite-sec"><h2>الاقتباس</h2><div class="cite"><p id="cite-text">'+esc(citation)+'</p><button class="action" type="button" data-copy="cite-text">نسخ الاقتباس</button></div></section>';
     box.innerHTML=h;
     document.title=trim(title,70)+' · الفهرست';
+    fetch('data/down-sources.json').then(function(r){ return r.ok? r.json() : {}; }).then(function(m){
+      var note=m[srcKey];
+      if(!note || !dl) return;
+      var slot=document.getElementById('dl-slot');
+      if(!slot) return;
+      slot.innerHTML='<span class="action off" title="'+esc(note.note||'')+'">الملف غير متاح مؤقتًا من المستودع</span>';
+    }).catch(function(){});
     function fetchJSONGz(url){
       return fetch(url).then(function(r){
         if(!r.ok) throw new Error('http');
