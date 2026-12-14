@@ -366,3 +366,33 @@ a.uni-row:hover{border-color:var(--gold); transform:translateY(-1px); box-shadow
 /* abstract as its own card */
 .section .abstract{background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 22px; box-shadow:0 1px 2px rgba(17,38,57,.04), 0 14px 30px -24px rgba(17,38,57,.40)}
 details.more-abs summary{color:var(--accent); font-weight:500}
+
+/* ============ wide layout (2026-12-14): use the desktop width ============ */
+.wrap{max-width:1400px; padding:0 32px}
+.head-inner{min-height:74px}
+.narrow{max-width:920px}
+.search-form{max-width:780px}
+.results{max-width:none; margin-top:26px}
+.res-head, .filters{max-width:none}
+.topic-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px}
+.uni-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:8px}
+.list li{padding:12px 16px; margin-bottom:8px}
+body{font-size:16.5px}
+
+@media (min-width:1080px){
+  .res-list{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start}
+  .res-item{margin:0; padding:16px 18px}
+  .res-item h3{font-size:18px; line-height:1.5}
+  .res-snippet{-webkit-line-clamp:3}
+  .home-extra{padding:44px 0 20px}
+  .latest{padding:4px 18px}
+  .section{margin-bottom:24px}
+  .meta-panel{max-width:980px}
+  .abstract, .section .abstract{max-width:92ch}
+  .cite{max-width:980px}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  body{font-size:16px}
+  .res-item{padding:14px 15px}
+}
