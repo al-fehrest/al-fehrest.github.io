@@ -156,14 +156,4 @@ let timer = null;
 });
 $('more').addEventListener('click', () => { state.page += PAGE; render(); });
 $('reset').addEventListener('click', () => { $('q').value = ''; $('provider').value = ''; $('lang').value = ''; $('sort').value = 'new'; state.page = PAGE; latest(); });
-document.addEventListener('click', async e => {
-  const b = e.target.closest('button[data-pt]');
-  if (!b) return;
-  const rec = await window.__patentById(b.getAttribute('data-pt'));
-  if (!rec) return;
-  const hasContent = !!(rec.abstract || rec.description || rec.claims);
-  if (!hasContent) { if (rec.url) window.open(rec.url, '_blank', 'noopener'); return; }
-  const { downloadRecordPdf } = await import('./pdfimg.js?v=20261214n');
-  await downloadRecordPdf(rec, rec.abstract);
-});
 init();

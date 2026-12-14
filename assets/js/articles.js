@@ -2,7 +2,6 @@
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
 import { loadJSON } from './gz.js';
 import { manifest, records, abstractOf } from './artdata.js';
-import { downloadRecordPdf } from './pdfimg.js?v=20261214n';
 import { loadFacets, detect } from './facets.js';
 
 const BASE = 'data/art/';
@@ -218,28 +217,5 @@ if (resetEl) resetEl.addEventListener('click', () => {
   qEl.value = ''; if (tpEl) tpEl.value = ''; jsEl.value = ''; yrEl.value = ''; stEl.value = 'new';
   state.page = PAGE; latest();
 });
-document.addEventListener('click', async ev => {
-  const btn = ev.target.closest('button[data-doi]');
-  if (!btn) return;
-  const doi = btn.getAttribute('data-doi');
-  btn.disabled = true;
-  const prev = btn.textContent;
-  btn.textContent = 'بنجهّز الملف…';
-  try {
-    const rec = await byDoiLite(doi);
-    const ab = await abstractOf(doi);
-    if (!rec) throw new Error('no record');
-    await downloadRecordPdf(rec, ab);
-  } catch (e) {
-    window.open('sheet.html?doi=' + encodeURIComponent(doi) + '&print=1', '_blank');
-  } finally {
-    btn.disabled = false; btn.textContent = prev;
-  }
-});
-
-async function byDoiLite(doi) {
-  const { byDoi } = await import('./artdata.js');
-  return byDoi(doi);
-}
 
 init();
