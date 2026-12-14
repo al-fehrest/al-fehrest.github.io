@@ -485,6 +485,8 @@ for (const [name, meta] of UNI_META) {
   const base = meta.url.replace(/\.html$/, '');
   const fileBase = base.replace(/^uni\//, '');
   const hrefOf = n => (n === 1 ? `${fileBase}.html` : `${fileBase}-${n}.html`);
+  // روابط head (prev/next) لازم تكون مطلقة بمسار uni/
+  const absHrefOf = n => (n === 1 ? `${base}.html` : `${base}-${n}.html`);
   const yrs = rows.map(r => Number(r.year)).filter(y => y > 1900).sort((a, b) => a - b);
   const span = yrs.length ? `${yrs[0]}–${yrs[yrs.length - 1]}` : '';
   for (let p = 1; p <= pages; p++) {
@@ -497,7 +499,7 @@ for (const [name, meta] of UNI_META) {
       desc: `${num(rows.length)} رسالة جامعية من ${name}${p > 1 ? ` (صفحة ${num(p)})` : ''} في الفهرست، مع رابط مباشر لكل ملف من مستودع الجامعة.`,
       canonical: canon, rel: '../',
       jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name, inLanguage: 'ar', url: canon, isPartOf: { '@type': 'WebSite', name: 'الفهرست', url: BASE + '/' } }),
-      extra: (p > 1 ? `<link rel="prev" href="${BASE}/${encodeURI(hrefOf(p - 1))}">` : '') + (p < pages ? `<link rel="next" href="${BASE}/${encodeURI(hrefOf(p + 1))}">` : ''),
+      extra: (p > 1 ? `<link rel="prev" href="${BASE}/${encodeURI(absHrefOf(p - 1))}">` : '') + (p < pages ? `<link rel="next" href="${BASE}/${encodeURI(absHrefOf(p + 1))}">` : ''),
     }) + header('../', 'universities.html') + `
 <main class="wrap page">
   <nav class="crumbs"><a href="../index.html">الفهرست</a><span class="sep">/</span><a href="../universities.html">الجامعات</a><span class="sep">/</span><span class="here">${esc(name)}</span></nav>
