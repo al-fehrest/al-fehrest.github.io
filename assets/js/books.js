@@ -177,6 +177,7 @@ async function search(q, expanded) {
 
 function sortRows(rows) {
   const s = $('sort').value;
+  if (s === 'rand') return;
   if (s === 'new') rows.sort((a, b) => String(b.date).localeCompare(String(a.date)));
   if (s === 'old') rows.sort((a, b) => String(a.date).localeCompare(String(b.date)));
   if (s === 'az') rows.sort((a, b) => String(a.title).localeCompare(String(b.title), 'ar'));

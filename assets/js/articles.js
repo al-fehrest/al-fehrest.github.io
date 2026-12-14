@@ -54,7 +54,7 @@ function render() {
   const total = state.mf ? state.mf.count : 0;
   const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي مقالات مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
   rcEl.innerHTML = (state.mode === 'latest'
-    ? 'أحدث ' + rows.length + ' مقالة من إجمالي ' + total.toLocaleString('ar-EG') + ' مقالة'
+    ? rows.length.toLocaleString('ar-EG') + ' مقالة عشوائية من إجمالي ' + total.toLocaleString('ar-EG') + ' مقالة'
     : 'عدد المقالات المطابقة: ' + rows.length.toLocaleString('ar-EG') + ' من ' + total.toLocaleString('ar-EG')) + fac;
   moreEl.style.display = rows.length > shown ? 'block' : 'none';
 }
@@ -123,6 +123,7 @@ async function search(q, expanded) {
   if (seq !== state.seq) return;
   let rows = recs.filter(r => (!jv || r.journal === jv) && (!yv || r.year === yv));
   const s = stEl.value;
+  if (s === 'rand') return;
   if (s === 'new') rows.sort((a, b) => (b.year || 0) - (a.year || 0));
   if (s === 'old') rows.sort((a, b) => (a.year || 0) - (b.year || 0));
   if (s === 'az') rows.sort((a, b) => String(a.title).localeCompare(String(b.title), 'ar'));

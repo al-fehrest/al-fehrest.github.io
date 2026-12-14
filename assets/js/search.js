@@ -221,7 +221,7 @@ function renderFilters() {
   const degSel = degs.length > 1 ? '<select class="fselect" id="f-deg" aria-label="الدرجة"><option value="">كل الدرجات</option>' + degs.map(d => '<option value="' + esc(d) + '"' + (state.deg === d ? ' selected' : '') + '>' + esc(d) + ' (' + f.deg[d] + ')</option>').join('') + '</select>' : '';
   const tops = Object.keys(f.topic).sort((a, b) => f.topic[b] - f.topic[a]);
   const topSel = tops.length > 1 ? '<select class="fselect" id="f-topic" aria-label="الموضوع"><option value="">كل المواضيع</option>' + tops.map(t => '<option value="' + esc(t) + '"' + (state.topic === t ? ' selected' : '') + '>' + esc(t) + ' (' + f.topic[t] + ')</option>').join('') + '</select>' : '';
-  const sortSel = '<select class="fselect" id="f-sort" aria-label="الترتيب"><option value="rel"' + (state.sort === 'rel' ? ' selected' : '') + '>الأكثر صلة</option><option value="new"' + (state.sort === 'new' ? ' selected' : '') + '>الأحدث</option></select>';
+  const sortSel = '<select class="fselect" id="f-sort" aria-label="الترتيب"><option value="rand"' + (state.sort === 'rand' ? ' selected' : '') + '>عشوائي</option><option value="rel"' + (state.sort === 'rel' ? ' selected' : '') + '>الأكثر صلة</option><option value="new"' + (state.sort === 'new' ? ' selected' : '') + '>الأحدث</option><option value="old"' + (state.sort === 'old' ? ' selected' : '') + '>الأقدم</option></select>';
   const unis = state.manifest.unis || [];
   const uniEntries = Object.keys(f.uni).map(i => [i, f.uni[i], (unis[i] || [])[0] || ''])
     .filter(x => x[2]).sort((a, b) => b[1] - a[1]).slice(0, 80);
@@ -256,6 +256,7 @@ async function renderResults() {
   if (window.__famSetTheses) window.__famSetTheses(window.__thesCounts);
   document.dispatchEvent(new CustomEvent('thes-counts'));
   if (state.sort === 'new') rows.sort((a, b) => yearOfMask(b.m) - yearOfMask(a.m) || b.score - a.score);
+  if (state.sort === 'old') rows.sort((a, b) => yearOfMask(a.m) - yearOfMask(b.m) || b.score - a.score);
   const pages = Math.max(1, Math.ceil(rows.length / state.per));
   if (state.page > pages) state.page = pages;
   const start = (state.page - 1) * state.per;
@@ -307,7 +308,7 @@ function syncURL() {
   if (state.lang) p.set('lang', state.lang);
   if (state.deg) p.set('deg', state.deg);
   if (state.topic) p.set('topic', state.topic);
-  if (state.sort === 'new') p.set('sort', 'new');
+  if (state.sort !== 'rand') p.set('sort', state.sort);
   if (state.mode === 'any') p.set('mode', 'any');
   const qs = p.toString();
   history.replaceState(null, '', qs ? location.pathname + '?' + qs : location.pathname);
@@ -389,7 +390,7 @@ function boot() {
       state.uni = params.get('uni') || '';
       state.year = params.get('year') || '';
       state.page = Math.max(1, Number(params.get('page') || 1) || 1);
-      state.sort = params.get('sort') === 'new' ? 'new' : 'rel';
+      state.sort = ['new', 'old', 'rel'].includes(params.get('sort')) ? params.get('sort') : 'rand';
       state.mode = params.get('mode') === 'any' ? 'any' : 'all';
       input.value = q0;
       box.classList.add('has-value');
