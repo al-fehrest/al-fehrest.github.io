@@ -22,11 +22,23 @@ function setMeta(title, desc) {
   og('og:title', title); og('og:description', desc); og('og:type', 'article');
 }
 
+const saneVal = (k, v) => {
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return false;
+  if (/^0\s*[-–]\s*0$/.test(s)) return false;          // صفحات 0-0
+  if (/^0+$/.test(s)) return false;                      // أصفار
+  if (k === 'السنة' || k === 'سنة النشر') {
+    const y = parseInt(s, 10);
+    if (!Number.isFinite(y) || y < 1000 || y > 2026) return false;  // سنة مستقبلية أو غير منطقية
+  }
+  return true;
+};
+
 function facts(a) {
   const rows = [
     ['المجلة', a.journal], ['ISSN', a.issn], ['المجلد', a.volume], ['العدد', a.issue],
     ['الصفحات', a.pages], ['السنة', a.year], ['النوع', a.type], ['الاستشهادات', a.citations], ['DOI', a.doi]
-  ].filter(r => r[1]);
+  ].filter(r => saneVal(r[0], r[1]));
   return rows.map(([k, v]) => {
     if (k === 'DOI') {
       const href = a.landing || ('https://doi.org/' + a.doi);

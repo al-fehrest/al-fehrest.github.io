@@ -17,6 +17,18 @@ const esc = s => decodeEnt(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&l
 const $ = id => document.getElementById(id);
 const SITE = 'https://osamafwz.github.io/alfihrist/';
 
+const saneVal = (k, v) => {
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return false;
+  if (/^0\s*[-–]\s*0$/.test(s)) return false;          // صفحات 0-0
+  if (/^0+$/.test(s)) return false;                      // أصفار
+  if (k === 'السنة' || k === 'سنة النشر') {
+    const y = parseInt(s, 10);
+    if (!Number.isFinite(y) || y < 1000 || y > 2026) return false;  // سنة مستقبلية أو غير منطقية
+  }
+  return true;
+};
+
 function factsRows(a) {
   const rows = [
     ['المجلة أو المؤتمر', a.journal],
