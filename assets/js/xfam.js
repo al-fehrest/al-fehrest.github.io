@@ -35,7 +35,7 @@ async function postingsUnion(f, split, tok) {
     const k = keyFor(v, split);
     const d = await loadJSON(f.base + shardFile(k) + '.json');
     if (!d) continue;
-    let post = d[k];
+    let post = d[v];
     if (!post) { for (const kk in d) { if (kk.startsWith(v)) { post = d[kk]; break; } } }
     if (!post) continue;
     if (Array.isArray(post)) { for (const p of post) set.add(p[0] + ':' + p[1]); }
