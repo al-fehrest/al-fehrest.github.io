@@ -14,7 +14,7 @@
   --navy:#000000; --navy-2:#000000;
   --gold:#f2af29; --gold-wash:rgba(242,175,41,.16); --gold-ink:#ad343e;
   --green:#59D903; --green-2:#59D903;
-  --mint:#59D903; --mint-soft:#ffffff; --mint-ink:#000000;
+  --mint:#ffffff; --mint-soft:#ffffff; --mint-ink:#000000;
   --paper:#ffffff; --cream:#ffffff;
   --ink:#000000; --muted:#474747; --line:#474747; --line-2:#474747;
   --shadow:0 8px 30px rgba(0,0,0,.08);
@@ -372,7 +372,7 @@ main.page:has(> .band:first-child){padding-top:0}
 .searchbox button[type="submit"],
 .ab-pdf, .ab-pdf.alt, .res-more, .xgroup .xall, .more, .filters .on, .chip.on {
   background:#59D903 !important; color:#000000 !important;
-  border:1px solid #000000 !important; box-shadow:0 1px 2px rgba(0,0,0,.18) !important;
+  border:0 !important; box-shadow:0 2px 0 rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.20) !important;
   font-weight:600 !important; text-decoration:none !important;
 }
 .searchbox button[type="submit"]:hover,
@@ -381,3 +381,6 @@ main.page:has(> .band:first-child){padding-top:0}
 }
 .ab-meta, .ab-auth, .rescount, .res-time, small, .xfam-cross, .xgroup li small { color:#474747 !important; }
 .res-empty, .facet-note, .preview-note { color:#ad343e !important; }
+
+.tag{background:rgba(242,175,41,.20) !important;color:#000000 !important}
+.topic .symbol{background:#ffffff !important;color:#000000 !important}
