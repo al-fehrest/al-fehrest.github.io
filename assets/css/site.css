@@ -437,3 +437,5 @@ body{background:#FBEDD2 !important}
 .navlinks a{color:#ffffff !important}
 .navlinks a[aria-current="page"]{color:#f2af29 !important;font-weight:600 !important}
 .navlinks a:hover{color:#21a4f6 !important}
+.res-more,.more,.xgroup .xall{background:#ffffff !important;color:#21a4f6 !important;border:1px solid #21a4f6 !important}
+.res-more:hover,.more:hover,.xgroup .xall:hover{background:rgba(33,164,246,.10) !important;color:#21a4f6 !important}
