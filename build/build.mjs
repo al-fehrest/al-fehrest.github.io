@@ -326,7 +326,7 @@ const TP_SCRIPT = `(function(){
   var box=document.getElementById('tp');
   var id=new URLSearchParams(location.search).get('id');
   if(!id){ box.innerHTML='<div class="dead-note">الرابط ناقص. <a href="index.html">ارجع للبحث</a>.</div>'; return; }
-  fetch('data/rec/'+hashId(id)+'.json').then(function(r){ return r.json(); }).then(function(sh){
+  loadGz('data/rec/'+hashId(id)+'.json').then(function(sh){
     var d=sh[id];
     if(!d){ box.innerHTML='<div class="dead-note">الرسالة مش موجودة في الفهرس. <a href="index.html">ابحث من جديد</a>.</div>'; return; }
     var title=d[0], titleEn=d[1], author=d[2], sup=d[3], college=d[4], uni=d[5], year=d[6], deg=d[7], lang=d[8], isEn=d[9], subs=d[10], tSlug=d[11], tName=d[12], srcName=d[13], src=d[14], dl=d[15], handle=d[16], uniUrl=d[17], srcKey=d[18]||'';
@@ -372,6 +372,13 @@ const TP_SCRIPT = `(function(){
       if(!slot) return;
       slot.innerHTML='<span class="action off" title="'+esc(note.note||'')+'">الملف غير متاح مؤقتًا من المستودع</span>';
     }).catch(function(){});
+    function loadGz(url){
+      return fetch(url+'.gz').then(function(r){ if(!r.ok) throw new Error('nogz'); return r.arrayBuffer(); }).then(function(buf){
+        if(typeof DecompressionStream==='undefined') return null;
+        var st=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+        return new Response(st).text().then(function(t){ return JSON.parse(t); });
+      }).catch(function(){ return fetch(url).then(function(r){ return r.ok? r.json(): null; }); });
+    }
     function fetchJSONGz(url){
       return fetch(url).then(function(r){
         if(!r.ok) throw new Error('http');
@@ -385,13 +392,13 @@ const TP_SCRIPT = `(function(){
         return new Response(st).text().then(function(t){ return JSON.parse(t); });
       });
     }
-    fetch('data/abs/'+hashId(id)+'.json').then(function(r){ return r.json(); }).then(function(ab){
+    loadGz('data/abs/'+hashId(id)+'.json').then(function(ab){
       var txt=ab[id];
       if(!txt) return;
       document.getElementById('abs').textContent=txt;
       document.getElementById('abs-sec').style.display='';
     }).catch(function(){});
-    fetchJSONGz('data/sim/'+hashId(id)+'.json').then(function(sm){
+    loadGz('data/sim/'+hashId(id)+'.json').then(function(sm){
       var list=(sm&&sm[id])||[];
       if(!list.length) return;
       document.getElementById('simsec').style.display='';
