@@ -53,16 +53,21 @@
   </div>
 </div></header>
 <main>
-<section class="page-head band"><div class="wrap">
-  <p class="eyebrow">الفهرست · الكتب</p>
-  <h1>كتب عربية مرقمنة</h1>
-  <p class="lead">كتب من مصدرين: <b>Arabic Collections Online</b> (جامعات نيويورك وكولومبيا وبرينستون والجامعة الأمريكية في بيروت وغيرها)، و<b>مؤسسة هنداوي / صفحات</b>. الفهرست بيفهرس البيانات بس، والملف بيتحمّل من مصدره مباشرة.</p>
-  <form class="searchbox" id="f" role="search" onsubmit="return false">
-    <span class="glass" aria-hidden="true">⌕</span>
-    <input id="q" type="search" placeholder="ابحث بعنوان الكتاب أو المؤلف أو الموضوع..." autocomplete="off">
-    <button type="submit">ابحث</button>
-  </form>
-  <div class="filters">
+<section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">الفهرست: مفتاح الرسالة</p>
+      <h1>كل بحث يبدأ<br>بسؤال. <span>ابدأ من هنا.</span></h1>
+      <form class="searchbox" id="search-form" role="search" action="books.html" method="get">
+        <span class="glass" aria-hidden="true">⌕</span>
+        <input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة..." autocomplete="off" spellcheck="false" aria-label="ابحث في الرسائل">
+        <button type="button" class="search-clear" id="clear" aria-label="مسح البحث" onclick="var i=document.getElementById('q');i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));i.focus()">×</button>
+        <button type="submit">ابحث الآن</button>
+      </form>
+      <p class="search-hint">جرّب: <a href="books.html?q=شرح ديوان المتنبي">شرح ديوان المتنبي</a> · <a href="index.html?q=جامعة عين شمس">جامعة عين شمس</a> · <a href="topic/medicine.html">الطب والعلوم الصحية</a> · <a href="index.html?q=ماجستير">ماجستير</a></p>
+    </div>
+  </section>
+<section class="page-head"><div class="wrap">
+<div class="filters">
     <select id="provider"><option value="">كل المكتبات</option></select>
     <select id="lang"><option value="">كل اللغات</option></select>
     <select id="sort">
