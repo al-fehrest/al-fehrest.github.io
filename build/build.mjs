@@ -372,13 +372,26 @@ const TP_SCRIPT = `(function(){
     h+='<section class="section" id="cite-sec"><h2>الاقتباس</h2><div class="cite"><p id="cite-text">'+esc(citation)+'</p><button class="action" type="button" data-copy="cite-text">نسخ الاقتباس</button></div></section>';
     box.innerHTML=h;
     document.title=trim(title,70)+' · الفهرست';
+    function fetchJSONGz(url){
+      return fetch(url).then(function(r){
+        if(!r.ok) throw new Error('http');
+        return r.arrayBuffer();
+      }).then(function(buf){
+        var u8=new Uint8Array(buf);
+        var gz=u8.length>2 && u8[0]===0x1f && u8[1]===0x8b;
+        if(!gz) return JSON.parse(new TextDecoder('utf-8').decode(u8));
+        if(typeof DecompressionStream==='undefined') return null;
+        var st=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+        return new Response(st).text().then(function(t){ return JSON.parse(t); });
+      });
+    }
     fetch('data/abs/'+hashId(id)+'.json').then(function(r){ return r.json(); }).then(function(ab){
       var txt=ab[id];
       if(!txt) return;
       document.getElementById('abs').textContent=txt;
       document.getElementById('abs-sec').style.display='';
     }).catch(function(){});
-    fetch('data/sim/'+hashId(id)+'.json').then(function(r){ return r.json(); }).then(function(sm){
+    fetchJSONGz('data/sim/'+hashId(id)+'.json').then(function(sm){
       var list=(sm&&sm[id])||[];
       if(!list.length) return;
       document.getElementById('simsec').style.display='';
