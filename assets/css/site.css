@@ -65,7 +65,7 @@ mark{background:var(--gold-wash);color:inherit;border-radius:3px;padding:0 2px}
   border:1px solid var(--gold);border-radius:10px;padding:11px 18px;font-size:14px;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.28)}
 
 /* ---------- hero ---------- */
-.hero{background:var(--navy);color:var(--white);position:relative;overflow:hidden}
+.hero{background:var(--navy);color:var(--white);position:sticky;top:77px;z-index:20;overflow:hidden}
 .hero::before{content:"";position:absolute;width:450px;height:450px;border:1px solid var(--ring-1);
   border-radius:50%;left:-100px;top:-200px;box-shadow:0 0 0 45px var(--ring-2),0 0 0 90px var(--ring-3)}
 .hero-inner{padding:40px 0 34px;position:relative;z-index:1}
