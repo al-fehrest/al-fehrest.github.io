@@ -10,7 +10,7 @@ if os.path.exists(OUT):
 UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36'
 f=open(OUT,'a')
 n=0
-for t in iter_records('/downloads/al-fihrist/data/theses.json.gz'):
+for t in iter_records('/downloads/alfihrist/data/theses.json.gz'):
     i=t.find('"source":"old"')
     if i<0: continue
     r=json.loads(t)

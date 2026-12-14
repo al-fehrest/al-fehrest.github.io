@@ -29,6 +29,39 @@ def clean(s, n=0):
         s = s[:n].rstrip()
     return s
 
+MATH_RE = re.compile(r'\\(mathcal|mathbb|mathrm|mathbf|mathit|text|operatorname)\s*\{([^{}]*)\}')
+CMD_RE = re.compile(r'\\[a-zA-Z]+')
+
+
+GREEK = {'alpha': 'α', 'beta': 'β', 'gamma': 'γ', 'delta': 'δ', 'epsilon': 'ε', 'varepsilon': 'ε',
+         'zeta': 'ζ', 'eta': 'η', 'theta': 'θ', 'lambda': 'λ', 'mu': 'μ', 'nu': 'ν', 'xi': 'ξ',
+         'pi': 'π', 'rho': 'ρ', 'sigma': 'σ', 'tau': 'τ', 'phi': 'φ', 'varphi': 'φ', 'chi': 'χ',
+         'psi': 'ψ', 'omega': 'ω', 'Gamma': 'Γ', 'Delta': 'Δ', 'Theta': 'Θ', 'Lambda': 'Λ',
+         'Pi': 'Π', 'Sigma': 'Σ', 'Phi': 'Φ', 'Psi': 'Ψ', 'Omega': 'Ω',
+         'times': '×', 'cdot': '·', 'pm': '±', 'leq': '≤', 'le': '≤', 'geq': '≥', 'ge': '≥',
+         'neq': '≠', 'approx': '≈', 'infty': '∞', 'sum': '∑', 'prod': '∏', 'in': '∈',
+         'rightarrow': '→', 'to': '→', 'ldots': '…', 'dots': '…', 'percent': '%'}
+
+
+def cmd_repl(m):
+    name = m.group(0)[1:]
+    return GREEK.get(name, ' ')
+
+
+def clean_abs(s):
+    """Strip raw LaTeX so the abstract reads as plain text."""
+    if not s:
+        return ''
+    t = html.unescape(str(s))
+    for _ in range(3):
+        t = MATH_RE.sub(lambda m: m.group(2), t)
+    t = t.replace('\\_', '_').replace('\\%', '%').replace('\\&', '&').replace('\\$', '$')
+    t = CMD_RE.sub(cmd_repl, t)
+    t = t.replace('$', '').replace('{', '').replace('}', '')
+    t = re.sub(r'\s+', ' ', t).strip()
+    return t
+
+
 def lang_of(title, given=''):
     t = title or ''
     a = len(AR.findall(t)); l = len(LAT.findall(t))
@@ -109,9 +142,12 @@ def add_csv(path, recs, stats):
                 continue
             if doi in recs:
                 dup += 1
+                fresh = clean_abs(r.get('abstract'))
+                if fresh:
+                    ABS[doi] = fresh
                 continue
             title = clean(r.get('title'), 600)
-            ab = clean(r.get('abstract'), 0)
+            ab = clean_abs(r.get('abstract'))
             recs[doi] = make_rec(
                 doi, title, clean(r.get('authors'), 600), clean(r.get('journal'), 300),
                 clean(r.get('issn')), clean(r.get('volume')), clean(r.get('issue')),

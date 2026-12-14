@@ -6,7 +6,7 @@ score) and the raw JSON text is spooled to /tmp/theses.jsonl for the rewrite pas
 """
 import gzip, json, re, glob, os, sys, collections, difflib, unicodedata
 
-ROOT = '/downloads/al-fihrist'
+ROOT = '/downloads/alfihrist'
 SRC = os.path.join(ROOT, 'data', 'theses.json.gz')
 SPOOL = '/tmp/theses.jsonl'
 OUT = os.path.join(ROOT, 'data', 'removed-duplicates.json')

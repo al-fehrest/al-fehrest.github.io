@@ -151,6 +151,7 @@ async function init() {
     const o = document.createElement('option'); o.value = y; o.textContent = y + ' (' + c.toLocaleString('ar-EG') + ')';
     yrEl.appendChild(o);
   }
+  if (jsEl && jsEl.options[0]) jsEl.options[0].textContent = 'كل المجلات (' + (state.mf.journalCount || 0).toLocaleString('ar-EG') + ')';
   for (const [j, c] of (state.mf.journals || [])) {
     const o = document.createElement('option'); o.value = j; o.textContent = j + ' (' + c.toLocaleString('ar-EG') + ')';
     jsEl.appendChild(o);

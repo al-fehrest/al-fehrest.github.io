@@ -4,7 +4,7 @@ import gzip, json, os, re, glob, math, sys
 import numpy as np
 from scipy import sparse
 
-ROOT = '/downloads/al-fihrist'
+ROOT = '/downloads/alfihrist'
 SIM = os.path.join(ROOT, 'data', 'sim')
 SHARDS = 256
 K = 6

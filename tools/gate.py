@@ -2,7 +2,7 @@ import sys, json, random, urllib.request, concurrent.futures as cf
 sys.path.insert(0,'/tmp')
 from dedupe6 import iter_records
 src = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv)>2 else 30
-recs = [json.loads(t) for t in iter_records('/downloads/al-fihrist/data/theses.json.gz') if ('"source":"%s"' % src) in t]
+recs = [json.loads(t) for t in iter_records('/downloads/alfihrist/data/theses.json.gz') if ('"source":"%s"' % src) in t]
 print(src, 'in data', len(recs))
 smp = random.sample(recs, min(n, len(recs)))
 def chk(r):
