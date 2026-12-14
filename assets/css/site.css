@@ -68,11 +68,11 @@ mark{background:var(--gold-wash);color:inherit;border-radius:3px;padding:0 2px}
 .hero{background:var(--navy);color:var(--white);position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;width:450px;height:450px;border:1px solid var(--ring-1);
   border-radius:50%;left:-100px;top:-200px;box-shadow:0 0 0 45px var(--ring-2),0 0 0 90px var(--ring-3)}
-.hero-inner{padding:72px 0 64px;position:relative;z-index:1}
+.hero-inner{padding:40px 0 34px;position:relative;z-index:1}
 .eyebrow{color:var(--gold);font-size:13px;letter-spacing:.5px;margin:0 0 18px}
-.hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.45;margin:0 0 14px;font-weight:700;color:var(--white)}
+.hero h1{font-size:clamp(27px,3.9vw,42px);line-height:1.35;margin:0 0 10px;font-weight:700;color:var(--white)}
 .hero h1 span{color:var(--gold)}
-.hero .lead{color:var(--on-dark);font-size:16px;line-height:2;margin:0 0 28px;max-width:660px}
+.hero .lead{color:var(--on-dark);font-size:15px;line-height:1.9;margin:0 0 18px;max-width:660px}
 .searchbox{max-width:750px;background:var(--white);padding:8px;border-radius:13px;display:flex;align-items:center;gap:9px;box-shadow:0 10px 35px rgba(0,0,0,.22)}
 .searchbox .glass{font-size:22px;color:var(--gold);padding:0 10px;line-height:1}
 .searchbox input{border:0;outline:0;flex:1;min-width:0;padding:12px 4px;font-size:15px;color:var(--ink);background:none}
@@ -255,7 +255,7 @@ mark{background:var(--gold-wash);color:inherit;border-radius:3px;padding:0 2px}
   .topics,.topics.big{grid-template-columns:repeat(2,1fr);gap:9px}
   .topic{padding:14px 11px}
   .navlinks a.opt{display:none}
-  .hero-inner{padding:50px 0 44px}
+  .hero-inner{padding:26px 0 22px}
   .hero .lead{font-size:14px}
   .searchbox button{padding:12px 15px}
   .stats{gap:24px;margin-top:30px}

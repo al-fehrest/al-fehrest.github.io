@@ -29,7 +29,7 @@ const OG_IMAGE = (() => {
 })();
 const ASSET_V = (() => {
   const h = crypto.createHash('sha1');
-  for (const f of ['assets/css/site.css', 'assets/js/search.js', 'assets/js/page.js', 'assets/js/text.js']) {
+  for (const f of ['assets/css/site.css', 'assets/js/search.js', 'assets/js/page.js', 'assets/js/text.js', 'assets/js/families.js']) {
     try { h.update(fs.readFileSync(path.join(ROOT, f))); } catch {}
   }
   return h.digest('hex').slice(0, 10);
@@ -273,11 +273,6 @@ const home = head({
         <button type="submit">ابحث الآن</button>
       </form>
       <p class="search-hint">جرّب: <a href="index.html?q=التربية">التربية والتعليم</a> · <a href="index.html?q=القدس">القدس</a> · <a href="index.html?q=الإدارة">الإدارة</a> · <a href="index.html?q=الهندسة">الهندسة</a></p>
-      <div class="stats">
-        <div class="stat"><strong>${num(RECS.length)}</strong><span>رسالة في الفهرس</span></div>
-        <div class="stat"><strong>${num(topics.length)}</strong><span>تخصصًا رئيسيًا</span></div>
-        <div class="stat"><strong>${num(UNIS.length)}</strong><span>جامعة ومصدرًا</span></div>
-      </div>
     </div>
   </section>
 

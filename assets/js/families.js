@@ -100,3 +100,17 @@ const i = input();
 if (i) i.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(update, 260); });
 const params = new URLSearchParams(location.search);
 if (params.get('q') && i) { i.value = params.get('q'); update(); }
+
+// بعد أي بحث، ننزّل الصفحة على صف العائلات عشان يبان تحت خانة البحث.
+function reveal() {
+  const el = box();
+  if (!el || el.hidden) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - 96;
+  if (top > window.scrollY + 8) window.scrollTo({ top, behavior: 'auto' });
+}
+const form = document.getElementById('search-form');
+if (form) form.addEventListener('submit', () => setTimeout(reveal, 420));
+const clr = document.getElementById('clear');
+if (clr) clr.addEventListener('click', () => setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60));
+window.addEventListener('load', () => { if (params.get('q')) { setTimeout(reveal, 500); setTimeout(reveal, 1400); } });
+setTimeout(() => { if (params.get('q')) reveal(); }, 1200);
