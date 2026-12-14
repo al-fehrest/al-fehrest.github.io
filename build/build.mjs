@@ -204,8 +204,8 @@ function header(rel, current) {
 function footer(rel) {
   return `<footer class="footer"><div class="wrap">
   <div class="footer-inner">
-    <div><h3>الفهرست</h3><p>مساحة عربية لاكتشاف الرسائل الجامعية<br>وتسهيل الوصول إلى النص الكامل من مصدره.</p></div>
-    <div><h3>النسخة الحالية</h3><p>${num(RECS.length)} سجل من ${num(UNIS.length)} جامعة و${num(topics.length)} تخصصًا.<br>البيانات من مستودعات جامعية مفتوحة الوصول.</p></div>
+    <div><h3>الفهرست</h3><p>مساحة عربية لاكتشاف المعرفة العلمية.</p></div>
+    <div><h3>النسخة الحالية</h3><p>${num(RECS.length + ART_TOTAL + BOOKS_TOTAL + PATENTS_TOTAL)} سجل في 5 عائلات.</p></div>
     <div><h3>تصفح</h3><nav class="footer-nav">${NAV.map(([h, l]) => `<a href="${rel}${h}">${l}</a>`).join('')}</nav></div>
   </div>
   <div class="footer-bottom"><span>© الفهرست · ${esc(SLOGAN)}</span><span>آخر تحديث للفهرس: ${BUILD_DATE}</span></div>

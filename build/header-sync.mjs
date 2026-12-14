@@ -6,11 +6,16 @@ import path from 'path';
 const ROOT = process.cwd();
 const NAV = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/partials/nav.json'), 'utf8'));
 const TPL = fs.readFileSync(path.join(ROOT, 'build/partials/header.html'), 'utf8');
+const FTPL = fs.readFileSync(path.join(ROOT, 'build/partials/footer.html'), 'utf8');
 const COUNT = process.argv[2] || '328,412';
 
 function render(rel, current) {
   const links = NAV.map(([h, l, cls]) => `<a href="${rel}${h}"${cls ? ` class="${cls}"` : ''}${current === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
   return TPL.replace(/\{\{REL\}\}/g, rel).replace('{{NAV}}', links).replace('{{COUNT}}', COUNT);
+}
+function renderFooter(rel) {
+  const links = NAV.map(([h, l]) => `<a href="${rel}${h}">${l}</a>`).join('');
+  return FTPL.replace(/\{\{REL\}\}/g, rel).replace('{{NAV}}', links).replace('{{TOTAL}}', COUNT).replace('{{DATE}}', process.argv[3] || '2026-12-14');
 }
 
 const files = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
@@ -25,6 +30,11 @@ for (const f of files) {
     s = s.replace(/<header class="topbar">[\s\S]*?<\/header>/, () => hdr);
   } else {
     s = s.replace(/<body>\s*(<nav class="navlinks">[\s\S]*?<\/nav>)?/, () => '<body>\n' + hdr + '\n');
+  }
+  // الفوتر كمان من نفس القالب
+  const ftr = renderFooter('');
+  if (/<footer class="footer">[\s\S]*?<\/footer>/.test(s)) {
+    s = s.replace(/<footer class="footer">[\s\S]*?<\/footer>/, () => ftr);
   }
   if (s !== before) { fs.writeFileSync(p, s); changed++; }
 }
