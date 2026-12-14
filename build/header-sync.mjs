@@ -18,6 +18,21 @@ function renderFooter(rel) {
   return FTPL.replace(/\{\{REL\}\}/g, rel).replace('{{NAV}}', links).replace('{{TOTAL}}', COUNT).replace('{{DATE}}', process.argv[3] || '2026-12-14');
 }
 
+// مزامنة أرقام عائلة الرسائل في الصفحات الثابتة من data/stats.json
+const STATS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/stats.json'), 'utf8')); } catch { return null; } })();
+function syncThesesNumbers(s) {
+  if (!STATS) return s;
+  const n = Number(STATS.total || 0).toLocaleString('en-US');
+  const u = Number(STATS.universities || 0).toLocaleString('en-US');
+  const t = String(STATS.topics || 15);
+  s = s.replace(/[\d,]+(?=\s*رسالة جامعية)/g, n);
+  s = s.replace(/[\d,]+(?=\s*جامعة عربية)/g, u);
+  s = s.replace(/(<div class="stat"><strong>)[\d,]+(<\/strong><span>رسالة في الفهرس)/g, '$1' + n + '$2');
+  s = s.replace(/(<div class="stat"><strong>)[\d,]+(<\/strong><span>جامعة ومصدرًا)/g, '$1' + u + '$2');
+  s = s.replace(/(<div class="stat"><strong>)[\d,]+(<\/strong><span>تخصصًا رئيسيًا)/g, '$1' + t + '$2');
+  return s;
+}
+
 const files = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
 let changed = 0;
 for (const f of files) {
@@ -36,6 +51,7 @@ for (const f of files) {
   if (/<footer class="footer">[\s\S]*?<\/footer>/.test(s)) {
     s = s.replace(/<footer class="footer">[\s\S]*?<\/footer>/, () => ftr);
   }
+  if (f === 'theses.html') s = syncThesesNumbers(s);
   if (s !== before) { fs.writeFileSync(p, s); changed++; }
 }
 console.log('header synced in', changed, 'of', files.length, 'root pages');
