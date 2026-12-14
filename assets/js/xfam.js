@@ -170,7 +170,7 @@ export async function showCrossLine(q) {
 const GROUPS = [
   { key: 'books', title: 'الكتب', url: 'books.html', base: 'data/books/ix/', meta: 'data/books/meta/', kind: 'arr',
     link: r => 'book.html?id=' + encodeURIComponent(r[0]), titleOf: r => r[1], subOf: r => r[2] || '' },
-  { key: 'articles', title: 'المقالات', url: 'articles.html', base: 'data/art/ix/', meta: 'data/art/meta/', kind: 'arr',
+  { key: 'articles', title: 'المقالات العلمية', url: 'articles.html', base: 'data/art/ix/', meta: 'data/art/meta/', kind: 'arr',
     link: r => 'article.html?doi=' + encodeURIComponent(r[0]), titleOf: r => r[1], subOf: r => (r[3] || '') },
   { key: 'patents', title: 'البراءات', url: 'patents.html', base: 'data/patents/ix/', meta: 'data/patents/meta/', kind: 'arr',
     link: r => 'patent.html?id=' + encodeURIComponent(r[0]), titleOf: r => r[1], subOf: r => (r[3] || '') },
@@ -246,9 +246,9 @@ export async function renderGroups(q) {
       const nt = toks.map(norm);
       const hits = list.filter(r => nt.some(t => norm(r[0] || '').includes(t)));
       if (hits.length) {
-        parts.push({ n: hits.length, html: '<div class="xgroup"><h3>المجلات <span>(' + hits.length.toLocaleString('en-US') + ')</span></h3><ul>'
+        parts.push({ n: hits.length, html: '<div class="xgroup"><h3>المجلات العلمية <span>(' + hits.length.toLocaleString('en-US') + ')</span></h3><ul>'
           + hits.slice(0, 3).map(r => '<li><a href="articles.html?journal=' + encodeURIComponent(r[0]) + '">' + esc(r[0]) + '</a> <small>' + r[1] + ' مقالة</small></li>').join('')
-          + '</ul><a class="xall" href="magazines.html?q=' + encodeURIComponent(query) + '">كل نتايج المجلات</a></div>', order: hits.length });
+          + '</ul><a class="xall" href="magazines.html?q=' + encodeURIComponent(query) + '">كل نتايج المجلات العلمية</a></div>', order: hits.length });
       }
     }
   } catch (e) { /* تجاهل */ }

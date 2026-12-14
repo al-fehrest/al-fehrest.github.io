@@ -277,8 +277,8 @@ const home = head({
       <div class="picks-grid">
         <div class="picks-group" id="picks-books"><h3>مختارات من الكتب</h3><ol class="cards"></ol></div>
         <div class="picks-group" id="picks-theses"><h3>مختارات من الرسائل العلمية</h3><ol class="cards"></ol></div>
-        <div class="picks-group" id="picks-articles"><h3>مختارات من المقالات</h3><ol class="cards"></ol></div>
-        <div class="picks-group" id="picks-magazines"><h3>مختارات من المجلات</h3><ol class="cards"></ol></div>
+        <div class="picks-group" id="picks-articles"><h3>مختارات من المقالات العلمية</h3><ol class="cards"></ol></div>
+        <div class="picks-group" id="picks-magazines"><h3>مختارات من المجلات العلمية</h3><ol class="cards"></ol></div>
       </div>
     </div>
   </section>
