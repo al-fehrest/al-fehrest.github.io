@@ -162,12 +162,12 @@ function head({ title, desc, canonical, rel, ogType = 'website', jsonld = '', ex
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="الفهرست"><script src="assets/js/pwa.js?v=b9fc5d79b9"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}">
-<meta name="theme-color" content="#112639">
+
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="الفهرست">
 <meta property="og:title" content="${esc(ogTitle || t)}">
