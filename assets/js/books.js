@@ -132,10 +132,18 @@ function render() {
   const total = state.mf ? (state.mf.groups || state.mf.count) : 0;
   const copies = rows.reduce((n, b) => n + ((b.copies && b.copies.length) || 1), 0);
   const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي كتب مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
-  $('rescount').innerHTML = (state.mode === 'latest'
+  const rcTxt = (state.mode === 'latest'
     ? 'عرض ' + rows.length + ' كتابًا عشوائيًا من إجمالي ' + nf(total) + ' كتاب'
     : 'عدد الكتب المطابقة: ' + nf(rows.length ? (state.matchTotal || rows.length) : 0) + ' من ' + nf(total)
       + (copies > rows.length ? ' · ' + nf(copies) + ' نسخة' : '')) + fac;
+  const rcOld = document.getElementById('rescount');
+  if (rcOld) {
+    const rcNew = document.createElement('p');
+    rcNew.className = 'rescount';
+    rcNew.id = 'rescount';
+    rcNew.innerHTML = rcTxt;
+    rcOld.replaceWith(rcNew);
+  }
   $('more').style.display = rows.length > shown ? 'block' : 'none';
 }
 
