@@ -1,6 +1,6 @@
 // Single article page: article.html?doi=...
 import { byDoi, abstractOf, manifest } from './artdata.js';
-import { downloadRecordPdf, hasArabic } from './pdf.js';
+import { downloadRecordPdf } from './pdfimg.js';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = id => document.getElementById(id);
@@ -62,8 +62,7 @@ async function init() {
     pdf.addEventListener('click', async ev => {
       ev.preventDefault();
       const ab = await abstractOf(a.doi);
-      if (hasArabic(a.title, a.authors, ab)) { window.open('sheet.html?doi=' + encodeURIComponent(a.doi) + '&print=1', '_blank'); return; }
-      downloadRecordPdf(a, ab);
+      await downloadRecordPdf(a, ab);
     });
   }
   land.href = a.landing || ('https://doi.org/' + a.doi);

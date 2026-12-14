@@ -1,7 +1,7 @@
 // Articles listing + search over the sharded index.
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
 import { manifest, records, loadJSON, abstractOf } from './artdata.js';
-import { downloadRecordPdf, hasArabic } from './pdf.js';
+import { downloadRecordPdf } from './pdfimg.js';
 
 const BASE = 'data/art/';
 const PAGE = 40;
@@ -193,8 +193,7 @@ document.addEventListener('click', async ev => {
     const rec = await byDoiLite(doi);
     const ab = await abstractOf(doi);
     if (!rec) throw new Error('no record');
-    if (hasArabic(rec.title, rec.authors, ab)) { window.open('sheet.html?doi=' + encodeURIComponent(doi) + '&print=1', '_blank'); }
-    else downloadRecordPdf(rec, ab);
+    await downloadRecordPdf(rec, ab);
   } catch (e) {
     window.open('sheet.html?doi=' + encodeURIComponent(doi) + '&print=1', '_blank');
   } finally {

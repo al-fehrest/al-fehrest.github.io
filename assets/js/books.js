@@ -22,10 +22,17 @@ function toObj(a) {
 }
 
 function card(b) {
-  const meta = [];
-  if (b.publisher) meta.push('<bdi>' + esc(b.publisher) + '</bdi>');
-  if (b.place) meta.push('<bdi>' + esc(b.place) + '</bdi>');
-  if (b.date) meta.push('<bdi>' + esc(b.date) + '</bdi>');
+  const raw = [];
+  if (b.publisher) raw.push(b.publisher);
+  if (b.place) raw.push(b.place);
+  if (b.date) raw.push(b.date);
+  // ACO repeats the place inside the publisher ("Cairo" / "Maktabat ... Cairo"):
+  // keep one copy so the line does not read CairoCairo.
+  const parts = raw.filter((v, i) => {
+    const low = String(v).toLowerCase();
+    return !raw.some((o, j) => j !== i && String(o).toLowerCase().includes(low));
+  });
+  const meta = parts.map(v => '<bdi>' + esc(v) + '</bdi>');
   if (b.pages) meta.push(esc(b.pages) + ' صفحة');
   const badges = [];
   if (b.provider) badges.push('<span class="ab-badge mint">' + esc(b.provider) + '</span>');
