@@ -302,3 +302,5 @@ mark{background:var(--gold-wash);color:inherit;border-radius:3px;padding:0 2px}
 .fam{flex-wrap:wrap}
 .fam small{flex-basis:100%;color:var(--muted);font-size:12.5px;order:3}
 .fam b{order:1}.fam span{order:2}
+
+.filters[hidden]{display:none!important}

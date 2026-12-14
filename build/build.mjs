@@ -283,7 +283,7 @@ const home = head({
         <a class="text-link" href="topics.html">تصفح كل التخصصات ←</a>
       </div>
       <div class="fam-row" id="families" hidden></div>
-      <div class="filters" id="filters"></div>
+      <div class="filters" id="filters" hidden></div>
       <div class="loading-bar" id="loadbar"><i></i></div>
       <div class="result-top"><span id="res-count"></span><span class="res-time" id="res-time"></span></div>
       <ol class="cards" id="res-list">${latest.map(r => recordCard(r)).join('')}</ol>

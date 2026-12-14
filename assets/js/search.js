@@ -218,7 +218,7 @@ function filtered() {
 
 function renderFilters() {
   const f = state.facets, el = $('#filters');
-  if (!el) return;
+  if (!el || el.hidden) return;
   const langChips = '<span class="fgroup" role="group" aria-label="لغة الرسالة">' +
     '<button class="fchip" data-lang="" aria-pressed="' + (state.lang ? 'false' : 'true') + '">كل اللغات</button>' +
     '<button class="fchip" data-lang="ar" aria-pressed="' + (state.lang === 'ar' ? 'true' : 'false') + '">عربي <span class="n">' + f.lang.ar + '</span></button>' +
