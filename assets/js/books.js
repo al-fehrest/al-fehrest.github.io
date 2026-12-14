@@ -20,6 +20,38 @@ function toObj(a) {
   return o;
 }
 
+
+// تنظيف العنوان: نشيل الرموز المعلقة في الآخر ونفصل العنوان الفرعي بعد النقطتين
+function cleanTitle(t) {
+  let x = String(t || '').replace(/[\s=:،,.;·\-–—]+$/u, '').trim();
+  return x;
+}
+function splitTitle(t) {
+  const m = cleanTitle(t).match(/^(.*?)\s*[:：]\s*(.+)$/);
+  return m ? { main: m[1].trim(), sub: m[2].trim() } : { main: cleanTitle(t), sub: '' };
+}
+// مفتاح التجميع: عنوان عربي مطبع + مؤلف مطبع
+function groupKey(b) {
+  const t = norm(splitTitle(b.title).main).replace(/\s+/g, '');
+  const a = norm(String(b.author || '').split(/[;,،]/)[0]).replace(/\s+/g, '');
+  return (t || norm(b.title)) + '|' + a;
+}
+function groupRows(rows) {
+  const out = [], byKey = new Map();
+  for (const b of rows) {
+    const k = groupKey(b);
+    const hit = byKey.get(k);
+    if (hit) {
+      hit.copies.push(b);
+    } else {
+      const g = Object.assign({}, b);
+      g.copies = [b];
+      byKey.set(k, g); out.push(g);
+    }
+  }
+  return out;
+}
+
 function card(b) {
   const raw = [];
   if (b.publisher) raw.push(b.publisher);
@@ -40,6 +72,10 @@ function card(b) {
   });
   const meta = parts.map(v => '<bdi>' + esc(v) + '</bdi>');
   if (b.pages) meta.push(esc(b.pages) + ' صفحة');
+  if (b.copies && b.copies.length > 1) {
+    const libs = [...new Set(b.copies.map(c => c.provider).filter(Boolean))];
+    meta.push('<b>' + b.copies.length + ' نسخ</b> · ' + esc(libs.slice(0, 3).join(' · ')) + (libs.length > 3 ? ' …' : ''));
+  }
   const badges = [];
   if (b.provider) badges.push('<span class="ab-badge mint">' + esc(b.provider) + '</span>');
   if (b.language) badges.push('<span class="ab-badge">' + esc(b.language) + '</span>');
@@ -52,11 +88,21 @@ function card(b) {
   const hi = b.pdfHi ? '<a class="ab-pdf alt" href="' + esc(b.pdfHi) + '" target="_blank" rel="noopener">PDF (جودة عالية)</a>' : '';
   const none = (!b.pdfLo && !b.pdfHi) ? '<span class="ab-pdf off">ملف PDF غير متاح</span>' : '';
   const title = b.handle
-    ? '<a href="book.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(b.title) + '</bdi></a>'
+    ? '<a href="book.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(splitTitle(b.title).main) + '</bdi></a>'
+      + (splitTitle(b.title).sub ? '<span class="bk-sub"> — ' + esc(splitTitle(b.title).sub) + '</span>' : '')
     : esc(b.title);
+  let copiesHtml = '';
+  if (b.copies && b.copies.length > 1) {
+    copiesHtml = '<ul class="bk-copies">' + b.copies.map(c =>
+      '<li><span>' + esc(c.provider || '') + (c.pages ? ' · ' + esc(c.pages) + ' صفحة' : '') + '</span>'
+      + (c.pdfLo ? ' <a href="' + esc(c.pdfLo) + '" target="_blank" rel="noopener">PDF</a>' : '')
+      + (c.handle ? ' <a href="' + esc(c.handle) + '" target="_blank" rel="noopener">المصدر</a>' : '')
+      + ' <a href="book.html?id=' + encodeURIComponent(c.id) + '">تفاصيل</a></li>').join('') + '</ul>';
+  }
   return '<article class="art-card"><h3>' + title + '</h3>'
     + '<p class="ab-auth"><bdi>' + esc(b.author || '') + '</bdi></p>'
     + '<p class="ab-meta">' + meta.join(' · ') + '</p>'
+    + copiesHtml
     + '<div class="ab-badges">' + lo + hi + none + badges.join('') + '</div></article>';
 }
 
@@ -66,10 +112,12 @@ function render() {
   $('list').innerHTML = rows.slice(0, shown).map(card).join('')
     || '<p class="rescount">مفيش نتائج مطابقة.</p>';
   const total = state.mf ? state.mf.count : 0;
+  const copies = rows.reduce((n, b) => n + ((b.copies && b.copies.length) || 1), 0);
   const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي كتب مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
   $('rescount').innerHTML = (state.mode === 'latest'
     ? 'أحدث ' + rows.length + ' كتاب من إجمالي ' + nf(total) + ' كتاب'
-    : 'عدد الكتب المطابقة: ' + nf(rows.length) + ' من ' + nf(total)) + fac;
+    : 'عدد الكتب المطابقة: ' + nf(rows.length) + ' من ' + nf(total)
+      + (copies > rows.length ? ' · ' + nf(copies) + ' نسخة' : '')) + fac;
   $('more').style.display = rows.length > shown ? 'block' : 'none';
 }
 
@@ -112,6 +160,7 @@ async function search(q, expanded) {
   if (pv) rows = rows.filter(r => r.provider === pv);
   if (lv) rows = rows.filter(r => r.language === lv);
   sortRows(rows);
+  rows = groupRows(rows);
   if (!rows.length && !expanded) {
     await loadFacets();
     const f = detect(q);
