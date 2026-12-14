@@ -402,3 +402,6 @@ main.page:has(> .band:first-child){padding-top:0}
 .section + .section, .results-section{border-top:1px solid rgba(173,52,62,.28) !important}
 .info-grid{border-top-color:rgba(173,52,62,.28) !important}
 
+
+.page-head[hidden]{display:none !important}
+.results-section [hidden]{display:none !important}
