@@ -38,6 +38,8 @@ const ASSET_V = (() => {
 const data = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'data/theses.json.gz'))).toString('utf8'));
 const topicDefs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics.json'), 'utf8')).topics;
 const RECS = data.records;
+let DEAD_LINKS = new Set();
+try { DEAD_LINKS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dead-links.json'), 'utf8')).ids || []); } catch {}
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const num = n => Number(n).toLocaleString('en-US');
@@ -70,7 +72,7 @@ for (const r of RECS) {
   r.urlHref = sourceUrl || (r.handle ? `https://hdl.handle.net/${r.handle}` : (r.download || ''));
   r.linkDead = r.linkStatus === 'dead' || !/^https?:\/\//.test(r.urlHref);
   const dl = (r.download || '').trim();
-  r.fileHref = /^https?:\/\//.test(dl) ? dl : '';
+  r.fileHref = (/^https?:\/\//.test(dl) && !DEAD_LINKS.has(r.id)) ? dl : '';
   r.sourceName = SOURCE_NAME[r.source] || 'مستودع جامعي';
 }
 const LANG_COUNT = { ar: RECS.filter(r => !r.language || r.language === 'ar').length, en: RECS.filter(r => r.language === 'en').length, other: RECS.filter(r => r.language && r.language !== 'ar' && r.language !== 'en').length };
