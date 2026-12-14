@@ -18,19 +18,18 @@ function keyOf(t) {
   const used = new Set();
   let filled = 0;
   for (const fam of FAM) {
-    const ul = document.querySelector('#picks-' + fam + ' ul');
+    const ul = document.querySelector('#picks-' + fam + ' ol.cards');
     if (!ul) continue;
     const picked = [];
     for (const it of shuffle((data[fam] || []).slice())) {
-      const k = keyOf(it.t);
+      const k = keyOf(it.k || '');
       if (!k || used.has(k)) continue;
       used.add(k);
       picked.push(it);
       if (picked.length === 5) break;
     }
     if (!picked.length) continue;
-    ul.innerHTML = picked.map(it =>
-      '<li><a href="' + esc(it.u) + '">' + esc(it.t) + '</a>' + (it.m ? '<span>' + esc(it.m) + '</span>' : '') + '</li>').join('');
+    ul.innerHTML = picked.map(it => it.h).join('');
     filled++;
   }
   const sec = document.getElementById('picks');

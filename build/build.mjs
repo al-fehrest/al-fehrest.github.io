@@ -275,15 +275,15 @@ const home = head({
   <section class="picks" id="picks" hidden aria-label="مختارات من العائلات">
     <div class="wrap">
       <div class="picks-grid">
-        <div class="picks-group" id="picks-books"><h3>مختارات من الكتب</h3><ul></ul></div>
-        <div class="picks-group" id="picks-theses"><h3>مختارات من الرسائل العلمية</h3><ul></ul></div>
-        <div class="picks-group" id="picks-articles"><h3>مختارات من المقالات</h3><ul></ul></div>
-        <div class="picks-group" id="picks-magazines"><h3>مختارات من المجلات</h3><ul></ul></div>
+        <div class="picks-group" id="picks-books"><h3>مختارات من الكتب</h3><ol class="cards"></ol></div>
+        <div class="picks-group" id="picks-theses"><h3>مختارات من الرسائل العلمية</h3><ol class="cards"></ol></div>
+        <div class="picks-group" id="picks-articles"><h3>مختارات من المقالات</h3><ol class="cards"></ol></div>
+        <div class="picks-group" id="picks-magazines"><h3>مختارات من المجلات</h3><ol class="cards"></ol></div>
       </div>
     </div>
   </section>
 
-  <section class="results-section" id="results" aria-live="polite">
+  <section class="results-section" id="results" aria-live="polite" hidden>
     <div class="wrap">
       <div class="section-head">
         <div><h2 id="res-title">أحدث ما في الفهرست</h2><p id="res-sub">سجلات حقيقية من قواعد البيانات الجامعية، الأحدث أولًا.</p></div>

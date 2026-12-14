@@ -66,6 +66,7 @@ async function runSearch(q) {
   const toks = tokenize(q);
   state.q = q;
   document.body.classList.toggle('searching', toks.length > 0);
+  const rsEl = document.getElementById('results'); if (rsEl) rsEl.hidden = toks.length === 0;
   if (!toks.length) {
     $('#res-list').innerHTML = window.__DEFAULT_CARDS || ''; $('#res-count').textContent = ''; $('#filters').innerHTML = '';
     const pg0 = $('#res-pager'); if (pg0) pg0.innerHTML = '';

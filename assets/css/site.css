@@ -425,8 +425,8 @@ body{background:#FBEDD2 !important}
 .searchbox button[type="submit"]{background:#59D903 !important;color:#000000 !important;border:0 !important}
 .ab-pdf{background:#59D903 !important;color:#000000 !important;border:0 !important}
 .ab-pdf.alt{background:#ffffff !important;color:#21a4f6 !important;border:1px solid #21a4f6 !important}
-.text-link,.picks-group li a,.xgroup li a{color:#21a4f6 !important}
-.text-link:hover,.picks-group li a:hover,.xgroup li a:hover{color:#0f7fc4 !important;text-decoration:underline !important}
+.text-link,.xgroup li a{color:#21a4f6 !important}
+.text-link:hover,.xgroup li a:hover{color:#0f7fc4 !important;text-decoration:underline !important}
 .hero .search-hint a{color:#f2af29 !important}
 .action.secondary,.share-btn{background:#ffffff !important;color:#21a4f6 !important;border:1px solid #21a4f6 !important}
 .tag,.fam span{background:rgba(173,52,62,.10) !important;color:#ad343e !important}
@@ -442,3 +442,7 @@ body{background:#FBEDD2 !important}
 
 .nav-count{background:rgba(255,255,255,.14) !important;color:#ffffff !important}
 .share-btn:hover{background:rgba(33,164,246,.12) !important;color:#21a4f6 !important;border-color:#21a4f6 !important}
+
+.picks-group{margin-bottom:22px}
+.picks-group .cards{margin-top:10px}
+.record h3 a:hover{color:#21a4f6 !important}

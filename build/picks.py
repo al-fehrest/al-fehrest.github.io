@@ -1,13 +1,24 @@
-import gzip, json, random, sys, os
+import gzip, json, random, sys, os, html
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'tools'))
 from reader import iter_records
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
-N = 200
+N = 60
 random.seed()
+
+def esc(s):
+    return html.escape(str(s or ''), quote=True)
 
 def clean(s, n=180):
     return ' '.join(str(s or '').split())[:n]
+
+def card(url, title, meta, tags):
+    spans = ''.join('<span>%s</span>' % esc(m) for m in meta if m)
+    tg = ''.join('<span class="tag">%s</span>' % esc(t) for t in tags if t)
+    return ('<li class="record"><div><h3><a href="%s" dir="auto">%s</a></h3>'
+            '<p class="record-meta">%s</p><div class="tags">%s</div></div>'
+            '<a class="open-record" href="%s" aria-label="افتح">←</a></li>'
+            % (esc(url), esc(title), spans, tg, esc(url)))
 
 def reservoir(gen, make, n=N):
     out = []; seen = 0
@@ -31,7 +42,10 @@ def books():
         if not isinstance(a, list) or len(a) < 3 or not a[0]: return None
         t = clean(a[1], 160)
         if not t: return None
-        return {'t': t, 'm': clean(a[2], 80), 'u': 'book.html?id=' + a[0]}
+        u = 'book.html?id=' + a[0]
+        meta = [clean(a[2], 70), clean(a[3], 40), clean(a[5], 12)]
+        tags = ['كتاب'] + ([clean(a[6], 20)] if len(a) > 6 and a[6] else [])
+        return {'k': t, 'h': card(u, t, meta, tags)}
     return reservoir(gen(), make)
 
 def theses():
@@ -42,8 +56,10 @@ def theses():
     def make(r):
         t = clean(r.get('title'), 160)
         if not t or not r.get('id'): return None
-        bits = [clean(r.get('author'), 60), clean(r.get('university'), 60), clean(r.get('year'), 8)]
-        return {'t': t, 'm': ' · '.join([b for b in bits if b]), 'u': 'thesis.html?id=' + r['id']}
+        u = 'thesis.html?id=' + r['id']
+        meta = [clean(r.get('author'), 60), clean(r.get('university'), 60), clean(r.get('year'), 8)]
+        tags = ['رسالة'] + ([clean(r.get('degree'), 20)] if r.get('degree') else [])
+        return {'k': t, 'h': card(u, t, meta, tags)}
     return reservoir(gen(), make)
 
 def articles():
@@ -56,8 +72,10 @@ def articles():
         if not isinstance(a, list) or len(a) < 12 or not a[0]: return None
         t = clean(a[1], 160)
         if not t: return None
-        bits = [clean(a[3], 70), clean(a[8], 8)]
-        return {'t': t, 'm': ' · '.join([b for b in bits if b]), 'u': 'article.html?doi=' + a[0]}
+        u = 'article.html?doi=' + a[0]
+        meta = [clean(a[2], 60), clean(a[3], 70), clean(a[8], 8)]
+        tags = ['مقالة']
+        return {'k': t, 'h': card(u, t, meta, tags)}
     return reservoir(gen(), make)
 
 def magazines():
@@ -66,7 +84,8 @@ def magazines():
     for it in data:
         name, cnt = (it[0], it[1]) if isinstance(it, list) else (it.get('name'), it.get('count'))
         if not name: continue
-        rows.append({'t': clean(name, 120), 'm': '{:,} مقالة'.format(int(cnt or 0)), 'u': 'articles.html?journal=' + name})
+        u = 'articles.html?journal=' + name
+        rows.append({'k': clean(name, 120), 'h': card(u, name, ['{:,.0f} مقالة'.format(float(cnt or 0))], ['مجلة'])})
     random.shuffle(rows)
     return rows[:N]
 
