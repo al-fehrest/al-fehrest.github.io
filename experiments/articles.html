@@ -21,7 +21,7 @@
 .art-card .auth{color:var(--who-ink);font-size:14.5px;margin:0 0 8px}
 .art-card .meta{color:var(--muted);font-size:14px;margin:0 0 10px}
 .art-card .meta b{color:var(--ink);font-weight:600}
-.art-card .abs{color:var(--abs-ink);font-size:14.5px;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.art-card .abs{color:var(--abs-ink);font-size:14.5px;margin:0 0 12px;max-height:3.5em;overflow:hidden}
 .ab-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
 .ab-badge{background:var(--gold-wash);color:var(--gold-ink);border:1px solid var(--warn-line);border-radius:999px;padding:3px 10px;font-size:12.5px}
 .ab-badge.mint{background:var(--mint-soft);color:var(--mint-ink);border-color:var(--line-2)}
@@ -139,16 +139,16 @@
     if(a.pp) meta.push('ص '+esc(a.pp));
     if(a.y) meta.push('سنة '+esc(a.y));
     var badges='';
-    if(a.doi) badges+='<a class="badge doi" href="'+esc(a.land||('https://doi.org/'+a.doi))+'" target="_blank" rel="noopener">DOI '+esc(a.doi)+'</a>';
-    if(a.cit && parseInt(a.cit,10)>0) badges+='<span class="badge">'+esc(a.cit)+' استشهاد</span>';
-    if(a.issn) badges+='<span class="badge mint">ISSN '+esc(a.issn)+'</span>';
-    var btn = a.pdf ? '<a class="pdf-btn" href="'+esc(a.pdf)+'" target="_blank" rel="noopener">تحميل ملف PDF</a>'
-                    : '<span class="pdf-btn off">ملف PDF غير متاح</span>';
+    if(a.doi) badges+='<a class="ab-badge doi" href="'+esc(a.land||('https://doi.org/'+a.doi))+'" target="_blank" rel="noopener">DOI '+esc(a.doi)+'</a>';
+    if(a.cit && parseInt(a.cit,10)>0) badges+='<span class="ab-badge">'+esc(a.cit)+' استشهاد</span>';
+    if(a.issn) badges+='<span class="ab-badge mint">ISSN '+esc(a.issn)+'</span>';
+    var btn = a.pdf ? '<a class="ab-pdf" href="'+esc(a.pdf)+'" target="_blank" rel="noopener">تحميل ملف PDF</a>'
+                    : '<span class="ab-pdf off">ملف PDF غير متاح</span>';
     return '<article class="art-card"><h3><a href="article.html?id='+encodeURIComponent(a.id)+'">'+esc(a.t)+'</a></h3>'
       +'<p class="auth">'+esc(a.a||'')+'</p>'
       +'<p class="meta">'+meta.join(' · ')+'</p>'
       +(a.ab?'<p class="abs">'+esc(a.ab)+'</p>':'')
-      +'<div class="badges">'+btn+badges+'</div></article>';
+      +'<div class="ab-badges">'+btn+badges+'</div></article>';
   }
   function render(){
     var out=filtered(); shown=Math.min(shown,PAGE*Math.ceil(out.length/PAGE)||PAGE);

@@ -67,7 +67,7 @@
   <h1 id="title">…</h1>
   <p class="auth" id="auth"></p>
   <div class="cta">
-    <a class="pdf-btn" id="pdf" href="#" target="_blank" rel="noopener">تحميل ملف PDF</a>
+    <a class="ab-pdf" id="pdf" href="#" target="_blank" rel="noopener">تحميل ملف PDF</a>
     <a class="ghost" id="land" href="#" target="_blank" rel="noopener">صفحة المقال (DOI)</a>
   </div>
   <div class="art-facts"><dl id="facts"></dl></div>
@@ -98,7 +98,7 @@
   document.getElementById('abs').textContent = a.ab || 'المصدر مش بيوفّر ملخص لهذه المقالة.';
   var same=A.filter(function(x){return x.j===a.j && x.id!==a.id;}).slice(0,5);
   document.getElementById('same').innerHTML = same.length ? same.map(function(x){
-    return '<article class="art-card"><h3><a href="article.html?id='+encodeURIComponent(x.id)+'">'+esc(x.t)+'</a></h3><p class="auth">'+esc(x.a||'')+'</p><p class="meta">'+[x.vol?('مجلد '+esc(x.vol)):'',x.iss?('عدد '+esc(x.iss)):'',x.y?('سنة '+esc(x.y)):''].filter(Boolean).join(' · ')+'</p><div class="badges">'+(x.pdf?'<a class="pdf-btn" href="'+esc(x.pdf)+'" target="_blank" rel="noopener">تحميل ملف PDF</a>':'')+'</div></article>';
+    return '<article class="art-card"><h3><a href="article.html?id='+encodeURIComponent(x.id)+'">'+esc(x.t)+'</a></h3><p class="auth">'+esc(x.a||'')+'</p><p class="meta">'+[x.vol?('مجلد '+esc(x.vol)):'',x.iss?('عدد '+esc(x.iss)):'',x.y?('سنة '+esc(x.y)):''].filter(Boolean).join(' · ')+'</p><div class="ab-badges">'+(x.pdf?'<a class="ab-pdf" href="'+esc(x.pdf)+'" target="_blank" rel="noopener">تحميل ملف PDF</a>':'')+'</div></article>';
   }).join('') : '<p style="color:var(--muted)">مفيش مقالات تانية من نفس المجلة في العيّنة.</p>';
 })();
 </script>
