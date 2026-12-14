@@ -13,16 +13,16 @@
   /* لوحة المولى: أسود / أبيض / أخضر راديوأكتيف / ذهبي عباد الشمس / كرزي / رمادي حديد */
   --navy:#000000; --navy-2:#000000;
   --gold:#f2af29; --gold-wash:rgba(242,175,41,.16); --gold-ink:#ad343e;
-  --green:#59D903; --green-2:#59D903;
+  --green:#21a4f6; --green-2:#21a4f6; --blue:#21a4f6; --green-btn:#59D903;
   --mint:#ffffff; --mint-soft:#ffffff; --mint-ink:#000000;
-  --paper:#ffffff; --cream:#ffffff;
+  --paper:#ffffff; --cream:#FBEDD2;
   --ink:#000000; --muted:#474747; --line:#474747; --line-2:#474747;
   --shadow:0 8px 30px rgba(0,0,0,.08);
   --radius:12px;
   --white:#ffffff; --on-dark:#ffffff; --on-dark-muted:#ffffff; --on-dark-3:#ffffff;
   --ink-2:#000000; --who-ink:#000000; --abs-ink:#000000; --prose-ink:#000000; --tag-ink:#000000; --cite-ink:#000000;
   --warn-bg:rgba(173,52,62,.10); --warn-line:#ad343e; --warn-ink:#ad343e;
-  --line-3:#474747; --mint-hover:#59D903; --green-wash:#ffffff; --on-green-soft:#000000;
+  --line-3:#474747; --mint-hover:#21a4f6; --green-wash:#ffffff; --on-green-soft:#000000;
   --skel-1:#ffffff; --skel-2:#ffffff;
   --ring-1:rgba(242,175,41,.20); --ring-2:rgba(242,175,41,.10); --ring-3:rgba(89,217,3,.08);
   --on-dark-line:rgba(255,255,255,.22);
@@ -415,3 +415,20 @@ main.page:has(> .band:first-child){padding-top:0}
 .picks-group li a:hover{color:#ad343e;text-decoration:underline}
 .picks-group li span{display:block;color:#474747;font-size:12px}
 @media(max-width:760px){.picks-grid{grid-template-columns:1fr;gap:14px}}
+
+/* ===== اللوحة النهائية: كريمي + أبيض للكروت، أخضر لزرار البحث و«تحميل PDF» فقط ===== */
+body{background:#FBEDD2 !important}
+.results-section,.picks,.section{background:transparent !important}
+.record,.art-card,.topic,.xgroup,.mag-row,.cite,.stat,.res-card,.card{
+  background:#ffffff !important;border-color:rgba(71,71,71,.55) !important}
+.topbar,.hero{background:#000000 !important}
+.searchbox button[type="submit"]{background:#59D903 !important;color:#000000 !important;border:0 !important}
+.ab-pdf{background:#59D903 !important;color:#000000 !important;border:0 !important}
+.ab-pdf.alt{background:#ffffff !important;color:#21a4f6 !important;border:1px solid #21a4f6 !important}
+.text-link,.picks-group li a,.xgroup li a{color:#21a4f6 !important}
+.text-link:hover,.picks-group li a:hover,.xgroup li a:hover{color:#0f7fc4 !important;text-decoration:underline !important}
+.hero .search-hint a{color:#f2af29 !important}
+.action.secondary,.share-btn{background:#ffffff !important;color:#21a4f6 !important;border:1px solid #21a4f6 !important}
+.tag,.fam span{background:rgba(173,52,62,.10) !important;color:#ad343e !important}
+.section-head h2,.results-section .section-head h2,.picks-group h3,.xgroup h3{color:#ad343e !important}
+.section-head p,.picks-group li span,.xgroup li small,.record-meta,.ab-meta,.res-time{color:#474747 !important}
