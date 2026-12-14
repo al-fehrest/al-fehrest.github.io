@@ -43,7 +43,7 @@ const DEGREE = {
   magister: 'ma', master: 'ma', mastere: 'ma', mastère: 'ma', ماجستير: 'ma', magistère: 'ma',
   licence: 'diploma', license: 'diploma', diplome: 'diploma', diplôme: 'diploma', 'دبلوم': 'diploma', 'دبلوم عالي': 'diploma',
 };
-const LANG = { ar: 'ar', arabe: 'ar', arabic: 'ar', عربي: 'ar', العربية: 'ar', en: 'en', eng: 'en', english: 'en', anglais: 'en', إنجليزي: 'en', fr: 'fr', fre: 'fr', fra: 'fr', french: 'fr', français: 'fr', francais: 'fr', فرنساوي: 'fr' };
+const LANG = { ar: 'ar', arabe: 'ar', arabic: 'ar', عربي: 'ar', العربية: 'ar', 'الإنجليزية': 'en', 'الانجليزية': 'en', 'إنجليزيه': 'en', en: 'en', eng: 'en', english: 'en', anglais: 'en', إنجليزي: 'en', fr: 'fr', fre: 'fr', fra: 'fr', french: 'fr', français: 'fr', francais: 'fr', فرنساوي: 'fr' };
 
 const KEYWORDS = {
   medicine: ['طب', 'طبي', 'صيدل', 'تمريض', 'بيطر', 'صحة', 'medecin', 'médecin', 'medicin', 'pharm', 'dent', 'santé', 'sante', 'health', 'nursing', 'veterin', 'clinic', 'biolog médical'],
@@ -63,9 +63,9 @@ const KEYWORDS = {
 };
 
 function classify(rec) {
-  const dept = String(rec.dept || '').toLowerCase();
+  const dept = String(rec.dept || rec.department || rec.college || '').toLowerCase();
   const title = String(rec.title || '').toLowerCase();
-  const subs = Array.isArray(rec.subjects) ? rec.subjects.join(' ').toLowerCase() : '';
+  const subs = Array.isArray(rec.subjects) ? rec.subjects.join(' ').toLowerCase() : String(rec.subject || '').toLowerCase();
   let best = 'other', bestScore = 0;
   for (const [slug, words] of Object.entries(KEYWORDS)) {
     let s = 0;
@@ -150,7 +150,7 @@ const prepared = [];
 let dup = 0, invalid = 0;
 for (const b of rows) {
   const recordUrl = String(b.record_url || b.url || '').trim();
-  const pdf = String(b.pdf || b.download || '').trim();
+  const pdf = String(b.pdf || b.download || b.pdf_url || '').trim();
   const title = String(b.title || '').trim();
   if (!title || !/^https?:\/\//.test(pdf)) { invalid++; continue; }
   if (recordUrl && seenUrl.has(norm(recordUrl))) { dup++; continue; }
@@ -166,15 +166,15 @@ for (const b of rows) {
     title,
     title_en: String(b.title_en || '').trim(),
     author: String(b.author || '').trim(),
-    supervisors: Array.isArray(b.advisor) ? b.advisor.filter(Boolean) : (b.advisor ? [String(b.advisor)] : []),
+    supervisors: Array.isArray(b.advisor) ? b.advisor.filter(Boolean) : (b.advisor ? [String(b.advisor)] : (b.supervisor ? [String(b.supervisor)] : [])),
     abstract: cleanAbstract(b.abstract || b.summary || ''),
     year: Number.isFinite(yearNum) && yearNum > 1900 && yearNum < 2100 ? yearNum : null,
     degree: DEGREE[String(b.degree || '').trim().toLowerCase()] || '',
     language: LANG[String(b.language || '').trim().toLowerCase()] || '',
     university: university || String(b.publisher || '').trim() || 'غير محددة',
     country: country || '',
-    college: String(b.dept || '').trim(),
-    subjects: Array.isArray(b.subjects) ? b.subjects.filter(Boolean).slice(0, 6) : [],
+    college: String(b.dept || b.department || b.college || '').trim(),
+    subjects: Array.isArray(b.subjects) ? b.subjects.filter(Boolean).slice(0, 6) : (b.subject ? [String(b.subject).trim()] : []),
     url: recordUrl,
     download: pdf,
     format: 'PDF',
