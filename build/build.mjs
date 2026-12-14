@@ -41,6 +41,12 @@ const RECS = data.records;
 const ART_TOTAL = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/art/manifest.json'), 'utf8')).count || 0; } catch { return 0; }
 })();
+const BOOKS_TOTAL = (() => {
+  try { const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/books/manifest.json'), 'utf8')); return m.groups || m.count || 0; } catch { return 0; }
+})();
+const PATENTS_TOTAL = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/patents/manifest.json'), 'utf8')).count || 0; } catch { return 0; }
+})();
 let DEAD_LINKS = new Set();
 try { DEAD_LINKS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dead-links.json'), 'utf8')).ids || []); } catch {}
 
@@ -193,7 +199,7 @@ function header(rel, current) {
   return HEADER_TPL
     .replace(/\{\{REL\}\}/g, rel)
     .replace('{{NAV}}', links)
-    .replace('{{COUNT}}', num(RECS.length + ART_TOTAL));
+    .replace('{{COUNT}}', num(RECS.length + ART_TOTAL + BOOKS_TOTAL + PATENTS_TOTAL));
 }
 function footer(rel) {
   return `<footer class="footer"><div class="wrap">

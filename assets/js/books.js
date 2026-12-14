@@ -70,12 +70,11 @@ function card(b) {
     const low = String(v).trim().toLowerCase();
     return !uniq.some((o, j) => j !== i && String(o).trim().toLowerCase().includes(low));
   });
-  const meta = parts.map(v => '<bdi>' + esc(v) + '</bdi>');
-  if (b.pages) meta.push(esc(b.pages) + ' صفحة');
-  if (b.copies && b.copies.length > 1) {
-    const libs = [...new Set(b.copies.map(c => c.provider).filter(Boolean))];
-    meta.push('<b>' + b.copies.length + ' نسخ</b> · ' + esc(libs.slice(0, 3).join(' · ')) + (libs.length > 3 ? ' …' : ''));
-  }
+  const meta = [];
+  const yr = (String(b.date || '').match(/\d{4}/) || [])[0];
+  if (yr) meta.push(yr);
+  if (b.language) meta.push(esc(b.language));
+  if (b.copies && b.copies.length > 1) meta.push('<b>' + b.copies.length + ' نسخ</b>');
   const badges = [];
   if (b.provider) badges.push('<span class="ab-badge mint">' + esc(b.provider) + '</span>');
   if (b.language) badges.push('<span class="ab-badge">' + esc(b.language) + '</span>');
@@ -111,7 +110,7 @@ function render() {
   const shown = Math.min(state.page, rows.length);
   $('list').innerHTML = rows.slice(0, shown).map(card).join('')
     || '<p class="rescount">مفيش نتائج مطابقة.</p>';
-  const total = state.mf ? state.mf.count : 0;
+  const total = state.mf ? (state.mf.groups || state.mf.count) : 0;
   const copies = rows.reduce((n, b) => n + ((b.copies && b.copies.length) || 1), 0);
   const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي كتب مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
   $('rescount').innerHTML = (state.mode === 'latest'
