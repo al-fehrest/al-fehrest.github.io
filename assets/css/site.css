@@ -297,7 +297,7 @@ mark{background:var(--gold-wash);color:inherit;border-radius:3px;padding:0 2px}
 
 /* ---------- mobile nav & overflow guard (added with articles release) ---------- */
 @media(max-width:900px){
-  html,body{overflow-x:hidden;max-width:100%}
+  html,body{overflow-x:clip;max-width:100%}
   .nav{flex-wrap:wrap;min-height:auto;padding:10px 0;gap:8px}
   .navlinks{flex-wrap:wrap;gap:6px 12px;font-size:14px}
   .nav-count{display:none}
@@ -323,7 +323,7 @@ mark{background:var(--gold-wash);color:inherit;border-radius:3px;padding:0 2px}
 .filters[hidden]{display:none!important}
 
 /* بانر داخلي كحلي موحّد زي الرئيسية */
-body{overflow-x:hidden}
+body{overflow-x:clip}
 section.band,div.band{background:var(--navy)!important;box-shadow:0 0 0 100vmax var(--navy);clip-path:inset(0 -100vmax);
   padding:34px 0 28px;margin-bottom:10px}
 main.page:has(> .band:first-child){padding-top:0}
