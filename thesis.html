@@ -27,7 +27,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plex-ar-400.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=fd8bd13a42">
+<link rel="stylesheet" href="assets/css/site.css?v=eba253a3e0">
 
 
 </head>
@@ -65,7 +65,7 @@
   </div>
   <div class="footer-bottom"><span>© الفهرست · الفهرست: مفتاح الرسالة</span><span>آخر تحديث للفهرس: 2026-12-14</span></div>
 </div></footer>
-<script src="assets/js/page.js?v=fd8bd13a42" defer></script>
+<script src="assets/js/page.js?v=eba253a3e0" defer></script>
 <script>(function(){
   var SHARDS = 256;
   function hashId(s){ var h=0; for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))%100003; } return h%SHARDS; }
@@ -91,6 +91,7 @@
     h+= '<span id="dl-slot">'+(dl? '<a class="action" href="'+esc(dl)+'" target="_blank" rel="noopener">↓ فتح ملف الرسالة (PDF)</a>' : '<span class="action off">الملف المباشر مش متاح</span>')+'</span>';
     h+= src? '<a class="action secondary" href="'+esc(src)+'" target="_blank" rel="noopener">↗ صفحة المصدر</a>' : '';
     h+='<button class="action secondary" type="button" data-copy="cite-text">نسخ الاقتباس</button></div>';
+    if(srcKey==='asu' && /.pdf(?|$)/i.test(dl)) h+='<p class="preview-note">معاينة: أول ١٥ صفحة</p>';
     h+='<div class="section-head"><div><h2>بيانات الرسالة</h2><p>المعلومات الواردة في السجل الأصلي.</p></div></div>';
     h+='<div class="info-grid">';
     h+='<div class="info"><small>الباحث</small><strong>'+esc(author||'غير مذكور')+'</strong></div>';
