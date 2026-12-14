@@ -7,7 +7,7 @@ import { showZeroHint, clearHint } from './xfam.js';
 
 const BASE = 'data/books/';
 const PAGE = 30;
-const $ = id => document.getElementById(id);
+const $ = id => document.getElementById(id) || document.createElement("div");
 const esc = s => decodeEnt(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = n => Number(n || 0).toLocaleString('en-US');
 

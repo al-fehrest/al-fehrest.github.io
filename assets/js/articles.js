@@ -14,7 +14,7 @@ function shuffled(a, n) {
 }
 
 const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, cand: [], t0: 0, facet: null, q: '' };
-const $ = s => document.querySelector(s);
+const $ = s => document.querySelector(s) || document.createElement("div");
 function decodeEnt(v) {
   let t = String(v == null ? '' : v);
   const named = { amp: '&', quot: '"', apos: "'", nbsp: '\u00a0', lt: '<', gt: '>' };
