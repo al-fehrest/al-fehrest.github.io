@@ -1945,24 +1945,38 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 141431
+  },
+  {
+   "at": "2026-12-14T08:20:44.258Z",
+   "file": "najah_batch1-5338d737.json",
+   "source": "najah",
+   "university": "جامعة النجاح الوطنية",
+   "country": "فلسطين",
+   "received": 2101,
+   "prepared": 2101,
+   "added": 2101,
+   "duplicates": 0,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 143503
   }
  ],
- "lastSource": "asu",
+ "lastSource": "najah",
  "lastBatch": {
-  "at": "2026-12-14T07:53:42.148Z",
-  "file": "asu_b74_norm.json",
-  "source": "asu",
-  "university": "جامعة عين شمس",
-  "country": "مصر",
-  "received": 742,
-  "prepared": 742,
-  "added": 742,
+  "at": "2026-12-14T08:20:44.258Z",
+  "file": "najah_batch1-5338d737.json",
+  "source": "najah",
+  "university": "جامعة النجاح الوطنية",
+  "country": "فلسطين",
+  "received": 2101,
+  "prepared": 2101,
+  "added": 2101,
   "duplicates": 0,
   "invalid": 0,
   "rejectedNotPdf": 0,
-  "totalAfter": 141431
+  "totalAfter": 143503
  },
- "updated": "2026-12-14T07:53:42.148Z",
- "totalRecords": 141431,
+ "updated": "2026-12-14T08:20:44.258Z",
+ "totalRecords": 143503,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
