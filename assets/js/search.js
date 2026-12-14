@@ -69,6 +69,7 @@ async function runSearch(q) {
   const rsEl = document.getElementById('results');
   const isHome = !!document.getElementById('picks');
   if (rsEl) rsEl.hidden = isHome ? true : toks.length === 0;
+  const tpEl2 = document.getElementById('topics'); if (tpEl2) tpEl2.hidden = toks.length > 0;
   try { renderFamCards(q); } catch (e) {}
   if (!toks.length) {
     $('#res-list').innerHTML = window.__DEFAULT_CARDS || ''; $('#res-count').textContent = ''; $('#filters').innerHTML = '';

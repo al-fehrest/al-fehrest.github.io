@@ -456,3 +456,5 @@ a.famcard:hover{border-color:#21a4f6;color:#21a4f6}
 a.famcard:hover b{color:#21a4f6}
 .famcard.empty{opacity:.75;cursor:default}
 @media(max-width:760px){.famcards-grid{grid-template-columns:repeat(2,1fr)}}
+
+section[hidden]{display:none !important}
