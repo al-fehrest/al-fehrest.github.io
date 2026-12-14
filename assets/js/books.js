@@ -3,7 +3,7 @@ import { norm, tokenize, variants, keyFor, shardFile } from './text.js';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
 import { cleanPublisher, cleanDate } from './bookdata.js?v=20261214u';
-import { showZeroHint, clearHint } from './xfam.js';
+import { showZeroHint, clearHint } from './xfam.js?v=ef4277b867';
 
 const BASE = 'data/books/';
 const PAGE = 30;
