@@ -3,6 +3,7 @@ import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=0db7e75
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
 import { cleanPublisher, cleanDate } from './bookdata.js?v=20261214u';
+import { srcChip } from './srcbox.js';
 import { showZeroHint, clearHint, phrase, worksFromRefs } from './xfam.js?v=167bcce007';
 
 const BASE = 'data/books/';
@@ -136,7 +137,7 @@ function card(b) {
     + '<p class="ab-auth"><bdi>' + markWords(b.author || '', toks) + '</bdi></p>'
     + '<p class="ab-meta">' + meta.join(' · ') + '</p>'
     + copiesHtml
-    + '<div class="ab-badges">' + lo + hi + none + badges.join('') + '</div></article>';
+    + '<div class="ab-badges">' + lo + srcChip(b.provider) + hi + none + badges.join('') + '</div></article>';
 }
 
 function render() {

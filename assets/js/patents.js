@@ -3,6 +3,7 @@ import { tokenize, variants, keyFor, shardFile } from './text.js?v=0db7e756c7';
 import { loadJSON } from './gz.js';
 import './patentdata.js';
 import { showZeroHint, clearHint } from './xfam.js?v=167bcce007';
+import { srcChip } from './srcbox.js';
 
 const BASE = 'data/patents/';
 const PAGE = 30;
@@ -38,7 +39,7 @@ function card(b) {
   return '<article class="art-card"><h3><a href="patent.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(b.title || b.id) + '</bdi></a></h3>'
     + (b.inventors ? '<p class="ab-auth"><bdi>' + esc(b.inventors) + '</bdi></p>' : '')
     + '<p class="ab-meta">' + meta.join(' · ') + '</p>'
-    + '<div class="ab-badges">' + pdfBtn + src + (b.id ? '<span class="ab-badge">' + esc(b.id) + '</span>' : '') + '</div></article>';
+    + '<div class="ab-badges">' + pdfBtn + srcChip(b.source) + src + (b.id ? '<span class="ab-badge">' + esc(b.id) + '</span>' : '') + '</div></article>';
 }
 
 function render() {

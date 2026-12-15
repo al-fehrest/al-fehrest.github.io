@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بيانات البراءة · الفهرست</title>
 <meta name="description" content="بيانات براءة اختراع مصرية: العنوان والمخترعون والجهة المالكة وتواريخ النشر والإيداع، مع رابط البراءة عند المصدر وتحميل ملف بياناتها.">
-<link rel="stylesheet" href="assets/css/site.css?v=90a4bad22c">
+<link rel="stylesheet" href="assets/css/site.css?v=89254e4ac5">
 <style>
 .bk{max-width:860px;margin:0 auto;padding:26px 0 40px}
 .bk .crumbs{font-size:13.5px;color:var(--muted);margin:18px 0 10px}
@@ -69,7 +69,7 @@ else {
     ].join('');
   const b = [];
   if (rec.url) b.push('<a class="ab-pdf" href="' + esc(rec.url) + '" target="_blank" rel="noopener">صفحة البراءة على Google Patents</a>');
-  $('dl').innerHTML = b.join('');
+  $('dl').innerHTML = b.join('') + (rec.source ? '<span class="src-chip">مصدر الملف: <b><bdi>' + esc(rec.source) + '</bdi></b></span>' : '');
   if (rec.abstract) { $('abswrap').hidden = false; $('abs').textContent = rec.abstract; }
 }
 </script>

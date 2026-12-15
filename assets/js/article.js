@@ -1,6 +1,7 @@
 // Single article page: article.html?doi=...
 import { byDoi, abstractOf, manifest } from './artdata.js';
 import { setJsonLd, peopleList, langCode } from './jsonld.js';
+import { srcChip, pdfSourceLabel } from './srcbox.js';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = id => document.getElementById(id);
@@ -87,6 +88,8 @@ async function init() {
   const pdf = $('pdf'), land = $('land');
   if (a.pdf) { pdf.href = a.pdf; }
   else { pdf.remove(); }
+  const chipHost = document.querySelector('.ab-badges');
+  if (chipHost) chipHost.insertAdjacentHTML('beforeend', srcChip(pdfSourceLabel(a.pdf)));
   land.href = a.landing || ('https://doi.org/' + a.doi);
   $('facts').innerHTML = facts(a);
   const ab = await abstractOf(a.doi);

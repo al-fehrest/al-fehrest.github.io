@@ -5,6 +5,7 @@ import { manifest, records, abstractOf } from './artdata.js';
 import { loadFacets, detect } from './facets.js';
 import { showZeroHint, clearHint } from './xfam.js?v=167bcce007';
 import { setJsonLd } from './jsonld.js';
+import { srcChip, pdfSourceLabel } from './srcbox.js';
 
 const BASE = 'data/art/';
 const PAGE = 40;
@@ -69,7 +70,7 @@ function card(a) {
   return '<article class="art-card"><h3><a href="' + url + '">' + markWords(a.title, toks) + '</a></h3>'
     + '<p class="ab-auth"><bdi>' + markWords(a.authors || '', toks) + '</bdi></p>'
     + '<p class="ab-meta">' + meta.join(' · ') + '</p>'
-    + '<div class="ab-badges">' + btn + badges + '</div></article>';
+    + '<div class="ab-badges">' + btn + srcChip(pdfSourceLabel(a.pdf)) + badges + '</div></article>';
 }
 
 function render() {

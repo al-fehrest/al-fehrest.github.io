@@ -1,6 +1,7 @@
 // صفحة تفاصيل كتاب واحد: book.html?id=...
 import { esc, nf, cleanTitle, cleanPublisher, cleanDate } from './bookdata.js?v=20261214u';
 import { setJsonLd, peopleList, langCode } from './jsonld.js';
+import { srcChip } from './srcbox.js';
 
 const $ = id => document.getElementById(id);
 const id = new URLSearchParams(location.search).get('id') || '';
@@ -59,7 +60,7 @@ async function main() {
 
 
   if (book.handle && !isShamela) btns.push('<a class="ab-badge mint" href="' + esc(book.handle) + '" target="_blank" rel="noopener">صفحة الكتاب في المكتبة</a>');
-  $('dl').innerHTML = btns.join('');
+  $('dl').innerHTML = btns.join('') + srcChip(book.provider);
 
   const mk = document.getElementById('mkpdf');
   if (mk && isShamela) mk.hidden = true;
