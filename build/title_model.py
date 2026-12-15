@@ -63,6 +63,33 @@ PA=clfF.classes_[PR.argmax(axis=1)]; QA=PR.max(axis=1)
 cnt=Counter(y); BIG=cnt.most_common(1)[0][0]
 print('largest class', BIG, cnt.most_common(3), flush=True)
 VOC=vecF.vocabulary_
+# موديل منفصل للنصوص غير العربية (قرار المولى ٧:١٨ م)
+FOREIGN = None
+try:
+    import importlib.util as _ilu
+    _sp = _ilu.spec_from_file_location('fm', os.path.join(ROOT, 'build', 'foreign_model.py'))
+    _fm = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_fm)
+    _tr = []
+    for _rid, _t in recs:
+        _e = P.get(_rid)
+        if _e and _e[1] in SRC and len(_e[0]) == 4 and _fm.is_foreign(_t):
+            _n = norm(_t)
+            if len(_n.split()) >= 4:
+                _tr.append((_n, _e[0]))
+    _cnt = Counter(c for _, c in _tr)
+    _keep = {c for c, n in _cnt.items() if n >= 15}
+    _tr = [(t, c) for t, c in _tr if c in _keep]
+    if len(_tr) > 500:
+        from sklearn.feature_extraction.text import TfidfVectorizer as _TV
+        from sklearn.linear_model import SGDClassifier as _SG
+        _v = _TV(ngram_range=(1, 2), min_df=2, sublinear_tf=True, max_features=40000)
+        _c = _SG(loss='log_loss', alpha=1e-5, max_iter=40, tol=1e-4, random_state=0)
+        _c.fit(_v.fit_transform([t for t, _ in _tr]), [c for _, c in _tr])
+        FOREIGN = {'vec': _v, 'clf': _c, 'th': 0.7, 'fn': _fm.is_foreign}
+        print('foreign model trained on', len(_tr), 'docs', flush=True)
+except Exception as _ex:
+    print('foreign model skipped:', _ex, flush=True)
+
 TH=0.6; MARGIN=0.15; out={}
 dropped_short=dropped_vocab=dropped_margin=0
 for i,(rid,title) in enumerate(recs):
@@ -76,6 +103,12 @@ for i,(rid,title) in enumerate(recs):
     if QA[i]<TH:
         out[rid]=('', reason); continue
     nt=NT[i]; words=nt.split()
+    if FOREIGN and FOREIGN['fn'](title):
+        _fv = FOREIGN['vec'].transform([nt]); _fp = FOREIGN['clf'].predict_proba(_fv)[0]
+        _fc = FOREIGN['clf'].classes_[_fp.argmax()]
+        if _fp.max() >= FOREIGN['th']:
+            out[rid]=(_fc,'model_foreign'); continue
+        out[rid]=('','foreign_uncertain'); continue
     if len(words)<4:
         out[rid]=('', 'short'); dropped_short+=1; continue
     if not any(w in VOC for w in words):
