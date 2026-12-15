@@ -140,7 +140,7 @@
         cursor = d.next;
         say('بيجيب النص من الشاملة… ' + ar(pages.length) + (meta.pagesDeclared ? ' / ' + ar(meta.pagesDeclared) : '') + ' صفحة');
       }
-      if (!pages.length) throw new Error('مفيش نص رجع من المصدر');
+      if (!pages.length) throw new Error('مفيش نص رجع — جرّب تاني');
 
       say('بيبني صفحة الطباعة…');
       if (document.fonts && document.fonts.load) {
@@ -154,7 +154,7 @@
       go.disabled = false;
       say('جاهز: ' + ar(pages.length) + ' صفحة نص في ' + ar((ms / 1000).toFixed(1)) + ' ثانية. دوس «حمّل PDF» واختار «حفظ كـ PDF».');
     } catch (e) {
-      say('مفيش استجابة من المصدر دلوقتي — جرّب تاني بعد دقيقة.', true);
+      say('مفيش استجابة دلوقتي — جرّب تاني بعد دقيقة.', true);
       console.error(e);
     }
   }
