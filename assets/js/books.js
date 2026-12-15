@@ -101,7 +101,7 @@ function card(b) {
   if (!b.pdfLo && !b.pdfHi) lo = '<button type="button" class="ab-pdf" data-read="' + esc(b.id) + '">تحميل PDF</button>';
   if (/^shamela-/.test(String(b.id || ''))) {
     const sid = String(b.id).replace('shamela-', '');
-    lo = '<a class="ab-pdf" href="https://shamela.ws/book/' + encodeURIComponent(sid) + '" target="_blank" rel="noopener">اقرأ على الشاملة</a>';
+    lo = '<a class="ab-pdf gold" href="print.html?id=' + encodeURIComponent(sid) + '">حمّل PDF</a>';
   }
   const hi = '';
   const none = '';
