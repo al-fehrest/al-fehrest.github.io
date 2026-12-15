@@ -498,3 +498,13 @@ section[hidden]{display:none !important}
 .hero-topics:hover{background:#12233d;color:#fff}
 @media(max-width:640px){.hero-topics{line-height:2.4;font-size:13px;padding:0 12px}}
 @media(max-width:400px){.navlinks a.opt{display:none}}
+/* تدرّج مستويات جدول ISCED: واسع (ذهبي) → ضيق (cream) → تفصيلي (أبيض) */
+.isced-table tr.isced-broad{background:var(--gold-wash,#fdf3dd);border-top:2px solid #F2AF29}
+.isced-table tr.isced-broad td{font-weight:700;color:var(--navy);font-size:14.5px}
+.isced-table tr.isced-broad td:last-child{color:#F2AF29;font-weight:800}
+.isced-table tr.isced-child{background:var(--cream);font-size:13.5px}
+.isced-table tr.isced-child td:first-child{padding-right:24px}
+.isced-table tr.isced-leaf{background:#ffffff;font-size:12.5px;color:var(--muted)}
+.isced-table tr.isced-leaf td:first-child{padding-right:40px}
+.isced-table tbody tr:hover{background:rgba(242,175,41,.10)}
+@media(max-width:640px){.isced-table tr.isced-broad td{font-size:13px}.isced-table tr.isced-child td:first-child{padding-right:16px}.isced-table tr.isced-leaf td:first-child{padding-right:24px}}

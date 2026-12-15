@@ -212,9 +212,7 @@ ${extra}
 <body>`;
 }
 function header(rel, current) {
-  const items = NAV.slice();
-  const mi = items.findIndex(x => x[0] === 'magazines.html');
-  items.splice(mi >= 0 ? mi + 1 : items.length, 0, ['isced.html', 'التخصصات', '']);
+  const items = NAV;
   const links = items.map(([h, l, cls]) => `<a href="${rel}${h}"${cls ? ` class="${cls}"` : ''}${current === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
   return HEADER_TPL
     .replace(/\{\{REL\}\}/g, rel)
@@ -226,7 +224,7 @@ function footer(rel) {
   <div class="footer-inner">
     <div><h3>الفهرست</h3><p>مساحة عربية لاكتشاف المعرفة العلمية.</p></div>
     <div><h3>النسخة الحالية</h3><p>${num(RECS.length + ART_TOTAL + BOOKS_TOTAL + PATENTS_TOTAL + MAG_TOTAL)} سجل في 5 عائلات.</p></div>
-    <div><h3>تصفح</h3><nav class="footer-nav">${NAV.map(([h, l]) => `<a href="${rel}${h}">${l}</a>`).join('')}</nav></div>
+    <div><h3>تصفح</h3><nav class="footer-nav">${NAV.filter(([h]) => h !== 'isced.html').map(([h, l]) => `<a href="${rel}${h}">${l}</a>`).join('')}</nav></div>
   </div>
   <div class="footer-bottom"><span>© الفهرست · ${esc(SLOGAN)}</span><span>آخر تحديث للفهرست: ${BUILD_DATE}</span></div>
 </div></footer>
@@ -797,13 +795,15 @@ try {
   const UN = { t: by.theses[''] || 0, b: by.books[''] || 0, a: by.articles[''] || 0 };
   const rowLine = (c, name, base = 'isced/', cls = '') => {
     const s = prefix(c);
-    return `<tr${cls ? ' class="' + cls + '"' : ''}><td><a href="${base + c + '.html'}"><code>${c}</code> ${esc(name)}</a></td><td>${num(s.t)}</td><td>${num(s.b)}</td><td>${num(s.a)}</td><td><b>${num(s.total)}</b></td></tr>`;
+    const lvl = c.length >= 4 ? 'isced-leaf' : c.length === 3 ? 'isced-child' : 'isced-broad';
+    const cl = cls || lvl;
+    return `<tr class="${cl}"><td><a href="${base + c + '.html'}"><code>${c}</code> ${esc(name)}</a></td><td>${num(s.t)}</td><td>${num(s.b)}</td><td>${num(s.a)}</td><td><b>${num(s.total)}</b></td></tr>`;
   };
   const tableHead = '<tr><th>المجال والكود</th><th>رسائل</th><th>كتب</th><th>مقالات</th><th>الإجمالي</th></tr>';
   const idx = Object.keys(B).map(b => {
     const s = prefix(b);
     const kids = Object.keys(N).filter(n => n.startsWith(b));
-    return `<tr><td><a href="isced/${b}.html"><code>${b}</code> ${esc(B[b])}</a></td><td>${num(s.t)}</td><td>${num(s.b)}</td><td>${num(s.a)}</td><td><b>${num(s.total)}</b></td></tr>`
+    return `<tr class="isced-broad"><td><a href="isced/${b}.html"><code>${b}</code> ${esc(B[b])}</a></td><td>${num(s.t)}</td><td>${num(s.b)}</td><td>${num(s.a)}</td><td><b>${num(s.total)}</b></td></tr>`
       + kids.map(n => rowLine(n, N[n], 'isced/', 'isced-child')).join('');
   }).join('');
   const unTotal = UN.t + UN.b + UN.a;
