@@ -52,6 +52,7 @@ def load():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--batch', nargs='*', default=[])
+    ap.add_argument('--verified-file', default='')
     a = ap.parse_args()
     os.makedirs(BK, exist_ok=True)
     recs = load()
@@ -69,6 +70,28 @@ def main():
             recs[i] = rec(b)
             added += 1
         print(f'{os.path.basename(p)}: rows={len(rows)} added={added} dup={dup}', flush=True)
+
+    # استبدال حالة التحقق للسجلات الموجودة (الملف التراكمي بيفوز على القديم)
+    upd = 0
+    if a.verified_file:
+        vmap = {}
+        for line in open(a.verified_file, encoding='utf-8'):
+            line = line.strip()
+            if not line:
+                continue
+            r = json.loads(line)
+            if r.get('_id'):
+                vmap['waqfeya-' + r['_id']] = (bool(r.get('verified')), clean(r.get('pdf_url'), 400))
+        for i, row in recs.items():
+            if i not in vmap:
+                continue
+            ok, pdf = vmap[i]
+            new = pdf if ok else ''
+            if row[10] != new:
+                row[10] = new
+                row[11] = ''
+                upd += 1
+        print('verified-file: %d records checked, %d updated' % (len(vmap), upd), flush=True)
 
     # master
     tmp = MASTER + '.tmp'
