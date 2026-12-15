@@ -13,7 +13,7 @@ function shuffled(a, n) {
   return c.slice(0, n);
 }
 
-const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, cand: [], t0: 0, facet: null, q: '', hlToks: [] };
+const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, cand: [], t0: 0, facet: null, q: '' };
 const $ = s => document.querySelector(s);
 function decodeEnt(v) {
   let t = String(v == null ? '' : v);
@@ -28,17 +28,6 @@ function decodeEnt(v) {
   return t;
 }
 const esc = s => decodeEnt(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// تظليل الكلمة المطابقة في النتائج — نفس منطق wordsHighlight بتاع صفحة الرسائل
-function markWords(text, toks) {
-  if (!text) return '';
-  if (!toks || !toks.length) return esc(text);
-  return String(text).split(/([^\p{L}\p{N}]+)/u).map(p => {
-    const n = norm(p);
-    if (!n) return esc(p);
-    const hit = toks.some(t => n === t || (t.length >= 3 && n.startsWith(t)) || (t.length >= 3 && variants(n).includes(t)));
-    return hit ? '<mark>' + esc(p) + '</mark>' : esc(p);
-  }).join('');
-}
 const weightOf = m => m & 15;
 const yearOf = m => ((m >> 5) & 127) + 1970;
 const langOf = m => (m >> 12) & 3;
@@ -64,9 +53,8 @@ function card(a) {
     ? '<a class="ab-pdf" href="' + esc(a.pdf) + '" target="_blank" rel="noopener">تحميل ملف PDF</a>'
     : (src ? '<a class="ab-pdf alt" href="' + esc(src) + '" target="_blank" rel="noopener">صفحة المصدر</a>' : '');
   const url = 'article.html?doi=' + encodeURIComponent(a.doi);
-  const toks = state.hlToks || [];
-  return '<article class="art-card"><h3><a href="' + url + '">' + markWords(a.title, toks) + '</a></h3>'
-    + '<p class="ab-auth"><bdi>' + markWords(a.authors || '', toks) + '</bdi></p>'
+  return '<article class="art-card"><h3><a href="' + url + '">' + esc(a.title) + '</a></h3>'
+    + '<p class="ab-auth"><bdi>' + esc(a.authors || '') + '</bdi></p>'
     + '<p class="ab-meta">' + meta.join(' · ') + '</p>'
     + '<div class="ab-badges">' + btn + badges + '</div></article>';
 }
@@ -99,7 +87,6 @@ async function search(q, expanded) {
   const seq = ++state.seq;
   if (!expanded) { state.facet = null; state.q = q; }
   const toks = tokenize(q);
-  state.hlToks = toks;
   if (!toks.length) { state.mode = 'latest'; await latest(); return; }
   state.mode = 'search';
   listEl.innerHTML = '<p class="rescount">بيبحث…</p>';
