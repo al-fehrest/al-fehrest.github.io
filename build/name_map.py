@@ -65,6 +65,7 @@ NAME_RULES = [
     ('0724', ['تعدين', 'مناجم', 'mining', 'mines']),
     ('0731', ['عماره', 'تخطيط عمراني', 'architecture', 'urbanism', 'urbanisme', 'decor']),
     ('0732', ['مدني', 'انشاءات', 'civil engineering', 'construction', 'genie civil', 'btp']),
+    ('071', ['engineering', 'هندسه', 'engineering sciences']),
     ('0811', ['محاصيل', 'انتاج نباتي', 'انتاج حيواني', 'agronom', 'crop', 'plant production', 'animal production', 'sciences agronomiques']),
     ('0812', ['بستنه', 'horticulture', 'arboriculture']),
     ('0821', ['غابات', 'حراجه', 'forestry', 'foret', 'forest']),
@@ -85,7 +86,7 @@ NAME_RULES = [
     ('0415', ['سكرتاريه', 'secretarial']),
     ('0416', ['تجزئه', 'بيع', 'retail', 'wholesale']),
     ('0417', ['مهارات العمل', 'employability']),
-    ('1041', ['نقل', 'لوجستي', 'لوجستيه', 'شحن', 'مواني', 'ميناء', 'طيران مدني', 'transport', 'logistic', 'logistics', 'shipping', 'freight', 'port', 'maritime']),
+    ('1041', ['النقل البحري', 'النقل الجوي', 'السكك الحديدية', 'حركة المرور', 'شبكة الطرق', 'الميناء البحري', 'شحن بحري', 'transport geography', 'transportation research', 'transport policy', 'transport reviews']),
     ('1031', ['عسكري', 'عسكريه', 'حربيه', 'دفاع', 'military', 'defence', 'defense', 'strategic studies']),
     ('0413', ['اداره اعمال', 'اداره', 'تنظيم', 'management', 'gestion', 'business administration', 'sciences de gestion', 'sciences commerciales', 'leadership']),
     ('0421', ['قانون', 'حقوق', 'law', 'droit', 'juridique', 'sciences juridiques']),
@@ -110,23 +111,33 @@ NAME_RULES = [
     ('1021', ['صحه مجتمعيه', 'صحه بيئيه', 'environmental health', 'sanitation']),
     ('1022', ['سلامه مهنيه', 'صحة وسلامة', 'occupational health', 'hygiene et securite', 'securite industrielle']),
     ('1032', ['شرطه', 'امن', 'حمايه مدنيه', 'police', 'security', 'securite']),
-    ('1041', ['نقل', 'لوجستي', 'لوجستيه', 'شحن', 'مواني', 'ميناء', 'طيران مدني', 'transport', 'logistic', 'logistics', 'shipping', 'freight', 'port', 'maritime']),
+    ('1041', ['النقل البحري', 'النقل الجوي', 'السكك الحديدية', 'حركة المرور', 'شبكة الطرق', 'الميناء البحري', 'شحن بحري', 'transport geography', 'transportation research', 'transport policy', 'transport reviews']),
     ('0031', ['مهارات شخصيه', 'personal skills']),
 ]
 
 
+PLACES = ['port said', 'portsaid', 'al azhar', 'ain shams', 'king saud', 'king abdulaziz', 'benha',
+          'tanta', 'zagazig', 'assiut', 'asyut', 'mansoura', 'menoufia', 'suez', 'aswan', 'sohag',
+          'kafrelsheikh', 'damanhour', 'beni suef', 'fayoum', 'helwan', 'azhar', 'cairo', 'alexandria',
+          'rabat', 'fes', 'marrakech', 'tlemcen', 'bejaia', 'sidi bel abbes', 'oran', 'constantine']
 TECH = re.compile(r'technolog|circuit|signal|network|telecommunication|engineering|electronic|informatique|comput')
 GEN = re.compile(r'^(sciences?|science|lettres|arts?|etudes|studies|general|recherche|research)$')
 # مجالات عامة: وحدة اسمها كده بتغطي مجالات كتير، فمش دليل
-GENERIC_FIELD = {'تربيه', 'تعليم', 'اداب', 'ادب عام', 'علوم', 'تجاره', 'حقوق', 'شريعه',
-                 'education', 'arts', 'sciences', 'commerce', 'law', 'lettres', 'etudes', 'studies'}
+GENERIC_FIELD = {'اداب', 'ادب عام', 'علوم', 'تجاره', 'حقوق', 'شريعه',
+                 'arts', 'sciences', 'commerce', 'law', 'lettres', 'etudes', 'studies'}
 MED = re.compile(r'(medecine|medicine|طب)')
 PHARM = re.compile(r'(pharmac|صيدل)')
 
 
+def strip_places(t):
+    for _p in PLACES:
+        t = re.sub(r'(?<!\w)' + re.escape(_p) + r'(?!\w)', ' ', t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
 def match_name(name):
     """(code, keyword): الأخص أولًا بترتيب القواعد، ومفيش دليل لو الاسم متعدد المجالات."""
-    t = norm(name)
+    t = strip_places(norm(name))
     if not t:
         return None, None
     if MED.search(t) and PHARM.search(t):
