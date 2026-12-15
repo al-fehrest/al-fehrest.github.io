@@ -11,7 +11,7 @@ const COUNT = process.argv[2] || '328,412';
 
 function render(rel, current) {
   const lab = (h, l) => (h === 'isced.html' ? `<span class="lbl-long">${l}</span><span class="lbl-short">تخصصات</span>` : l);
-  const links = NAV.map(([h, l, cls]) => `<a href="${rel}${h}"${cls ? ` class="${cls}"` : ''}${current === h ? ' aria-current="page"' : ''}>${lab(h, l)}</a>`).join('');
+  const links = NAV.map(([h, l, cls]) => `<a href="${rel}${h}"${cls ? ` class="${cls}"` : ''}${current === h ? ' aria-current="page"' : ''}>${lab(h, l)}</a>`).join('<span class="nav-sep" aria-hidden="true"></span>');
   return TPL.replace(/\{\{REL\}\}/g, rel).replace('{{NAV}}', links).replace('{{COUNT}}', COUNT);
 }
 function renderFooter(rel) {

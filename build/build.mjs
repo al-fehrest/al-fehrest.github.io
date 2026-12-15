@@ -216,7 +216,7 @@ function header(rel, current) {
   const links = items.map(([h, l, cls]) => {
     const label = h === 'isced.html' ? `<span class="lbl-long">${l}</span><span class="lbl-short">تخصصات</span>` : l;
     return `<a href="${rel}${h}"${cls ? ` class="${cls}"` : ''}${current === h ? ' aria-current="page"' : ''}>${label}</a>`;
-  }).join('');
+  }).join('<span class="nav-sep" aria-hidden="true"></span>');
   return HEADER_TPL
     .replace(/\{\{REL\}\}/g, rel)
     .replace('{{NAV}}', links)
