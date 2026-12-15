@@ -42,7 +42,7 @@ button{cursor:pointer}
 .wrap{width:min(1160px,92%);margin:auto}
 .narrow{max-width:900px}
 .hide-sm{display:inline}
-mark{background:var(--gold-wash);color:var(--gold);border-radius:3px;padding:0 2px}
+mark{background:#F2AF29;color:#000000;border-radius:3px;padding:0 2px}
 
 /* ---------- top bar ---------- */
 .topbar{background:var(--navy);border-bottom:1px solid var(--gold);position:sticky;top:0;z-index:30}
