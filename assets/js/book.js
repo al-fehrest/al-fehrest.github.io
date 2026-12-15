@@ -39,7 +39,8 @@ async function main() {
   const isShamela = /^shamela-/.test(book.id || '');
   if (isShamela) {
     const sid = String(book.id).replace('shamela-', '');
-    btns.push('<a class="ab-pdf" href="https://shamela.ws/book/' + encodeURIComponent(sid) + '" target="_blank" rel="noopener">اقرأ على الشاملة</a>');
+    btns.push('<a class="ab-pdf" href="print.html?id=' + encodeURIComponent(sid) + '">حمّل PDF</a>');
+    btns.push('<a class="ab-pdf alt" href="https://shamela.ws/book/' + encodeURIComponent(sid) + '" target="_blank" rel="noopener">اقرأ على الشاملة</a>');
   } else if (book.pdfLo) {
     btns.push('<a class="ab-pdf" href="' + esc(book.pdfLo) + '" target="_blank" rel="noopener">تحميل PDF (حجم صغير)</a>');
   }

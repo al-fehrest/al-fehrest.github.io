@@ -1,0 +1,179 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="theme-color" content="#000000"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحميل الكتاب PDF · الفهرست</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .pr-wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+  .pr-head{background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:18px}
+  .pr-head h1{font-size:22px;color:var(--navy);margin:0 0 6px;line-height:1.5}
+  .pr-head .au{color:var(--muted);font-size:14px;margin:0 0 4px}
+  .pr-head .src{color:var(--muted);font-size:13px;margin:0}
+  .pr-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+  .pr-bar button{border:0;border-radius:10px;padding:11px 20px;font-size:15px;font-family:inherit;font-weight:600;cursor:pointer;background:#59D903;color:#000;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+  .pr-bar button:disabled{opacity:.45;cursor:default}
+  .pr-status{font-size:14px;color:var(--muted)}
+  .pr-status.err{color:#a3271f}
+  .pr-doc{background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:18mm 14mm;font-family:'Amiri','AmiriP',serif;direction:rtl;color:#111;line-height:1.95;font-size:12.5pt}
+  .pr-doc .cover{text-align:center;padding-top:20mm;page-break-after:always;break-after:page}
+  .pr-doc .cover .src{font-size:11pt;color:#8a7a5e}
+  .pr-doc .cover h2{font-size:22pt;line-height:1.5;margin:14mm 0 6mm;color:#111}
+  .pr-doc .cover .au{font-size:13pt;color:#5c5040}
+  .pr-doc .cover .foot{margin-top:30mm;font-size:10pt;color:#8a7a5e}
+  .pr-doc p{margin:0 0 3.2mm;text-align:justify;text-align-last:right;page-break-inside:avoid}
+  .pr-doc h3{font-size:13pt;color:#6b5326;margin:5mm 0 2mm;page-break-after:avoid}
+  .pr-doc .v{display:flex;justify-content:space-between;gap:8mm;margin:0 0 2.4mm;page-break-inside:avoid}
+  .pr-doc .v span{flex:1 1 0}
+  .pr-doc .v span:first-child{text-align:right}
+  .pr-doc .v span:last-child{text-align:left}
+  .pr-doc .srcmark{font-size:8.5pt;color:#9a8c74;direction:rtl;unicode-bidi:isolate;margin:0 0 2mm;padding-bottom:1mm;border-bottom:.2mm solid #e6dcc6;page-break-after:avoid}
+  .pr-doc .cut{margin-top:8mm;padding-top:3mm;border-top:1px solid #d9cfb8;font-size:10pt;color:#8a7a5e;text-align:center}
+  @page{size:A5;margin:14mm 12mm}
+  @media print{
+    .topbar,.footer,.pr-head,.pr-bar{display:none !important}
+    body{background:#fff !important}
+    .pr-wrap{padding:0;max-width:none}
+    .pr-doc{border:0;box-shadow:none;border-radius:0;padding:0;font-size:12.5pt}
+  }
+</style></head><body>
+<header class="topbar"><div class="wrap nav">
+  <a class="brand" href="index.html">
+    <img class="brand-logo" src="assets/logo-gold-96.png" alt="" width="40" height="36" decoding="async">
+    <span class="brand-name">الفهرست<small>ALFIHRIST</small></span>
+  </a>
+  <nav class="navlinks"><a href="index.html">الرئيسية</a><a href="books.html">الكتب</a><a href="theses.html">الرسائل العلمية</a><a href="articles.html">المقالات العلمية</a><a href="magazines.html">المجلات العلمية</a></nav>
+</div></header>
+
+<main><div class="pr-wrap">
+  <div class="pr-head">
+    <h1 id="ttl">…</h1>
+    <p class="au" id="au"></p>
+    <p class="src" id="src"></p>
+    <div class="pr-bar">
+      <button id="go" type="button" disabled>حمّل PDF</button>
+      <span class="pr-status" id="st">بنبدأ…</span>
+    </div>
+  </div>
+  <div class="pr-doc" id="doc"></div>
+</div></main>
+
+<footer class="footer"><div class="wrap">
+  <div class="footer-inner">
+    <div><h3>الفهرست</h3><p>مساحة عربية لاكتشاف المعرفة العلمية.</p></div>
+  </div>
+</div></footer>
+
+<script>
+(function(){
+  'use strict';
+  var API = 'https://alfihrist-pdf-demo.osamafawzy457.workers.dev';
+  var MAX_PAGES = 300;
+  var $ = function(id){ return document.getElementById(id); };
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  var ar = function(s){ return String(s).replace(/[0-9]/g, function(d){ return AR[+d]; }); };
+  var sid = (new URLSearchParams(location.search).get('id') || '').replace(/[^0-9]/g, '');
+  var st = $('st'), go = $('go');
+
+  function say(m, err){ st.textContent = m; st.className = 'pr-status' + (err ? ' err' : ''); }
+
+  var VERSE_SEP = /\s+\.\.\.\s+|\s+…\s+/;
+  function splitVerse(txt){
+    if (/[:«»\(\)\[\]]/.test(txt)) return null;
+    var p = txt.split(VERSE_SEP);
+    if (p.length !== 2) return null;
+    var a = p[0].trim(), b = p[1].trim();
+    if (a.length < 10 || b.length < 10) return null;
+    if ((a.match(/\s/g) || []).length < 2 || (b.match(/\s/g) || []).length < 2) return null;
+    return [a, b];
+  }
+
+  function buildDoc(meta, pages){
+    var root = $('doc');
+    root.innerHTML = '';
+    var SRC = 'المصدر: shamela.ws/book/' + meta.bookId;
+
+    var cover = document.createElement('div');
+    cover.className = 'cover';
+    var s1 = document.createElement('div'); s1.className = 'src'; s1.textContent = 'المكتبة الشاملة';
+    var h = document.createElement('h2'); h.textContent = meta.title;
+    var au = document.createElement('div'); au.className = 'au'; au.textContent = meta.author || '';
+    var ft = document.createElement('div'); ft.className = 'foot';
+    ft.textContent = SRC + ' · صُدِّر عند الطلب · مش مخزّن عندنا';
+    cover.appendChild(s1); cover.appendChild(h); cover.appendChild(au); cover.appendChild(ft);
+    root.appendChild(cover);
+
+    for (var i = 0; i < pages.length; i++) {
+      var pg = pages[i];
+      var mark = document.createElement('div');
+      mark.className = 'srcmark';
+      mark.textContent = SRC + ' · ص ' + ar(i + 1);
+      root.appendChild(mark);
+      if (pg.title) { var hh = document.createElement('h3'); hh.textContent = pg.title; root.appendChild(hh); }
+      (pg.paragraphs || []).forEach(function(txt){
+        var v = splitVerse(txt);
+        if (v) {
+          var row = document.createElement('div');
+          row.className = 'v';
+          var a = document.createElement('span'); a.textContent = v[0];
+          var b = document.createElement('span'); b.textContent = v[1];
+          row.appendChild(a); row.appendChild(b);
+          root.appendChild(row);
+        } else {
+          var p = document.createElement('p'); p.textContent = txt; root.appendChild(p);
+        }
+      });
+    }
+    if (pages.length >= MAX_PAGES) {
+      var cut = document.createElement('div');
+      cut.className = 'cut';
+      cut.textContent = 'بنطبع أول ' + ar(MAX_PAGES) + ' صفحة من الكتاب. الباقي على الشاملة: shamela.ws/book/' + meta.bookId;
+      root.appendChild(cut);
+    }
+  }
+
+  async function run(){
+    if (!sid) { say('مفيش كتاب محدد في الرابط.', true); return; }
+    document.title = 'تحميل PDF · الفهرست';
+    $('src').textContent = 'المصدر: shamela.ws/book/' + sid;
+    var t0 = performance.now();
+    try {
+      say('بنجيب بيانات الكتاب…');
+      var mr = await fetch(API + '/api/book/' + sid);
+      var meta = await mr.json();
+      if (!mr.ok) { say('الكتاب مش موجود في فهرس الشاملة.', true); return; }
+      $('ttl').textContent = meta.title;
+      $('au').textContent = meta.author || '';
+
+      var pages = [], cursor = meta.firstPage, guard = 0;
+      while (cursor && pages.length < MAX_PAGES && guard++ < 80) {
+        var r = await fetch(API + '/api/book/' + sid + '/pages?cursor=' + encodeURIComponent(cursor) + '&count=16');
+        if (!r.ok) throw new Error('pages ' + r.status);
+        var d = await r.json();
+        if (!d.pages || !d.pages.length) break;
+        pages = pages.concat(d.pages).slice(0, MAX_PAGES);
+        cursor = d.next;
+        say('بيجيب النص من الشاملة… ' + ar(pages.length) + (meta.pagesDeclared ? ' / ' + ar(meta.pagesDeclared) : '') + ' صفحة');
+      }
+      if (!pages.length) throw new Error('مفيش نص رجع من المصدر');
+
+      say('بيبني صفحة الطباعة…');
+      if (document.fonts && document.fonts.load) {
+        try { await document.fonts.load('12.5pt AmiriP'); } catch (e) {}
+        await document.fonts.ready;
+      }
+      buildDoc(meta, pages);
+      var ms = Math.round(performance.now() - t0);
+      window.__pages = pages.length;
+      window.__loadMs = ms;
+      go.disabled = false;
+      say('جاهز: ' + ar(pages.length) + ' صفحة نص في ' + ar((ms / 1000).toFixed(1)) + ' ثانية. دوس «حمّل PDF» واختار «حفظ كـ PDF».');
+    } catch (e) {
+      say('مفيش استجابة من المصدر دلوقتي — جرّب تاني بعد دقيقة.', true);
+      console.error(e);
+    }
+  }
+
+  go.addEventListener('click', function(){ window.print(); });
+  run();
+})();
+</script>
+</body></html>
