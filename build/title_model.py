@@ -1,0 +1,75 @@
+import json, gzip, os, re, random, glob
+from collections import Counter
+import numpy as np
+ROOT='/downloads/alfihrist'; IDIR=ROOT+'/data/isced'
+def rd(p):
+    if p.endswith('.gz'): return json.load(gzip.open(p,'rt',encoding='utf-8'))
+    if os.path.exists(p+'.gz'): return json.load(gzip.open(p+'.gz','rt',encoding='utf-8'))
+    if os.path.exists(p): return json.load(open(p,encoding='utf-8'))
+P=rd(IDIR+'/prov.json')
+recs=[]
+for f in sorted(glob.glob(ROOT+'/data/rec/*.json*')):
+    recs0=rd(f[:-3] if f.endswith('.gz') else f)
+    if not recs0: continue
+    for rid,d in recs0.items():
+        recs.append(('t'+rid, d[0] or d[1] or ''))
+for f in sorted(glob.glob(ROOT+'/data/books/meta/*.json*')):
+    arr=rd(f[:-3] if f.endswith('.gz') else f)
+    if isinstance(arr,list):
+        for r in arr: recs.append(('b'+str(r[0]), r[1] if len(r)>1 else ''))
+for f in sorted(glob.glob(ROOT+'/data/art/meta/*.json*')):
+    arr=rd(f[:-3] if f.endswith('.gz') else f)
+    if isinstance(arr,list):
+        for r in arr: recs.append(('a'+str(r[0]), r[1] if len(r)>1 else ''))
+print('records', len(recs), flush=True)
+DIA=re.compile(r'[\u064B-\u0652\u0670\u0640]')
+def norm(t):
+    t=str(t or '').lower(); t=DIA.sub('',t)
+    for a,b in (('أ','ا'),('إ','ا'),('آ','ا'),('ى','ي'),('ة','ه'),('ؤ','و'),('ئ','ي')): t=t.replace(a,b)
+    t=re.sub(r'[^\w\u0621-\u064A]+',' ',t)
+    return re.sub(r'\s+',' ',t).strip()
+SRC={'src_dept','src_journal','src_subject'}
+train=[]
+for rid,title in recs:
+    e=P.get(rid)
+    if not e or e[1] not in SRC or len(e[0])!=4: continue
+    nt=norm(title)
+    if len(nt.split())>=4: train.append((nt,e[0]))
+cnt=Counter(c for _,c in train)
+keep={c for c,n in cnt.items() if n>=25}
+train=[(t,c) for t,c in train if c in keep]
+print('train docs', len(train), 'classes', len(keep), flush=True)
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import SGDClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, f1_score
+X=[t for t,_ in train]; y=[c for _,c in train]
+Xtr,Xte,ytr,yte=train_test_split(X,y,test_size=0.2,random_state=42,stratify=y)
+vec=TfidfVectorizer(ngram_range=(1,2),min_df=3,sublinear_tf=True,max_features=60000)
+Vtr=vec.fit_transform(Xtr); Vte=vec.transform(Xte)
+clf=SGDClassifier(loss='log_loss',alpha=1e-5,max_iter=30,tol=1e-4,random_state=0).fit(Vtr,ytr)
+pr=clf.predict(Vte); pb=clf.predict_proba(Vte).max(axis=1)
+print('HOLDOUT acc={:.3f} macroF1={:.3f}'.format(accuracy_score(yte,pr), f1_score(yte,pr,average='macro')), flush=True)
+yte_a=np.array(yte); pr_a=np.array(pr)
+for th in (0.4,0.5,0.6,0.7,0.8):
+    m=pb>=th
+    print('  th={} cover={:.1%} acc={:.3f}'.format(th, m.mean(), accuracy_score(yte_a[m],pr_a[m]) if m.any() else 0), flush=True)
+vecF=TfidfVectorizer(ngram_range=(1,2),min_df=3,sublinear_tf=True,max_features=60000)
+VF=vecF.fit_transform(X); clfF=SGDClassifier(loss='log_loss',alpha=1e-5,max_iter=30,tol=1e-4,random_state=0).fit(VF,y)
+VALL=vecF.transform([norm(t) for _,t in recs])
+PA=clfF.predict(VALL); QA=clfF.predict_proba(VALL).max(axis=1)
+TH=0.6; out={}
+for i,(rid,title) in enumerate(recs):
+    e=P.get(rid) or ['','']
+    code,reason=e[0],e[1]
+    if reason in SRC:
+        out[rid]=('', 'conflict') if (QA[i]>=TH and PA[i]!=code) else (code, reason)
+    elif QA[i]>=TH: out[rid]=(PA[i],'model')
+    else: out[rid]=('', reason)
+json.dump(out, open('/tmp/ml_out.json','w'), ensure_ascii=False)
+c=Counter(v[1] for v in out.values()); print('ASSIGN', dict(c), flush=True)
+print('classified', sum(1 for v in out.values() if v[0]), 'of', len(recs), flush=True)
+mod=[(out[r][0], t) for r,t in recs if out[r][1]=='model']
+random.seed(77); s=random.sample(mod, min(100,len(mod)))
+open('/tmp/ml_sample.txt','w',encoding='utf-8').write('\n'.join(f'{c}\t{t[:100]}' for c,t in s))
+print('samples', len(s), flush=True)
