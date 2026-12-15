@@ -273,7 +273,7 @@ mark{background:var(--gold-wash);color:inherit;border-radius:3px;padding:0 2px}
   .topics,.topics.big{grid-template-columns:repeat(2,1fr);gap:9px}
   .topic{padding:14px 11px}
   .navlinks a.opt{display:none}
-  .hero-inner{padding:12px 0 24px}
+  .hero-inner{padding:9px 0 24px}
   .hero .lead{font-size:14px}
   .searchbox button{padding:12px 15px}
   .stats{gap:24px;margin-top:30px}
