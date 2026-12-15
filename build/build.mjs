@@ -212,7 +212,10 @@ ${extra}
 <body>`;
 }
 function header(rel, current) {
-  const links = NAV.map(([h, l, cls]) => `<a href="${rel}${h}"${cls ? ` class="${cls}"` : ''}${current === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
+  const items = NAV.slice();
+  const mi = items.findIndex(x => x[0] === 'magazines.html');
+  items.splice(mi >= 0 ? mi + 1 : items.length, 0, ['isced.html', 'التخصصات', '']);
+  const links = items.map(([h, l, cls]) => `<a href="${rel}${h}"${cls ? ` class="${cls}"` : ''}${current === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
   return HEADER_TPL
     .replace(/\{\{REL\}\}/g, rel)
     .replace('{{NAV}}', links)
@@ -309,6 +312,7 @@ const home = head({
         <input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة..." autocomplete="off" spellcheck="false" aria-label="ابحث في الرسائل">
         <button type="button" class="search-clear" id="clear" aria-label="مسح البحث">×</button>
         <button type="submit">ابحث الآن</button>
+        <a class="hero-topics" href="isced.html">تصفح حسب التخصص</a>
       </form>
     </div>
   </section>
