@@ -47,8 +47,13 @@
 })();</script>
 <script>
 document.getElementById('mq').addEventListener('input',function(){
-  var q=this.value.trim().toLowerCase();
-  document.querySelectorAll('.mag-row').forEach(function(r){ r.style.display = r.textContent.toLowerCase().indexOf(q)>=0 ? '' : 'none'; });
+  var toks=this.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  function vs(t){ var o=[t]; var m=t.replace(/^ال/,''); if(m!==t&&m.length>=3)o.push(m); return o; }
+  document.querySelectorAll('.mag-row').forEach(function(r){
+    var txt=r.textContent.toLowerCase();
+    var ok=toks.every(function(t){ return vs(t).some(function(v){ return txt.indexOf(v)>=0; }); });
+    r.style.display = ok ? '' : 'none';
+  });
 });
 </script>
 <script id="mq-prefill">(function(){var q=new URLSearchParams(location.search).get('q');if(!q)return;var mq=document.getElementById('mq');if(!mq)return;mq.value=q;mq.dispatchEvent(new Event('input'));})();</script>
