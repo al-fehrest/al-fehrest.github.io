@@ -56,16 +56,35 @@ for th in (0.4,0.5,0.6,0.7,0.8):
     print('  th={} cover={:.1%} acc={:.3f}'.format(th, m.mean(), accuracy_score(yte_a[m],pr_a[m]) if m.any() else 0), flush=True)
 vecF=TfidfVectorizer(ngram_range=(1,2),min_df=3,sublinear_tf=True,max_features=60000)
 VF=vecF.fit_transform(X); clfF=SGDClassifier(loss='log_loss',alpha=1e-5,max_iter=30,tol=1e-4,random_state=0).fit(VF,y)
-VALL=vecF.transform([norm(t) for _,t in recs])
-PA=clfF.predict(VALL); QA=clfF.predict_proba(VALL).max(axis=1)
-TH=0.6; out={}
+NT=[norm(t) for _,t in recs]
+VALL=vecF.transform(NT)
+PR=clfF.predict_proba(VALL)
+PA=clfF.classes_[PR.argmax(axis=1)]; QA=PR.max(axis=1)
+cnt=Counter(y); BIG=cnt.most_common(1)[0][0]
+print('largest class', BIG, cnt.most_common(3), flush=True)
+VOC=vecF.vocabulary_
+TH=0.6; MARGIN=0.15; out={}
+dropped_short=dropped_vocab=dropped_margin=0
 for i,(rid,title) in enumerate(recs):
     e=P.get(rid) or ['','']
     code,reason=e[0],e[1]
+    if reason == 'anchor':
+        out[rid]=(code,'anchor'); continue
     if reason in SRC:
         out[rid]=('', 'conflict') if (QA[i]>=TH and PA[i]!=code) else (code, reason)
-    elif QA[i]>=TH: out[rid]=(PA[i],'model')
-    else: out[rid]=('', reason)
+        continue
+    if QA[i]<TH:
+        out[rid]=('', reason); continue
+    nt=NT[i]; words=nt.split()
+    if len(words)<4:
+        out[rid]=('', 'short'); dropped_short+=1; continue
+    if not any(w in VOC for w in words):
+        out[rid]=('', 'novocab'); dropped_vocab+=1; continue
+    row=PR[i]; top2=row.argsort()[-2:]
+    if PA[i]==BIG and (row[top2[1]]-row[top2[0]])<MARGIN:
+        out[rid]=('', 'default_guard'); dropped_margin+=1; continue
+    out[rid]=(PA[i],'model')
+print('guards: short',dropped_short,'novocab',dropped_vocab,'default_guard',dropped_margin, flush=True)
 json.dump(out, open(os.path.join(ROOT,'data','isced','ml_out.json'),'w'), ensure_ascii=False)
 import joblib
 joblib.dump({'vec':vecF,'clf':clfF,'th':TH,'classes':list(clfF.classes_)}, os.path.join(ROOT,'build','title_model.joblib'))
