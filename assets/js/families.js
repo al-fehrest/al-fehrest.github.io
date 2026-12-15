@@ -146,7 +146,7 @@ async function magazineCount(toks) {
   let n = 0;
   for (const [name] of journals) {
     const nn = norm(name);
-    if (toks.every(t => nn.includes(t))) n++;
+    if (toks.every(t => variants(t).some(v => nn.includes(v)))) n++;
   }
   return n;
 }

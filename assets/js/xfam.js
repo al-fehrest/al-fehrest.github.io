@@ -347,32 +347,54 @@ function cardsEl() {
   return el;
 }
 
+let famRows = null, famQuery = '', famOver = {};
+
+function famCardHTML(r, query) {
+  const label = r.title || r.key;
+  const n = famOver[r.key] !== undefined ? famOver[r.key] : r.n;
+  if (!n) {
+    return '<div class="famcard empty" data-fam="' + r.key + '"><b>' + label + '</b><span>' + (ZERO_TEXT[r.key] || 'لا نتائج') + '</span></div>';
+  }
+  let txt = phrase(n, r.forms);
+  if (r.key === 'books' && r.copies && r.copies > n) {
+    txt += ' · ' + phrase(r.copies, ['نسخة واحدة', 'نسختان', 'نسخ', 'نسخة']);
+  }
+  return '<a class="famcard" data-fam="' + r.key + '" href="' + r.url + '?q=' + encodeURIComponent(query) + '"><b>' + label
+    + '</b><span>' + txt + '</span></a>';
+}
+
+function paintFamCards() {
+  const el = document.getElementById('fam-cards');
+  if (!el || !famRows) return;
+  el.innerHTML = '<div class="wrap"><div class="famcards-grid">' + famRows.map(r => famCardHTML(r, famQuery)).join('') + '</div></div>';
+  el.hidden = false;
+}
+
 export async function renderFamCards(q) {
   const el = cardsEl();
   if (!el) return;
   const query = String(q || '').trim();
   const picks = document.getElementById('picks');
   if (!query) {
+    famRows = null; famQuery = ''; famOver = {};
     el.hidden = true; el.innerHTML = '';
     if (picks) picks.hidden = false;
     return;
   }
   const rows = await countsAll(query);
-  el.innerHTML = '<div class="wrap"><div class="famcards-grid">' + rows.map(r => {
-    const label = r.title || r.key;
-    if (!r.n) {
-      return '<div class="famcard empty"><b>' + label + '</b><span>' + (ZERO_TEXT[r.key] || 'لا نتائج') + '</span></div>';
-    }
-    let txt = phrase(r.n, r.forms);
-    if (r.key === 'books' && r.copies && r.copies > r.n) {
-      txt += ' · ' + phrase(r.copies, ['نسخة واحدة', 'نسختان', 'نسخ', 'نسخة']);
-    }
-    return '<a class="famcard" href="' + r.url + '?q=' + encodeURIComponent(query) + '"><b>' + label
-      + '</b><span>' + txt + '</span></a>';
-  }).join('') + '</div></div>';
-  el.hidden = false;
+  famRows = rows; famQuery = query; famOver = {};
+  paintFamCards();
   if (picks) picks.hidden = true;
 }
+
+// عدد الرسائل في الكارت = نفس رقم صفحة الرسائل بالظبط (search.js هو اللي بيحسبه).
+document.addEventListener('thes-counts', () => {
+  const t = window.__thesCounts;
+  if (!t || !t.q || !famRows || t.q !== famQuery) return;
+  if (famOver.theses === t.total) return;
+  famOver.theses = t.total;
+  paintFamCards();
+});
 
 // عدّ الأعمال والنسخ من كل الـrefs (مش من شريحة محمّلة)
 export async function worksFromRefs(refs) {
