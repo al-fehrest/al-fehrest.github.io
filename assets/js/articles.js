@@ -59,7 +59,7 @@ function card(a) {
   if (a.pages) meta.push('ص ' + esc(a.pages));
   if (a.year) meta.push('سنة ' + esc(a.year));
   let badges = '';
-  if (a.doi) badges += '<a class="ab-badge doi" href="' + esc(a.landing || ('https://doi.org/' + a.doi)) + '" target="_blank" rel="noopener">DOI ' + esc(a.doi) + '</a>';
+  if (a.doi) { const isA = /^asjp-/.test(String(a.doi)); badges += '<a class="ab-badge doi" href="' + esc(a.landing || (isA ? '' : 'https://doi.org/' + a.doi)) + '" target="_blank" rel="noopener">' + (isA ? 'معرّف ASJP ' : 'DOI ') + esc(a.doi) + '</a>'; }
   if (a.citations && parseInt(a.citations, 10) > 0) badges += '<span class="ab-badge">' + esc(a.citations) + ' استشهاد</span>';
   if (a.issn) badges += '<span class="ab-badge mint">ISSN ' + esc(a.issn) + '</span>';
   const src = a.landing || (a.doi ? 'https://doi.org/' + a.doi : '');
