@@ -406,7 +406,7 @@ const TP_SCRIPT = `(function(){
     h+='<div class="tags"><span class="tag">'+esc(tName)+'</span>'+(deg?'<span class="tag gold">'+esc(deg)+'</span>':'')+(year?'<span class="tag gold">'+esc(year)+'</span>':'')+'<span class="tag">'+esc(lang)+'</span></div>';
     if(titleEn && titleEn!==title) h+='<p class="english">'+esc(titleEn)+'</p>';
     h+='<div class="detail-actions">';
-    h+= '<span id="dl-slot">'+(dl? '<a class="action" href="'+esc(dl)+'" target="_blank" rel="noopener">↓ فتح ملف الرسالة (PDF)</a>' : '<span class="action off">الملف المباشر مش متاح</span>')+'</span>';
+    h+= '<span id="dl-slot">'+(dl? '<a class="action" href="'+esc(dl)+'" target="_blank" rel="noopener" download>حمّل PDF</a>' : '')+'</span>';
     if(srcName) h+= '<span class="src-chip">مصدر الملف: <b><bdi>'+esc(srcName)+'</bdi></b></span>';
     h+= src? '<a class="action secondary" href="'+esc(src)+'" target="_blank" rel="noopener">↗ صفحة المصدر</a>' : '';
     h+='<button class="action secondary" type="button" data-copy="cite-text">نسخ الاقتباس</button></div>';

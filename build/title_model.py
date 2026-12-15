@@ -8,11 +8,14 @@ def rd(p):
     if os.path.exists(p): return json.load(open(p,encoding='utf-8'))
 P=rd(IDIR+'/prov.json')
 recs=[]
+F12={}
 for f in sorted(glob.glob(ROOT+'/data/rec/*.json*')):
     recs0=rd(f[:-3] if f.endswith('.gz') else f)
     if not recs0: continue
     for rid,d in recs0.items():
         recs.append(('t'+rid, d[0] or d[1] or ''))
+        v=str(d[12]).strip() if len(d)>12 and d[12] else ''
+        if v: F12['t'+rid]=v
 for f in sorted(glob.glob(ROOT+'/data/books/meta/*.json*')):
     arr=rd(f[:-3] if f.endswith('.gz') else f)
     if isinstance(arr,list):
@@ -90,7 +93,11 @@ try:
 except Exception as _ex:
     print('foreign model skipped:', _ex, flush=True)
 
-TH=0.6; MARGIN=0.15; out={}
+B12={'العلوم الطبيعية':'05','الهندسة':'07','الاقتصاد وإدارة الأعمال':'04','الطب والعلوم الصحية':'09',
+     'العلوم الاجتماعية والإعلام':'03','التربية والتعليم':'01','الآداب واللغات':'02',
+     'علوم الحاسوب وتقنية المعلومات':'06','علم النفس والإرشاد':'03','الفنون والتصميم':'02',
+     'القانون':'04','الشريعة والدراسات الإسلامية':'02','الزراعة والغذاء':'08','التربية الرياضية':'10'}
+TH=0.6; MARGIN=0.15; TH12=0.4; out={}
 dropped_short=dropped_vocab=dropped_margin=0
 for i,(rid,title) in enumerate(recs):
     e=P.get(rid) or ['','']
@@ -98,9 +105,18 @@ for i,(rid,title) in enumerate(recs):
     if reason == 'anchor':
         out[rid]=(code,'anchor'); continue
     if reason in SRC:
-        out[rid]=('', 'conflict') if (QA[i]>=TH and PA[i]!=code) else (code, reason)
+        if QA[i]>=TH and PA[i]!=code:
+            _b=B12.get(F12.get(rid,''),'')
+            out[rid]=(_b,'src12_broad') if _b else ('','conflict')
+        else:
+            out[rid]=(code,reason)
         continue
     if QA[i]<TH:
+        _b=B12.get(F12.get(rid,''),'')
+        if _b and QA[i]>=TH12 and str(PA[i])[:2]==_b:
+            out[rid]=(PA[i],'model_src12'); continue
+        if _b:
+            out[rid]=(_b,'src12_broad'); continue
         out[rid]=('', reason); continue
     nt=NT[i]; words=nt.split()
     if FOREIGN and FOREIGN['fn'](title):
