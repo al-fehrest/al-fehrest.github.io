@@ -81,10 +81,15 @@ function render() {
   const total = state.mf ? state.mf.count : 0;
   const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي مقالات مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
   const nMatch = state.mode === 'latest' ? rows.length : (state.matchTotal != null ? state.matchTotal : rows.length);
+  const jTotal = state.mode === 'latest' ? (state.journalTotal || 0) : 0;
+  const jLabel = state.journalName ? '«' + esc(state.journalName) + '»' : ('سنة ' + esc(state.journalYear));
   rcEl.innerHTML = (state.mode === 'latest'
-    ? rows.length.toLocaleString('en-US') + ' مقالة عشوائية من إجمالي ' + total.toLocaleString('en-US') + ' مقالة'
+    ? (jTotal
+      ? 'عدد مقالات ' + jLabel + ': <b>' + jTotal.toLocaleString('en-US') + '</b> مقالة — المعروض ' + rows.length.toLocaleString('en-US')
+      : rows.length.toLocaleString('en-US') + ' مقالة عشوائية من إجمالي ' + total.toLocaleString('en-US') + ' مقالة')
     : 'عدد المقالات المطابقة: ' + nMatch.toLocaleString('en-US') + ' من ' + total.toLocaleString('en-US') + ' مقالة') + fac;
-  moreEl.style.display = rows.length > shown ? 'block' : 'none';
+  const moreRefs = state.mode === 'latest' && state.refs && rows.length < state.refs.length;
+  moreEl.style.display = (moreRefs || rows.length > shown) ? 'block' : 'none';
 }
 
 async function ensureShards(keys) {
@@ -102,6 +107,7 @@ async function search(q, expanded) {
   state.hlToks = toks;
   if (!toks.length) { state.mode = 'latest'; await latest(); return; }
   state.mode = 'search';
+  state.refs = null; state.journalName = ''; state.journalYear = ''; state.journalTotal = 0;
   listEl.innerHTML = '<p class="rescount">بيبحث…</p>';
   const N = state.mf.count;
   const plan = toks.map(t => ({ t, vs: variants(t) }));
@@ -173,9 +179,14 @@ async function latest() {
   const jv = jsEl.value, yv = yrEl.value;
   if (jv || yv) {
     const refs = await facet(jv, yv);
+    state.refs = refs;
+    state.journalName = jv || '';
+    state.journalYear = yv || '';
+    state.journalTotal = refs.length;
     const recs = await records(refs.slice(0, 400));
     state.rows = recs; state.page = PAGE; render(); return;
   }
+  state.refs = null; state.journalName = ''; state.journalYear = ''; state.journalTotal = 0;
   state.rows = shuffled(mf.latest || [], 20).map(r => ({
     doi: r[0], title: r[1], authors: r[2], journal: r[3], year: r[4],
     pdf: r[7] || '', landing: '', issn: '', volume: '', issue: '', pages: '', citations: ''
@@ -228,7 +239,17 @@ document.addEventListener('submit', e => {
   state.strict = true; state.page = PAGE;
   qEl.value.trim() ? search(qEl.value) : latest();
 });
-if (moreEl) moreEl.addEventListener('click', () => { state.page += PAGE; render(); });
+if (moreEl) moreEl.addEventListener('click', async () => {
+  if (state.mode === 'latest' && state.refs && state.rows.length < state.refs.length) {
+    const from = state.rows.length;
+    const next = await records(state.refs.slice(from, from + 400));
+    state.rows = state.rows.concat(next);
+    state.page += PAGE;
+    render();
+    return;
+  }
+  state.page += PAGE; render();
+});
 const resetEl = document.getElementById('reset');
 if (resetEl) resetEl.addEventListener('click', () => {
   qEl.value = ''; if (tpEl) tpEl.value = ''; jsEl.value = ''; yrEl.value = ''; stEl.value = 'new';

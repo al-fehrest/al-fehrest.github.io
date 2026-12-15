@@ -212,7 +212,9 @@ FACETS = {}
 
 def build_facets(recs):
     jf, yf = {}, {}
-    for doi, r in recs.items():
+    # لازم نفس ترتيب write_all (sorted(recs)) وإلا رقم السجل في f/ يخالف موضعه في meta/
+    for doi in sorted(recs):
+        r = recs[doi]
         s = shard_of(doi)
         idx = FACETS.setdefault(s, 0)
         FACETS[s] = idx + 1
@@ -232,7 +234,7 @@ def write_facets(jf, yf):
     files = {}
     for key, refs in list(jf.items()) + list(yf.items()):
         h = hashlib.md5(('f|' + key).encode('utf-8')).hexdigest()[:2]
-        files.setdefault(h, {})[key] = refs[:4000]
+        files.setdefault(h, {})[key] = refs
     for h, obj in files.items():
         with open(os.path.join(fd, h + '.json'), 'w', encoding='utf-8') as f:
             json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
