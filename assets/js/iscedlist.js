@@ -1,4 +1,5 @@
 // قائمة سجلات مجال ISCED واحد: تحميل + عرض 40 في المرة.
+import { loadJSON } from './gz.js';
 const code = new URLSearchParams(location.search).get('code') || document.body.dataset.code || '';
 const listEl = document.getElementById('isced-list');
 const moreEl = document.getElementById('isced-more');
@@ -30,8 +31,8 @@ function render() {
 async function init() {
   if (!listEl) return;
   try {
-    const res = await fetch('../data/isced/' + encodeURIComponent(code) + '.json.gz');
-    rows = res.ok ? await res.json().catch(() => []) : [];
+    const data = await loadJSON('../data/isced/' + encodeURIComponent(code) + '.json');
+    rows = Array.isArray(data) ? data : [];
   } catch (e) { rows = []; }
   if (!Array.isArray(rows) || !rows.length) {
     listEl.innerHTML = '<li class="isced-row"><span>مفيش سجلات في المجال ده.</span></li>';
