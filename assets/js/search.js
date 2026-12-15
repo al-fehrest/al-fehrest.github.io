@@ -268,12 +268,12 @@ async function renderResults() {
   if (state.sort === 'old') rows.sort((a, b) => yearOfMask(a.m) - yearOfMask(b.m) || b.score - a.score);
   const pages = Math.max(1, Math.ceil(rows.length / state.per));
   if (state.page > pages) state.page = pages;
-  const start = (state.page - 1) * state.per;
-  const slice = rows.slice(start, start + state.per);
+  const slice = rows.slice(0, state.per * state.page);
   await ensureDocs(slice.map(r => r.d));
   const ms = Math.max(1, Math.round(performance.now() - state.t0));
   $('#res-count').innerHTML = rows.length
     ? '<b>' + rows.length.toLocaleString('en-US') + '</b> نتيجة لـ <span class="q">«' + esc(state.q.trim()) + '»</span>'
+      + (rows.length > slice.length ? ' — المعروض ' + slice.length.toLocaleString('en-US') : '')
     : 'لا نتائج لـ <span class="q">«' + esc(state.q.trim()) + '»</span>';
   $('#res-time').textContent = (ms / 1000).toFixed(2) + ' ث';
   renderGroups(state.q);
@@ -297,9 +297,19 @@ async function renderResults() {
   list.innerHTML = html || '<li class="res-empty"><strong>مفيش رسائل بالكلمات دي</strong><span>جرّب كلمة أوسع، أو اكتب المصطلح بالإنجليزي، أو شيل الفلاتر.</span></li>';
   let pg = $('#res-pager');
   if (!pg) { pg = document.createElement('div'); pg.id = 'res-pager'; list.parentNode.insertBefore(pg, list.nextSibling); }
-  pg.innerHTML = pagerHTML(state.page, pages);
+  pg.innerHTML = '';
   const more = $('#res-more');
-  if (more) more.style.display = 'none';
+  if (more) {
+    const left = rows.length - slice.length;
+    if (left > 0) {
+      more.style.display = 'inline-block';
+      more.textContent = 'عرض المزيد (باقي ' + left.toLocaleString('en-US') + ')';
+      more.onclick = () => { state.page += 1; renderResults(); };
+    } else {
+      more.style.display = 'none';
+      more.onclick = null;
+    }
+  }
   $('#loadbar').classList.remove('on');
   clearHint();
 }
@@ -318,7 +328,7 @@ function renderEmpty() {
   $('#res-count').innerHTML = '0 نتيجة لـ <span class="q">«' + esc(state.q) + '»</span>';
   $('#res-time').textContent = '';
   $('#filters').innerHTML = '';
-  $('#res-more').style.display = 'none';
+  const m0 = $('#res-more'); if (m0) m0.style.display = 'none';
 }
 
 function syncURL() {
