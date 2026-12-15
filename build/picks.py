@@ -4,6 +4,31 @@ from reader import iter_records
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 N = 60
+
+# سجل جانبي لتاريخ الإضافة (id -> YYYY-MM-DD). مش حقل في السجل، ومش بنية جديدة.
+LEDGER = {}
+try:
+    LEDGER = json.load(open(os.path.join(ROOT, 'data', 'added-ledger.json'), encoding='utf-8'))
+except Exception:
+    LEDGER = {}
+
+
+def recent(gen, make, n=N):
+    rows = []
+    for item in gen:
+        rec = make(item)
+        if not rec:
+            continue
+        d = LEDGER.get(rec.get('_id') or '')
+        if not d:
+            continue
+        rows.append((d, rec))
+    rows.sort(key=lambda x: x[0], reverse=True)
+    out = []
+    for _, rec in rows[:n]:
+        rec.pop('_id', None)
+        out.append(rec)
+    return out
 random.seed()
 
 def esc(s):
@@ -45,8 +70,8 @@ def books():
         u = 'book.html?id=' + a[0]
         meta = [clean(a[2], 70), clean(a[3], 40), clean(a[5], 12)]
         tags = ['كتاب'] + ([clean(a[6], 20)] if len(a) > 6 and a[6] else [])
-        return {'k': t, 'h': card(u, t, meta, tags)}
-    return reservoir(gen(), make)
+        return {'k': t, 'h': card(u, t, meta, tags), '_id': a[0]}
+    return recent(gen(), make)
 
 def theses():
     def gen():
@@ -59,8 +84,8 @@ def theses():
         u = 'thesis.html?id=' + r['id']
         meta = [clean(r.get('author'), 60), clean(r.get('university'), 60), clean(r.get('year'), 8)]
         tags = ['رسالة'] + ([clean(r.get('degree'), 20)] if r.get('degree') else [])
-        return {'k': t, 'h': card(u, t, meta, tags)}
-    return reservoir(gen(), make)
+        return {'k': t, 'h': card(u, t, meta, tags), '_id': r['id']}
+    return recent(gen(), make)
 
 def articles():
     def gen():
@@ -75,8 +100,8 @@ def articles():
         u = 'article.html?doi=' + a[0]
         meta = [clean(a[2], 60), clean(a[3], 70), clean(a[8], 8)]
         tags = ['مقالة']
-        return {'k': t, 'h': card(u, t, meta, tags)}
-    return reservoir(gen(), make)
+        return {'k': t, 'h': card(u, t, meta, tags), '_id': a[0]}
+    return recent(gen(), make)
 
 def magazines():
     data = json.load(open(os.path.join(ROOT, 'data/art/journals.json'), encoding='utf-8'))
@@ -85,9 +110,12 @@ def magazines():
         name, cnt = (it[0], it[1]) if isinstance(it, list) else (it.get('name'), it.get('count'))
         if not name: continue
         u = 'articles.html?journal=' + name
-        rows.append({'k': clean(name, 120), 'h': card(u, name, ['{:,.0f} مقالة'.format(float(cnt or 0))], ['مجلة'])})
-    random.shuffle(rows)
-    return rows[:N]
+        d = LEDGER.get('journal:' + name)
+        if not d:
+            continue
+        rows.append((d, {'k': clean(name, 120), 'h': card(u, name, ['{:,.0f} مقالة'.format(float(cnt or 0))], ['مجلة'])}))
+    rows.sort(key=lambda x: x[0], reverse=True)
+    return [r for _, r in rows[:N]]
 
 out = {'books': books(), 'theses': theses(), 'articles': articles(), 'magazines': magazines()}
 p = os.path.join(ROOT, 'data/picks.json')

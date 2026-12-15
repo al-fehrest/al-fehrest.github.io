@@ -363,13 +363,13 @@ const home = head({
 <main>
   ${heroBlock('index.html', 'ابحث بعنوان الرسالة أو المؤلف أو الجامعة...')}
 
-  <section class="picks" id="picks" hidden aria-label="مختارات من العائلات">
+  <section class="picks" id="picks" hidden aria-label="أحدث الإضافات">
     <div class="wrap">
       <div class="picks-grid">
-        <div class="picks-group" id="picks-books"><h3>مختارات من الكتب</h3><ol class="cards"></ol></div>
-        <div class="picks-group" id="picks-theses"><h3>مختارات من الرسائل العلمية</h3><ol class="cards"></ol></div>
-        <div class="picks-group" id="picks-articles"><h3>مختارات من المقالات العلمية</h3><ol class="cards"></ol></div>
-        <div class="picks-group" id="picks-magazines"><h3>مختارات من المجلات العلمية</h3><ol class="cards"></ol></div>
+        <div class="picks-group" id="picks-books"><h3>أحدث ما أضفناه في الكتب</h3><ol class="cards"></ol></div>
+        <div class="picks-group" id="picks-theses"><h3>أحدث ما أضفناه في الرسائل العلمية</h3><ol class="cards"></ol></div>
+        <div class="picks-group" id="picks-articles"><h3>أحدث ما أضفناه في المقالات العلمية</h3><ol class="cards"></ol></div>
+        <div class="picks-group" id="picks-magazines"><h3>أحدث ما أضفناه في المجلات العلمية</h3><ol class="cards"></ol></div>
       </div>
     </div>
   </section>

@@ -113,6 +113,19 @@ def main():
     print(json.dumps({'before': before, 'after': len(recs), 'added': len(recs) - before,
                       'shards': len(shards), 'withPdf': with_pdf, 'providers': len(prov)}, ensure_ascii=False))
 
+    # سجل جانبي لتاريخ الإضافة (id -> تاريخ) للسجلات الجديدة فقط
+    try:
+        import datetime as _dt
+        led_p = os.path.join(BK, '..', 'added-ledger.json')
+        led = json.load(open(led_p, encoding='utf-8')) if os.path.exists(led_p) else {}
+        today = _dt.date.today().isoformat()
+        for k in recs:
+            if k not in led:
+                led[k] = today
+        json.dump(led, open(led_p, 'w', encoding='utf-8'), ensure_ascii=False)
+    except Exception as e:
+        print('ledger skip:', e)
+
 
 if __name__ == '__main__':
     main()
