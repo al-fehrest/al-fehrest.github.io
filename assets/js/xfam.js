@@ -359,9 +359,11 @@ export async function renderFamCards(q) {
     if (!r.n) {
       return '<div class="famcard empty"><b>' + label + '</b><span>' + (ZERO_TEXT[r.key] || 'لا نتائج') + '</span></div>';
     }
-    let txt = phrase(r.n, r.forms);
-    if (r.key === 'books' && r.copies && r.copies > r.n) {
-      txt += ' · ' + phrase(r.copies, ['نسخة واحدة', 'نسختان', 'نسخ', 'نسخة']);
+    let txt;
+    if (r.key === 'books' && r.copies) {
+      txt = phrase(r.copies, ['نسخة واحدة', 'نسختان', 'نسخ', 'نسخة']);
+    } else {
+      txt = phrase(r.n, r.forms);
     }
     return '<a class="famcard" href="' + r.url + '?q=' + encodeURIComponent(query) + '"><b>' + label
       + '</b><span>' + txt + '</span></a>';
