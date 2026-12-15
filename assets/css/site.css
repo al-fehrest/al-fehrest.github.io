@@ -499,7 +499,9 @@ section[hidden]{display:none !important}
 
 /* زرار «تصفح حسب التخصص»: تحت خانة البحث على الموبايل، جنبها على الديسكتوب */
 @media(max-width:760px){
-  .searchbox input{min-width:180px}
+  .searchbox{padding:6px}
+  .searchbox input{min-width:170px;font-size:14px}
+  .searchbox button[type="submit"]{padding:11px 15px;font-size:14px}
 }
 
 @media(max-width:640px){.hero-lead-row{flex-wrap:wrap;gap:10px}.hero-topics{font-size:12.5px;padding:5px 12px}}
