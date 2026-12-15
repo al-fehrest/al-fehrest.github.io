@@ -46,7 +46,7 @@ async function main() {
   }
 
 
-  if (book.handle) btns.push('<a class="ab-badge mint" href="' + esc(book.handle) + '" target="_blank" rel="noopener">صفحة الكتاب في المكتبة</a>');
+  if (book.handle && !isShamela) btns.push('<a class="ab-badge mint" href="' + esc(book.handle) + '" target="_blank" rel="noopener">صفحة الكتاب في المكتبة</a>');
   $('dl').innerHTML = btns.join('');
 
   const mk = document.getElementById('mkpdf');
