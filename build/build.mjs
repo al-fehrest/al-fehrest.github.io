@@ -795,16 +795,16 @@ try {
     return { t, b, a, total: t + b + a };
   };
   const UN = { t: by.theses[''] || 0, b: by.books[''] || 0, a: by.articles[''] || 0 };
-  const rowLine = (c, name, base = 'isced/') => {
+  const rowLine = (c, name, base = 'isced/', cls = '') => {
     const s = prefix(c);
-    return `<tr><td><a href="${base + c + '.html'}"><code>${c}</code> ${esc(name)}</a></td><td>${num(s.t)}</td><td>${num(s.b)}</td><td>${num(s.a)}</td><td><b>${num(s.total)}</b></td></tr>`;
+    return `<tr${cls ? ' class="' + cls + '"' : ''}><td><a href="${base + c + '.html'}"><code>${c}</code> ${esc(name)}</a></td><td>${num(s.t)}</td><td>${num(s.b)}</td><td>${num(s.a)}</td><td><b>${num(s.total)}</b></td></tr>`;
   };
   const tableHead = '<tr><th>المجال والكود</th><th>رسائل</th><th>كتب</th><th>مقالات</th><th>الإجمالي</th></tr>';
   const idx = Object.keys(B).map(b => {
     const s = prefix(b);
     const kids = Object.keys(N).filter(n => n.startsWith(b));
     return `<tr><td><a href="isced/${b}.html"><code>${b}</code> ${esc(B[b])}</a></td><td>${num(s.t)}</td><td>${num(s.b)}</td><td>${num(s.a)}</td><td><b>${num(s.total)}</b></td></tr>`
-      + kids.map(n => `<tr class="isced-child"><td><a href="isced/${n}.html"><code>${n}</code> ${esc(N[n])}</a></td><td colspan="4"></td></tr>`).join('');
+      + kids.map(n => rowLine(n, N[n], 'isced/', 'isced-child')).join('');
   }).join('');
   const unTotal = UN.t + UN.b + UN.a;
   const idxHtml = head({
