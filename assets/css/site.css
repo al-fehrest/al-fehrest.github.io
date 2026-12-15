@@ -524,7 +524,7 @@ section[hidden]{display:none !important}
 
 .searchbox input::placeholder{font-size:13px;opacity:1}
 
-@media(max-width:420px){.navlinks{gap:2px}.navlinks a{font-size:12px;padding:2px 0;letter-spacing:-0.3px}}
+@media(max-width:420px){.navlinks{gap:2px}.navlinks a{font-size:12px;padding:1px 0;letter-spacing:-0.3px}}
 
 @media(max-width:340px){.navlinks{gap:1px}.navlinks a{font-size:12px;padding:1px 0;letter-spacing:-0.4px}}
 
