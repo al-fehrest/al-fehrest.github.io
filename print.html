@@ -47,7 +47,6 @@
   <div class="pr-head">
     <h1 id="ttl">…</h1>
     <p class="au" id="au"></p>
-    <p class="src" id="src"></p>
     <div class="pr-bar">
       <button id="go" type="button" disabled>حمّل PDF</button>
       <span class="pr-status" id="st">بنبدأ…</span>
@@ -89,24 +88,19 @@
   function buildDoc(meta, pages){
     var root = $('doc');
     root.innerHTML = '';
-    var SRC = 'المصدر: shamela.ws/book/' + meta.bookId;
 
     var cover = document.createElement('div');
     cover.className = 'cover';
-    var s1 = document.createElement('div'); s1.className = 'src'; s1.textContent = 'المكتبة الشاملة';
-    var h = document.createElement('h2'); h.textContent = meta.title;
-    var au = document.createElement('div'); au.className = 'au'; au.textContent = meta.author || '';
-    var ft = document.createElement('div'); ft.className = 'foot';
-    ft.textContent = SRC + ' · صُدِّر عند الطلب · مش مخزّن عندنا';
-    cover.appendChild(s1); cover.appendChild(h); cover.appendChild(au); cover.appendChild(ft);
+    var h = document.createElement('h2'); h.textContent = meta.title || '';
+    cover.appendChild(h);
+    if (meta.author) {
+      var au = document.createElement('div'); au.className = 'au'; au.textContent = meta.author;
+      cover.appendChild(au);
+    }
     root.appendChild(cover);
 
     for (var i = 0; i < pages.length; i++) {
       var pg = pages[i];
-      var mark = document.createElement('div');
-      mark.className = 'srcmark';
-      mark.textContent = SRC + ' · ص ' + ar(i + 1);
-      root.appendChild(mark);
       if (pg.title) { var hh = document.createElement('h3'); hh.textContent = pg.title; root.appendChild(hh); }
       (pg.paragraphs || []).forEach(function(txt){
         var v = splitVerse(txt);
@@ -122,18 +116,11 @@
         }
       });
     }
-    if (pages.length >= MAX_PAGES) {
-      var cut = document.createElement('div');
-      cut.className = 'cut';
-      cut.textContent = 'بنطبع أول ' + ar(MAX_PAGES) + ' صفحة من الكتاب · المصدر: shamela.ws/book/' + meta.bookId;
-      root.appendChild(cut);
-    }
   }
 
   async function run(){
     if (!sid) { say('مفيش كتاب محدد في الرابط.', true); return; }
     document.title = 'تحميل PDF · الفهرست';
-    $('src').textContent = 'المصدر: shamela.ws/book/' + sid;
     var t0 = performance.now();
     try {
       say('بنجيب بيانات الكتاب…');
