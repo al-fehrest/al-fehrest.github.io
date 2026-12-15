@@ -44,6 +44,16 @@ const ART_TOTAL = (() => {
 const BOOKS_TOTAL = (() => {
   try { const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/books/manifest.json'), 'utf8')); return m.groups || m.count || 0; } catch { return 0; }
 })();
+const MAG_TOTAL = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/art/journals.json'), 'utf8')).length || 0; } catch { return 0; }
+})();
+const HERO_STATS = [
+  ['الكتب', BOOKS_TOTAL, 'books.html'],
+  ['الرسائل العلمية', RECS.length, 'theses.html'],
+  ['المقالات العلمية', ART_TOTAL, 'articles.html'],
+  ['المجلات العلمية', MAG_TOTAL, 'magazines.html'],
+];
+
 const PATENTS_TOTAL = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/patents/manifest.json'), 'utf8')).count || 0; } catch { return 0; }
 })();
@@ -269,6 +279,7 @@ const home = head({
         <button type="button" class="search-clear" id="clear" aria-label="مسح البحث">×</button>
         <button type="submit">ابحث الآن</button>
       </form>
+      <div class="hero-stats">${HERO_STATS.map(([label, n, href]) => `<a class="hstat" href="${href}"><b>${label}</b><span>${num(n)}</span></a>`).join('')}</div>
     </div>
   </section>
 
