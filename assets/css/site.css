@@ -462,6 +462,8 @@ a.famcard:hover b{color:#21a4f6}
 section[hidden]{display:none !important}
 
 /* كروت أعداد العائلات في الهيرو — صغيرة ومتوسّطة على سطر «ابدأ من هنا» */
+/* خانة البحث في الهيرو بعرض الكونتينر كله — مركزها = مركز الصفحة والهيدر */
+.hero .searchbox{max-width:none;width:100%}
 .hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .hero-top .hero-lead{margin:0}
 .hero-stats{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
