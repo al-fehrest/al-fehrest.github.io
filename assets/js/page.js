@@ -53,3 +53,18 @@ document.addEventListener('click', function (e) {
   }
   copy();
 });
+
+// height of the sticky header, used to pin the hero right below it at every breakpoint
+(function () {
+  function sync() {
+    var h = document.querySelector('.topbar');
+    if (!h) return;
+    var px = Math.round(h.getBoundingClientRect().height * 10) / 10;
+    if (px > 0) document.documentElement.style.setProperty('--header-h', px + 'px');
+  }
+  sync();
+  document.addEventListener('DOMContentLoaded', sync);
+  window.addEventListener('load', sync);
+  window.addEventListener('resize', sync);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+})();
