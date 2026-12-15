@@ -16,6 +16,7 @@ function shardKeyOf(tok) {
   return shardFile([...tok].slice(0, 2).join(''));
 }
 
+const WORKS_V = '2517d4fc';
 const SPLITS = new Map();
 async function splitFor(url) {
   if (SPLITS.has(url)) return SPLITS.get(url);
@@ -90,7 +91,7 @@ async function booksCounts(f, toks, q) {
   }
   const works = new Set();
   for (const [sh, idxs] of byShard) {
-    const map = await loadJSON('data/books/work/' + sh + '.json');
+    const map = await loadJSON('data/books/work/' + sh + '.json', WORKS_V);
     if (!Array.isArray(map)) continue;
     for (const i of idxs) {
       if (map[i] == null) continue;
@@ -359,11 +360,9 @@ export async function renderFamCards(q) {
     if (!r.n) {
       return '<div class="famcard empty"><b>' + label + '</b><span>' + (ZERO_TEXT[r.key] || 'لا نتائج') + '</span></div>';
     }
-    let txt;
-    if (r.key === 'books' && r.copies) {
-      txt = phrase(r.copies, ['نسخة واحدة', 'نسختان', 'نسخ', 'نسخة']);
-    } else {
-      txt = phrase(r.n, r.forms);
+    let txt = phrase(r.n, r.forms);
+    if (r.key === 'books' && r.copies && r.copies > r.n) {
+      txt += ' · ' + phrase(r.copies, ['نسخة واحدة', 'نسختان', 'نسخ', 'نسخة']);
     }
     return '<a class="famcard" href="' + r.url + '?q=' + encodeURIComponent(query) + '"><b>' + label
       + '</b><span>' + txt + '</span></a>';
