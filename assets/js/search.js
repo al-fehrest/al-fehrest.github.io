@@ -177,6 +177,7 @@ async function applyPhraseBoost() {
 
 function renderNoAll() {
   $('#loadbar').classList.remove('on');
+  const rsBox2 = document.getElementById('results'); if (rsBox2) rsBox2.hidden = false;
   const words = state.q.trim();
   $('#res-list').innerHTML = '<li class="res-empty"><strong>مفيش نتايج بكل الكلمات</strong>' +
     '<span>مفيش رسالة فيها كل كلمات «' + esc(words) + '» مع بعض.</span>' +
@@ -303,6 +304,7 @@ async function renderResults() {
 
 function renderEmpty() {
   $('#loadbar').classList.remove('on');
+  const rsBox = document.getElementById('results'); if (rsBox) rsBox.hidden = false;
   const onHome = /(^\/|index\.html)$/.test(location.pathname);
   showZeroHint(state.q, onHome ? null : 'theses');
   $('#res-list').innerHTML = '<li class="res-empty"><strong>مفيش نتايج للكلمة دي: «' + esc(state.q) + '»</strong>'
