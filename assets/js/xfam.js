@@ -36,7 +36,15 @@ async function postingsUnion(f, split, tok) {
     const d = await loadJSON(f.base + shardFile(k) + '.json');
     if (!d) continue;
     let post = d[v];
-    if (!post) { for (const kk in d) { if (kk.startsWith(v)) { post = d[kk]; break; } } }
+    if (!post) {
+      // مفاتيح الفهرس مبتورة (مقريز بدل المقريزي): نطابق أي مفتاح بادئة للكلمة أو العكس
+      const parts = [];
+      for (const kk in d) {
+        if (kk === v) { parts.push(d[kk]); continue; }
+        if ((v.startsWith(kk) && kk.length >= 3) || kk.startsWith(v)) parts.push(d[kk]);
+      }
+      if (parts.length) post = [].concat(...parts);
+    }
     if (!post) continue;
     if (Array.isArray(post)) { for (const p of post) set.add(p[0] + ':' + p[1]); }
     else { for (const kk of Object.keys(post)) set.add(kk); }
