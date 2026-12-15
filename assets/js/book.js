@@ -1,5 +1,5 @@
 // صفحة تفاصيل كتاب واحد: book.html?id=...
-import { esc, nf, cleanTitle, cleanPublisher, cleanDate } from './bookdata.js?v=20261214u';
+import { esc, nf, cleanTitle, cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=20261214u';
 import { setJsonLd, peopleList, langCode } from './jsonld.js';
 import { srcChip } from './srcbox.js';
 
@@ -54,7 +54,7 @@ async function main() {
     const sid = String(book.id).replace('shamela-', '');
     btns.push('<a class="ab-pdf gold" href="print.html?id=' + encodeURIComponent(sid) + '">حمّل PDF</a>');
   } else if (book.pdfLo) {
-    btns.push('<a class="ab-pdf" href="' + esc(book.pdfLo) + '" target="_blank" rel="noopener">تحميل PDF (حجم صغير)</a>');
+    btns.push('<a class="ab-pdf" href="' + esc(book.pdfLo) + '" target="_blank" rel="noopener">' + fileLabel(book, 'تحميل PDF (حجم صغير)') + '</a>');
   }
 
 

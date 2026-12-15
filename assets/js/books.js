@@ -2,7 +2,7 @@
 import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=0db7e756c7';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
-import { cleanPublisher, cleanDate } from './bookdata.js?v=20261214u';
+import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=20261214u';
 import { srcChip } from './srcbox.js';
 import { showZeroHint, clearHint, phrase, worksFromRefs } from './xfam.js?v=167bcce007';
 
@@ -24,7 +24,7 @@ function markWords(text, toks) {
   }).join('');
 }
 
-const FIELDS = ['id', 'title', 'author', 'publisher', 'place', 'date', 'language', 'pages', 'subject', 'handle', 'pdfLo', 'pdfHi', 'provider', 'sizes'];
+const FIELDS = ['id', 'title', 'author', 'publisher', 'place', 'date', 'language', 'pages', 'subject', 'handle', 'pdfLo', 'pdfHi', 'provider', 'sizes', 'fileKind'];
 const cache = new Map();
 const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, facet: null, q: '', hlToks: [] };
 
@@ -109,8 +109,8 @@ function card(b) {
     const first = String(b.subject).split(';')[0].trim();
     if (first) badges.push('<span class="ab-badge mint">' + markWords(first, state.hlToks || []) + '</span>');
   }
-  let lo = b.pdfLo ? '<a class="ab-pdf" href="' + esc(b.pdfLo) + '" target="_blank" rel="noopener">تحميل PDF</a>' : '';
-  if (!b.pdfLo && !b.pdfHi) lo = '<button type="button" class="ab-pdf" data-read="' + esc(b.id) + '">تحميل PDF</button>';
+  let lo = b.pdfLo ? '<a class="ab-pdf" href="' + esc(b.pdfLo) + '" target="_blank" rel="noopener">' + fileLabel(b) + '</a>' : '';
+  if (!b.pdfLo && !b.pdfHi) lo = '<button type="button" class="ab-pdf" data-read="' + esc(b.id) + '">' + fileLabel(b) + '</button>';
   if (/^shamela-/.test(String(b.id || ''))) {
     const sid = String(b.id).replace('shamela-', '');
     lo = '<a class="ab-pdf gold" href="print.html?id=' + encodeURIComponent(sid) + '">حمّل PDF</a>';
