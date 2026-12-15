@@ -8,7 +8,11 @@ const NAV = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/partials/nav.json'
 const TPL = fs.readFileSync(path.join(ROOT, 'build/partials/header.html'), 'utf8');
 const FTPL = fs.readFileSync(path.join(ROOT, 'build/partials/footer.html'), 'utf8');
 const SHARE = fs.readFileSync(path.join(ROOT, 'build/partials/share.html'), 'utf8');
-const COUNT = process.argv[2] || '328,412';
+const COUNT = (() => {
+  try { const t = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/grand_total.json'), 'utf8')).total;
+        if (t) return Number(t).toLocaleString('en-US'); } catch {}
+  return process.argv[2] || '328,412';
+})();
 
 function render(rel, current) {
   const lab = (h, l, sh) => (sh ? `<span class="lbl-long">${l}</span><span class="lbl-short">${sh}</span>` : l);

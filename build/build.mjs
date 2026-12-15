@@ -62,9 +62,11 @@ const HERO_STATS = [
   ['المجلات العلمية', MAG_TOTAL, 'magazines.html'],
 ];
 
+const GRAND_TOTAL = () => RECS.length + ART_TOTAL + BOOKS_TOTAL + PATENTS_TOTAL + MAG_TOTAL;
 const PATENTS_TOTAL = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/patents/manifest.json'), 'utf8')).count || 0; } catch { return 0; }
 })();
+try { fs.writeFileSync(path.join(ROOT, 'data', 'grand_total.json'), JSON.stringify({ total: GRAND_TOTAL() })); } catch {}
 let DEAD_LINKS = new Set();
 try { DEAD_LINKS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dead-links.json'), 'utf8')).ids || []); } catch {}
 
