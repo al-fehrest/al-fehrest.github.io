@@ -9,4 +9,7 @@ find data/art/meta data/art/ix data/art/abs data/art/f data/abs data/rec data/si
 [ -f data/books/idmap.json ] && gzip -6 -f data/books/idmap.json
 [ -f data/patents/idmap.json ] && gzip -6 -f data/patents/idmap.json
 python3 build/stamp-assets.py
+python3 build/stamp-mag-jsonld.py
+python3 build/stamp-beacon.py
+node build/sitemap.mjs
 echo "postbuild: data compressed"

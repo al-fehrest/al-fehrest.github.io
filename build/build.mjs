@@ -259,9 +259,18 @@ const latest = (() => {
   return out;
 })();
 const homeJson = JSON.stringify({
-  '@context': 'https://schema.org', '@type': 'WebSite', name: 'الفهرست', alternateName: 'Al-Fihrist',
-  url: BASE + '/', inLanguage: 'ar',
-  potentialAction: { '@type': 'SearchAction', target: BASE + '/?q={search_term_string}', 'query-input': 'required name=search_term_string' },
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite', '@id': BASE + '/#website', name: 'الفهرست', alternateName: 'Al-Fihrist',
+      url: BASE + '/', inLanguage: 'ar',
+      potentialAction: { '@type': 'SearchAction', target: BASE + '/?q={search_term_string}', 'query-input': 'required name=search_term_string' },
+    },
+    {
+      '@type': 'Organization', '@id': BASE + '/#organization', name: 'الفهرست', alternateName: 'Al-Fihrist',
+      url: BASE + '/', logo: { '@type': 'ImageObject', url: BASE + '/assets/logo-gold-96.png' },
+    },
+  ],
 });
 const home = head({
   title: SLOGAN, ogTitle: SLOGAN, titleExact: `${SLOGAN} · فهرس الرسائل الجامعية العربية`,
@@ -400,6 +409,16 @@ const TP_SCRIPT = `(function(){
     h+='<section class="section" id="cite-sec"><h2>الاقتباس</h2><div class="cite"><p id="cite-text">'+esc(citation)+'</p><button class="action" type="button" data-copy="cite-text">نسخ الاقتباس</button></div></section>';
     box.innerHTML=h;
     document.title=trim(title,70)+' · الفهرست';
+    var ld={'@context':'https://schema.org','@type':'Thesis',name:title,url:canon,inLanguage:(isEn?'en':'ar'),identifier:(handle||id)};
+    if(author) ld.author={'@type':'Person',name:author};
+    if(uni) ld.publisher={'@type':'Organization',name:uni};
+    if(year) ld.datePublished=String(year);
+    if(deg) ld.inSupportOf=deg;
+    if(subs) ld.about=subs.split(' · ').filter(Boolean);
+    var ldJson=JSON.stringify(ld);
+    ldJson=ldJson.split('<').join(String.fromCharCode(92)+'u003c');
+    var ldEl=document.createElement('script'); ldEl.type='application/ld+json'; ldEl.textContent=ldJson;
+    document.head.appendChild(ldEl);
     fetch('data/down-sources.json').then(function(r){ return r.ok? r.json() : {}; }).then(function(m){
       var note=m[srcKey];
       if(!note || !dl) return;
@@ -726,20 +745,13 @@ const manifest = {
 };
 fs.writeFileSync(path.join(ROOT, 'search/manifest.json'), JSON.stringify(manifest));
 
-/* ---------- sitemap + robots ---------- */
-const urls = [['', '1.0'], ['topics.html', '0.9'], ['universities.html', '0.9'], ['about.html', '0.5'], ['contact.html', '0.5']]
-  .concat(pageUrls)
-  .concat(RECS.map(r => [r.url, '0.7']));
-let sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-sitemap += urls.map(([l, p]) => `  <url><loc>${BASE}/${encodeURI(l)}</loc><lastmod>${BUILD_DATE}</lastmod><priority>${p}</priority></url>`).join('\n');
-sitemap += `\n</urlset>\n`;
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
+/* ---------- robots (sitemap files are written by build/sitemap.mjs) ---------- */
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 
 console.log(JSON.stringify({
   records: RECS.length, theses: thesisCount, topics: topics.length, topicPages, uniPages, universities: UNIS.length,
   idxFiles: buckets.size, splits: split.length, idxMB: +(idxBytes / 1048576).toFixed(1), maxShardKB: +(maxShard / 1024).toFixed(0), maxKey,
-  docMB: +(docBytes / 1048576).toFixed(1), sitemapUrls: urls.length,
+  docMB: +(docBytes / 1048576).toFixed(1),
   tokens: manifest.stats.tokens,
 }, null, 1));
 

@@ -1,5 +1,6 @@
 // صفحة تفاصيل كتاب واحد: book.html?id=...
 import { esc, nf, cleanTitle, cleanPublisher, cleanDate } from './bookdata.js?v=20261214u';
+import { setJsonLd, peopleList, langCode } from './jsonld.js';
 
 const $ = id => document.getElementById(id);
 const id = new URLSearchParams(location.search).get('id') || '';
@@ -36,6 +37,16 @@ async function main() {
   ].join('');
 
   const btns = [];
+  const canon = 'https://osamafwz.github.io/alfihrist/book.html?id=' + encodeURIComponent(book.id);
+  const ld = { '@context': 'https://schema.org', '@type': 'Book', name: cleanTitle(book.title), url: canon, identifier: String(book.id || '') };
+  const au = peopleList(book.author); if (au) ld.author = au;
+  const pub = cleanPublisher(book.publisher); if (pub) ld.publisher = { '@type': 'Organization', name: pub };
+  const dp = cleanDate(book.date); if (dp) ld.datePublished = String(dp);
+  const lg = langCode(book.language); if (lg) ld.inLanguage = lg;
+  const pg = parseInt(String(book.pages || '').replace(/[^\d]/g, ''), 10); if (Number.isFinite(pg) && pg > 0) ld.numberOfPages = pg;
+  if (book.subject) ld.about = String(book.subject);
+  if (book.handle) ld.sameAs = String(book.handle);
+  setJsonLd(ld);
   const isShamela = /^shamela-/.test(book.id || '');
   if (isShamela) {
     const sid = String(book.id).replace('shamela-', '');

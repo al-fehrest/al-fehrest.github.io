@@ -4,6 +4,7 @@ import { loadJSON } from './gz.js';
 import { manifest, records, abstractOf } from './artdata.js';
 import { loadFacets, detect } from './facets.js';
 import { showZeroHint, clearHint } from './xfam.js?v=167bcce007';
+import { setJsonLd } from './jsonld.js';
 
 const BASE = 'data/art/';
 const PAGE = 40;
@@ -183,6 +184,14 @@ async function latest() {
     state.journalName = jv || '';
     state.journalYear = yv || '';
     state.journalTotal = refs.length;
+    setJsonLd({
+      '@context': 'https://schema.org', '@type': 'CollectionPage',
+      name: (jv ? 'مقالات «' + jv + '»' : 'مقالات سنة ' + yv),
+      url: 'https://osamafwz.github.io/alfihrist/articles.html?' + (jv ? 'journal=' + encodeURIComponent(jv) : 'year=' + encodeURIComponent(yv)),
+      numberOfItems: refs.length,
+      inLanguage: 'ar',
+      isPartOf: { '@type': 'WebSite', name: 'الفهرست', url: 'https://osamafwz.github.io/alfihrist/' }
+    });
     const recs = await records(refs.slice(0, PAGE));
     state.rows = recs; state.page = PAGE; render(); return;
   }

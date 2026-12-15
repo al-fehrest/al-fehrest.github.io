@@ -1,5 +1,6 @@
 // Single article page: article.html?doi=...
 import { byDoi, abstractOf, manifest } from './artdata.js';
+import { setJsonLd, peopleList, langCode } from './jsonld.js';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = id => document.getElementById(id);
@@ -58,7 +59,28 @@ async function init() {
   }
   const head = a.title + (a.journal ? ' — ' + a.journal : '') + ' | الفهرست';
   setMeta(head, [a.title, a.authors, a.journal, a.year].filter(Boolean).join(' — '));
-  document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://osamafwz.github.io/alfihrist/article.html?doi=' + encodeURIComponent(a.doi));
+  const canon = 'https://osamafwz.github.io/alfihrist/article.html?doi=' + encodeURIComponent(a.doi);
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', canon);
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'ScholarlyArticle',
+    name: a.title, headline: a.title, url: canon,
+    identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: a.doi }
+  };
+  const au = peopleList(a.authors); if (au) ld.author = au;
+  const lg = langCode(a.lang); if (lg) ld.inLanguage = lg;
+  if (a.year) ld.datePublished = String(a.year);
+  if (a.pages) ld.pagination = String(a.pages);
+  if (a.journal) {
+    const per = { '@type': 'Periodical', name: a.journal };
+    if (a.issn) per.issn = String(a.issn);
+    let part = per;
+    if (a.volume) part = { '@type': 'PublicationVolume', volumeNumber: String(a.volume), isPartOf: per };
+    if (a.issue) part = { '@type': 'PublicationIssue', issueNumber: String(a.issue), isPartOf: part };
+    ld.isPartOf = part;
+  }
+  if (a.landing || a.doi) ld.sameAs = a.landing || ('https://doi.org/' + a.doi);
+  if (a.pdf) ld.encoding = { '@type': 'MediaObject', contentUrl: a.pdf, encodingFormat: 'application/pdf' };
+  setJsonLd(ld);
   $('title').textContent = a.title;
   $('auth').innerHTML = '<bdi>' + esc(a.authors || '') + '</bdi>';
   $('crumb').textContent = a.journal || 'مقالة';
