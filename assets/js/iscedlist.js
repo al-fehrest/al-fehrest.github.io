@@ -1,6 +1,7 @@
 // قائمة سجلات مجال ISCED واحد: تحميل + عرض 40 في المرة.
 import { loadJSON } from './gz.js';
-const code = new URLSearchParams(location.search).get('code') || document.body.dataset.code || '';
+const holder = document.querySelector('[data-code]');
+const code = new URLSearchParams(location.search).get('code') || (holder && holder.getAttribute('data-code')) || '';
 const listEl = document.getElementById('isced-list');
 const moreEl = document.getElementById('isced-more');
 const cntEl = document.getElementById('isced-shown');
