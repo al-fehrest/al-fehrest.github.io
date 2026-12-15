@@ -86,10 +86,8 @@ async function init() {
   $('auth').innerHTML = '<bdi>' + esc(a.authors || '') + '</bdi>';
   $('crumb').textContent = a.journal || 'مقالة';
   const pdf = $('pdf'), land = $('land');
-  if (a.pdf) { pdf.href = a.pdf; }
+  if (a.pdf) { pdf.href = a.pdf; pdf.insertAdjacentHTML('afterend', srcChip(pdfSourceLabel(a.pdf))); }
   else { pdf.remove(); }
-  const chipHost = document.querySelector('.ab-badges');
-  if (chipHost) chipHost.insertAdjacentHTML('beforeend', srcChip(pdfSourceLabel(a.pdf)));
   land.href = a.landing || ('https://doi.org/' + a.doi);
   $('facts').innerHTML = facts(a);
   const ab = await abstractOf(a.doi);
