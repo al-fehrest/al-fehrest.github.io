@@ -470,8 +470,8 @@ section[hidden]{display:none !important}
 .hstat span{font-size:14px;font-weight:700;color:#f2af29;line-height:1.25;font-variant-numeric:tabular-nums}
 .hstat:hover{border-color:rgba(242,175,41,.75);background:rgba(242,175,41,.10)}
 @media(max-width:760px){
-  .hero-top{flex-direction:column;align-items:stretch;gap:8px}
-  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .hero-top{flex-direction:column;align-items:stretch;gap:8px;margin-bottom:10px}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 12px}
   .hstat{padding:3px 4px}
   .hstat b{font-size:9px}
   .hstat span{font-size:12.5px}
