@@ -104,7 +104,6 @@ function card(b) {
   if (b.language) meta.push(esc(b.language));
   if (b.copies && b.copies.length > 1) meta.push('<b>' + b.copies.length + ' نسخ</b>');
   const badges = [];
-  if (b.provider) badges.push('<span class="ab-badge mint">' + markWords(b.provider, state.hlToks || []) + '</span>');
   if (b.language) badges.push('<span class="ab-badge">' + esc(b.language) + '</span>');
   if (b.subject) {
     const first = String(b.subject).split(';')[0].trim();
