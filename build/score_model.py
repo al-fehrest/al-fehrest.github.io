@@ -56,13 +56,19 @@ def score_text(parts):
         return None, 0, 0, ''
     sc = defaultdict(float)
     why = defaultdict(list)
+    allowed = {}
     for m in _PAT.finditer(t):
         word = m.group(0)
         cands = [word]
         if word.startswith('ال'):
             cands.append(word[2:])
         for cand in cands:
+            ok = I.HOMONYMS_N.get(cand)
+            if ok is not None and cand not in allowed:
+                allowed[cand] = {c for c, ws in ok.items() if any(I._has(t, x) for x in ws)}
             for code, w in _W.get(cand, ()):
+                if ok is not None and code not in allowed[cand]:
+                    continue
                 sc[code] += w
                 if len(why[code]) < 4:
                     why[code].append(f'{cand}+{w:g}')
@@ -96,7 +102,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'data/art/meta/*.json*'))):
 ids1041 = set(r[1] for r in rd(os.path.join(ROOT, 'data/isced/1041.json')) if r[0] == 't')
 ids1031 = set(r[1] for r in rd(os.path.join(ROOT, 'data/isced/1031.json')) if r[0] == 't')
 
-scen = [(1, 1), (2, 2), (3, 2), (2, 3), (3, 3), (4, 3), (5, 4)]
+scen = [(1, 1), (2, 2), (3, 2), (2, 3), (3, 3), (4, 3)]
 res = {s: Counter() for s in scen}
 d1041 = {s: Counter() for s in scen}
 d1031 = {s: Counter() for s in scen}
@@ -123,7 +129,7 @@ for typ, rid, title, fields, src in records:
                 d1031[(mn, mg)]['stay' if code == '1031' else 'left'] += 1
         else:
             res[(mn, mg)]['unc'] += 1
-    if code and s1 >= 3 and (s1 - s2) >= 3:
+    if code and s1 >= 2 and (s1 - s2) >= 2:
         sample2.append((code, title[:95], s1, s1 - s2, why[:60]))
 
 total = len(records)
@@ -139,7 +145,7 @@ json.dump(out, open('/tmp/scen5.json', 'w'), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False, indent=1))
 random.seed(5)
 samp = random.sample(sample2, min(100, len(sample2)))
-with open('/tmp/sample33.txt', 'w', encoding='utf-8') as fh:
+with open('/tmp/sample_after.txt', 'w', encoding='utf-8') as fh:
     for i, (code, title, s1, mg, why) in enumerate(samp, 1):
         fh.write(f"{i}\t{code}\t{s1:g}\t{mg:g}\t{title}\t{why}\n")
 print('sample100 written', len(samp))
