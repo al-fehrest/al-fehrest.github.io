@@ -38,11 +38,11 @@ const saneVal = (k, v) => {
 function facts(a) {
   const rows = [
     ['المجلة', a.journal], ['ISSN', a.issn], ['المجلد', a.volume], ['العدد', a.issue],
-    ['الصفحات', a.pages], ['السنة', a.year], ['النوع', a.type], ['الاستشهادات', a.citations], ['DOI', a.doi]
+    ['الصفحات', a.pages], ['السنة', a.year], ['النوع', a.type], ['الاستشهادات', a.citations], [/^asjp-/.test(String(a.doi)) ? 'معرّف ASJP' : 'DOI', a.doi]
   ].filter(r => saneVal(r[0], r[1]));
   return rows.map(([k, v]) => {
     if (k === 'DOI') {
-      const href = a.landing || ('https://doi.org/' + a.doi);
+      const href = a.landing || (/^asjp-/.test(String(a.doi)) ? '' : 'https://doi.org/' + a.doi);
       return '<dt>' + k + '</dt><dd><a href="' + esc(href) + '" target="_blank" rel="noopener" style="direction:ltr;display:inline-block">' + esc(v) + '</a></dd>';
     }
     return '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>';
