@@ -331,8 +331,9 @@ def main():
     for old in os.listdir(ldir):
         os.remove(os.path.join(ldir, old))
     for code, rows in lists.items():
+        payload = rows[:5000] if code == 'unc' else rows  # قائمة «غير مصنّف» مقتطعة للأداء
         with open(os.path.join(ldir, code + '.json'), 'w', encoding='utf-8') as fh:
-            json.dump(rows, fh, ensure_ascii=False, separators=(',', ':'))
+            json.dump(payload, fh, ensure_ascii=False, separators=(',', ':'))
     out['list_files'] = {c: len(r) for c, r in lists.items()}
     with open(os.path.join(ROOT, 'data/isced.json'), 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)

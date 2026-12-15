@@ -36,7 +36,7 @@ const OG_IMAGE = (() => {
 })();
 const ASSET_V = (() => {
   const h = crypto.createHash('sha1');
-  for (const f of ['assets/css/site.css', 'assets/js/search.js', 'assets/js/page.js', 'assets/js/text.js', 'assets/js/families.js']) {
+  for (const f of ['assets/css/site.css', 'assets/js/search.js', 'assets/js/page.js', 'assets/js/text.js', 'assets/js/families.js', 'assets/js/iscedlist.js', 'assets/js/srcbox.js', 'assets/js/jsonld.js']) {
     try { h.update(fs.readFileSync(path.join(ROOT, f))); } catch {}
   }
   return h.digest('hex').slice(0, 10);
@@ -796,7 +796,7 @@ try {
 ` + footer('');
   write('isced.html', idxHtml);
   const page = (code, name, kind) => {
-    const s = prefix(code);
+    const s = code === 'unc' ? { t: UN.t, b: UN.b, a: UN.a, total: unTotal } : prefix(code);
     const kids = kind === 'b' ? Object.keys(N).filter(n => n.startsWith(code) && n !== code)
       : kind === 'n' ? Object.keys(D).filter(d => d.startsWith(code)) : [];
     const kidsTable = kids.length

@@ -40,6 +40,9 @@ async function init() {
     if (moreEl) moreEl.style.display = 'none';
     return;
   }
+  if (code === 'unc') {
+    listEl.insertAdjacentHTML('beforebegin', '<p class="rescount">القائمة مختصرة: أول ' + nf(rows.length) + ' سجل غير مصنّف (العدد الكلي في الأعلى).</p>');
+  }
   render();
 }
 if (moreEl) moreEl.addEventListener('click', render);
