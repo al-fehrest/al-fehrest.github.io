@@ -496,8 +496,16 @@ section[hidden]{display:none !important}
 @media(max-width:640px){.isced-row{flex-direction:column;align-items:flex-start;gap:6px}.isced-table th,.isced-table td{padding:8px;font-size:12.5px}}
 .hero-topics{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:9px;background:var(--navy);color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;line-height:2.9;border:1px solid var(--navy)}
 .hero-topics:hover{background:#12233d;color:#fff}
+
+/* زرار «تصفح حسب التخصص»: تحت خانة البحث على الموبايل، جنبها على الديسكتوب */
+@media(max-width:760px){
+  .searchbox{flex-wrap:wrap}
+  .searchbox input{flex:1 1 auto;min-width:180px}
+  .searchbox .hero-topics{flex:0 0 100%;order:20;margin-top:9px;line-height:2.6}
+}
+
 @media(max-width:640px){.hero-topics{line-height:2.4;font-size:13px;padding:0 12px}}
-@media(max-width:400px){.navlinks a.opt{display:none}}
+@media(max-width:400px){.navlinks a.opt{display:none}.navlinks{gap:6px}.navlinks a{font-size:11.5px;padding:3px 1px;letter-spacing:-0.2px}}
 /* تدرّج مستويات جدول ISCED: واسع (ذهبي) → ضيق (cream) → تفصيلي (أبيض) */
 .isced-table tr.isced-broad{background:var(--gold-wash,#fdf3dd);border-top:2px solid #F2AF29}
 .isced-table tr.isced-broad td{font-weight:700;color:var(--navy);font-size:14.5px}
