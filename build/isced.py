@@ -283,11 +283,7 @@ def main():
         if not recs:
             continue
         for rid, d in recs.items():
-            code, fld, kw = classify([('subjects', d[10]), ('college', d[4]), ('topic', d[12])], title=(d[0] or d[1]))
-            if not code:
-                # موضوع الموقع نفسه دليل صريح فقط لو مش «مواضيع أخرى»
-                code = TOPIC_TO_CODE.get(d[11] or '', '')
-                fld, kw = ('site-topic', d[12]) if code else (None, None)
+            code, fld, kw = classify([('subjects', d[10]), ('college', d[4])], title=(d[0] or d[1]))
             if code:
                 t_cnt[code] += 1; t_by[(code, fld)] += 1
             else:

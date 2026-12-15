@@ -173,7 +173,7 @@ async function search(q, expanded) {
       return search(f.terms.slice(0, 6).join(' '), true);
     }
   }
-  state.rows = rows; state.page = PAGE; render();
+  state.rows = await filterByTopic(rows); state.page = PAGE; render();
 }
 
 async function latest() {
@@ -194,13 +194,13 @@ async function latest() {
       isPartOf: { '@type': 'WebSite', name: 'الفهرست', url: 'https://osamafwz.github.io/alfihrist/' }
     });
     const recs = await records(refs.slice(0, PAGE));
-    state.rows = recs; state.page = PAGE; render(); return;
+    state.rows = await filterByTopic(recs); state.page = PAGE; render(); return;
   }
   state.refs = null; state.journalName = ''; state.journalYear = ''; state.journalTotal = 0;
-  state.rows = shuffled(mf.latest || [], 20).map(r => ({
+  state.rows = await filterByTopic(shuffled(mf.latest || [], 20).map(r => ({
     doi: r[0], title: r[1], authors: r[2], journal: r[3], year: r[4],
     pdf: r[7] || '', landing: '', issn: '', volume: '', issue: '', pages: '', citations: ''
-  }));
+  })));
   state.page = PAGE; render();
 }
 
@@ -227,7 +227,7 @@ async function init() {
     const o = document.createElement('option'); o.value = j; o.textContent = j + ' (' + c.toLocaleString('en-US') + ')';
     jsEl.appendChild(o);
   }
-  if (tpEl) { tpEl.disabled = true; tpEl.title = 'تصنيفات المقالات هتيجي في تحديث جاي'; }
+  if (tpEl) { fillTopics(); }
   const U = new URLSearchParams(location.search);
   if (U.get('q')) qEl.value = U.get('q');
   if (U.get('journal')) {
@@ -239,6 +239,43 @@ async function init() {
   }
   if (U.get('year')) yrEl.value = U.get('year');
   if (qEl.value.trim()) await search(qEl.value); else await latest();
+}
+
+/* ---------- فلتر التخصص (ISCED-F 2013) ---------- */
+let ISCED = null, AMAP = null, topicsReady = false;
+
+async function fillTopics() {
+  if (topicsReady) return;
+  topicsReady = true;
+  try {
+    ISCED = await loadJSON('data/isced.json');
+    const b = (ISCED && ISCED.taxonomy && ISCED.taxonomy.broad) || {};
+    for (const code of Object.keys(b)) {
+      const o = document.createElement('option');
+      o.value = code; o.textContent = code + ' ' + b[code];
+      tpEl.appendChild(o);
+    }
+    tpEl.title = 'تصنيف ISCED-F 2013';
+  } catch (e) { /* الفلتر يفضل معطّل والبحث يكمل */ }
+}
+
+async function topicCodeOf(doi) {
+  if (!AMAP) {
+    try { AMAP = await loadJSON('data/isced/amap.json'); } catch (e) { AMAP = {}; }
+  }
+  const c = AMAP && AMAP[doi];
+  return c ? String(c) : '';
+}
+
+async function filterByTopic(rows) {
+  const t = tpEl && tpEl.value;
+  if (!t) return rows;
+  const out = [];
+  for (const r of rows) {
+    const c = await topicCodeOf(r.doi);
+    if (c && c.startsWith(t)) out.push(r);
+  }
+  return out;
 }
 
 let timer = null;

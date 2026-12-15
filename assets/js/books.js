@@ -215,7 +215,7 @@ async function search(q, expanded) {
   let recs = await records(allRefs.slice(0, 10));
   if (seq !== state.seq) return;
   let rows = finish(recs);
-  if (rows.length) { state.rows = rows; state.page = PAGE; render(); }
+  if (rows.length) { state.rows = await filterByTopic(rows); state.page = PAGE; render(); }
   if (allRefs.length > 10) {
     const more = await records(allRefs.slice(10));
     if (seq !== state.seq) return;
@@ -233,7 +233,7 @@ async function search(q, expanded) {
       state.facet = null;
     }
   }
-  state.rows = rows; state.page = PAGE; render();
+  state.rows = await filterByTopic(rows); state.page = PAGE; render();
 }
 
 function sortRows(rows) {
@@ -274,7 +274,7 @@ function latest() {
     pages: r[5] || '', hasPdf: r[6] || 0, provider: r[7] || '', shard: r[8]
   }));
   if (pv || lv) rows = rows.filter(r => (!pv || r.provider === pv) && (!lv || r.language === lv));
-  state.rows = rows; state.page = PAGE; render();
+  state.rows = await filterByTopic(rows); state.page = PAGE; render();
 }
 
 async function init() {
@@ -289,10 +289,40 @@ async function init() {
     const o = document.createElement('option'); o.value = name; o.textContent = name + ' (' + n + ')';
     $('lang').appendChild(o);
   }
+  fillTopics();
   const U = new URLSearchParams(location.search);
   if (U.get('q')) $('q').value = U.get('q');
   if (U.get('provider')) $('provider').value = U.get('provider');
   if (U.get('q')) await search($('q').value); else latest();
+}
+
+
+/* ---------- فلتر التخصص (ISCED-F 2013) ---------- */
+let BISCED = null, BMAP = null, bTopicsReady = false;
+
+async function fillTopics() {
+  const tp = $('topic');
+  if (!tp || bTopicsReady) return;
+  bTopicsReady = true;
+  try {
+    BISCED = await loadJSON('data/isced.json');
+    const b = (BISCED && BISCED.taxonomy && BISCED.taxonomy.broad) || {};
+    for (const code of Object.keys(b)) {
+      const o = document.createElement('option');
+      o.value = code; o.textContent = code + ' ' + b[code];
+      tp.appendChild(o);
+    }
+    tp.title = 'تصنيف ISCED-F 2013';
+  } catch (e) { /* الفلتر يفضل معطّل والبحث يكمل */ }
+}
+
+async function filterByTopic(rows) {
+  const tp = $('topic');
+  const t = tp && tp.value;
+  if (!t) return rows;
+  if (!BMAP) { try { BMAP = await loadJSON('data/isced/bmap.json'); } catch (e) { BMAP = {}; } }
+  if (!BMAP) return rows;
+  return rows.filter(r => { const c = BMAP[r.id]; return c && String(c).startsWith(t); });
 }
 
 let timer = null;

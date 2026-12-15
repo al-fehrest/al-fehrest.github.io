@@ -9,7 +9,7 @@ import { norm, indexTokens, shardKey, shardFile } from '../assets/js/text.js';
 // تصنيف ISCED-F 2013 يُحدَّث من السجلات قبل بناء الصفحات (بدون أي تخمين: الحقول الصريحة فقط).
 try {
   const ROOT0 = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-  execFileSync('python3', [path.join(ROOT0, 'build', 'isced.py')], { stdio: 'inherit' });
+  if (!process.env.ISCED_SKIP) execFileSync('python3', [path.join(ROOT0, 'build', 'isced.py')], { stdio: 'inherit' });
 } catch (e) { console.error('isced.py failed', e.message); }
 
 const DEPT_JUNK = /^(?:theses?|'?s\s+theses|doctoral\s+dissertations?|masters?\s+dissertations?|master'?s\s+theses|research|articles?|papers?|رسائل|رسائل الماجستير|رسائل الدكتوراه)$/i;
@@ -791,9 +791,9 @@ try {
     return { t, b, a, total: t + b + a };
   };
   const UN = { t: by.theses[''] || 0, b: by.books[''] || 0, a: by.articles[''] || 0 };
-  const rowLine = (c, name) => {
+  const rowLine = (c, name, base = 'isced/') => {
     const s = prefix(c);
-    return `<tr><td><a href="${'isced/' + c + '.html'}"><code>${c}</code> ${esc(name)}</a></td><td>${num(s.t)}</td><td>${num(s.b)}</td><td>${num(s.a)}</td><td><b>${num(s.total)}</b></td></tr>`;
+    return `<tr><td><a href="${base + c + '.html'}"><code>${c}</code> ${esc(name)}</a></td><td>${num(s.t)}</td><td>${num(s.b)}</td><td>${num(s.a)}</td><td><b>${num(s.total)}</b></td></tr>`;
   };
   const tableHead = '<tr><th>المجال والكود</th><th>رسائل</th><th>كتب</th><th>مقالات</th><th>الإجمالي</th></tr>';
   const idx = Object.keys(B).map(b => {
@@ -824,7 +824,7 @@ try {
     const kids = kind === 'b' ? Object.keys(N).filter(n => n.startsWith(code) && n !== code)
       : kind === 'n' ? Object.keys(D).filter(d => d.startsWith(code)) : [];
     const kidsTable = kids.length
-      ? `<table class="isced-table"><thead>${tableHead}</thead><tbody>${kids.map(k => rowLine(k, kind === 'b' ? N[k] : D[k])).join('')}</tbody></table>`
+      ? `<table class="isced-table"><thead>${tableHead}</thead><tbody>${kids.map(k => rowLine(k, kind === 'b' ? N[k] : D[k], '')).join('')}</tbody></table>`
       : '';
     const hasList = fs.existsSync(path.join(ROOT, 'data', 'isced', code + '.json')) || fs.existsSync(path.join(ROOT, 'data', 'isced', code + '.json.gz'));
     const listBlock = hasList
