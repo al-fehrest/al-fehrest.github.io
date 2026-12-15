@@ -269,7 +269,6 @@ mark{background:#F2AF29;color:#000000;border-radius:3px;padding:0 2px}
   .share-btn svg{width:14px;height:14px}
 }
 @media(max-width:640px){
-  :root{--header-h:93px}
   .topics,.topics.big{grid-template-columns:repeat(2,1fr);gap:9px}
   .topic{padding:14px 11px}
   .navlinks a.opt{display:none}

@@ -294,6 +294,26 @@ const homeJson = JSON.stringify({
     },
   ],
 });
+
+// كتلة الهيدر+الهيرو الموحّدة (نفس الرئيسية) — الفرق الوحيد: نص خانة البحث والإجراء
+function heroBlock(action, ph, iid) {
+  const id = iid || 'q';
+  return `<section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-top">
+        <div class="hero-lead-row"><p class="hero-lead">ابدأ من هنا.</p><a class="hero-topics" href="isced.html">تصفح حسب التخصص</a></div>
+        <div class="hero-stats">${HERO_STATS.map(([label, n, href]) => `<a class="hstat" href="${href}"><span>${num(n)}</span><b>${label}</b></a>`).join('')}</div>
+      </div>
+      <form class="searchbox" id="search-form" role="search" action="${action}" method="get">
+        <span class="glass" aria-hidden="true">⌕</span>
+        <input id="${id}" name="q" type="search" placeholder="${ph}" autocomplete="off" spellcheck="false" aria-label="ابحث">
+        <button type="button" class="search-clear" id="clear" aria-label="مسح البحث">×</button>
+        <button type="submit">ابحث الآن</button>
+      </form>
+    </div>
+  </section>`;
+}
+
 const home = head({
   title: SLOGAN, ogTitle: SLOGAN, titleExact: `${SLOGAN} · فهرس الرسائل الجامعية العربية`,
   desc: `${SLOGAN}. فهرس ${num(RECS.length)} رسالة جامعية من ${num(UNIS.length)} جامعة عربية: بحث فوري في العنوان والباحث والجامعة والكلية والمشرف، ورابط مباشر لملف كل رسالة من المصدر.`,
@@ -301,20 +321,7 @@ const home = head({
   extra: `<script type="module" src="assets/js/search.js?v=${ASSET_V}"></script><script type="module" src="assets/js/families.js?v=${ASSET_V}"></script><script type="module" src="assets/js/picks.js?v=${ASSET_V}"></script>`,
 }) + header('', '') + `
 <main>
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <div class="hero-top">
-        <div class="hero-lead-row"><p class="hero-lead">ابدأ من هنا.</p><a class="hero-topics" href="isced.html">تصفح حسب التخصص</a></div>
-        <div class="hero-stats">${HERO_STATS.map(([label, n, href]) => `<a class="hstat" href="${href}"><span>${num(n)}</span><b>${label}</b></a>`).join('')}</div>
-      </div>
-      <form class="searchbox" id="search-form" role="search" action="index.html" method="get">
-        <span class="glass" aria-hidden="true">⌕</span>
-        <input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة..." autocomplete="off" spellcheck="false" aria-label="ابحث في الرسائل">
-        <button type="button" class="search-clear" id="clear" aria-label="مسح البحث">×</button>
-        <button type="submit">ابحث الآن</button>
-      </form>
-    </div>
-  </section>
+  ${heroBlock('index.html', 'ابحث بعنوان الرسالة أو المؤلف أو الجامعة...')}
 
   <section class="picks" id="picks" hidden aria-label="مختارات من العائلات">
     <div class="wrap">
@@ -813,7 +820,7 @@ try {
     desc: 'تصنيف موضوعات الفهرست على التصنيف الدولي لمجالات التعليم ISCED-F 2013 بالأسماء والأكواد العربية الرسمية، مع عدد السجلات في كل مجال.',
     canonical: BASE + '/isced.html', rel: '',
     jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'تصنيف الموضوعات ISCED-F 2013', url: BASE + '/isced.html', inLanguage: 'ar', isPartOf: { '@type': 'WebSite', name: 'الفهرست', url: BASE + '/' } }),
-  }) + header('', '') + `
+  }) + header('', '') + heroBlock('index.html', 'ابحث بعنوان الرسالة أو المؤلف أو الجامعة...') + `
 <main><section class="wrap" style="padding:28px 0 10px">
   <p class="crumbs"><a href="index.html">الفهرست</a> / <span>تصنيف الموضوعات</span></p>
   <h1>تصنيف الموضوعات — ISCED-F 2013</h1>

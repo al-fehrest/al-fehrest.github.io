@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>الفهرست · المقالات العلمية</title>
-<link rel="stylesheet" href="assets/css/site.css?v=e0e378dce2">
+<link rel="stylesheet" href="assets/css/site.css?v=733e34a907">
 <style>
 .page-head{background:var(--cream);border-bottom:1px solid var(--line);padding:34px 0 26px}
 .page-head h1{font-family:'Plex Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:38px;line-height:1.25;margin:6px 0 8px;color:var(--navy)}
@@ -80,11 +80,14 @@
 <main>
 <section class="hero">
     <div class="wrap hero-inner">
-      <p class="hero-lead">ابدأ من هنا.</p>
+      <div class="hero-top">
+        <div class="hero-lead-row"><p class="hero-lead">ابدأ من هنا.</p><a class="hero-topics" href="isced.html">تصفح حسب التخصص</a></div>
+        <div class="hero-stats"><a class="hstat" href="books.html"><span>27,939</span><b>الكتب</b></a><a class="hstat" href="theses.html"><span>174,485</span><b>الرسائل العلمية</b></a><a class="hstat" href="articles.html"><span>166,914</span><b>المقالات العلمية</b></a><a class="hstat" href="magazines.html"><span>1,322</span><b>المجلات العلمية</b></a></div>
+      </div>
       <form class="searchbox" id="search-form" role="search" action="articles.html" method="get">
         <span class="glass" aria-hidden="true">⌕</span>
         <input id="q" name="q" type="search" placeholder="ابحث بعنوان المقال أو المؤلف أو الكلمة في الملخص..." autocomplete="off" spellcheck="false" aria-label="ابحث في الرسائل">
-        <button type="button" class="search-clear" id="clear" aria-label="مسح البحث" onclick="var i=document.getElementById('q');i.value='';i.dispatchEvent(new Event('submit',{bubbles:true}));i.focus()">×</button>
+        <button type="button" class="search-clear" id="clear" aria-label="مسح البحث">×</button>
         <button type="submit">ابحث الآن</button>
       </form>
     </div>
@@ -110,5 +113,6 @@
 
 
 </main>
-<script type="module" src="assets/js/articles.js?v=e0e378dce2"></script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "610dcd6d4e8945fea90446efaf796e2f"}'></script><!-- End Cloudflare Web Analytics --></body></html>
+<script type="module" src="assets/js/articles.js?v=733e34a907"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "610dcd6d4e8945fea90446efaf796e2f"}'></script><!-- End Cloudflare Web Analytics --><script src="assets/js/page.js?v=733e34a907" defer></script>
+</body></html>

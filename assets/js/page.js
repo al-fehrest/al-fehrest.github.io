@@ -66,5 +66,8 @@ document.addEventListener('click', function (e) {
   document.addEventListener('DOMContentLoaded', sync);
   window.addEventListener('load', sync);
   window.addEventListener('resize', sync);
+  window.addEventListener('orientationchange', sync);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', sync);
+  if (window.ResizeObserver) new ResizeObserver(sync).observe(h);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
 })();
