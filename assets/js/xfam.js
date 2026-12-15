@@ -36,15 +36,7 @@ async function postingsUnion(f, split, tok) {
     const d = await loadJSON(f.base + shardFile(k) + '.json');
     if (!d) continue;
     let post = d[v];
-    if (!post) {
-      // مفاتيح الفهرس مبتورة (مقريز بدل المقريزي): نطابق أي مفتاح بادئة للكلمة أو العكس
-      const parts = [];
-      for (const kk in d) {
-        if (kk === v) { parts.push(d[kk]); continue; }
-        if ((v.startsWith(kk) && kk.length >= Math.max(3, v.length - 3)) || kk.startsWith(v)) parts.push(d[kk]);
-      }
-      if (parts.length) post = [].concat(...parts);
-    }
+    if (!post) { for (const kk in d) { if (kk.startsWith(v)) { post = d[kk]; break; } } }
     if (!post) continue;
     if (Array.isArray(post)) { for (const p of post) set.add(p[0] + ':' + p[1]); }
     else { for (const kk of Object.keys(post)) set.add(kk); }
@@ -75,8 +67,20 @@ async function countFam(f, toks) {
 
 // كتب: نجمّع النسخ في أعمال بنفس مفتاح books.js
 const META_CAP = 1200;
-async function booksCounts(f, toks) {
-  const refs = await refsFam(f, toks);
+async function booksCounts(f, toks, q) {
+  let refs = await refsFam(f, toks);
+  if (!refs.length && q) {
+    try {
+      await loadFacets();
+      const fc = detect(q);
+      if (fc) {
+        for (const t of (fc.terms || []).slice(0, 8)) {
+          refs = await refsFam(f, tokenize(t));
+          if (refs.length) break;
+        }
+      }
+    } catch (e) {}
+  }
   if (!refs.length) return { n: 0, copies: 0 };
   if (refs.length > META_CAP) return { n: refs.length, copies: refs.length, rough: true };
   const byShard = new Map();
@@ -122,7 +126,7 @@ export async function countsFor(q, exclude) {
     let n = 0;
     try {
       if (f.kind === 'mag') n = await countMagazines(toks);
-      else if (f.key === 'books') { n = (await booksCounts(f, toks)).n; }
+      else if (f.key === 'books') { n = (await booksCounts(f, toks, q)).n; }
       else n = await countFam(f, toks);
     } catch (e) { n = 0; }
     if (n > 0) out.push({ ...f, n });
@@ -322,7 +326,7 @@ export async function countsAll(q) {
   await Promise.all(out.map(async f => {
     try {
       if (f.kind === 'mag') f.n = await countMagazines(toks);
-      else if (f.key === 'books') { const bc = await booksCounts(f, toks); f.n = bc.n; f.copies = bc.copies; }
+      else if (f.key === 'books') { const bc = await booksCounts(f, toks, q); f.n = bc.n; f.copies = bc.copies; }
       else f.n = await countFam(f, toks);
     } catch (e) { f.n = 0; }
   }));
