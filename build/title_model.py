@@ -66,7 +66,10 @@ for i,(rid,title) in enumerate(recs):
         out[rid]=('', 'conflict') if (QA[i]>=TH and PA[i]!=code) else (code, reason)
     elif QA[i]>=TH: out[rid]=(PA[i],'model')
     else: out[rid]=('', reason)
-json.dump(out, open('/tmp/ml_out.json','w'), ensure_ascii=False)
+json.dump(out, open(os.path.join(ROOT,'data','isced','ml_out.json'),'w'), ensure_ascii=False)
+import joblib
+joblib.dump({'vec':vecF,'clf':clfF,'th':TH,'classes':list(clfF.classes_)}, os.path.join(ROOT,'build','title_model.joblib'))
+print('model saved', flush=True)
 c=Counter(v[1] for v in out.values()); print('ASSIGN', dict(c), flush=True)
 print('classified', sum(1 for v in out.values() if v[0]), 'of', len(recs), flush=True)
 mod=[(out[r][0], t) for r,t in recs if out[r][1]=='model']
