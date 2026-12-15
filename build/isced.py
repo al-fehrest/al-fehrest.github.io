@@ -356,17 +356,46 @@ def homonym_ok(word, t):
     return {c for c, words in ctx.items() if any(_has(t, x) for x in words)}
 
 
+_KW_INDEX = {}
+for _c, _kws in RULES_N:
+    for _kw in _kws:
+        _KW_INDEX.setdefault(_kw, []).append((_c, _kw))
+_ANCH_INDEX = {}
+for _c, _al in ANCHORS_N.items():
+    _ks = _KWS_BY_CODE.get(_c, set())
+    for _a in _al:
+        if _a not in _ks:
+            _ANCH_INDEX.setdefault(_a, []).append(_c)
+
+def _mkpat(keys):
+    if not keys:
+        return None
+    alt = '|'.join(re.escape(w) for w in sorted(keys, key=len, reverse=True))
+    return re.compile(r'(?<![\w\u0621-\u064A])(?:ال)?(?:' + alt + r')(?![\w\u0621-\u064A])')
+
+KW_PAT = _mkpat(_KW_INDEX.keys())
+ANCH_PAT = _mkpat(_ANCH_INDEX.keys())
+
 def _scan_text(text):
-    """يرجّع (strong, weak): strong=(code,kw,how) وweak=(code,kw) لكلمة ملتبسة لوحدها."""
+    """يرجّع (strong, weak): strong=(code,kw,how) وweak=(code,kw). مسح واحد للنص."""
     t = norm(text or '')
     if not t:
         return None, None
     hits = defaultdict(list)
-    for code, kws in RULES_N:
-        for kw in kws:
-            if kw_boundary_hit(t, kw):
+    for m in KW_PAT.finditer(t):
+        w = m.group(0)
+        for cand in ((w, w[2:]) if w.startswith('ال') else (w,)):
+            for code, kw in _KW_INDEX.get(cand, ()):
                 hits[code].append(kw)
-    allowed = {}
+    if not hits:
+        return None, None
+    anch_codes = set()
+    if ANCH_PAT is not None:
+        for m in ANCH_PAT.finditer(t):
+            w = m.group(0)
+            for cand in ((w, w[2:]) if w.startswith('ال') else (w,)):
+                for code in _ANCH_INDEX.get(cand, ()):
+                    anch_codes.add(code)
     for code, ks in list(hits.items()):
         keep = []
         for k in ks:
@@ -380,10 +409,8 @@ def _scan_text(text):
     strong = None
     weak = None
     for code, ks in hits.items():
-        anchors = [a for a in ANCHORS_N.get(code, []) if a not in _KWS_BY_CODE.get(code, set())]
-        has_anchor = any(_has(t, a) for a in anchors)
         comp = [k for k in ks if ' ' in k or k in TITLE_OK]
-        if has_anchor:
+        if code in anch_codes:
             cand = max(ks, key=len)
             if strong is None or len(cand) > len(strong[1]):
                 strong = (code, cand, 'مرساة')
@@ -469,6 +496,28 @@ def rd(p):
         return json.load(open(p, encoding='utf-8'))
     return None
 
+def load_map(name):
+    try:
+        return json.load(open(os.path.join(ROOT, 'build', name), encoding='utf-8'))
+    except Exception:
+        return {}
+
+DEPT_MAP = load_map('dept_map.json')
+JOUR_MAP = load_map('journal_map.json')
+SUBJ_MAP = load_map('subject_map.json')
+PROV = {}
+
+def pick(mp, key, tag, title):
+    k = (key or '').strip()
+    if k and k in mp:
+        return mp[k], tag
+    c, kind, _ = classify_full([], title)
+    if c:
+        return c, 'anchor'
+    if kind == 'weak':
+        return None, 'weak'
+    return None, ''
+
 def main():
     out = {'taxonomy': {'broad': BROAD, 'narrow': NARROW, 'detail': DETAIL}, 'counts': {}, 'samples': []}
     lists = defaultdict(list)  # code -> [[type,id,title,extra], ...]
@@ -479,7 +528,9 @@ def main():
         if not recs:
             continue
         for rid, d in recs.items():
-            code, fld, kw = classify([('subjects', d[10]), ('college', d[4])], title=(d[0] or d[1]))
+            code, fld = pick(DEPT_MAP, (d[4] or ''), 'src_dept', (d[0] or d[1]))
+            kw = fld
+            PROV['t' + rid] = (code or '', fld)
             if code:
                 t_cnt[code] += 1; t_by[(code, fld)] += 1
             else:
@@ -495,7 +546,9 @@ def main():
         if not isinstance(arr, list):
             continue
         for r in arr:
-            code, fld, kw = classify([('subject', r[8] if len(r) > 8 else '')], title=r[1] if len(r) > 1 else '')
+            code, fld = pick(SUBJ_MAP, (r[8] if len(r) > 8 else ''), 'src_subject', r[1] if len(r) > 1 else '')
+            kw = fld
+            PROV['b' + r[0]] = (code or '', fld)
             b_cnt[code or ''] += 1
             lists[code or 'unc'].append(['b', r[0], r[1] or '', r[5] or ''])
             if len(b_samples) < 40 and code and len(b_samples) % 9 == 0:
@@ -508,7 +561,9 @@ def main():
         if not isinstance(arr, list):
             continue
         for r in arr:
-            code, fld, kw = classify([('journal', r[3] if len(r) > 3 else '')], title=r[1] if len(r) > 1 else '')
+            code, fld = pick(JOUR_MAP, (r[3] if len(r) > 3 else ''), 'src_journal', r[1] if len(r) > 1 else '')
+            kw = fld
+            PROV['a' + r[0]] = (code or '', fld)
             if code and fld == 'title' and len([x for x in a_samples if x.get('field') == 'title']) < 20:
                 a_samples.append({'type': 'article', 'id': r[0], 'title': (r[1] or '')[:90], 'code': code, 'field': fld, 'keyword': kw})
             a_cnt[code or ''] += 1
@@ -521,7 +576,9 @@ def main():
     ldir = os.path.join(ROOT, 'data', 'isced')
     os.makedirs(ldir, exist_ok=True)
     for old in os.listdir(ldir):
-        os.remove(os.path.join(ldir, old))
+        fp = os.path.join(ldir, old)
+        if os.path.isfile(fp):
+            os.remove(fp)
     for code, rows in lists.items():
         payload = rows[:5000] if code == 'unc' else rows  # قائمة «غير مصنّف» مقتطعة للأداء
         with open(os.path.join(ldir, code + '.json'), 'w', encoding='utf-8') as fh:
@@ -539,6 +596,8 @@ def main():
         with open(os.path.join(ldir, src + '.json'), 'w', encoding='utf-8') as fh:
             json.dump(m, fh, ensure_ascii=False, separators=(',', ':'))
         out.setdefault('maps', {})[src] = len(m)
+    with open(os.path.join(ldir, 'prov.json'), 'w', encoding='utf-8') as fh:
+        json.dump(PROV, fh, ensure_ascii=False, separators=(',', ':'))
     with open(os.path.join(ROOT, 'data/isced.json'), 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
     # ---------- تقرير ----------

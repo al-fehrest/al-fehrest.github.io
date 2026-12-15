@@ -1,1569 +1,2349 @@
 {
- "min_ratio": 0.4,
+ "rule": "zero weak",
  "max_drift": 0.3,
- "sample": 100,
- "checked": 74,
- "failed": 19,
+ "checked": 81,
+ "failed": 44,
+ "totals": {
+  "src_dept": 68045,
+  "src_journal": 79646,
+  "src_subject": 11751,
+  "anchor": 16478,
+  "weak": 0
+ },
  "domains": [
   {
    "code": "0912",
    "name": "الطب",
-   "count": 18604,
-   "ratio": 0.66,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Hybrid Force Tracking Impedance Control-Based Autonomous Robotic System for Tooth Brushing",
-     "a"
-    ],
-    [
-     "Effectiveness of Goserelin 10.8mg on Ovarian Suppression in Premenopausal Hormone receptor",
-     "a"
-    ],
-    [
-     "\"Effect of bone marrow-derived Mesenchymal Stem Cells on Ischemic-reperfused Hearts in Adu",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0221",
-   "name": "الدين واللاهوت",
-   "count": 10773,
-   "ratio": 0.37,
+   "count": 24227,
+   "reasons": {
+    "src_dept": 15341,
+    "src_journal": 8666,
+    "src_subject": 0,
+    "anchor": 220,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "فشل",
-   "why": "نسبة المطابقة 37% < 40%",
+   "why": "تغيّر 30% عن آخر نشر (18604)",
    "samples": [
     [
-     "تطبيق مقصد حفظ النفس في نازلة الفرز الطبي عند ندرة الموارد الصحية (دراسة فقهية مقارنة) An ",
-     "a"
+     "استقصاء الوظيفة الدرقية عند األطفال المصابين  باعتالل عضلة قلبية توسعي",
+     "t",
+     "src_dept"
     ],
     [
-     "المذهب الإنساني تاريخه ونشأته وتطبيقاته دراسة نقدية",
-     "a"
+     "Application of stereotactic surgery for structural ganglionic brain lesions",
+     "t",
+     "src_dept"
     ],
     [
-     "قواعد النظر الاجتهادي عند أبي عبد الله المقري المالكي ت 759ه من خلال كتابه : قواعد الفقه",
-     "t"
+     "ASSESSMENT OF EFFICACY AND SAFETY OF VAGINAL ACIDIFICATION WITH LACTIC ACID 3.5% PRIOR TO ",
+     "t",
+     "src_dept"
     ]
    ]
   },
   {
    "code": "0613",
    "name": "تطوير وتحليل البرمجيات والتطبيقات",
-   "count": 10516,
-   "ratio": 0.92,
-   "status": "نجح",
-   "why": "",
+   "count": 15213,
+   "reasons": {
+    "src_dept": 614,
+    "src_journal": 9884,
+    "src_subject": 0,
+    "anchor": 4715,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 45% عن آخر نشر (10516)",
    "samples": [
     [
-     "الاستخدام المسؤول لتطبيقات الذكاء الاصطناعي التوليدي في البحث العلمي وعلاقته بالكفاءة البح",
-     "a"
+     "A Customized Quality Model To Evaluate Domain Engineering In Software Product Line",
+     "t",
+     "src_dept"
     ],
     [
-     "واقع السياسات التعليمية في توظيف الذكاء الاصطناعي في التعليم العام بالمملكة العربية السعود",
-     "a"
+     "Recognizing Arabic (Indian) Hand-written Digits by Using Markov Hidden Models",
+     "t",
+     "src_dept"
     ],
     [
-     "A Deep Learning Approach for Intrusion Detection",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0232",
-   "name": "الأدب واللسانيات",
-   "count": 7618,
-   "ratio": 0.62,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Automatic Recognition of Poets for Arabic Poetry using Deep Learning Techniques (LSTM and ",
-     "t"
-    ],
-    [
-     "الأعلام :",
-     "b"
-    ],
-    [
-     "Lesions of the cerebellopontine angle Review of literature",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0511",
-   "name": "علم الأحياء",
-   "count": 6603,
-   "ratio": 0.75,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Cholesterol oxidase; Sources, biochemical properties and therapeutic applications",
-     "a"
-    ],
-    [
-     "How Corals Got Bones - Comparative Genomics Reveals the Evolution of Coral Calcification",
-     "t"
-    ],
-    [
-     "Culture Maintenance and Toxicity Assessment of Brachionus calyciflorus Exposed to Copper, ",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0413",
-   "name": "الإدارة والتنظيم",
-   "count": 6587,
-   "ratio": 0.62,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Supervised machine learning to allocate emergency department resources in disaster situati",
-     "a"
-    ],
-    [
-     "UP TO DATE MANAGEMENT OF BUDD - CHIARI SYNDROME",
-     "t"
-    ],
-    [
-     "Low-Level Laser Treatment Versus Amlexanox in the Management of major and minor Recurrent ",
-     "t"
+     "Encoder-decoder architecture for ultrasound IMC segmentation and CIMT prediction",
+     "t",
+     "src_dept"
     ]
    ]
   },
   {
    "code": "0111",
    "name": "علوم التربية",
-   "count": 6034,
-   "ratio": 0.26,
+   "count": 14101,
+   "reasons": {
+    "src_dept": 4607,
+    "src_journal": 9020,
+    "src_subject": 0,
+    "anchor": 474,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "فشل",
-   "why": "نسبة المطابقة 26% < 40%",
+   "why": "تغيّر 134% عن آخر نشر (6034)",
    "samples": [
     [
-     "أثر توظيف شبكات التواصل الاجتماعي في تحصيل طلبة  مساق مبادئ البرمجة في كلية الهندسة وتكنول",
-     "t"
+     "أثر التكامل بين ملف الإنجاز والبرنامج الذكي لمعالجة المعرفةRISK في التحصيل وتنمية التفكير ",
+     "t",
+     "src_dept"
     ],
     [
-     "Competency Preparedness of Baccalaureate Nursing Graduates and Practice Expectations at En",
-     "t"
+     "مدى توظيف المنحى البنائيّ في تدريس المفاهيم النحويّة من وجهة نظر معلمي اللغة العربية في مح",
+     "t",
+     "src_dept"
     ],
     [
-     "تقويم اداء معلمى الرياضيات بمرحلة الاساس بولاية الخرطوم",
-     "t"
+     "مدى تقبل معلمي الرياضيات لتعليمها عن بعد وعلاقة ذلك بممارساتهم التدريسية في مدينة نابلس",
+     "t",
+     "src_dept"
     ]
    ]
   },
   {
-   "code": "0321",
-   "name": "الصحافة وإعداد التقارير",
-   "count": 5831,
-   "ratio": 0.88,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Cyberattacks and Solutions for Future Factories",
-     "a"
-    ],
-    [
-     "Deep Learning-Based Estimation of Li-Ion Battery State of Charge: Comparative Analysis of ",
-     "a"
-    ],
-    [
-     "مستويات امتلاك الشباب الجامعي المصري لمهارات التربية الإعلامية الرقمية وعلاقتها بجودة إنتا",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0311",
-   "name": "الاقتصاد",
-   "count": 4691,
-   "ratio": 0.26,
+   "code": "0232",
+   "name": "الأدب واللسانيات",
+   "count": 10918,
+   "reasons": {
+    "src_dept": 4820,
+    "src_journal": 1994,
+    "src_subject": 2756,
+    "anchor": 1348,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "فشل",
-   "why": "نسبة المطابقة 26% < 40%",
+   "why": "تغيّر 43% عن آخر نشر (7618)",
    "samples": [
     [
-     "معوقات الصادرات الحيوانية في السودان خلال الفترة 1995 - 2016",
-     "t"
+     "النظم القرأني في قصة سيدنا نوح عليه السلام  دراسة في الدلالة والأسلوب",
+     "t",
+     "src_dept"
     ],
     [
-     "محددات الإستثمار في السودان(1990-2015م)",
-     "t"
+     "The Translation of Fashion Terminologies into Arabic: Arabic-English Code Mixing in Fashio",
+     "t",
+     "src_dept"
     ],
     [
-     "دور إستراتيجية الإنتاج الأنظف في تحسين القدرة التنافسية في المؤسسة الصناعية : دراسة ميداني",
-     "t"
+     "خطاب السّلطة والمعارضة في الأدب العبّاسيّ – نماذج مختارة – دراسة حضاريّة ونقديّة ثقافيّة م",
+     "t",
+     "anchor"
     ]
    ]
   },
   {
-   "code": "0222",
-   "name": "التاريخ والآثار",
-   "count": 4353,
-   "ratio": 0.2,
+   "code": "0413",
+   "name": "الإدارة والتنظيم",
+   "count": 10913,
+   "reasons": {
+    "src_dept": 5663,
+    "src_journal": 5112,
+    "src_subject": 26,
+    "anchor": 112,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "فشل",
-   "why": "نسبة المطابقة 20% < 40%",
+   "why": "تغيّر 66% عن آخر نشر (6587)",
    "samples": [
     [
-     "مشهد الامام، او، مدينة النجف /",
-     "b"
+     "A LASSO-BASED DEA FOR ECO-EFFICIENCY PERFORMANCE ASSESSMENT FOR THE GLOBAL FOOD AND BEVERA",
+     "t",
+     "src_dept"
     ],
     [
-     "البداية والنهاية في التاريخ",
-     "b"
+     "انعكاسات الازمات المالية على تدفقات الاستثمارات الاجنبية المباشرة الى الاقتصاديات العربية",
+     "t",
+     "src_dept"
     ],
     [
-     "تجارب الأمم",
-     "b"
+     "تفعيل دور أسواق الأوراق المالية وأثرها على النمو الإقتصادي دراسة « سوق عمان للأوراق المالي",
+     "t",
+     "src_dept"
     ]
    ]
   },
   {
-   "code": "1014",
-   "name": "الرياضة",
-   "count": 4092,
-   "ratio": 0.98,
+   "code": "0221",
+   "name": "الدين واللاهوت",
+   "count": 9127,
+   "reasons": {
+    "src_dept": 1294,
+    "src_journal": 425,
+    "src_subject": 6396,
+    "anchor": 1012,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "نجح",
    "why": "",
    "samples": [
     [
-     "\"استراتيجيات تصميم الوحدات التدريبية الجماعية مع مراعاة الفروق الفردية في تطوير القوة والس",
-     "a"
+     "مدى خضوع البنوك الإسلامية للقوانين الوضعية وتطابق ذلك مع أحكام الإسلام البنك الإسلامي الفل",
+     "t",
+     "src_dept"
     ],
     [
-     "برنامج تعليمي مقترح للطالب المعلم للتواصل مع الصم وضعاف السمع بدرس التربية الرياضية",
-     "a"
+     "وهبة الزحيلي واختياراته الفقهية في المعاملات المالية المعاصرة - دراسة مقارنة",
+     "t",
+     "src_dept"
     ],
     [
-     "فاعلية التمرينات العلاجية و الإسكيميا - هيبريميا على بعض المتغيرات البدنية لمصابي قطع الرب",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0714",
-   "name": "الإلكترونيات والأتمتة",
-   "count": 3757,
-   "ratio": 0.88,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Design and Sizing of Wind Blades Based on Generator Parameters for Small Wind Turbines for",
-     "a"
-    ],
-    [
-     "Transfer Learning for Multi-label Emotion Recognition: A Promising Approach for Biomedical",
-     "a"
-    ],
-    [
-     "Quantum Consumer Technology: Advancements in Coherence, Error Correction, and Scalability",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0731",
-   "name": "العمارة وتخطيط المدن",
-   "count": 3410,
-   "ratio": 0.28,
-   "status": "فشل",
-   "why": "نسبة المطابقة 28% < 40%",
-   "samples": [
-    [
-     "La gestion de la propreté urbaine et son impact sur l'amélioration du cadre de vie et de l",
-     "t"
-    ],
-    [
-     "الحجز التنفيذي على العقار : دراسة في التشريع الكويتي",
-     "t"
-    ],
-    [
-     "The Effect of Service Quality on Brand Loyalty at Five Star Hotels in Amman, Jordan",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0913",
-   "name": "التمريض والقبالة",
-   "count": 3275,
-   "ratio": 0.86,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Nurses’ Perception and Attitude Toward Aggressive behavior from Patients with psychiatric ",
-     "a"
-    ],
-    [
-     "Raising the Awareness of Pregnant Women Relying on Anticoagulant Agents for Improving Uter",
-     "a"
-    ],
-    [
-     "Effect of Jigsaw Cooperative Learning Strategy on Academic Achievement among Maternity Nur",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0612",
-   "name": "تصميم وإدارة قواعد البيانات والشبكات",
-   "count": 2846,
-   "ratio": 0.93,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "A computational approach to standardise prostatic resection interventions by virtual recon",
-     "a"
-    ],
-    [
-     "Assessing the Readiness of Implementing Strategic Information Systems in Libyan Universiti",
-     "a"
-    ],
-    [
-     "Handover for 5G mobile network",
-     "a"
+     "منهج تخريج الفروع على الفروع دراسة تأصيلية تطبيقية في المعاملات المالية المعاصرة",
+     "t",
+     "src_dept"
     ]
    ]
   },
   {
    "code": "0421",
    "name": "القانون",
-   "count": 2839,
-   "ratio": 0.33,
+   "count": 7552,
+   "reasons": {
+    "src_dept": 3215,
+    "src_journal": 3589,
+    "src_subject": 0,
+    "anchor": 748,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "فشل",
-   "why": "نسبة المطابقة 33% < 40%",
+   "why": "تغيّر 166% عن آخر نشر (2839)",
    "samples": [
     [
-     "الوساطة الجزائية  \"المفهوم الحديث للعدالة الناجزة للأحداث\"",
-     "t"
+     "الرعاية البديلة للأطفال فاقدي البيئة الأسرية في القانون الدولي",
+     "t",
+     "src_dept"
     ],
     [
-     "حقوق وإلتزامات مالكي الطبقات والشقق في القانون الفلسطيني/دراسة مقارنه",
-     "t"
+     "حق المقاومة المشروعة للشعب الفلسطيني المرتبط بتقرير المصير والإرهاب في ضوء القانون الدولي",
+     "t",
+     "src_dept"
     ],
     [
-     "الضبط الإداري وأثره في الحريات العامة",
-     "t"
+     "الإدعاء بالحق المدني في التشريع الفلسطيني",
+     "t",
+     "src_dept"
     ]
    ]
   },
   {
-   "code": "0841",
-   "name": "البيطرة",
-   "count": 2780,
-   "ratio": 0.84,
+   "code": "071",
+   "name": "الهندسة والحرف الهندسية",
+   "count": 7148,
+   "reasons": {
+    "src_dept": 3118,
+    "src_journal": 4030,
+    "src_subject": 0,
+    "anchor": 0,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "نجح",
    "why": "",
    "samples": [
     [
-     "Electrocoagulation in Recirculating Aquaculture Systems: An Innovative and Sustainable Str",
-     "a"
+     "Numerical Analysis and Design of Bored Concrete Pile Foundations",
+     "t",
+     "src_dept"
     ],
     [
-     "Comparative Analysis of Amylase, Lipase, and Protease Digestive Enzymes Activity in Cultur",
-     "a"
+     "Analysis & Redesign of Superstructure of Span Concrete Bridge",
+     "t",
+     "src_dept"
     ],
     [
-     "Biological and Histological Studies on Tick-Borrelia Interaction During Reproduction and T",
-     "a"
+     "ComparativeAnalysis of bridge deck between Beam - Shell And 3D Solid Finite Element Models",
+     "t",
+     "src_dept"
     ]
    ]
   },
   {
-   "code": "0412",
-   "name": "المالية والمصارف والتأمين",
-   "count": 2663,
-   "ratio": 0.84,
+   "code": "022",
+   "name": "العلوم الإنسانية عدا اللغات",
+   "count": 5245,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 5245,
+    "src_subject": 0,
+    "anchor": 0,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "نجح",
    "why": "",
    "samples": [
     [
-     "Ghazy Exchange Rate Model: A Macroeconomic Framework for Currency Valuation in Emerging Ec",
-     "a"
+     "Spatial analysis of smart tourism contrasts A comparison between tourist attractions in Ca",
+     "a",
+     "src_journal"
     ],
     [
-     "تحولات السياسة الخارجية المصرية : بين الثوابت و المتغيرات فى ظل المشهدين الدولى و الإقليمى",
-     "a"
+     "شَخْصِيةُ رَجُلِ الدِّين فِي رِوَايّة (سلاَّمَة القَسِّ)",
+     "a",
+     "src_journal"
     ],
     [
-     "حماية المؤمن له من الشروط التعسفية في عقد التأمين",
-     "t"
+     "Bibliometric Analysis of Artificial Intelligence Research in the Web of Science Database (",
+     "a",
+     "src_journal"
     ]
    ]
   },
   {
-   "code": "0531",
-   "name": "الكيمياء",
-   "count": 2568,
-   "ratio": 0.67,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Green Iron Nanoparticles and Molecular Analysis of Musa spp. Infected with Root-Knot Nemat",
-     "a"
-    ],
-    [
-     "استخدام الزيوليت / خلات السليلوز (ZCA) في مزيج الألياف لإزالة الاريثروميسين من محلول مائي ",
-     "t"
-    ],
-    [
-     "Phytochemical Profiling and Assessment of Antibacterial Activity of Linaria Tarhunensis Pa",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0521",
-   "name": "العلوم البيئية",
-   "count": 2520,
-   "ratio": 0.61,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "مستويات المجال المغناطيسي من خطوط الضغط العالي في محافظة بيت لحم",
-     "t"
-    ],
-    [
-     "THE IMPACT OF INTEGRATION BETWEEN THE NEW SALARY SYSTEM AND THE ENVIRONMENTAL BUDGET IN ST",
-     "a"
-    ],
-    [
-     "The Role of Equitable Climate Finance in Achieving the Objectives of Egypt’s National Plat",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0533",
-   "name": "الفيزياء",
-   "count": 2498,
-   "ratio": 0.26,
+   "code": "0714",
+   "name": "الإلكترونيات والأتمتة",
+   "count": 5118,
+   "reasons": {
+    "src_dept": 601,
+    "src_journal": 4509,
+    "src_subject": 0,
+    "anchor": 8,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "فشل",
-   "why": "نسبة المطابقة 26% < 40%",
+   "why": "تغيّر 36% عن آخر نشر (3757)",
    "samples": [
     [
-     "Water and Energy Consumption at King Abdullah University of Science and Technology",
-     "t"
+     "Commande par Modes Glissants d’ordre Fractionnaire d’un Convertisseur DC/DC",
+     "t",
+     "src_dept"
     ],
     [
-     "Multi-scale Modeling of Compressible Single-phase Flow in Porous Media using Molecular Sim",
-     "t"
+     "Recherche d'image par le contenu",
+     "t",
+     "src_dept"
     ],
     [
-     "Enhancement of the Signal-to-Noise Ratio in Sonic Logging Waveforms by Seismic Interferome",
-     "t"
+     "Résolution d'un probléme de commande optimale par la méthode d'itération variationnelle",
+     "t",
+     "src_dept"
     ]
    ]
   },
   {
-   "code": "0541",
-   "name": "الرياضيات",
-   "count": 2420,
-   "ratio": 0.38,
+   "code": "0511",
+   "name": "علم الأحياء",
+   "count": 4356,
+   "reasons": {
+    "src_dept": 1336,
+    "src_journal": 2887,
+    "src_subject": 0,
+    "anchor": 133,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "فشل",
-   "why": "نسبة المطابقة 38% < 40%",
+   "why": "تغيّر 34% عن آخر نشر (6603)",
    "samples": [
     [
-     "Bias And RMSE of Archimedean Copula using Moment And L-Moments Methods",
-     "a"
+     "Development of Functionalized Date Pits Adsorbent for the Removal of Boron, Lithium, and M",
+     "t",
+     "src_dept"
     ],
     [
-     "Operators and strongly exposed points in the ball  of Bergman space",
-     "t"
+     "Spatial and Temporal Distribution of Heavy Metals in Marine Sediment Along the Doha Bay",
+     "t",
+     "src_dept"
     ],
     [
-     "Classical and Modified Fractional Differential Transform Methods: Applications to Health-r",
-     "t"
+     "Fabrication of pomegranate peel extract/honey nanofibers loaded with bee venom as effectiv",
+     "t",
+     "src_dept"
     ]
    ]
   },
   {
-   "code": "0911",
-   "name": "دراسات طب الأسنان",
-   "count": 2341,
-   "ratio": 0.77,
+   "code": "051",
+   "name": "العلوم البيولوجية والمتصلة بها",
+   "count": 3831,
+   "reasons": {
+    "src_dept": 3036,
+    "src_journal": 674,
+    "src_subject": 121,
+    "anchor": 0,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "نجح",
    "why": "",
    "samples": [
     [
-     "The Effect of Cosmetic Dental Marketing Claims on Dental Students’ Attitudes, Perceived Sc",
-     "a"
+     "دراسة إحصائية للعوامل الموثرة علي تقصي مرض الحصبة في ولاية الخرطوم باستخدام التحليل العامل",
+     "t",
+     "src_dept"
     ],
     [
-     "Effect of Remineralization and Resin Infiltration on Microhardness, Mineral Content and Ce",
-     "a"
+     "دراسة تأثير ضوء ليزر الهيليوم والنيون على الخلايا الشمسية السيليكونية",
+     "t",
+     "src_dept"
     ],
     [
-     "the stability of patient specific customized plates in maxillary orthognathic surgery",
-     "a"
+     "Magnetospheric indices checkup as to investigate potential causes of the loss of the Malay",
+     "t",
+     "src_dept"
     ]
    ]
   },
   {
-   "code": "0713",
-   "name": "الكهرباء والطاقة",
-   "count": 1989,
-   "ratio": 0.89,
+   "code": "1014",
+   "name": "الرياضة",
+   "count": 3475,
+   "reasons": {
+    "src_dept": 604,
+    "src_journal": 2582,
+    "src_subject": 0,
+    "anchor": 289,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "نجح",
    "why": "",
    "samples": [
     [
-     "Luenberger Observer-Based Speed Sensor Fault Detection of BLDC Motors",
-     "a"
+     "أثر برنامج للاسترخاء والتصور العقلي على تعليم بعض المهارات الأساسية في كرة اليد لدى طلاب ك",
+     "t",
+     "src_dept"
     ],
     [
-     "Enhancing Brain Tumor Classification Accuracy through Multi-Modal MRI Analysis and Advance",
-     "a"
+     "(The Effect of Creatine Supplementation and Resistance Training on Strength, bodyTestoster",
+     "t",
+     "src_dept"
     ],
     [
-     "Intelligent Energy Management Strategy and Sizing Methodology for Hybrid Systems in Isolat",
-     "a"
+     "دور النشاط البدني الممارس في التحصيل الأكاديمي لمواد التخصص لطلاب المرحلة الثانوية - مدرسة",
+     "t",
+     "src_dept"
     ]
    ]
   },
   {
-   "code": "0811",
-   "name": "إنتاج المحاصيل والثروة الحيوانية",
-   "count": 1921,
-   "ratio": 0.49,
+   "code": "0731",
+   "name": "العمارة وتخطيط المدن",
+   "count": 3411,
+   "reasons": {
+    "src_dept": 2623,
+    "src_journal": 619,
+    "src_subject": 0,
+    "anchor": 169,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "نجح",
    "why": "",
    "samples": [
     [
-     "Phenotypic Characterization and Principal Component Analysis of Flowering Behavior in Suga",
-     "a"
+     "اثر الحرارة علي التصميم المعماري في مدن المناطق الحارة الجافة في السودان الحالة الدراسية م",
+     "t",
+     "src_dept"
     ],
     [
-     "دراسة تحليلية لتسويق بعض النباتات الطبية والعطرية في مصر",
-     "t"
+     "الإرتقاء الحضري بسوق أمدرمان",
+     "t",
+     "src_dept"
     ],
     [
-     "Effect of Chilling on Microbial Load of two Fish Species (Oreochromis niloticus and Claria",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0312",
-   "name": "العلوم السياسية والتربية المدنية",
-   "count": 1247,
-   "ratio": 0.5,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "الجمعيات الوطنية :",
-     "b"
-    ],
-    [
-     "الحكم المطلق في القرن العسرين /",
-     "b"
-    ],
-    [
-     "تأملات في الفلسفة والأدب والسياسة والإجتماع",
-     "b"
-    ]
-   ]
-  },
-  {
-   "code": "0411",
-   "name": "المحاسبة والضرائب",
-   "count": 1147,
-   "ratio": 0.35,
-   "status": "فشل",
-   "why": "نسبة المطابقة 35% < 40%",
-   "samples": [
-    [
-     "أثر اختلاف الطرق والسياسات المحاسبية على تحديد وعاء ضريبة أرباح الاعمال للمنشآت التجارية",
-     "t"
-    ],
-    [
-     "THE IMPACT OF CORPORATE GOVERNANCE AND BOARD OF DIRECTORS CHARACTERISTICS ON CORPORATE FAI",
-     "t"
-    ],
-    [
-     "استخدام تكنولوجيا المعلومات وعلاقتها بكفاءة أساليب المحاسبة الإدارية الحديثة",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0916",
-   "name": "الصيدلة",
-   "count": 1146,
-   "ratio": 0.68,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Mechanisms, efficacy, and safety of active ingredients for melasma treatment: A mini-revie",
-     "a"
-    ],
-    [
-     "Anticancer Activity of Neosetophomone-B, a Fungal Secondary Metabolite, Against Hematologi",
-     "t"
-    ],
-    [
-     "Combined Antimicrobial Activity of Povidone Iodine and Sodium Chloride in Wound Care",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0313",
-   "name": "علم النفس",
-   "count": 1143,
-   "ratio": 0.26,
-   "status": "فشل",
-   "why": "نسبة المطابقة 26% < 40%",
-   "samples": [
-    [
-     "إضطراب الشخصية الحدية وعلاقته بالتنظيم الوجداني لدى طلبة الجامعة",
-     "t"
-    ],
-    [
-     "فاعلية برنامج تدخل سلوكي معرفي في خفض الضغوط المرتبطة بالعمل وتحسين الرضا الوظيفي لدى المح",
-     "t"
-    ],
-    [
-     "استخدام نموذج نيدهام في تدريس علم النفس لتنمية بعض المفاهيم النفسية لدى طلاب الصف الثاني ا",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0923",
-   "name": "العمل الاجتماعي والإرشاد",
-   "count": 1056,
-   "ratio": 0.56,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "الذكاء الوجداني وعلاقته بالإستقرار الأسري لدى الأزواج في ظل جائحة كورونا",
-     "t"
-    ],
-    [
-     "المساندة الاجتماعية وعلاقتها بالصحة النفسية لدى والدي الأطفال ذوي الإعاقة في محافظة الخليل",
-     "t"
-    ],
-    [
-     "برامج الإرشاد الزراعي في تلفزيون السودان ودورها في تنمية وتطوير قدرات المزارعين",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0922",
-   "name": "رعاية الأطفال وخدمات الشباب",
-   "count": 936,
-   "ratio": 0.96,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "الخصائص السيكومترية لمقياس الانتباه المشترك للأطفال أقل من ٣ سنوات",
-     "a"
-    ],
-    [
-     "صورة البطل الرياضى فى مواقع الصحف الإلكترونية وعلاقته بدافعية الإنجاز لدى المراهقين",
-     "a"
-    ],
-    [
-     "أثر تفاعل عرض القصص الرقمية (مدعوم بالنص – غير مدعوم بالنص) ومستوى السعة العقلية (مرتفع – ",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0223",
-   "name": "الفلسفة والأخلاق",
-   "count": 795,
-   "ratio": 0.2,
-   "status": "فشل",
-   "why": "نسبة المطابقة 20% < 40%",
-   "samples": [
-    [
-     "معالم الفكر العربي وهو عرض مجمل لتراث العرب الفكري في ابان نهضتهم العلمية",
-     "b"
-    ],
-    [
-     "كتاب النفس",
-     "b"
-    ],
-    [
-     "التجربة الجمالية بين هيجل و سانتيانا",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0732",
-   "name": "البناء والهندسة المدنية",
-   "count": 723,
-   "ratio": 0.24,
-   "status": "فشل",
-   "why": "نسبة المطابقة 24% < 40%",
-   "samples": [
-    [
-     "Etude d’un pont en béton précontraint construit par encorbellements successifs",
-     "t"
-    ],
-    [
-     "Shear Behavior of Green Concrete Beams Reinforced with Basalt FRP Bars and Stirrups.",
-     "t"
-    ],
-    [
-     "Factors affecting safety performance on construction sites in Sudan",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0215",
-   "name": "الموسيقى والفنون الأدائية",
-   "count": 576,
-   "ratio": 0.79,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "طـُرق تطوير أساليب إخراج الدراما التلفزيونية : دراسة تطبيقية على تلفزيون السودان في الفترة",
-     "t"
-    ],
-    [
-     "برنامج مقترح باستخدام العزف على ألة البيانو واللعب للحد من إدمان الأطفال للهاتف المحمول",
-     "a"
-    ],
-    [
-     "الإستفادة من بعض الإرشادات العامة والمقترحة وتوظيفها للتأليف الآلي العربي لطالب الدراسات ا",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "1015",
-   "name": "السفر والسياحة والترفيه",
-   "count": 493,
-   "ratio": 0.56,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "The Role of Internet of Things in Improving Hotel Operations in Hospitality and Tourism Se",
-     "a"
-    ],
-    [
-     "أثر كفاءة إدارة الخدمات اللوجستية الجوية بمطار شرم الشيخ الدولي في التنافسية السياحية للمق",
-     "a"
-    ],
-    [
-     "دور المؤسسات الصغيرة و المتوسطة في ترقية و نمو القطاع السياحي : دراسة حالة ولاية بومرداس-",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0414",
-   "name": "التسويق والإعلان",
-   "count": 458,
-   "ratio": 0.62,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "الاستراتيجيات المستخدمة في التسويق الاجتماعي على شبكة الإنترنت: دراسة تطبيقية على عدد من ا",
-     "t"
-    ],
-    [
-     "أثر التسويق الرقمي في الأداء التسويقي: دراسة ميدانية في الجامعات الأهلية بمدينة الحديدة",
-     "t"
-    ],
-    [
-     "أثر التسويق الداخلي في الأداء المنظمي: دراسة ميدانية في البنوك الإسلامية العاملة بأمانة ال",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "1013",
-   "name": "الفنادق والمطاعم والتموين",
-   "count": 436,
-   "ratio": 0.97,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Evaluating Customer Experience in Traditional Restaurants in Hail, Saudi Arabia: A Food To",
-     "a"
-    ],
-    [
-     "The Traditional Practices Related to Henna in Egypt : The Siwan Community as a Case Study ",
-     "a"
-    ],
-    [
-     "The interplay between uncontrolled industrialization, ecotourism, fishery resources in Nig",
-     "a"
+     "اتجاهات طلبة الجامعات الاردنية نحو المحطات الفضائية العربية",
+     "t",
+     "src_dept"
     ]
    ]
   },
   {
    "code": "0314",
    "name": "علم الاجتماع والدراسات الثقافية",
-   "count": 370,
-   "ratio": 0.28,
+   "count": 3006,
+   "reasons": {
+    "src_dept": 1302,
+    "src_journal": 1475,
+    "src_subject": 119,
+    "anchor": 110,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "فشل",
-   "why": "نسبة المطابقة 28% < 40%",
+   "why": "تغيّر 712% عن آخر نشر (370)",
    "samples": [
     [
-     "A Comparative Study between Khufu’s First and Second Boats in Respect of Their Materials, ",
-     "t"
+     "علاقة السياسة الخارجية الأمريكية بالتجارة الدولية وموقفها من منظمة التجارة العالمية كنموذج",
+     "t",
+     "src_dept"
     ],
     [
-     "إشكالية التكامل بين المواد الدراسية في المناهج التربوية للجيل الثاني في الطور المتوسط",
-     "t"
+     "واقع الإذاعة المحلية ومعالجتها المشكلات الإجتماعية إذاعة الجلفة المحلية نموذجا",
+     "t",
+     "src_dept"
     ],
     [
-     "Displaced human skeletal remains in predynastic period",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0532",
-   "name": "علوم الأرض",
-   "count": 345,
-   "ratio": 0.33,
-   "status": "فشل",
-   "why": "نسبة المطابقة 33% < 40%",
-   "samples": [
-    [
-     "التحليل المكاني للتقسيمات الادارية لأراضي الضفة الغربية منذ العهد العثماني وحتى عام 2009م",
-     "t"
-    ],
-    [
-     "assessment of earthquake activity of a rift-bounding fault, northwest of gulf of suez, egy",
-     "a"
-    ],
-    [
-     "Structural Pattern of Ghyrian Domes, Nafusa Uplift, Northwest Libya: Relation to Sirte Bas",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0322",
-   "name": "دراسات المكتبات والمعلومات والأرشيف",
-   "count": 327,
-   "ratio": 0.84,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Enhancing Respiratory Diseases Detection Using GAN Augmentation and Transfer Learning",
-     "a"
-    ],
-    [
-     "أثر الترويج للكتاب الإلكتروني بالمكتبات الجامعية من وجهة نظر المستفيدين",
-     "t"
-    ],
-    [
-     "A Middle-out Approach for Building a Legal domain ontology in Arabic",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0212",
-   "name": "تصميم الأزياء والتصميم الداخلي والصناعي",
-   "count": 278,
-   "ratio": 0.96,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "توظيف التصميم الداخلي الحديث لتعزيز الهوية الثقافية الفلسطينية في المسكن. (دراسة تطبيقية ل",
-     "a"
-    ],
-    [
-     "Blending Heritage and Modernity in Museography: Reviving Le Corbusier’s Legacy through Pri",
-     "a"
-    ],
-    [
-     "The Impact of Interior Design on Improving the Environment of Correctional Institutions (A",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0724",
-   "name": "التعدين والاستخراج",
-   "count": 276,
-   "ratio": 0.65,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Solar-powered innovative methane reforming for blue hydrogen synthesis",
-     "a"
-    ],
-    [
-     "Clinical and radiographic evaluation of immediately loaded dental implants placed immediat",
-     "t"
-    ],
-    [
-     "The Effect of Undifferentiated Mesenchymal Bone Marrow Stem Cells on The Healing of Fresh ",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0715",
-   "name": "الميكانيكا وأعمال المعادن",
-   "count": 269,
-   "ratio": 0.09,
-   "status": "فشل",
-   "why": "نسبة المطابقة 9% < 40%",
-   "samples": [
-    [
-     "Aeroelastic and CFD Analysis of Bladeless Wind Turbines: Investigating the Impact of Reyno",
-     "a"
-    ],
-    [
-     "Numerical Analysis of a Sacrificial Cladding Panel Subjected to Localized Near-Field Impul",
-     "t"
-    ],
-    [
-     "The Use of Accumulation of Heat Energy in Air Conditioning in Elobied",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0542",
-   "name": "الإحصاء",
-   "count": 248,
-   "ratio": 0.45,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "دراسة مقارنة للتنبؤ بكمية الطاقة المولدة اليومية من الكهرباء بخزاني الروصيرص وسنار لتحليل ",
-     "t"
-    ],
-    [
-     "Cytomorphological Features Of Mesothelial Cells In Serous Effusions \"A Retrospective Stati",
-     "t"
-    ],
-    [
-     "تقرير أثر سعر الصرف علي الناتج الاجمالي المحلي باستخدام تحليل الانحدار 1980-2010",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0716",
-   "name": "المركبات والسفن والطائرات",
-   "count": 229,
-   "ratio": 0.95,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Modeling and Analysis of Non-linear Sliding Mode Control for UAV Path Following",
-     "a"
-    ],
-    [
-     "Robust Beam Control for Terahertz Drone Networks",
-     "a"
-    ],
-    [
-     "Signal Structure of the Starlink Ku-Band Downlink",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0522",
-   "name": "البيئات الطبيعية والحياة البرية",
-   "count": 224,
-   "ratio": 0.29,
-   "status": "فشل",
-   "why": "نسبة المطابقة 29% < 40%",
-   "samples": [
-    [
-     "تبريد الأجهزة الالكترونية ذات التدفق الحراري العالي باستخدام السيفون  الحراري ثنائي الطور",
-     "t"
-    ],
-    [
-     "نمذجة ومحاكاة بطاريات الرصاص – الحامض ضمن أنظمة الخلايا الشمسية",
-     "t"
-    ],
-    [
-     "تقييم الجدوى الفنية و الاقتصادية لدمج أنظمة تخزين الطاقة في أنظمة الطاقة الفوطوضوئية المتص",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "1041",
-   "name": "خدمات النقل",
-   "count": 192,
-   "ratio": 0.65,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "مدى إسهام النقل البحري في التجارة الدولية: دراسة حالة شركة النقل البحري MED AGENSEA",
-     "t"
-    ],
-    [
-     "Les transports urbains et la justice sociale : Analyse des inégalités de déplacements et l",
-     "t"
-    ],
-    [
-     "Efficient Hole Cleaning: Experimental Investigation of Cuttings Transport in Horizontal We",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0915",
-   "name": "العلاج والتأهيل",
-   "count": 176,
-   "ratio": 0.76,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     ".Effects of Chest Physical Therapy on Lung Functions in Mechanically Ventilated Infants an",
-     "t"
-    ],
-    [
-     "REHABILITATION METHODS FOR APHASIA RELATED DISORDERS",
-     "t"
-    ],
-    [
-     "Dual-3DM3AD: Mixed Transformer Based Semantic Segmentation and Triplet Pre-Processing for ",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0812",
-   "name": "البستنة",
-   "count": 153,
-   "ratio": 0.87,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Improving Resistance of Dracaena Marginata Plants to Salinity Using Biofertilization",
-     "a"
-    ],
-    [
-     "Characterization of Plant Growth under Single-Wavelength Laser Light Using the Model Plant",
-     "t"
-    ],
-    [
-     "Effect of Urea Fertilizer on Growth and Oil Content of  Lemongrass",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0821",
-   "name": "الغابات",
-   "count": 137,
-   "ratio": 0.1,
-   "status": "فشل",
-   "why": "نسبة المطابقة 10% < 40%",
-   "samples": [
-    [
-     "Range Plants preferred by camels in Semi-AridZone atKalemando Locality -North DarfurState ",
-     "t"
-    ],
-    [
-     "تأثير طريقة الزراعة ومعدل البذور والحشائش علي نمؤ وإنتاجية نبات البغيل Blepharis linarifol",
-     "t"
-    ],
-    [
-     "Rehabilitation of  Nabag  Forest  through Taungya  System   ElQoz Locality  Southern Kordo",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0721",
-   "name": "معالجة الأغذية",
-   "count": 125,
-   "ratio": 0.51,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "The Effect of Iron-Fortified Snacks on Higher Performance and Hemoglobin Levels",
-     "a"
-    ],
-    [
-     "Physicochemical, Microbiological, Sensory and Microstructure Properties of Camel Milk Chee",
-     "t"
-    ],
-    [
-     "Gluten free baking products and lactose free imitated milk based on tiger nuts (Cyperus es",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0722",
-   "name": "المواد",
-   "count": 123,
-   "ratio": 0.03,
-   "status": "فشل",
-   "why": "نسبة المطابقة 3% < 40%",
-   "samples": [
-    [
-     "Abstracts Book - International Conference on Materials Science (ICMS2018)",
-     "t"
-    ],
-    [
-     "Assessment of the Performance of Shape Memory Alloys as Implant Devices",
-     "t"
-    ],
-    [
-     "Fiber-reinforced Calcium sulfate bone cement composites with enhanced bioactivity, mechani",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0213",
-   "name": "الفنون الجميلة",
-   "count": 91,
-   "ratio": 0.593,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "AI INTEGRATION IN MURAL TEACHING: REVIEW OF TOOLS, PEDAGOGY, AND FUTURES",
-     "a"
-    ],
-    [
-     "THE IMPACT OF BUILDING INFORMATION MODELING ON THE INTERIOR DESIGN OF SERVICE BUILDINGS.",
-     "a"
-    ],
-    [
-     "إستنباط أسس ومعايير لتصميم العلامات المميزة القائمة على الخط العربى",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0723",
-   "name": "المنسوجات",
-   "count": 86,
-   "ratio": 0.709,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Assessment of Antimicrobial Activity for Some Natural Products in Functional Textile Using",
-     "t"
-    ],
-    [
-     "BIOREMEDIATION INDUSTRIAL WASTEWATER FROM TEXTILE INDUSTRY AT BANI-WALID, LIBYA",
-     "t"
-    ],
-    [
-     "Enhancing Polymer Matrix Reinforcements: Exploring the Potential of Biologically Modified ",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "1011",
-   "name": "الخدمات المنزلية",
-   "count": 79,
-   "ratio": 1.0,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "فعالية برنامج تدريسي قائم على نظرية التعلم التحويلي لتنمية المفاهيم العلمية ومهارات التفكي",
-     "a"
-    ],
-    [
-     "فعالية استخدام الكتيب المبرمج فى تدريس\"البلوزة الحريمي\" بطريقة الدريش لطلاب الفرقة الرابعة",
-     "t"
-    ],
-    [
-     "مواقف تعليمية مقترحة قائمة على المحاكاة لتنمية مفاهيم ومهارات الإقتصاد المنزلى لأطفال الرو",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0512",
-   "name": "الكيمياء الحيوية",
-   "count": 76,
-   "ratio": 0.474,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Estimation of Creatine Kinase Level in Patients with Hypothyroidism",
-     "t"
-    ],
-    [
-     "تنبؤات الدم والعوامل البيوكيميائية بالمضاعفات والنتائج لدى مرضى سرطان الغدد الليمفاوية الذ",
-     "t"
-    ],
-    [
-     "In Vitro Evaluation of the Anticancer Potential of Olive Leaf Extract against Breast Cance",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0712",
-   "name": "تقنية حماية البيئة",
-   "count": 45,
-   "ratio": 1.0,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "مبدأ الحيطة وأبعاده في حماية البيئة وتحقيق التنمية المستدامة .",
-     "a"
-    ],
-    [
-     "الضبط الإدارى ودوره فى حماية البيئة دراسة مقارنة",
-     "a"
-    ],
-    [
-     "حماية البيئة في الفقه الإسلامي والقانون الدولي الإنساني دراسة تطبيقية على الواقع الفلسطيني",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "1022",
-   "name": "الصحة والسلامة المهنية",
-   "count": 36,
-   "ratio": 0.889,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Assessment of Occupational Health Hazards and Their Impact on Health Status and Hemodynami",
-     "a"
-    ],
-    [
-     "دور تدقيق الصحة والسلامة المهنية في تحسين أداء الأسلاك الطبية وشبه الطبية في المؤسسات الاس",
-     "t"
-    ],
-    [
-     "دور التكوين في مجال الصحة والسلامة المهنية في الرفع من الوعي الوقائي",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0831",
-   "name": "مصايد الأسماك",
-   "count": 35,
-   "ratio": 0.829,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "PRODUCTION OF TILAPIA Oreochromis niloticus IN INTEGRATED AQUACULTURE",
-     "t"
-    ],
-    [
-     "Investigating the changes of some blood parameters of cultured Persian sturgeon(Acipenser ",
-     "a"
-    ],
-    [
-     "First records of three non-indigenous fish species from the southeastern Mediterranean Sea",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0921",
-   "name": "رعاية المسنين والبالغين ذوي الإعاقة",
-   "count": 34,
-   "ratio": 0.735,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "EXAMINING AWARENESS AND IDENTIFICATION PROCEDURES OF STUDENTS WITH SPECIFIC LEARNING DISAB",
-     "t"
-    ],
-    [
-     "Perceptions and Practices Related to Twice-Exceptional Learners in K-12 American Private S",
-     "t"
-    ],
-    [
-     "Dubai, a disability friendly city in the making  An investigative study",
-     "t"
+     "الذكاء الاجتماعي وعلاقته بالكفاءات القيادية لدى مديري المؤساسات التربوية دراسة ميدانية بال",
+     "t",
+     "src_dept"
     ]
    ]
   },
   {
    "code": "0914",
    "name": "تقنية التشخيص والعلاج الطبي",
-   "count": 31,
-   "ratio": 0.903,
+   "count": 2621,
+   "reasons": {
+    "src_dept": 2599,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 22,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 8355% عن آخر نشر (31)",
+   "samples": [
+    [
+     "Sero-prevalence of Brucellosis among women with history of abortion in Khartoum State",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Evaluation of performance and quality control of High Dose Rate Ir-192 remote afterloading",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Quality control of Chest  Radiography",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0831",
+   "name": "مصايد الأسماك",
+   "count": 2534,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 2525,
+    "src_subject": 0,
+    "anchor": 9,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 7140% عن آخر نشر (35)",
+   "samples": [
+    [
+     "إطار مقترح لقياس العائد الاقتصادى لتنمية الاستزراع السمكى بالتطبيق على محافظة الفيوم",
+     "t",
+     "anchor"
+    ],
+    [
+     "مشكلات المحاسبة عن تكاليف نشاط الإستزراع السمكى مع التطبيق على الهيئة العامة لتنمية الثروة",
+     "t",
+     "anchor"
+    ],
+    [
+     "تقييم اقتصادي لبعض مشروعات الاستزراع السمكي في مصر",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0412",
+   "name": "المالية والمصارف والتأمين",
+   "count": 2474,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 1208,
+    "src_subject": 0,
+    "anchor": 1266,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "نجح",
    "why": "",
    "samples": [
     [
-     "Design of a Simple Digital Radiography Prototype",
-     "t"
+     "حركة السيولة النقدية في المصارف بين ميزاني القانون الوضعي والفقه الإسلامي (التحويل السرية،",
+     "t",
+     "anchor"
     ],
     [
-     "THE ROLE OF POSITRON EMISSION TOMOGRAPHY/COMPUTED TOMOGRAPHY(PET/CT) IN EVALUATION OF LUNG",
-     "t"
+     "الانتقال من المالية التقليدية الى المالية الإسلامية، أي نموذج في الجزائر",
+     "t",
+     "anchor"
     ],
     [
-     "Evaluation of Fetal Dose Received by Pregnant Women During New Technology CT Scan Examinat",
-     "t"
+     "تقييم مؤشرات الاستدامة المالية في الجزائر في  ظل تراجع أسعار النفط في الأسواق  العالمية",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0841",
+   "name": "البيطرة",
+   "count": 2334,
+   "reasons": {
+    "src_dept": 691,
+    "src_journal": 1642,
+    "src_subject": 0,
+    "anchor": 1,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "Prevalence and Risk Factors of Sheep Haemonchosis in  Khartoum State, Sudan",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Prevalence and Risk factors of Cattle Paramphistomiasis in Omdurman locality, Khartoum Sta",
+     "t",
+     "src_dept"
+    ],
+    [
+     "SYNDROME DE DETRESSE  RESPIRATOIRE AIGUE CHEZ LE CHAT",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0222",
+   "name": "التاريخ والآثار",
+   "count": 2314,
+   "reasons": {
+    "src_dept": 442,
+    "src_journal": 241,
+    "src_subject": 1601,
+    "anchor": 30,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 47% عن آخر نشر (4353)",
+   "samples": [
+    [
+     "الحركة النسائية الفلسطينية في الضفة الغربية 1948-1993",
+     "t",
+     "src_dept"
+    ],
+    [
+     "مؤثرات مملكة الغساسنة في الممالك والحضارة العربية (220-636 م)",
+     "t",
+     "src_dept"
+    ],
+    [
+     "The Economic and Social life in Jenin city From (1281 Hijre-1864 AD/1337 Hijre-1918 AD)",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0811",
+   "name": "إنتاج المحاصيل والثروة الحيوانية",
+   "count": 2306,
+   "reasons": {
+    "src_dept": 1419,
+    "src_journal": 649,
+    "src_subject": 0,
+    "anchor": 238,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "Estimation of Competitiveness of Sudanese Mango Fruits",
+     "t",
+     "src_dept"
+    ],
+    [
+     "EFFECT OF FLUSHING AND SYNCHRONIZATION ON SOME REPRODUCTIVE TRAITS OF SUDANESE DESERT EWES",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Management of Early Blight Disease in Tomato Plants (Lycopersicon esculentum) in White Nil",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0713",
+   "name": "الكهرباء والطاقة",
+   "count": 2244,
+   "reasons": {
+    "src_dept": 405,
+    "src_journal": 1818,
+    "src_subject": 0,
+    "anchor": 21,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "Vieillissement hydrothermique du papier presspahn",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Etudes par la méthode des éléments finis d'une machine linéaire à aimants permanents en pr",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Réglage de vitesse d'un moteur à induction à bagues en boucle ouverte par la cascade hypos",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0913",
+   "name": "التمريض والقبالة",
+   "count": 2075,
+   "reasons": {
+    "src_dept": 232,
+    "src_journal": 1772,
+    "src_subject": 0,
+    "anchor": 71,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 37% عن آخر نشر (3275)",
+   "samples": [
+    [
+     "المرونة النفسية والكفاءة الذاتية والاحتراق النفسي لدى طلبة التمريض في فلسطين",
+     "t",
+     "anchor"
+    ],
+    [
+     "Health Needs and Problems of Gestational Diabetic Women",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Relationship between Emotional Intelligence and Job Satisfaction among Staff Nurses",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "053",
+   "name": "العلوم الفيزيائية",
+   "count": 1919,
+   "reasons": {
+    "src_dept": 1919,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 0,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "Wave-equation Q tomography and least-squares migration",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Oxidative Coupling of Methane: Catalysts Design, Process Intensification and Optimization",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Living Polycondensation: Synthesis of Well-Defined Aromatic Polyamide-Based Polymeric Mate",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0531",
+   "name": "الكيمياء",
+   "count": 1760,
+   "reasons": {
+    "src_dept": 395,
+    "src_journal": 1311,
+    "src_subject": 0,
+    "anchor": 54,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 31% عن آخر نشر (2568)",
+   "samples": [
+    [
+     "2. أكسدة الجالاكتوز Anodic Stripping Voltammetry قياس تراكيز الرصاص والكادميوم في عينات من",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Efficiency of magnetic chitosan supported on graphene for removal of perchlorate ions from",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Evaluation de la contamination métallique dans des sols agricoles situés à Maghnia (Hammam",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0521",
+   "name": "العلوم البيئية",
+   "count": 1671,
+   "reasons": {
+    "src_dept": 1289,
+    "src_journal": 325,
+    "src_subject": 0,
+    "anchor": 57,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 34% عن آخر نشر (2520)",
+   "samples": [
+    [
+     "استخدام المياه العادمة المستصلحة في الزراعة  كمصدر مائي بديل",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Shear Strength of Reinforced Concrete Beams Made with Recycled Coarse Aggregate",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Cargo Delivery Box System for modeling the Last mile of Business to Consumer Logistics",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0312",
+   "name": "العلوم السياسية والتربية المدنية",
+   "count": 1632,
+   "reasons": {
+    "src_dept": 941,
+    "src_journal": 0,
+    "src_subject": 116,
+    "anchor": 575,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 31% عن آخر نشر (1247)",
+   "samples": [
+    [
+     "دور الجامعات العربية في تعزيز السلوك الديمقراطي دراسة حالة الجامعات الفلسطينية (النجاح الو",
+     "t",
+     "src_dept"
+    ],
+    [
+     "The impact of political developments on personal status law reforms in Egypt",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Intellectual property rights and pharmaceuticals: The impact of the intellectual property ",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "091",
+   "name": "الصحة",
+   "count": 1570,
+   "reasons": {
+    "src_dept": 768,
+    "src_journal": 802,
+    "src_subject": 0,
+    "anchor": 0,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "The Prevalence of Statin Prescription for Primary Prevention of Arteriosclerotic Cardiovas",
+     "t",
+     "src_dept"
+    ],
+    [
+     "تقييم مدى تطبيق سياسة المقاصف المدرسية في محافظة بيت لحم",
+     "t",
+     "src_dept"
+    ],
+    [
+     "عوامل الخطر التي تؤدي للإصابة بمرض ارتفاع ضغط الدم في مراكز الرعاية الصحية الأولية لوكالة ",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0311",
+   "name": "الاقتصاد",
+   "count": 1505,
+   "reasons": {
+    "src_dept": 1004,
+    "src_journal": 0,
+    "src_subject": 34,
+    "anchor": 467,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 68% عن آخر نشر (4691)",
+   "samples": [
+    [
+     "دور استخدام نماذج صفوف الانتظار في تحسين جودة الخدمات الصحية دراسة حالة المؤسسة العمومية ل",
+     "t",
+     "src_dept"
+    ],
+    [
+     "أثــــر جـودة الحياة الوظيفية على تنميـة سلوك المواطنة التنظيمية",
+     "t",
+     "src_dept"
+    ],
+    [
+     "دور تمكين العاملين في تبني مقومات المنظمة المتعلمة -دراسة حالة \"بعض فروع مؤسسة اتصالات الج",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0911",
+   "name": "دراسات طب الأسنان",
+   "count": 1407,
+   "reasons": {
+    "src_dept": 328,
+    "src_journal": 1055,
+    "src_subject": 0,
+    "anchor": 24,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 40% عن آخر نشر (2341)",
+   "samples": [
+    [
+     "Microbiological Evaluation of Hard and Soft Relining Material in Ocular Prosthesis",
+     "t",
+     "src_dept"
+    ],
+    [
+     "BAR VERSUS BALL&SOCKET RETAINED MANDIBULAR OVERDENTURES (STRAIN GAUGE ANALYSIS)",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Thesis Submitted to the faculty of dentistry Ain Shams University in partial fulfillment o",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0411",
+   "name": "المحاسبة والضرائب",
+   "count": 1356,
+   "reasons": {
+    "src_dept": 484,
+    "src_journal": 198,
+    "src_subject": 0,
+    "anchor": 674,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "دور الالتزام بمبادئ حوكمة المؤسسات في استقطاب الاستثمار الأجنبي المباشر في ظل تطبيق معايير",
+     "t",
+     "anchor"
+    ],
+    [
+     "Value Relevance of IFRS13 Fair Value Hierarchy Information in Palestinian Financial Instit",
+     "t",
+     "src_dept"
+    ],
+    [
+     "صدق استخدام نموذج تافلر بالتنبؤ بالفشل المالي في الشركات الصناعية المدرجة  في بورصة فلسطين",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0923",
+   "name": "العمل الاجتماعي والإرشاد",
+   "count": 1342,
+   "reasons": {
+    "src_dept": 308,
+    "src_journal": 878,
+    "src_subject": 0,
+    "anchor": 156,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "الصدمة النفسية لدى العاملين والمعالجين في المهن الصحية للحالات الناتجة عن الحرب على غزة 20",
+     "t",
+     "src_dept"
+    ],
+    [
+     "ما وراء الذاكرة وعلاقته بالضغط النفسي لدى طلبة جامعة القدس",
+     "t",
+     "src_dept"
+    ],
+    [
+     "اتجاهات أساتذة التعليم الثانوي نحو دور مستشار التوجيه و الإرشاد النفسي دراسة ميدانية على ع",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0612",
+   "name": "تصميم وإدارة قواعد البيانات والشبكات",
+   "count": 1331,
+   "reasons": {
+    "src_dept": 107,
+    "src_journal": 834,
+    "src_subject": 0,
+    "anchor": 390,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 53% عن آخر نشر (2846)",
+   "samples": [
+    [
+     "دور نظم المعلومات في التخطیط الاستراتيجي",
+     "t",
+     "anchor"
+    ],
+    [
+     "Type 2 Diabetes Mellitus Automated Risk Detection Based on UAE National Health Survey Data",
+     "t",
+     "src_dept"
+    ],
+    [
+     "مدخل لتقييم الأداء البيئي للمدينة باستخدام تقنيات نظم المعلومات الجغرافية",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0321",
+   "name": "الصحافة وإعداد التقارير",
+   "count": 1169,
+   "reasons": {
+    "src_dept": 169,
+    "src_journal": 708,
+    "src_subject": 0,
+    "anchor": 292,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 80% عن آخر نشر (5831)",
+   "samples": [
+    [
+     "منظومة الاعلام الثقافي للتلفزيون الجزائري في ظل العولمة الثقافية دراسة في الرسالة الاعلامي",
+     "t",
+     "anchor"
+    ],
+    [
+     "اتجاهات التحول نحو الصحافة الالكترونية فى العالم العربي",
+     "t",
+     "src_dept"
+    ],
+    [
+     "جماليات التصميم والاخراج فى الصحافة العربية",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0213",
+   "name": "الفنون الجميلة",
+   "count": 1093,
+   "reasons": {
+    "src_dept": 527,
+    "src_journal": 501,
+    "src_subject": 56,
+    "anchor": 9,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 1101% عن آخر نشر (91)",
+   "samples": [
+    [
+     "دور التحليل المالى ونماذج التنبؤ بلفشل المالى فى الحد منالتعثر المصرفى",
+     "t",
+     "src_dept"
+    ],
+    [
+     "التوازن العام في سوقيّ السلع والنقود وميزان المدفوعات في اقتصاد السودان : دراسة للفترة (19",
+     "t",
+     "src_dept"
+    ],
+    [
+     "مدى امتلاك مدرسي اللغة العربية للمهارات اللغوية وعلاقته بالذكاء اللغوي لدى طلبة المرحلة ال",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "081",
+   "name": "الزراعة",
+   "count": 952,
+   "reasons": {
+    "src_dept": 952,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 0,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "النزاهة في إدارة قطاع مياه الشرب في محافظة جنين",
+     "t",
+     "src_dept"
+    ],
+    [
+     "الشراكة الاورمتوسطية وأثرها على التنمية الاقتصا دية من وجهة نظر كبار المستثمرين في الضفة ا",
+     "t",
+     "src_dept"
+    ],
+    [
+     "التجمعات العنقودية في تحقيق التنافسية للشركات الصغيرة والمتوسطة في محافظة الخليل ( منهجية ",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0212",
+   "name": "تصميم الأزياء والتصميم الداخلي والصناعي",
+   "count": 933,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 793,
+    "src_subject": 0,
+    "anchor": 140,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 236% عن آخر نشر (278)",
+   "samples": [
+    [
+     "استخدام أسلوب الشبكيات في مجال تعليم تصميم الازياء باستخدام الالي",
+     "t",
+     "anchor"
+    ],
+    [
+     "دراسة البعد الوظيفي والجمالي في فلسفة التصميم الداخلي الحديث",
+     "t",
+     "anchor"
+    ],
+    [
+     "الأسس الجمالية لتوليف الخامات في الفن الإسلامي والاستفادة منها في تصميم الأزياء المعاصرة",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0011",
+   "name": "البرامج والمؤهلات الأساسية",
+   "count": 849,
+   "reasons": {
+    "src_dept": 849,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 0,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "راي الصحفيين الاردنيين بمواقع التواصل الاجتماعي : دراسة مقارنة",
+     "t",
+     "src_dept"
+    ],
+    [
+     "عملية اتخاذ القرار في السياسة الخارجية الاردنية تجاه المفاوضات العربية الاسرائيلية 1991",
+     "t",
+     "src_dept"
+    ],
+    [
+     "درجة تمثل طلبة كليات العلوم التربوية في الجامعات الأردنية",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0313",
+   "name": "علم النفس",
+   "count": 752,
+   "reasons": {
+    "src_dept": 365,
+    "src_journal": 205,
+    "src_subject": 46,
+    "anchor": 136,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 34% عن آخر نشر (1143)",
+   "samples": [
+    [
+     "علاقة الذكاءات المتعددة و مفهوم الذات الأكاديمية بالدافعية للإنجاز الدراسي لدى عينة من تلا",
+     "t",
+     "src_dept"
+    ],
+    [
+     "الهوية الاجتماعية وعلاقتها باستخدام وسائل التواصل الاجتماعي دراسة مقارنة على عينة من طلبة ",
+     "t",
+     "src_dept"
+    ],
+    [
+     "فعالية برنامج تكاملي يستند إلى تنمية مهارات الذكاء الإنفعالي للتخفيف من حدة السلوك العدوان",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "031",
+   "name": "العلوم الاجتماعية والسلوكية",
+   "count": 739,
+   "reasons": {
+    "src_dept": 739,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 0,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "إتجاهات الأساتذة نحو المضامين الإعلامية للمؤثرين عبر مواقع التواصل الاجتماعي : دراسة ميدان",
+     "t",
+     "src_dept"
+    ],
+    [
+     "الرضا الوظيفي وتأثيره على الأداء التربوي للمعلم : دراسة میدانیة بالمدارس الابتدائیة لمدینة",
+     "t",
+     "src_dept"
+    ],
+    [
+     "تأثير عمل المرأة على تحول الأسرة الجزائرية : دراسة ميدانية على عينة من الأستاذات بجامعة قا",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0732",
+   "name": "البناء والهندسة المدنية",
+   "count": 718,
+   "reasons": {
+    "src_dept": 690,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 28,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "Comportement des murs de soutènements à double parement en sol renforcé par géosynthétique",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Collage structural des matériaux composites pour le renforcement des structures de génie c",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Etude en laboratoire des propriétés physico-mécaniques des sables-limons renforcés par ajo",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0533",
+   "name": "الفيزياء",
+   "count": 717,
+   "reasons": {
+    "src_dept": 671,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 46,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 71% عن آخر نشر (2498)",
+   "samples": [
+    [
+     "دراسة التفاعل بين بروتين الالبومين البقري مع فيتامين C  وفيتامين B12 باستخدام تقنيات اجهزة",
+     "t",
+     "src_dept"
+    ],
+    [
+     "الخواص المغناطيسية والإلكترونية لنقطة كمية مطعمة غير متماثلة من مادة زرنيخ الإنديوم (InAs)",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Etude des composés ternaires à base de nitrures, en utilisant la méthode de simulation de ",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0223",
+   "name": "الفلسفة والأخلاق",
+   "count": 692,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 400,
+    "anchor": 292,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "استخدام استراتيجيات التعلم المنظم ذاتياً فى تنمية استقلالية المتعلم والتحصيل لدى الطلاب ال",
+     "t",
+     "anchor"
+    ],
+    [
+     "القيم المحلية والعالمية في التوجيهات التربوية الخاصة بتدريس مواد الفلسفة والتربية الإسلامي",
+     "t",
+     "anchor"
+    ],
+    [
+     "الفلسفة بين النهاية والتجدد .",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0215",
+   "name": "الموسيقى والفنون الأدائية",
+   "count": 551,
+   "reasons": {
+    "src_dept": 97,
+    "src_journal": 381,
+    "src_subject": 0,
+    "anchor": 73,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "الصعوبات التي تواجه الممثلة السودانية في تدريبات الصوت والجسد",
+     "t",
+     "src_dept"
+    ],
+    [
+     "التأثيرات الفنية والاجتماعية لآلات النفخ الأوربية  في الموسيقى السودانية المعاصرة",
+     "t",
+     "src_dept"
+    ],
+    [
+     "دراسة تحليلية لفصل الموسيقى من مخطوط إحصاء العلوم للفارابي",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0916",
+   "name": "الصيدلة",
+   "count": 522,
+   "reasons": {
+    "src_dept": 187,
+    "src_journal": 330,
+    "src_subject": 0,
+    "anchor": 5,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 54% عن آخر نشر (1146)",
+   "samples": [
+    [
+     "معرفة الصيادلة الفلسطينيين وسلوكهم وممارستهم للأنفلونزا: توسيع نطاق الممارسة من خلال التطع",
+     "t",
+     "src_dept"
+    ],
+    [
+     "A Study on the Possible Protective Effect of Ginkgo Biloba Extract Against LomefloxacinPho",
+     "t",
+     "src_dept"
+    ],
+    [
+     "VARIATIONS OF THE CHEMICAL COMPONENTS AND BIOLOGICAL ACTIVITIES OF THYMUS CAPITATUS ESSENT",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0532",
+   "name": "علوم الأرض",
+   "count": 509,
+   "reasons": {
+    "src_dept": 152,
+    "src_journal": 199,
+    "src_subject": 0,
+    "anchor": 158,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 48% عن آخر نشر (345)",
+   "samples": [
+    [
+     "تبعات الصراع الديمغرافي والجيوسياسي المتوقعة في الضفة الغربية في ظل احتمالات الضم الفعلي ل",
+     "t",
+     "src_dept"
+    ],
+    [
+     "دراسة في جغرافية السياحة في منطقة أريحا والبحر الميت",
+     "t",
+     "src_dept"
+    ],
+    [
+     "النفايات الصلبة بمدينة بنغازي ــ ليبيا \"دراسة فى الجغرافيا الاقتصادية\"",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0715",
+   "name": "الميكانيكا وأعمال المعادن",
+   "count": 502,
+   "reasons": {
+    "src_dept": 473,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 29,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 87% عن آخر نشر (269)",
+   "samples": [
+    [
+     "Integrated supercritical co2 power cycle with concentrated solar power tower with 50mw pow",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Modélisation et localisation de défaut dans les structures poutres stratifiées",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Elaboration de matériaux nanostructurés Fe-Cr par mécanosynthèse et frittage : étude struc",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0541",
+   "name": "الرياضيات",
+   "count": 492,
+   "reasons": {
+    "src_dept": 130,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 362,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 80% عن آخر نشر (2420)",
+   "samples": [
+    [
+     "حلول عددية لمعادلة لينارد",
+     "t",
+     "src_dept"
+    ],
+    [
+     "\" استخدام مدخل التكامل في تدريس الرياضيات المدرسية لتنمية القدرة على حل المشكلات وزيادة ال",
+     "t",
+     "anchor"
+    ],
+    [
+     "فاعلية وحدة تعليمية تستخدم المدخل الحضاري لتنمية الإبداع في الرياضيات والميل نحو المادة لط",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0922",
+   "name": "رعاية الأطفال وخدمات الشباب",
+   "count": 476,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 213,
+    "src_subject": 0,
+    "anchor": 263,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 49% عن آخر نشر (936)",
+   "samples": [
+    [
+     "استراتيجية مقترحة لتطوير الدور التربوى للجمعيات الأهلية العاملة فى مجال الطفولة المبكرة",
+     "t",
+     "anchor"
+    ],
+    [
+     "صورة الطفولة في الشعر العربي الحدیث و المعاصر أحمد شوقي\"أنموذجا",
+     "t",
+     "anchor"
+    ],
+    [
+     "سلوكيات الأطفال في التعامل مع البيئة الطبيعية والبيئية المشيدة (دراسة وصفية علي أطفال مرحل",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "1041",
+   "name": "خدمات النقل",
+   "count": 436,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 347,
+    "src_subject": 0,
+    "anchor": 89,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 127% عن آخر نشر (192)",
+   "samples": [
+    [
+     "متطلبات تحقيق مدخل الميزة التنافسية فى قطاع النقل البحرى المصرى مع التطبيق على تطوير ادارة",
+     "t",
+     "anchor"
+    ],
+    [
+     "La contribution du port de Bejaia au développement de la chaine du transport maritime",
+     "t",
+     "anchor"
+    ],
+    [
+     "قياس أثر التقلبات الأقتصادية علي تنامي الإحتكارات في صناعة النقل الجوي دراسة تطبيقية علي ا",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0414",
+   "name": "التسويق والإعلان",
+   "count": 405,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 405,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "الاتجاهات نحو الاعلان فى مصر دراسة ميدانية",
+     "t",
+     "anchor"
+    ],
+    [
+     "فعالية تحسين الأداء التسويقي لرجال التسويق في المؤسسة الاقتصادية:  دراسة حالة وحدة البلاست",
+     "t",
+     "anchor"
+    ],
+    [
+     "\"تأثير الاعلان في مكان البيع على القرار الشرائي للمستهلك دراسة مسحية على عينة من المستهلكي",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0322",
+   "name": "دراسات المكتبات والمعلومات والأرشيف",
+   "count": 298,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 80,
+    "anchor": 218,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "جودة البحث العلمي من خلال مذكرات التخرج - دراسة على طلبة قسم الإعلام والاتصال وعلم المكتبا",
+     "t",
+     "anchor"
+    ],
+    [
+     "تأثير برامج ونشاطات المكتبات العمومية على نتائج تلاميذ المدارس",
+     "t",
+     "anchor"
+    ],
+    [
+     "تنمية وتطوير المجموعات الرقمية في المكتبات الجامعية",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0712",
+   "name": "تقنية حماية البيئة",
+   "count": 199,
+   "reasons": {
+    "src_dept": 137,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 62,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 342% عن آخر نشر (45)",
+   "samples": [
+    [
+     "تقييم أداء محطات الأراضي الرطبة المنشأة المهجنة لمعالجة المياه العادمة في الضفة الغربية",
+     "t",
+     "src_dept"
+    ],
+    [
+     "دور الجماعات المحلية في حماية البيئة في التشريع الجزائري",
+     "t",
+     "anchor"
+    ],
+    [
+     "التحليلات الفنية والاقتصادية لاستخدام الطاقة الشمسية, الديزل والشبكات الكهربائية لضخ الميا",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0821",
+   "name": "الغابات",
+   "count": 171,
+   "reasons": {
+    "src_dept": 161,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 10,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "The Effect of Chicken Manure and NPK Application on Growth Performance of   Acacia mangium",
+     "t",
+     "src_dept"
+    ],
+    [
+     "ASSESSMENT OF SOME ENVIRONMENTAL DIMENSIONS OF RAIN FED AGRICULTURE IN UPPER NILE STATE  S",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Effect of Reseeding and Water Harvesting on Productivity Botanical Composition and Diet Se",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "072",
+   "name": "التصنيع والمعالجة",
+   "count": 145,
+   "reasons": {
+    "src_dept": 145,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 0,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "Bcr-Abl تصميم و تحضير مثبطات أنزيم  \n لعلاج سرطان الدم باستخدام مشتقات البيريميدين",
+     "t",
+     "src_dept"
+    ],
+    [
+     "تطوير وتقييم مخبري لمستحضر صيدلاني جديد يحتوي على الايزوميبرازول والكلاريثرومايسين والميتر",
+     "t",
+     "src_dept"
+    ],
+    [
+     "إزالة العقاقير المضادة للبكتيريا باستخدام تقنية الأغشية المتقدمة، مادة الكربون المنشط ذات ",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0721",
+   "name": "معالجة الأغذية",
+   "count": 112,
+   "reasons": {
+    "src_dept": 96,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 16,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "Application des extraits de plantes et d'huile essentielle riches en antioxydants dans l'é",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Caractérisation des miels de Ziziphus lotus (jujubier) d'Algérie et exploration de la frac",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Elaboration d'une boisson café-caroube dans les conditions optimales de torréfaction",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0915",
+   "name": "العلاج والتأهيل",
+   "count": 101,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 101,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 43% عن آخر نشر (176)",
+   "samples": [
+    [
+     "النتائج الوظيفية المتوقعة لمرضى الجلطات الدماغية المقيمين بمراكز التأهيل بعد انتهاء فترة ا",
+     "t",
+     "anchor"
+    ],
+    [
+     "تأثير برنامج التأهيل (ممرضين قانونيين) على التطور المهني والوظيفي من وجهة نظر الخريجين وال",
+     "t",
+     "anchor"
+    ],
+    [
+     "تقويم برنامج التأهيل التربوي لمديري المدارس الابتدائية والإعدادية في أثناء الخدمة بالبحرين",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "1011",
+   "name": "الخدمات المنزلية",
+   "count": 66,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 66,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "فعالية أنشطة تعليمية مقترحة في تنمية الجوانب المعرفية ومهارات عمليات العلم لدي طالبات المر",
+     "t",
+     "anchor"
+    ],
+    [
+     "-عمل المرأة الريفية و الإقتصاد المنزلي - دراسة ميدانية بالمنطقة الريفية سي عبد الغاني – حي",
+     "t",
+     "anchor"
+    ],
+    [
+     "برنامج تدريبي مقترح في التربيه الغذائيه لمعلمات الاقتصاد المنزلي اثناء الخدمه",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "1015",
+   "name": "السفر والسياحة والترفيه",
+   "count": 48,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 48,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 90% عن آخر نشر (493)",
+   "samples": [
+    [
+     "نهج مقترح فى اقتصاديات السياحة لتنمية الوعى البيئى السياحى ومهارات الحفاظ على البيئة لدى ط",
+     "t",
+     "anchor"
+    ],
+    [
+     "واقع وتحديات السياحة والمنتوج السياحي في الجزائر وأثره على التنمية حسب المخطط التوجيهي الح",
+     "t",
+     "anchor"
+    ],
+    [
+     "- دورالترويج السياحي في تنمية السياحة الصحراوية  دراسة حالة بوكالة هنادي ترافل – تيارت",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "1022",
+   "name": "الصحة والسلامة المهنية",
+   "count": 39,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 39,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "FACTORS AFFECTING OCCUPATIONAL HEALTH AND SAFETY OF CHILDREN IN AGRICULTURE LABOR",
+     "t",
+     "anchor"
+    ],
+    [
+     "دور تدقيق الصحة والسلامة المهنية في تحسين أداء الأسلاك الطبية وشبه الطبية في المؤسسات الاس",
+     "t",
+     "anchor"
+    ],
+    [
+     "دراسة أثر نظام الصحة والسلامة المهنية في تحسين الأداء الاقتصادي \" دراسة حالة المديرية الجه",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0723",
+   "name": "المنسوجات",
+   "count": 28,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 28,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 67% عن آخر نشر (86)",
+   "samples": [
+    [
+     "المنسوجات المطرزة ( السو ا زنا ) بمدينة بخارى خلال القرنين الثانى عشر والثالث عشر الهجريين",
+     "t",
+     "anchor"
+    ],
+    [
+     "طباعه المنسوجات بطريقه القوالب المؤلفة كمدخل لتنميه التعبير الفني للأطفال المعاقين عقلياً ",
+     "t",
+     "anchor"
+    ],
+    [
+     "̏ الصيانة الوقائية لعرض وتخزين المنسوجات المسطحة تطبيقاً على أحد النماذج المختارة ̋",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0921",
+   "name": "رعاية المسنين والبالغين ذوي الإعاقة",
+   "count": 21,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 21,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 38% عن آخر نشر (34)",
+   "samples": [
+    [
+     "Prevalence of Disability in Elderly Males",
+     "t",
+     "anchor"
+    ],
+    [
+     "دور المنظمات الطوعية في رعاية المسنين : دراسة حالة جمعية الهلال الاحمر والجمعية السودانية ",
+     "t",
+     "anchor"
+    ],
+    [
+     "رعاية المسنين في اإلسالم مع دراسة ميدانية لدور المسنين في منطقة وسط الضفة الغربية",
+     "t",
+     "anchor"
     ]
    ]
   },
   {
    "code": "0231",
    "name": "اكتساب اللغة",
-   "count": 28,
-   "ratio": 0.75,
+   "count": 20,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 20,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "نجح",
    "why": "",
    "samples": [
     [
-     "مهارة الاستماع ودورها في اكتساب اللغة",
-     "t"
+     "آليات اكتساب اللغة الثانية و تعلمها تلاميذة السنة الثالثة ابتدائي أنموذجا اللغة الأجنبية ا",
+     "t",
+     "anchor"
     ],
     [
-     "“Smart Learning through Smart Devices: Exploring the Effectiveness of MALL Applications in",
-     "a"
+     "مشكلة اكتساب اللغة العبرية لغة ثانية لدى الدارسين العرب « دراسة في ضوء علم اللغة التطبيقي»",
+     "t",
+     "anchor"
     ],
     [
-     "Gestures of Simultaneous Bilingual Children in Natural Interaction: A Conversation Analyti",
-     "t"
+     "دور الذاكرة العاملة في اكتساب اللغة الشفهية لدى الطفل المصاب للتأخر اللغوي البسيط",
+     "t",
+     "anchor"
     ]
    ]
   },
   {
    "code": "0114",
    "name": "إعداد المعلمين مع تخصص موضوعي",
-   "count": 25,
-   "ratio": 0.92,
+   "count": 19,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 19,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "نجح",
    "why": "",
    "samples": [
     [
-     "A PROPOSED PROGRAM FOR THE IMPROVEMENT OF TEACHER EDUCATION IN BAHRAIN",
-     "t"
-    ],
-    [
-     "Evaluation of Administrator and Teacher Perspectives on Intercultural Competence Across UA",
-     "t"
+     "Preparing general teachers to work in inclusive classrooms: An exploratory collective case",
+     "t",
+     "anchor"
     ],
     [
      "Investigating Novice Teacher’s attitudes towards the teacher training. Case Study secondar",
-     "t"
+     "t",
+     "anchor"
+    ],
+    [
+     "تفعيل التربيـة الجمـالية في برامج إعداد المعلمين بالجمهورية اليمنية (تصور مقترح)",
+     "t",
+     "anchor"
     ]
    ]
   },
   {
-   "code": "1031",
-   "name": "الشؤون العسكرية والدفاع",
-   "count": 22,
-   "ratio": 0.682,
-   "status": "نجح",
-   "why": "",
+   "code": "0542",
+   "name": "الإحصاء",
+   "count": 18,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 18,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 93% عن آخر نشر (248)",
    "samples": [
     [
-     "MODULATION OF THE ANTIOXIDANT DEFENSES IN DIFFERENT DEVELOPMENTAL STAGES OF S. mansoni BY ",
-     "t"
+     "فاعلية برنامج مقترح في الإحصاء باستخدام الجداول الإلكترونية للصف السادس الابتدائي",
+     "t",
+     "anchor"
     ],
     [
-     "آليات الدفاع النفسية في شعر أبي قاسم الشابي",
-     "t"
+     "فعالية برنامج كمبيوترى قائم على استراتيجية حل المشكلات فى تنمية التفكير الرياضى لدى طلاب ا",
+     "t",
+     "anchor"
     ],
     [
-     "عمل المنظمات غير الحكومية للدفاع عن حقوق الإنسان في المغرب العربي",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0211",
-   "name": "التقنيات السمعية البصرية والإنتاج الإعلامي",
-   "count": 21,
-   "ratio": 0.762,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "اﻟﺣﻣﺎﯾﺔ اﻟﻘﺎﻧوﻧﯾﺔ ﻟﺣﻘوق اﻟﻣﻠﻛﯾﺔ اﻟﻔﻛرﯾﺔ اﻟﻣﺗﺿﻣﻧﺔ اﻟﻧﺷر اﻟﺻﺣﻔﻲ",
-     "t"
-    ],
-    [
-     "Selecting authentic audiovisual materials and designing authentic tasks in the AFL classro",
-     "t"
-    ],
-    [
-     "تحولات وافاق استخدام الذكاء الاصطناعي  في المحتوى السمعي البصري بالجزائر",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0214",
-   "name": "الحرف اليدوية",
-   "count": 19,
-   "ratio": 0.737,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "رؤية تصميمية لتعزيز استدامة التراث في الأزياء التعبيرية للأوبريت السعودي مستلهمة من الحرف ",
-     "a"
-    ],
-    [
-     "توظيف مفهوم التشبيك كمدخل لتطوير الحرف اليدوية المصرية Using the concept of networking to ",
-     "a"
-    ],
-    [
-     "المساحات الحرفية: تحليل بصري لدمج الحرف اليدوية في عناصر التصميم في منطقة جازان كنهج مستدا",
-     "a"
-    ]
-   ]
-  },
-  {
-   "code": "0611",
-   "name": "استخدام الحاسوب",
-   "count": 19,
-   "ratio": 1.0,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Effect of the EHD Force on the Spatial Distribution of Neutral Species Generated by a Posi",
-     "a"
-    ],
-    [
-     "استخدام الحاسوب في تنمية المسئولية الاجتماعية والبيئية لدى الطلاب الريفيين",
-     "t"
-    ],
-    [
-     "مستوى استخدام الحاسوب في تدريس اللغة العربية بالمدارس الابتدائية الكويتية من وجهة نظر معلم",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "1021",
-   "name": "الإصحاح المجتمعي",
-   "count": 11,
-   "ratio": 0.636,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Exploring the Relationship between Service Quality and Patient Satisfaction in Rafic Harir",
-     "t"
-    ],
-    [
-     "IMPLEMENTATION OF IN-SERVICE EDUCATIONAL PROGRAM TO COMMUNITY HEALTH NURSE DEALING WITH PR",
-     "t"
-    ],
-    [
-     "دراسة أنظمة الإصحاح الموقعي وتقويمها بجزيرة توتي",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0416",
-   "name": "البيع بالجملة والتجزئة",
-   "count": 9,
-   "ratio": 0.667,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "De L’EXPERIENCE DE CONSOMMATION A L’EXPERIENCE DE MAGASINAGE PHYGITALE : ESSAI DE CONCEPTU",
-     "t"
-    ],
-    [
-     "Evaluating the use of artificial intelligence on decision making in business strategy by r",
-     "t"
-    ],
-    [
-     "A Microbiological Risk Assessment At The Fresh Produce Wholesale Market In Doha",
-     "t"
-    ]
-   ]
-  },
-  {
-   "code": "0417",
-   "name": "مهارات العمل",
-   "count": 8,
-   "ratio": 0.875,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "متطلبات تعزيز مهارات العمل الحر لدى طلبة الجامعات السعودية في ضوء مبادئ التعليم الر يادي: ",
-     "a"
-    ],
-    [
-     "فاعلية برنامج تدريبي مقترح لتنمية مهارات العمل التطوعي لدى طلبة جامعة حائل في ضوء متطلبات ",
-     "a"
-    ],
-    [
-     "برنامج مقترح للتدريب الصيفى على مهارات العمل الزراعى لدى معلمى العلوم الزراعيه بالمدارس ال",
-     "t"
+     "الاحصاء الولادى ووفيات الامهات والولدان فى مشفى التوليد وامراض النساء الجامعى بدمشق",
+     "t",
+     "anchor"
     ]
    ]
   },
   {
    "code": "1012",
    "name": "خدمات الشعر والتجميل",
-   "count": 5,
-   "ratio": 1.0,
+   "count": 15,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 15,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "نجح",
    "why": "",
    "samples": [
     [
      "المسئولية المدنية عن عمليات التجميل",
-     "t"
+     "t",
+     "anchor"
     ],
     [
-     "Serodetection of Hepatitis B Virus among Beauty Salons Working Ladies in Khartoum State",
-     "t"
+     "المسئوليه المدنيه للاطباء تطبيقاتها في طب التجميل - الطب العقلي والنفسي - طب التخدير",
+     "t",
+     "anchor"
     ],
     [
-     "مواد وأدوات التجميل في مصر الفرعونية منذ بداية الدولة القديمة حتى نهاية الدولة الحديثة",
-     "t"
+     "استخدام الشباب الجامعي لإعلانات منتجات التجميل بالتليفزيون والإشباعات المتحققة منها .",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0211",
+   "name": "التقنيات السمعية البصرية والإنتاج الإعلامي",
+   "count": 12,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 12,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 43% عن آخر نشر (21)",
+   "samples": [
+    [
+     "سلطة الضبط في القطاع السمعي البصري في التشريعات المغاربية",
+     "t",
+     "anchor"
+    ],
+    [
+     "مخرجات التكوين الجامعي المتخصص في السمعي البصري وعلاقته بسوق العمل دراسة مسحية على طلبة ال",
+     "t",
+     "anchor"
+    ],
+    [
+     "دور الأرشيف السمعي البصري في تثمين التراث الإعلامي- دراسة مقارنة بين إذاعة تيارت وإذاعة غل",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "1021",
+   "name": "الإصحاح المجتمعي",
+   "count": 12,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 12,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "IMPLEMENTATION OF IN-SERVICE EDUCATIONAL PROGRAM TO COMMUNITY HEALTH NURSE DEALING WITH PR",
+     "t",
+     "anchor"
+    ],
+    [
+     "THE EFFECT OF COMMUNITY HEALTH NURSE COUNSELING ON CHILD-SPACING AMONG RURAL MOTHERS",
+     "t",
+     "anchor"
+    ],
+    [
+     "ROLE OF THE COMMUNITY HEALTH NURSE IN CARE OF THE ELDERLY PEOPLE IN GERIATRIC HOMES IN CAI",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "1013",
+   "name": "الفنادق والمطاعم والتموين",
+   "count": 11,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 11,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 97% عن آخر نشر (436)",
+   "samples": [
+    [
+     "Do Organizational Agility, Corporate Social Responsibility, and Psychological Empowerment ",
+     "a",
+     "anchor"
+    ],
+    [
+     "Exploring the Impact of Practical Study on Hotel Culinary Skills for Hotel Management Grad",
+     "a",
+     "anchor"
+    ],
+    [
+     "International Education Standards: Advantages and Challenges in Implementing at Faculties ",
+     "a",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0724",
+   "name": "التعدين والاستخراج",
+   "count": 10,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 10,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 96% عن آخر نشر (276)",
+   "samples": [
+    [
+     "Extraction des données d’une base : application à l’extraction des traits du locuteur",
+     "t",
+     "anchor"
+    ],
+    [
+     "تنقيب البيانات في الحكومة الالكترونية: تصميم حكومة الكترونية فلسطينية وتمييز نموذج التعدين",
+     "t",
+     "anchor"
+    ],
+    [
+     "CLINICAL EVALUATION OF IMMEDIATE POST EXTRACTION IMPLANT PLACEMENT IN FRESH EXTRACTION SOC",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0611",
+   "name": "استخدام الحاسوب",
+   "count": 7,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 7,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "استخدام الحاسوب لمحاكاة بثق القضبان الدائرية المقطع الى المقطع ( T ) في قوالب انسيابية باس",
+     "t",
+     "anchor"
+    ],
+    [
+     "استخدام الحاسوب في تنمية المسئولية الاجتماعية والبيئية لدى الطلاب الريفيين",
+     "t",
+     "anchor"
+    ],
+    [
+     "الحاجات التدريبية لمعلمات مادة العلوم بالمرحلة الابتدائية في مجال استخدام الحاسوب من وجهة ",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0214",
+   "name": "الحرف اليدوية",
+   "count": 4,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 4,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "المتغيرات البيئية المرتبطة بنمو و انحسار الحرف اليدوية بالمناطق التراثية وانعكاساتهاً علي ",
+     "t",
+     "anchor"
+    ],
+    [
+     "رؤية تصميمية لتعزيز استدامة التراث في الأزياء التعبيرية للأوبريت السعودي مستلهمة من الحرف ",
+     "a",
+     "anchor"
+    ],
+    [
+     "توظيف مفهوم التشبيك كمدخل لتطوير الحرف اليدوية المصرية Using the concept of networking to ",
+     "a",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0722",
+   "name": "المواد",
+   "count": 4,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 4,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 97% عن آخر نشر (123)",
+   "samples": [
+    [
+     "Program Book - International Conference on Materials Science (ICMS2018)",
+     "t",
+     "anchor"
+    ],
+    [
+     "Abstracts Book - International Conference on Materials Science (ICMS2018)",
+     "t",
+     "anchor"
+    ],
+    [
+     "An Overview for Beginners on Density Functional Theory in Computational Materials Science ",
+     "a",
+     "anchor"
     ]
    ]
   },
@@ -1571,43 +2351,149 @@
    "code": "0917",
    "name": "الطب التقليدي والتكميلي والعلاج",
    "count": 4,
-   "ratio": 1.0,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 4,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "نجح",
    "why": "",
    "samples": [
     [
-     "Alternative And Complementary Medicine In Management Of Menopause",
-     "t"
+     "الدراسة الفيتوكيميائية والتقييم الميكروبيولوجي لنبتتين من الفصيلة الرمرامية تستعملان في ال",
+     "t",
+     "anchor"
     ],
     [
-     "الدراسة الفيتوكيميائية والتقييم الميكروبيولوجي لنبتتين من الفصيلة الرمرامية تستعملان في ال",
-     "t"
+     "Alternative And Complementary Medicine In Management Of Menopause",
+     "t",
+     "anchor"
     ],
     [
      "A Novel Solution of an Enhanced Error and Loss Function using Deep Learning for Hypertensi",
-     "a"
+     "a",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0417",
+   "name": "مهارات العمل",
+   "count": 3,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 3,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "برنامج مقترح للتدريب الصيفى على مهارات العمل الزراعى لدى معلمى العلوم الزراعيه بالمدارس ال",
+     "t",
+     "anchor"
+    ],
+    [
+     "اسهامات طريقة العمل مع الجماعات في تنمية مهارات العمل الجماعي لدي متطوعي صندوق مكافحة وعلا",
+     "a",
+     "anchor"
+    ],
+    [
+     "دور الصحافة المدرسية في تنمية مهارات العمل الإعلامي لدى طلاب المرحلتين الإعدادية والثانوية",
+     "a",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0716",
+   "name": "المركبات والسفن والطائرات",
+   "count": 3,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 3,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 99% عن آخر نشر (229)",
+   "samples": [
+    [
+     "إطار مقترح لتحقيق التميز في خدمات معلومات الطيران واثره على ادارة الحركة الجوية دراسة ميدا",
+     "t",
+     "anchor"
+    ],
+    [
+     "تأثير مكونات إدارة موارد الطاقم على سلامة الطيران: دراسة تجريبية لوجهات نظر طاقم شركات الط",
+     "a",
+     "anchor"
+    ],
+    [
+     "A Comprehensive Review of Materials Used In Marine Engineering: Advances, Challenges and P",
+     "a",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0522",
+   "name": "البيئات الطبيعية والحياة البرية",
+   "count": 2,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 2,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 99% عن آخر نشر (224)",
+   "samples": [
+    [
+     "AI-Powered Image Processing for Wildlife Conservation: Hybrid Deep Learning Model (EDGE-Wi",
+     "a",
+     "anchor"
+    ],
+    [
+     "Methodological Approaches for the Conservation of Architectural Islamic Heritage in Open E",
+     "a",
+     "anchor"
     ]
    ]
   },
   {
    "code": "0711",
    "name": "الهندسة الكيميائية والعمليات",
-   "count": 3,
-   "ratio": 1.0,
+   "count": 2,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 2,
+    "weak": 0
+   },
+   "weak": 0,
    "status": "نجح",
    "why": "",
    "samples": [
     [
-     "Using group brainstorming to help Chemical Engineering students in solving problems",
-     "a"
-    ],
-    [
-     "Simulation of Chemical Engineering Memristive Biosensor",
-     "a"
-    ],
-    [
      "International Workshop On Chemical Engineering (IWCE 2017)",
-     "t"
+     "t",
+     "anchor"
+    ],
+    [
+     "Using group brainstorming to help Chemical Engineering students in solving problems",
+     "a",
+     "anchor"
     ]
    ]
   },
@@ -1615,13 +2501,65 @@
    "code": "0415",
    "name": "أعمال السكرتارية والمكاتب",
    "count": 1,
-   "ratio": 0.0,
-   "status": "فشل",
-   "why": "نسبة المطابقة 0% < 40%",
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 1,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
-     "اثر تطيبق الايزو فى ترقية وتحسين الآداء",
-     "t"
+     "أثر نمطين للعرض التكيفي (شرطي / مرن) في تنمية مهارات السكرتارية الإلكترونية لطلاب المدارس ",
+     "a",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0512",
+   "name": "الكيمياء الحيوية",
+   "count": 1,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 1,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 99% عن آخر نشر (76)",
+   "samples": [
+    [
+     "وحدة مُقترحة في الكيمياء الحيوية باستخدام نماذج المُحاكاة التفاعلية ونموذج تولمين لتنمية م",
+     "a",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "1031",
+   "name": "الشؤون العسكرية والدفاع",
+   "count": 1,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 1,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "فشل",
+   "why": "تغيّر 95% عن آخر نشر (22)",
+   "samples": [
+    [
+     "منظمتا 'اتسل' و'ليحي': من النشأة إلى الاستيعاب في 'جيش الدفاع الإسرائيلي'",
+     "t",
+     "anchor"
     ]
    ]
   }

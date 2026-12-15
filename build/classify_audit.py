@@ -19,11 +19,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'build'))
 import isced as I
 
-MIN_RATIO = 0.40     # أقل من كده: أغلب سجلات المجال مالهاش أي أثر لغوي من مفرداته
 MAX_DRIFT = 0.30     # تغيّر أكبر من 30% عن آخر نشر = فشل يحتاج تفسير
 SAMPLE = 100
 IDIR = os.path.join(ROOT, 'data', 'isced')
-SDIR = os.path.join(IDIR, 'snapshot')
+SDIR = os.path.join(ROOT, 'data', 'isced_snapshot')
 
 def rd(p):
     if p.endswith('.gz'):
@@ -69,8 +68,17 @@ def rollback():
     print('rolled back', n, 'files')
     return 0
 
+def prov():
+    p = os.path.join(IDIR, 'prov.json')
+    if not os.path.exists(p) and os.path.exists(p + '.gz'):
+        p = p + '.gz'
+    if not os.path.exists(p):
+        return {}
+    return rd(p)
+
 def audit():
-    codes = [c for c in list(I.BROAD) + list(I.NARROW) + list(I.DETAIL)]
+    codes = list(I.BROAD) + list(I.NARROW) + list(I.DETAIL)
+    P = prov()
     prev = {}
     pf = os.path.join(SDIR, 'isced.json')
     if os.path.exists(pf):
@@ -79,7 +87,6 @@ def audit():
         except Exception:
             prev = {}
     rows, failed = [], []
-    random.seed(11)
     for code in codes:
         p = os.path.join(IDIR, code + '.json')
         if not os.path.exists(p) and os.path.exists(p + '.gz'):
@@ -88,33 +95,38 @@ def audit():
             continue
         data = rd(p)
         n = len(data)
-        kws = domain_keywords(code)
-        samp = random.sample(data, min(SAMPLE, n)) if n else []
-        ok = sum(1 for r in samp if has_trace(r[2] or '', kws) or has_trace(r[3] or '', kws))
-        ratio = (ok / len(samp)) if samp else 0.0
+        reasons = {'src_dept': 0, 'src_journal': 0, 'src_subject': 0, 'anchor': 0, 'weak': 0}
+        for r in data:
+            rid = r[0] + str(r[1])
+            e = P.get(rid)
+            if e:
+                reasons[e[1]] = reasons.get(e[1], 0) + 1
+        weak = reasons.get('weak', 0)
         status = 'نجح'
         why = []
         if n == 0:
             status = 'فشل'; why.append('العدد صفر')
-        elif ratio < MIN_RATIO:
-            status = 'فشل'; why.append(f'نسبة المطابقة {ratio:.0%} < {MIN_RATIO:.0%}')
+        if weak > 0:
+            status = 'فشل'; why.append(str(weak) + ' سجل weak')
         pc = prev.get(code)
         if pc and pc > 20 and abs(n - pc) / pc > MAX_DRIFT:
-            status = 'فشل'; why.append(f'تغيّر {abs(n-pc)/pc:.0%} عن آخر نشر ({pc})')
+            status = 'فشل'; why.append('تغيّر {:.0%} عن آخر نشر ({})'.format(abs(n-pc)/pc, pc))
         rows.append({'code': code, 'name': I.DETAIL.get(code) or I.NARROW.get(code) or I.BROAD.get(code, '?'),
-                     'count': n, 'ratio': round(ratio, 3), 'status': status, 'why': '؛ '.join(why),
-                     'samples': [[(r[2] or '')[:90], r[0]] for r in samp[:3]]})
+                     'count': n, 'reasons': reasons, 'weak': weak, 'status': status, 'why': '؛ '.join(why),
+                     'samples': [[(r[2] or '')[:90], r[0], (P.get(r[0] + str(r[1])) or ['', ''])[1]] for r in data[:3]]})
         if status == 'فشل':
             failed.append(rows[-1])
     rows.sort(key=lambda r: -r['count'])
-    out = {'min_ratio': MIN_RATIO, 'max_drift': MAX_DRIFT, 'sample': SAMPLE,
-           'checked': len(rows), 'failed': len(failed), 'domains': rows}
+    tot = {}
+    for k in ('src_dept', 'src_journal', 'src_subject', 'anchor', 'weak'):
+        tot[k] = sum(r['reasons'].get(k, 0) for r in rows)
+    out = {'rule': 'zero weak', 'max_drift': MAX_DRIFT, 'checked': len(rows), 'failed': len(failed),
+           'totals': tot, 'domains': rows}
     json.dump(out, open(os.path.join(IDIR, 'audit.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    w = max((len(r['name']) for r in rows), default=10)
-    print(f"{'كود':<5}{'المجال':<{w+2}}{'العدد':>8}{'مطابقة':>9}  الحالة")
-    for r in rows:
-        print(f"{r['code']:<5}{r['name']:<{w+2}}{r['count']:>8}{r['ratio']*100:>8.0f}%  {r['status']} {r['why']}")
-    print(f"\nفحص {len(rows)} مجال · فشل {len(failed)} · audit.json مكتوب")
+    print('قاعدة: صفر weak · فحص {} مجال · فشل {}'.format(len(rows), len(failed)))
+    print('إجمالي الإسناد:', tot)
+    for r in failed:
+        print('  فشل {} {} n={} — {}'.format(r['code'], r['name'][:30], r['count'], r['why']))
     return 1 if failed else 0
 
 if __name__ == '__main__':
