@@ -540,3 +540,4 @@ section[hidden]{display:none !important}
 .isced-table td:first-child a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.35}
 .isced-table tr.isced-broad td:first-child,.isced-table tr.isced-broad td:first-child a{font-size:14.5px}
 .isced-table tr.isced-child td:first-child,.isced-table tr.isced-child td:first-child a,.isced-table tr.isced-leaf td:first-child,.isced-table tr.isced-leaf td:first-child a{font-size:13px}
+.isced-table tr.isced-broad td:nth-child(n+2){font-size:12.5px}
