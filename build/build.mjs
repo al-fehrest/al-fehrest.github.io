@@ -209,13 +209,13 @@ function header(rel, current) {
   return HEADER_TPL
     .replace(/\{\{REL\}\}/g, rel)
     .replace('{{NAV}}', links)
-    .replace('{{COUNT}}', num(RECS.length + ART_TOTAL + BOOKS_TOTAL + PATENTS_TOTAL));
+    .replace('{{COUNT}}', num(RECS.length + ART_TOTAL + BOOKS_TOTAL + PATENTS_TOTAL + MAG_TOTAL));
 }
 function footer(rel) {
   return `<footer class="footer"><div class="wrap">
   <div class="footer-inner">
     <div><h3>الفهرست</h3><p>مساحة عربية لاكتشاف المعرفة العلمية.</p></div>
-    <div><h3>النسخة الحالية</h3><p>${num(RECS.length + ART_TOTAL + BOOKS_TOTAL + PATENTS_TOTAL)} سجل في 5 عائلات.</p></div>
+    <div><h3>النسخة الحالية</h3><p>${num(RECS.length + ART_TOTAL + BOOKS_TOTAL + PATENTS_TOTAL + MAG_TOTAL)} سجل في 5 عائلات.</p></div>
     <div><h3>تصفح</h3><nav class="footer-nav">${NAV.map(([h, l]) => `<a href="${rel}${h}">${l}</a>`).join('')}</nav></div>
   </div>
   <div class="footer-bottom"><span>© الفهرست · ${esc(SLOGAN)}</span><span>آخر تحديث للفهرست: ${BUILD_DATE}</span></div>
