@@ -31,7 +31,8 @@ function wordsHighlight(text, toks) {
   return String(text).split(/([^\p{L}\p{N}]+)/u).map(p => {
     const n = norm(p);
     if (!n) return esc(p);
-    const hit = toks.some(t => n === t || (t.length >= 3 && n.startsWith(t)) || (t.length >= 3 && variants(n).includes(t)));
+    // تطابق حرفي أو مع سابقة «ال/وال/بال…» بس — مفيش تظليل لكلمة مش مطابقة
+    const hit = toks.some(t => n === t || variants(n).includes(t) || variants(t).includes(n));
     return hit ? '<mark>' + esc(p) + '</mark>' : esc(p);
   }).join('');
 }
