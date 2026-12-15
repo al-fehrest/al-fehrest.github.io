@@ -461,17 +461,17 @@ a.famcard:hover b{color:#21a4f6}
 
 section[hidden]{display:none !important}
 
-/* كروت أعداد العائلات في الهيرو — صف واحد جنب «ابدأ من هنا» */
+/* كروت أعداد العائلات في الهيرو — صغيرة ومتوسّطة على سطر «ابدأ من هنا» */
 .hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .hero-stats{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
-.hstat{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 12px;border:1px solid rgba(242,175,41,.45);border-radius:9px;background:transparent;text-decoration:none;transition:border-color .15s,background .15s}
-.hstat b{font-size:11px;font-weight:600;color:#ffffff;opacity:.8;white-space:nowrap}
-.hstat span{font-size:15px;font-weight:700;color:#f2af29;line-height:1.35;font-variant-numeric:tabular-nums}
-.hstat:hover{border-color:#f2af29;background:rgba(242,175,41,.10)}
+.hstat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 10px;border:1px solid rgba(242,175,41,.30);border-radius:8px;background:rgba(255,255,255,.04);text-decoration:none;transition:border-color .15s,background .15s}
+.hstat b{font-size:10px;font-weight:600;color:#ffffff;opacity:.75;white-space:nowrap;line-height:1.2}
+.hstat span{font-size:14px;font-weight:700;color:#f2af29;line-height:1.25;font-variant-numeric:tabular-nums}
+.hstat:hover{border-color:rgba(242,175,41,.75);background:rgba(242,175,41,.10)}
 @media(max-width:760px){
-  .hero-top{flex-direction:column;align-items:stretch;gap:10px}
+  .hero-top{flex-direction:column;align-items:stretch;gap:8px}
   .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  .hstat{padding:5px 4px}
-  .hstat b{font-size:9.5px}
-  .hstat span{font-size:13px}
+  .hstat{padding:3px 4px}
+  .hstat b{font-size:9px}
+  .hstat span{font-size:12.5px}
 }
