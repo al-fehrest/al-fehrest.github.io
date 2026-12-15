@@ -41,7 +41,7 @@ async function postingsUnion(f, split, tok) {
       const parts = [];
       for (const kk in d) {
         if (kk === v) { parts.push(d[kk]); continue; }
-        if ((v.startsWith(kk) && kk.length >= 3) || kk.startsWith(v)) parts.push(d[kk]);
+        if ((v.startsWith(kk) && kk.length >= Math.max(3, v.length - 3)) || kk.startsWith(v)) parts.push(d[kk]);
       }
       if (parts.length) post = [].concat(...parts);
     }
