@@ -272,14 +272,16 @@ const home = head({
 <main>
   <section class="hero">
     <div class="wrap hero-inner">
-      <p class="hero-lead">ابدأ من هنا.</p>
+      <div class="hero-top">
+        <p class="hero-lead">ابدأ من هنا.</p>
+        <div class="hero-stats">${HERO_STATS.map(([label, n, href]) => `<a class="hstat" href="${href}"><span>${num(n)}</span><b>${label}</b></a>`).join('')}</div>
+      </div>
       <form class="searchbox" id="search-form" role="search" action="index.html" method="get">
         <span class="glass" aria-hidden="true">⌕</span>
         <input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة..." autocomplete="off" spellcheck="false" aria-label="ابحث في الرسائل">
         <button type="button" class="search-clear" id="clear" aria-label="مسح البحث">×</button>
         <button type="submit">ابحث الآن</button>
       </form>
-      <div class="hero-stats">${HERO_STATS.map(([label, n, href]) => `<a class="hstat" href="${href}"><b>${label}</b><span>${num(n)}</span></a>`).join('')}</div>
     </div>
   </section>
 
