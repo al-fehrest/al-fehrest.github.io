@@ -75,10 +75,10 @@ mark{background:#F2AF29;color:#000000;border-radius:3px;padding:0 2px}
 .hero h1 span{color:var(--gold)}
 .hero-lead{color:var(--gold);font-size:clamp(27px,3.9vw,42px);line-height:1.35;font-weight:700;margin:0 0 18px}
 .hero .lead{color:var(--on-dark);font-size:15px;line-height:1.9;margin:0 0 18px;max-width:660px}
-.searchbox{max-width:750px;height:34px;background:var(--white);padding:2px;border-radius:13px;display:flex;align-items:center;gap:6px;box-shadow:0 10px 35px rgba(0,0,0,.22)}
+.searchbox{max-width:750px;height:37px;background:var(--white);padding:2px;border-radius:13px;display:flex;align-items:center;gap:6px;box-shadow:0 10px 35px rgba(0,0,0,.22)}
 .searchbox .glass{font-size:16px;color:var(--gold);padding:0 6px;line-height:1}
-.searchbox input{height:28px;border:0;outline:0;flex:1;min-width:0;padding:0 4px;font-size:13px;color:var(--ink);background:none}
-.searchbox button[type="submit"]{height:26px;border:0;border-radius:3px;padding:2px 12px;font-size:12px;font-weight:600;background:var(--green);color:var(--on-prom);white-space:nowrap}
+.searchbox input{height:31px;border:0;outline:0;flex:1;min-width:0;padding:0 4px;font-size:13px;color:var(--ink);background:none}
+.searchbox button[type="submit"]{height:29px;border:0;border-radius:999px;padding:2px 12px;font-size:12px;font-weight:600;background:var(--green);color:var(--on-prom);white-space:nowrap}
 .searchbox button:hover{background:var(--green-2)}
 .searchbox .search-clear,.search-clear{border:0!important;background:none!important;box-shadow:none!important;color:var(--muted)!important;font-size:22px;line-height:1;padding:0 10px;display:none;min-width:0;font-weight:400}
 .searchbox.has-value .search-clear{display:block}
@@ -499,9 +499,9 @@ section[hidden]{display:none !important}
 
 /* زرار «تصفح حسب التخصص»: تحت خانة البحث على الموبايل، جنبها على الديسكتوب */
 @media(max-width:760px){
-  .searchbox{height:34px;padding:2px}
-  .searchbox input{min-width:170px;font-size:13px;height:28px}
-  .searchbox button[type="submit"]{height:26px;padding:2px 12px;font-size:12px}
+  .searchbox{height:37px;padding:2px}
+  .searchbox input{min-width:170px;font-size:13px;height:31px}
+  .searchbox button[type="submit"]{height:29px;padding:2px 12px;font-size:12px;border-radius:999px}
 }
 
 @media(max-width:640px){.hero-lead-row{flex-wrap:wrap;gap:10px}.hero-topics{font-size:12.5px;padding:5px 12px}}
