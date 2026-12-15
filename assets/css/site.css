@@ -75,7 +75,7 @@ mark{background:#F2AF29;color:#000000;border-radius:3px;padding:0 2px}
 .hero h1 span{color:var(--gold)}
 .hero-lead{color:var(--gold);font-size:clamp(27px,3.9vw,42px);line-height:1.35;font-weight:700;margin:0 0 18px}
 .hero .lead{color:var(--on-dark);font-size:15px;line-height:1.9;margin:0 0 18px;max-width:660px}
-.searchbox{max-width:750px;height:37px;background:var(--white);padding:3px 4px;border-radius:999px;display:flex;align-items:center;gap:6px;box-shadow:0 10px 35px rgba(0,0,0,.22)}
+.searchbox{max-width:750px;height:37px;background:var(--white);padding:3px 4px;border-radius:14.5px;display:flex;align-items:center;gap:6px;box-shadow:0 10px 35px rgba(0,0,0,.22)}
 .searchbox .glass{font-size:16px;color:var(--gold);padding:0 6px;line-height:1}
 .searchbox input{height:31px;border:0;outline:0;flex:1;min-width:0;padding:0 4px;font-size:13px;color:var(--ink);background:none}
 .searchbox button[type="submit"]{height:29px;border:0;border-radius:999px;padding:2px 12px;font-size:12px;font-weight:600;background:var(--green);color:var(--on-prom);white-space:nowrap}
@@ -499,7 +499,7 @@ section[hidden]{display:none !important}
 
 /* زرار «تصفح حسب التخصص»: تحت خانة البحث على الموبايل، جنبها على الديسكتوب */
 @media(max-width:760px){
-  .searchbox{height:37px;padding:3px 4px;border-radius:999px}
+  .searchbox{height:37px;padding:3px 4px;border-radius:14.5px}
   .searchbox input{min-width:170px;font-size:13px;height:31px}
   .searchbox button[type="submit"]{height:29px;padding:2px 12px;font-size:12px;border-radius:999px}
 }
