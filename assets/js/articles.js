@@ -183,7 +183,7 @@ async function latest() {
     state.journalName = jv || '';
     state.journalYear = yv || '';
     state.journalTotal = refs.length;
-    const recs = await records(refs.slice(0, 400));
+    const recs = await records(refs.slice(0, PAGE));
     state.rows = recs; state.page = PAGE; render(); return;
   }
   state.refs = null; state.journalName = ''; state.journalYear = ''; state.journalTotal = 0;
@@ -242,7 +242,7 @@ document.addEventListener('submit', e => {
 if (moreEl) moreEl.addEventListener('click', async () => {
   if (state.mode === 'latest' && state.refs && state.rows.length < state.refs.length) {
     const from = state.rows.length;
-    const next = await records(state.refs.slice(from, from + 400));
+    const next = await records(state.refs.slice(from, from + PAGE));
     state.rows = state.rows.concat(next);
     state.page += PAGE;
     render();
