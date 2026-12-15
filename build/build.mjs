@@ -34,6 +34,7 @@ const OG_IMAGE = (() => {
   const files = fs.readdirSync(path.join(ROOT, 'assets')).filter(f => /^og-cover-[0-9a-f]+\.png$/.test(f)).sort();
   return files.length ? 'assets/' + files[files.length - 1] : 'assets/og.png';
 })();
+const SHARE_HTML = fs.readFileSync(path.join(ROOT, 'build/partials/share.html'), 'utf8').trim();
 const ASSET_V = (() => {
   const h = crypto.createHash('sha1');
   for (const f of ['assets/css/site.css', 'assets/js/search.js', 'assets/js/page.js', 'assets/js/text.js', 'assets/js/families.js', 'assets/js/iscedlist.js', 'assets/js/srcbox.js', 'assets/js/jsonld.js']) {
@@ -228,7 +229,8 @@ function footer(rel) {
     <div><h3>النسخة الحالية</h3><p>${num(RECS.length + ART_TOTAL + BOOKS_TOTAL + PATENTS_TOTAL + MAG_TOTAL)} سجل في 5 عائلات.</p></div>
     <div><h3>تصفح</h3><nav class="footer-nav">${NAV.filter(([h]) => h !== 'isced.html').map(([h, l]) => `<a href="${rel}${h}">${l}</a>`).join('')}</nav></div>
   </div>
-  <div class="footer-bottom"><span>© الفهرست · ${esc(SLOGAN)}</span><span>آخر تحديث للفهرست: ${BUILD_DATE}</span></div>
+  <div class="footer-bottom"><span>© الفهرست · ${esc(SLOGAN)}</span>
+    ${SHARE_HTML}<span>آخر تحديث للفهرست: ${BUILD_DATE}</span></div>
 </div></footer>
 <script src="${rel}assets/js/page.js?v=${ASSET_V}" defer></script>
 </body>

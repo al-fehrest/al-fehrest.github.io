@@ -7,6 +7,7 @@ const ROOT = process.cwd();
 const NAV = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/partials/nav.json'), 'utf8'));
 const TPL = fs.readFileSync(path.join(ROOT, 'build/partials/header.html'), 'utf8');
 const FTPL = fs.readFileSync(path.join(ROOT, 'build/partials/footer.html'), 'utf8');
+const SHARE = fs.readFileSync(path.join(ROOT, 'build/partials/share.html'), 'utf8');
 const COUNT = process.argv[2] || '328,412';
 
 function render(rel, current) {
@@ -16,7 +17,7 @@ function render(rel, current) {
 }
 function renderFooter(rel) {
   const links = NAV.map(([h, l]) => `<a href="${rel}${h}">${l}</a>`).join('');
-  return FTPL.replace(/\{\{REL\}\}/g, rel).replace('{{NAV}}', links).replace('{{TOTAL}}', COUNT).replace('{{DATE}}', process.argv[3] || '2026-12-14');
+  return FTPL.replace('{{SHARE}}', SHARE).replace(/\{\{REL\}\}/g, rel).replace('{{NAV}}', links).replace('{{TOTAL}}', COUNT).replace('{{DATE}}', process.argv[3] || '2026-12-14');
 }
 
 // مزامنة أرقام عائلة الرسائل في الصفحات الثابتة من data/stats.json
