@@ -37,7 +37,7 @@ const OG_IMAGE = (() => {
 const SHARE_HTML = fs.readFileSync(path.join(ROOT, 'build/partials/share.html'), 'utf8').trim();
 const ASSET_V = (() => {
   const h = crypto.createHash('sha1');
-  for (const f of ['assets/css/site.css', 'assets/js/search.js', 'assets/js/page.js', 'assets/js/text.js', 'assets/js/families.js', 'assets/js/iscedlist.js', 'assets/js/srcbox.js', 'assets/js/jsonld.js']) {
+  for (const f of ['assets/css/site.css', 'assets/js/search.js', 'assets/js/page.js', 'assets/js/counts.js', 'assets/js/text.js', 'assets/js/families.js', 'assets/js/iscedlist.js', 'assets/js/srcbox.js', 'assets/js/jsonld.js']) {
     try { h.update(fs.readFileSync(path.join(ROOT, f))); } catch {}
   }
   return h.digest('hex').slice(0, 10);
@@ -270,6 +270,7 @@ function footer(rel) {
     ${SHARE_HTML}<span>آخر تحديث للفهرست: ${BUILD_DATE}</span></div>
 </div></footer>
 <script src="${rel}assets/js/page.js?v=${ASSET_V}" defer></script>
+<script type="module" src="${rel}assets/js/counts.js?v=${ASSET_V}"></script>
 </body>
 </html>`;
 }
