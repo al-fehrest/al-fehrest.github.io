@@ -27,14 +27,11 @@ export function tokenize(s) {
 const PREFIX = ['وال','بال','كال','فال','لل','ال'];
 const SUFFIX = ['ات','ون','ين','يه','ها','هم','نا'];
 export function variants(tok) {
+  // بس سحب السابقة (ال، وال، بال…) — من غير قص اللواحق.
+  // قص اللاحقة كان بيطلع جذور غلط: «المعزية» → «المعز» → نتايج ملهاش علاقة.
   const out = new Set([tok]);
   for (const p of PREFIX) {
     if (tok.startsWith(p) && tok.length - p.length >= 3) { out.add(tok.slice(p.length)); break; }
-  }
-  for (const base of [...out]) {
-    for (const s of SUFFIX) {
-      if (base.endsWith(s) && base.length - s.length >= 4) { out.add(base.slice(0, base.length - s.length)); break; }
-    }
   }
   return [...out];
 }

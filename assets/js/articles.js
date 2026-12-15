@@ -1,5 +1,5 @@
 // Articles listing + search over the sharded index.
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=2837d3bfa2';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=0db7e756c7';
 import { loadJSON } from './gz.js';
 import { manifest, records, abstractOf } from './artdata.js';
 import { loadFacets, detect } from './facets.js';

@@ -1,4 +1,4 @@
-import { tokenize, variants, shardFile, norm, keyFor } from './text.js?v=2837d3bfa2';
+import { tokenize, variants, shardFile, norm, keyFor } from './text.js?v=0db7e756c7';
 import { loadJSON } from './gz.js';
 import { showZeroHint, clearHint, renderGroups, renderFamCards } from './xfam.js?v=0d6d0a98ea';
 
@@ -180,7 +180,7 @@ function renderNoAll() {
   const words = state.q.trim();
   $('#res-list').innerHTML = '<li class="res-empty"><strong>مفيش نتايج بكل الكلمات</strong>' +
     '<span>مفيش رسالة فيها كل كلمات «' + esc(words) + '» مع بعض.</span>' +
-    '<div><button class="res-more" id="try-any" type="button">ابحث بأي كلمة</button></div></li>';
+    '<div><button class="res-more" id="try-any" type="button">جرّب البحث المتساهل</button></div></li>';
   $('#res-count').innerHTML = '0 نتيجة بكل الكلمات لـ <span class="q">«' + esc(words) + '»</span>';
   $('#res-time').textContent = '';
   $('#filters').innerHTML = '';
@@ -305,7 +305,11 @@ function renderEmpty() {
   $('#loadbar').classList.remove('on');
   const onHome = /(^\/|index\.html)$/.test(location.pathname);
   showZeroHint(state.q, onHome ? null : 'theses');
-  $('#res-list').innerHTML = '<li class="res-empty"><strong>مفيش نتائج لـ «' + esc(state.q) + '»</strong>جرّب كلمة تانية أو شوف المواضيع.</li>';
+  $('#res-list').innerHTML = '<li class="res-empty"><strong>مفيش نتايج للكلمة دي: «' + esc(state.q) + '»</strong>'
+    + 'مفيش رسالة فيها الكلمة دي ولا جذرها. جرّب كلمة تانية، أو شوف <a href="topics.html">التخصصات</a>.'
+    + '<div><button class="res-more" id="try-loose" type="button">جرّب البحث المتساهل</button></div></li>';
+  const lb = $('#try-loose');
+  if (lb) lb.addEventListener('click', () => { state.mode = 'any'; runSearch(state.q).then(syncURL); });
   $('#res-count').innerHTML = '0 نتيجة لـ <span class="q">«' + esc(state.q) + '»</span>';
   $('#res-time').textContent = '';
   $('#filters').innerHTML = '';
