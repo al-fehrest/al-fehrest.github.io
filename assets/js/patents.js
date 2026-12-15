@@ -150,6 +150,14 @@ async function init() {
 }
 
 let timer = null;
+// البحث بيبدأ بـ«ابحث» بس — الفورم كان onsubmit="return false" ومفيهوش أي مستمع
+const pform = document.getElementById('f');
+if (pform) pform.addEventListener('submit', e => {
+  e.preventDefault();
+  state.page = PAGE;
+  const qv = $('q').value.trim();
+  qv ? search(qv) : latest();
+});
 $('more').addEventListener('click', () => { state.page += PAGE; render(); });
 $('reset').addEventListener('click', () => { $('q').value = ''; $('provider').value = ''; $('lang').value = ''; $('sort').value = 'new'; state.page = PAGE; latest(); });
 init();
