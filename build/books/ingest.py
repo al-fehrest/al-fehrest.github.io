@@ -6,7 +6,10 @@ Shards: data/books/meta/<2hex>.json   positional records
         data/books/manifest.json      counts + facets + latest
 
 Record: [id, title, author, publisher, place, date, language, pages,
-         subject, handle, pdf_lo, pdf_hi, provider, sizes]
+         subject, handle, pdf_lo, pdf_hi, provider, sizes, file_kind]
+
+file_kind: 'images' لو ملف السجل صور (مش PDF) — بيتحكم في نص زرار التحميل في الواجهة.
+           فاضي = PDF. الحقل بيتبعت في الدفعة باسم file_kind ويتخزن كعنصر 15.
 """
 import argparse, gzip, json, os, re, hashlib, html
 
@@ -34,7 +37,8 @@ def rec(b):
             clean(b.get('publisher'), 300), clean(b.get('place'), 120), clean(b.get('date'), 40),
             clean(b.get('language'), 40), clean(b.get('pages'), 20), clean(b.get('subject'), 500),
             clean(b.get('handle'), 300), clean(b.get('pdf_lo'), 400), clean(b.get('pdf_hi'), 400),
-            clean(b.get('provider'), 200), ';'.join(clean(x, 20) for x in sizes)]
+            clean(b.get('provider'), 200), ';'.join(clean(x, 20) for x in sizes),
+            clean(b.get('file_kind'), 20)]
 
 
 def load():

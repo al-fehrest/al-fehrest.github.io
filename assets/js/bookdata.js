@@ -14,7 +14,21 @@ export function decodeEnt(v) {
 }
 export const esc = s => decodeEnt(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const nf = n => Number(n || 0).toLocaleString('en-US');
-const FIELDS = ['id', 'title', 'author', 'publisher', 'place', 'date', 'language', 'pages', 'subject', 'handle', 'pdfLo', 'pdfHi', 'provider', 'sizes'];
+const FIELDS = ['id', 'title', 'author', 'publisher', 'place', 'date', 'language', 'pages', 'subject', 'handle', 'pdfLo', 'pdfHi', 'provider', 'sizes', 'fileKind'];
+
+// نوع الملف: 'images' معناها ملف السجل صور مش PDF (بالحرف من بيانات الدمج).
+// لو الحقل فاضي، بنعتبره PDF إلا لو الرابط نفسه رابط صورة (IIIF أو امتداد صورة).
+const IMG_URL = /(?:iiif[^/]*\/image\/|\.(?:jpe?g|png|tiff?|gif|jp2|jxl)(?:[?#]|$))/i;
+export function isImagesFile(b) {
+  if (!b) return false;
+  const k = String(b.fileKind || '').trim().toLowerCase();
+  if (k) return k === 'images' || k === 'image' || k === 'img';
+  return IMG_URL.test(String(b.pdfLo || b.pdfHi || ''));
+}
+// نص زرار الملف: صور → «تحميل الصور»، غير كده النص اللي بيتحدد (الافتراضي «تحميل PDF»)
+export function fileLabel(b, pdfText) {
+  return isImagesFile(b) ? 'تحميل الصور' : (pdfText || 'تحميل PDF');
+}
 
 const load = loadJSON;
 const toObj = a => { const o = {}; FIELDS.forEach((f, i) => { o[f] = a[i] === undefined ? '' : a[i]; }); return o; };
