@@ -515,6 +515,9 @@ def load_map(name):
 DEPT_MAP = load_map('dept_map.json')
 JOUR_MAP = load_map('journal_map.json')
 SUBJ_MAP = load_map('subject_map.json')
+# قاعدة v2: قاموس الأسماء (اسم الوحدة مجال صريح + اتعدّى اختبار الاتساع)
+_NAME_D = load_map('name_dept.json') or {}
+_NAME_J = load_map('name_journal.json') or {}
 PROV = {}
 
 def pick(mp, key, tag, title):
@@ -538,7 +541,11 @@ def main():
         if not recs:
             continue
         for rid, d in recs.items():
-            code, fld = pick(DEPT_MAP, (d[4] or ''), 'src_dept', (d[0] or d[1]))
+            _dep = (d[4] or '')
+            if _dep.strip() not in DEPT_MAP and _dep.strip() in _NAME_D:
+                code, fld = _NAME_D[_dep.strip()], 'src_name'
+            else:
+                code, fld = pick(DEPT_MAP, _dep, 'src_dept', (d[0] or d[1]))
             kw = fld
             PROV['t' + rid] = (code or '', fld)
             if code:
@@ -571,7 +578,11 @@ def main():
         if not isinstance(arr, list):
             continue
         for r in arr:
-            code, fld = pick(JOUR_MAP, (r[3] if len(r) > 3 else ''), 'src_journal', r[1] if len(r) > 1 else '')
+            _jr = (r[3] if len(r) > 3 else '')
+            if _jr.strip() not in JOUR_MAP and _jr.strip() in _NAME_J:
+                code, fld = _NAME_J[_jr.strip()], 'src_name'
+            else:
+                code, fld = pick(JOUR_MAP, _jr, 'src_journal', r[1] if len(r) > 1 else '')
             kw = fld
             PROV['a' + r[0]] = (code or '', fld)
             if code and fld == 'title' and len([x for x in a_samples if x.get('field') == 'title']) < 20:

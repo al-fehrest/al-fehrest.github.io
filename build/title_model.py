@@ -28,7 +28,7 @@ def norm(t):
     for a,b in (('أ','ا'),('إ','ا'),('آ','ا'),('ى','ي'),('ة','ه'),('ؤ','و'),('ئ','ي')): t=t.replace(a,b)
     t=re.sub(r'[^\w\u0621-\u064A]+',' ',t)
     return re.sub(r'\s+',' ',t).strip()
-SRC={'src_dept','src_journal','src_subject'}
+SRC={'src_dept','src_journal','src_subject','src_name'}
 train=[]
 for rid,title in recs:
     e=P.get(rid)
