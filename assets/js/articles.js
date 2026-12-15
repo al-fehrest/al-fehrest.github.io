@@ -228,7 +228,6 @@ document.addEventListener('submit', e => {
   state.strict = true; state.page = PAGE;
   qEl.value.trim() ? search(qEl.value) : latest();
 });
-[qEl, jsEl, yrEl, stEl].forEach(el => el && el.addEventListener('input', debounce));
 if (moreEl) moreEl.addEventListener('click', () => { state.page += PAGE; render(); });
 const resetEl = document.getElementById('reset');
 if (resetEl) resetEl.addEventListener('click', () => {

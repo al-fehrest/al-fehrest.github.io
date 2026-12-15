@@ -194,7 +194,6 @@ function paintFacetNote(facet, terms) {
 }
 
 const input = $('q');
-if (input) input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(update, 240); });
 const params = new URLSearchParams(location.search);
 if (params.get('q') && input) { input.value = params.get('q'); update(); }
 document.addEventListener('thes-counts', () => {
@@ -210,7 +209,7 @@ function reveal() {
   if (top > window.scrollY + 8) window.scrollTo({ top, behavior: 'auto' });
 }
 const form = $('search-form');
-if (form) form.addEventListener('submit', () => setTimeout(reveal, 420));
+if (form) form.addEventListener('submit', () => { update(); setTimeout(reveal, 420); });
 const clr = $('clear');
 if (clr) clr.addEventListener('click', () => setTimeout(() => window.scrollTo({ top: 0, behavior: 'auto' }), 60));
 if (params.get('q')) { setTimeout(reveal, 500); setTimeout(reveal, 1400); }

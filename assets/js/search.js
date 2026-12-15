@@ -361,7 +361,8 @@ function boot() {
       syncURL();
     }, delay);
   };
-  input.addEventListener('input', () => kick(130, false));
+  // مفيش بحث حي: الكتابة بتظهر بس زرار المسح، والبحث بيبدأ بـ«ابحث الآن» أو Enter
+  input.addEventListener('input', () => box.classList.toggle('has-value', !!input.value));
   form.addEventListener('submit', e => { e.preventDefault(); kick(0, true); });
   const clear = $('#clear');
   if (clear) clear.addEventListener('click', () => { input.value = ''; kick(0); input.focus(); });
@@ -373,7 +374,7 @@ function boot() {
     const l = e.target.closest('[data-lang]');
     if (!l) return;
     state.lang = l.getAttribute('data-lang');
-    state.page = 1; renderResults(); syncURL();
+    state.page = 1;
   });
   $('#filters').addEventListener('change', e => {
     if (e.target.id === 'f-deg') state.deg = e.target.value;
@@ -381,7 +382,7 @@ function boot() {
     if (e.target.id === 'f-uni') state.uni = e.target.value;
     if (e.target.id === 'f-year') state.year = e.target.value;
     if (e.target.id === 'f-sort') state.sort = e.target.value;
-    state.page = 1; renderResults(); syncURL();
+    state.page = 1;
   });
 
   document.addEventListener('click', e => {

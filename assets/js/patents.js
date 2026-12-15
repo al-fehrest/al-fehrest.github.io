@@ -150,13 +150,6 @@ async function init() {
 }
 
 let timer = null;
-['q', 'provider', 'lang', 'sort'].forEach(id => {
-  const el = $(id); if (!el) return;
-  el.addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => { state.page = PAGE; $('q').value.trim() ? search($('q').value) : latest(); }, 220);
-  });
-});
 $('more').addEventListener('click', () => { state.page += PAGE; render(); });
 $('reset').addEventListener('click', () => { $('q').value = ''; $('provider').value = ''; $('lang').value = ''; $('sort').value = 'new'; state.page = PAGE; latest(); });
 init();

@@ -61,7 +61,6 @@ if (rows.length) {
   apply('');
   const mq = document.getElementById('mq');
   if (mq) {
-    mq.addEventListener('input', function () { apply(mq.value); });
     const q = new URLSearchParams(location.search).get('q');
     if (q) { mq.value = q; apply(q); }
   }

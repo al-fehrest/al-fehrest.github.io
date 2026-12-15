@@ -297,15 +297,6 @@ async function init() {
 }
 
 let timer = null;
-['q', 'provider', 'lang', 'sort'].forEach(id => {
-  const el = $(id);
-  if (!el) return;
-  el.addEventListener('input', () => {
-    clearTimeout(timer);
-    state.strict = false;
-    timer = setTimeout(() => { state.page = PAGE; $('q').value.trim() ? search($('q').value) : latest(); }, 220);
-  });
-});
 document.addEventListener('submit', e => {
   const q = document.getElementById('q');
   if (!q || !e.target.contains(q)) return;
