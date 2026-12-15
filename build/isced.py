@@ -335,6 +335,18 @@ def main():
         with open(os.path.join(ldir, code + '.json'), 'w', encoding='utf-8') as fh:
             json.dump(payload, fh, ensure_ascii=False, separators=(',', ':'))
     out['list_files'] = {c: len(r) for c, r in lists.items()}
+    # ---------- خرائط id/doi → كود ISCED (للفلترة في صفحات البحث) ----------
+    for typ, src in (('t', 'tmap'), ('b', 'bmap'), ('a', 'amap')):
+        m = {}
+        for code, rows in lists.items():
+            if code == 'unc':
+                continue
+            for r in rows:
+                if r[0] == typ:
+                    m[r[1]] = code
+        with open(os.path.join(ldir, src + '.json'), 'w', encoding='utf-8') as fh:
+            json.dump(m, fh, ensure_ascii=False, separators=(',', ':'))
+        out.setdefault('maps', {})[src] = len(m)
     with open(os.path.join(ROOT, 'data/isced.json'), 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
     # ---------- تقرير ----------
