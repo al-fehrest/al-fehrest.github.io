@@ -2729,24 +2729,38 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 175333
+  },
+  {
+   "at": "2026-12-15T21:42:13.162Z",
+   "file": "najah_ingest.json",
+   "source": "najah",
+   "university": "جامعة النجاح الوطنية",
+   "country": "فلسطين",
+   "received": 597,
+   "prepared": 0,
+   "added": 0,
+   "duplicates": 597,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 175333
   }
  ],
- "lastSource": "birzeit",
+ "lastSource": "najah",
  "lastBatch": {
-  "at": "2026-12-15T21:08:48.416Z",
-  "file": "bz_ingest_all.json",
-  "source": "birzeit",
-  "university": "جامعة بيرزيت",
+  "at": "2026-12-15T21:42:13.162Z",
+  "file": "najah_ingest.json",
+  "source": "najah",
+  "university": "جامعة النجاح الوطنية",
   "country": "فلسطين",
-  "received": 848,
-  "prepared": 848,
-  "added": 848,
-  "duplicates": 0,
+  "received": 597,
+  "prepared": 0,
+  "added": 0,
+  "duplicates": 597,
   "invalid": 0,
   "rejectedNotPdf": 0,
   "totalAfter": 175333
  },
- "updated": "2026-12-15T21:08:48.416Z",
+ "updated": "2026-12-15T21:42:13.162Z",
  "totalRecords": 175333,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
