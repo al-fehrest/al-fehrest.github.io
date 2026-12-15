@@ -267,7 +267,7 @@ function shuffled(a, n) {
   return c.slice(0, n);
 }
 
-function latest() {
+async function latest() {
   const pv = $('provider').value, lv = $('lang').value;
   let rows = shuffled(state.mf.latest || [], 20).map(r => ({
     id: r[0], title: r[1], author: r[2], date: r[3] || '', language: r[4] || '',
