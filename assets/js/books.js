@@ -99,6 +99,10 @@ function card(b) {
   }
   let lo = b.pdfLo ? '<a class="ab-pdf" href="' + esc(b.pdfLo) + '" target="_blank" rel="noopener">تحميل PDF</a>' : '';
   if (!b.pdfLo && !b.pdfHi) lo = '<button type="button" class="ab-pdf" data-read="' + esc(b.id) + '">تحميل PDF</button>';
+  if (/^shamela-/.test(String(b.id || ''))) {
+    const sid = String(b.id).replace('shamela-', '');
+    lo = '<a class="ab-pdf" href="https://shamela.ws/book/' + encodeURIComponent(sid) + '" target="_blank" rel="noopener">اقرأ على الشاملة</a>';
+  }
   const hi = '';
   const none = '';
   const st = splitTitle(cleanTitle(b.title));
