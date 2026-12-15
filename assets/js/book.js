@@ -41,7 +41,9 @@ async function main() {
   const ld = { '@context': 'https://schema.org', '@type': 'Book', name: cleanTitle(book.title), url: canon, identifier: String(book.id || '') };
   const au = peopleList(book.author); if (au) ld.author = au;
   const pub = cleanPublisher(book.publisher); if (pub) ld.publisher = { '@type': 'Organization', name: pub };
-  const dp = cleanDate(book.date); if (dp) ld.datePublished = String(dp);
+  const dpRaw = cleanDate(book.date);
+  const dpYear = (String(dpRaw).match(/(1[0-9]{3}|20[0-9]{2})/) || [])[1];
+  if (dpYear) ld.datePublished = dpYear;
   const lg = langCode(book.language); if (lg) ld.inLanguage = lg;
   const pg = parseInt(String(book.pages || '').replace(/[^\d]/g, ''), 10); if (Number.isFinite(pg) && pg > 0) ld.numberOfPages = pg;
   if (book.subject) ld.about = String(book.subject);
