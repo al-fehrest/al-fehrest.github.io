@@ -17,6 +17,8 @@ const last = { q: '', theses: null, phd: null, ma: null, articles: null, magazin
 function paint() {
   const el = $('families');
   if (!el) return;
+  // على الرئيسية الكروت بتيجي من xfam (#fam-cards) — الصف ده بتاع صفحات العائلات
+  if (document.getElementById('picks')) { el.hidden = true; el.innerHTML = ''; return; }
   const q = last.q;
   if (!q) { el.hidden = true; el.innerHTML = ''; return; }
   const enc = encodeURIComponent(q);
