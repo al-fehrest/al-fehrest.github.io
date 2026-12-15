@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بيانات البراءة · الفهرست</title>
 <meta name="description" content="بيانات براءة اختراع مصرية: العنوان والمخترعون والجهة المالكة وتواريخ النشر والإيداع، مع رابط البراءة عند المصدر وتحميل ملف بياناتها.">
-<link rel="stylesheet" href="assets/css/site.css?v=d811e18bcd">
+<link rel="stylesheet" href="assets/css/site.css?v=01cd5b053f">
 <style>
 .bk{max-width:860px;margin:0 auto;padding:26px 0 40px}
 .bk .crumbs{font-size:13.5px;color:var(--muted);margin:18px 0 10px}
@@ -39,6 +39,8 @@
 
 
 
+
+
 <main>
 <section class="wrap bk">
   <p class="crumbs"><a href="index.html">الفهرست</a> / <a href="patents.html">البراءات</a> / <span id="crumb">بيانات البراءة</span></p>
@@ -56,6 +58,11 @@ const $ = id => document.getElementById(id);
 const id = new URLSearchParams(location.search).get('id') || '';
 const row = (l, v) => v ? '<div class="bk-row"><dt>' + l + '</dt><dd><bdi>' + esc(v) + '</bdi></dd></div>' : '';
 const rec = await window.__patentById(id);
+const espacenetOf = id => {
+  const m = /^EG0*(\d+)[A-Z]\d?$/.exec(String(id || '').toUpperCase());
+  return m ? 'https://worldwide.espacenet.com/patent/search?q=pn%3DEG' + m[1] + 'A' : '';
+};
+
 if (!rec) { $('title').textContent = 'البراءة مش موجودة'; }
 else {
   document.title = rec.title + ' · الفهرست';
@@ -68,7 +75,9 @@ else {
     rec.url ? '<div class="bk-row"><dt>المصدر</dt><dd><a href="' + esc(rec.url) + '" target="_blank" rel="noopener" dir="ltr">Google Patents</a></dd></div>' : ''
     ].join('');
   const b = [];
-  if (rec.url) b.push('<a class="ab-pdf" href="' + esc(rec.url) + '" target="_blank" rel="noopener">صفحة البراءة على Google Patents</a>');
+  const esp = espacenetOf(rec.id);
+  if (esp) b.push('<a class="ab-pdf" href="' + esc(esp) + '" target="_blank" rel="noopener">الوثيقة على Espacenet</a>');
+  if (rec.url) b.push('<a class="ab-pdf alt" href="' + esc(rec.url) + '" target="_blank" rel="noopener">صفحة البراءة على Google Patents</a>');
   $('dl').innerHTML = b.join('') + (rec.source ? '<span class="src-chip">مصدر الملف: <b><bdi>' + esc(rec.source) + '</bdi></b></span>' : '');
   if (rec.abstract) { $('abswrap').hidden = false; $('abs').textContent = rec.abstract; }
 }

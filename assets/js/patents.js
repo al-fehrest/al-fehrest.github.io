@@ -26,14 +26,20 @@ const FIELDS = ['id', 'title', 'inventors', 'assignee', 'pubdate', 'priority', '
 const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, facet: null, q: '' };
 const toObj = a => { const o = {}; FIELDS.forEach((f, i) => { o[f] = a[i] === undefined ? '' : a[i]; }); return o; };
 
+const espacenetOf = id => {
+  const m = /^EG0*(\d+)[A-Z]\d?$/.exec(String(id || '').toUpperCase());
+  return m ? 'https://worldwide.espacenet.com/patent/search?q=pn%3DEG' + m[1] + 'A' : '';
+};
+
 function card(b) {
   const meta = [];
   if (b.assignee) meta.push('<bdi>' + esc(b.assignee) + '</bdi>');
   if (b.pubdate) meta.push('نشر ' + esc(b.pubdate));
   if (b.filing) meta.push('إيداع ' + esc(b.filing));
   if (b.language) meta.push(esc(b.language));
-  const pdfBtn = b.pdf
-    ? '<a class="ab-pdf" href="' + esc(b.pdf) + '" target="_blank" rel="noopener">ملف البراءة (PDF)</a>'
+  const esp = espacenetOf(b.id);
+  const pdfBtn = esp
+    ? '<a class="ab-pdf" href="' + esc(esp) + '" target="_blank" rel="noopener">الوثيقة على Espacenet</a>'
     : '';
   const src = b.url ? '<a class="ab-badge mint" href="' + esc(b.url) + '" target="_blank" rel="noopener">صفحة البراءة</a>' : '';
   return '<article class="art-card"><h3><a href="patent.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(b.title || b.id) + '</bdi></a></h3>'
