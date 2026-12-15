@@ -16,7 +16,7 @@ function shardKeyOf(tok) {
   return shardFile([...tok].slice(0, 2).join(''));
 }
 
-const WORKS_V = '2517d4fc';
+const WORKS_V = 'a2464716';
 const SPLITS = new Map();
 async function splitFor(url) {
   if (SPLITS.has(url)) return SPLITS.get(url);

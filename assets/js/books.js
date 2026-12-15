@@ -3,7 +3,7 @@ import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=2837d3b
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
 import { cleanPublisher, cleanDate } from './bookdata.js?v=20261214u';
-import { showZeroHint, clearHint, phrase } from './xfam.js?v=8251aabfba';
+import { showZeroHint, clearHint, phrase } from './xfam.js?v=48337cb1e8';
 
 const BASE = 'data/books/';
 const PAGE = 30;
@@ -137,8 +137,8 @@ function render() {
     ? 'عرض ' + rows.length + ' كتابًا عشوائيًا من إجمالي ' + nf(total) + ' كتاب'
     : (worksN
       ? 'عدد الكتب المطابقة: ' + phrase(worksN, ['كتاب واحد', 'كتابان', 'كتب', 'كتاب'])
-        + ' · ' + phrase(copies, ['نسخة واحدة', 'نسختان', 'نسخ', 'نسخة']) + ' من ' + nf(total) + ' كتاب'
-      : 'عدد الكتب المطابقة: 0 من ' + nf(total) + ' كتاب')) + fac;
+        + ' · ' + phrase(copies, ['نسخة واحدة', 'نسختان', 'نسخ', 'نسخة']) + ' من ' + nf(total) + ' سجل'
+      : 'عدد الكتب المطابقة: 0 من ' + nf(total) + ' سجل')) + fac;
   const rcOld = document.getElementById('rescount');
   if (rcOld) {
     const rcNew = document.createElement('p');
