@@ -4,16 +4,27 @@ import hashlib, glob, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ['assets/css/site.css', 'assets/js/search.js', 'assets/js/page.js',
-         'assets/js/text.js', 'assets/js/families.js']
+         'assets/js/text.js', 'assets/js/families.js',
+         'assets/js/book.js', 'assets/js/bookdata.js', 'assets/js/article.js',
+         'assets/js/articles.js', 'assets/js/artdata.js', 'assets/js/magazines.js',
+         'assets/js/books.js', 'assets/js/patents.js', 'assets/js/jsonld.js',
+         'assets/js/gz.js', 'assets/js/md5.js', 'assets/js/facets.js',
+         'assets/js/xfam.js', 'assets/js/pdf.js', 'assets/js/pdfimg.js',
+         'assets/js/picks.js']
 h = hashlib.sha1()
 for f in FILES:
     with open(os.path.join(ROOT, f), 'rb') as fh:
         h.update(fh.read())
 V = h.hexdigest()[:10]
-NAMES = ['site.css', 'search.js', 'page.js', 'text.js', 'families.js']
+NAMES = ['site.css', 'search.js', 'page.js', 'text.js', 'families.js',
+         'book.js', 'bookdata.js', 'article.js', 'articles.js', 'artdata.js',
+         'magazines.js', 'books.js', 'patents.js', 'jsonld.js', 'gz.js', 'md5.js',
+         'facets.js', 'xfam.js', 'pdf.js', 'pdfimg.js', 'picks.js']
 pat = re.compile(r'(' + '|'.join(re.escape(n) for n in NAMES) + r')\?v=[0-9a-z]+')
 changed = 0
-for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
+for p in sorted(glob.glob(os.path.join(ROOT, '*.html')) +
+                glob.glob(os.path.join(ROOT, 'topic', '*.html')) +
+                glob.glob(os.path.join(ROOT, 'uni', '*.html'))):
     s = open(p, encoding='utf-8').read()
     new, n = pat.subn(lambda m: m.group(1) + '?v=' + V, s)
     if n and new != s:
