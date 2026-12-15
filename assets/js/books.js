@@ -271,9 +271,8 @@ function shuffled(a, n) {
 function latest() {
   const pv = $('provider').value, lv = $('lang').value;
   let rows = shuffled(state.mf.latest || [], 20).map(r => ({
-    id: r[0], title: r[1], author: r[2], publisher: r[3] || '', place: r[4] || '',
-    date: r[5] || '', language: r[6] || '', pages: r[7] || '', subject: r[8] || '',
-    handle: r[9] || '', pdfLo: r[10] || '', pdfHi: r[11] || '', provider: r[12] || ''
+    id: r[0], title: r[1], author: r[2], date: r[3] || '', language: r[4] || '',
+    pages: r[5] || '', hasPdf: r[6] || 0, provider: r[7] || '', shard: r[8]
   }));
   if (pv || lv) rows = rows.filter(r => (!pv || r.provider === pv) && (!lv || r.language === lv));
   state.rows = rows; state.page = PAGE; render();
