@@ -256,6 +256,18 @@ const recordCard = (r, rel = '') => `<li class="record">
   <a class="open-record" href="${rel}${r.url}" aria-label="افتح صفحة الرسالة">←</a>
 </li>`;
 
+/* ---------- ISCED-F 2013 (تصنيف التخصصات الموحد) ---------- */
+const ISCEDX = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'isced.json'), 'utf8')); } catch (e) { return null; } })();
+const ISCED_B = (ISCEDX && ISCEDX.taxonomy.broad) || {};
+const ISCED_BCOUNT = b => {
+  if (!ISCEDX) return 0;
+  let n = 0;
+  for (const k of ['theses', 'books', 'articles'])
+    for (const [c, v] of Object.entries(ISCEDX.counts[k].by_code)) if (c && c.startsWith(b)) n += v;
+  return n;
+};
+const TOPIC_REDIRECT = { medicine: '09', education: '01', business: '04', law: '042', engineering: '07', social: '03', literature: '02', psychology: '031', sharia: '022', science: '05', computing: '06', arts: '02', agriculture: '08', sport: '1014', other: '' };
+
 /* ---------- home ---------- */
 const arFirst = (a, b) => ((a.language === 'ar' ? 0 : 1) - (b.language === 'ar' ? 0 : 1));
 const latest = (() => {
@@ -316,7 +328,7 @@ const home = head({
     <div class="wrap">
       <div class="section-head">
         <div><h2 id="res-title">أحدث ما في الفهرست</h2><p id="res-sub">سجلات حقيقية من قواعد البيانات الجامعية، الأحدث أولًا.</p></div>
-        <a class="text-link" href="topics.html">تصفح كل التخصصات ←</a>
+        <a class="text-link" href="isced.html">تصفح كل التخصصات ←</a>
       </div>
       <div class="fam-row" id="families" hidden></div>
       <div class="filters" id="filters" hidden></div>
@@ -330,14 +342,14 @@ const home = head({
   <section class="section" id="topics">
     <div class="wrap">
       <div class="section-head">
-        <div><h2>اكتشف حسب التخصص</h2><p>ابدأ من المجال الذي يثير اهتمامك.</p></div>
-        <a class="text-link" href="topics.html">كل التخصصات (${num(topics.length)}) ←</a>
+        <div><h2>اكتشف حسب التخصص</h2><p>مجالات التصنيف الدولي ISCED-F 2013.</p></div>
+        <a class="text-link" href="isced.html">كل التخصصات (${num(Object.keys(ISCED_B).length)}) ←</a>
       </div>
-      <div class="topics">${topics.map(t => `<a class="topic" href="${t.url}"><div class="symbol" aria-hidden="true">${t.icon}</div><strong>${esc(t.name)}</strong><small>${num(t.count)} رسالة</small></a>`).join('')}</div>
+      <div class="topics">${Object.keys(ISCED_B).map(b => `<a class="topic" href="isced/${b}.html"><div class="symbol" aria-hidden="true">${b}</div><strong>${esc(ISCED_B[b])}</strong><small>${num(ISCED_BCOUNT(b))} سجل</small></a>`).join('')}</div>
     </div>
   </section>
 
-  <noscript><div class="wrap" style="padding-bottom:40px"><div class="note-box"><p><strong>البحث محتاج جافاسكربت مفعّل.</strong> تقدر توصل للرسائل من <a href="topics.html">صفحة التخصصات</a> أو <a href="universities.html">صفحة الجامعات</a>.</p></div></div></noscript>
+  <noscript><div class="wrap" style="padding-bottom:40px"><div class="note-box"><p><strong>البحث محتاج جافاسكربت مفعّل.</strong> تقدر توصل للرسائل من <a href="isced.html">صفحة التخصصات</a> أو <a href="universities.html">صفحة الجامعات</a>.</p></div></div></noscript>
 </main>
 ` + footer('');
 write('index.html', home);
@@ -500,6 +512,18 @@ let topicPages = 0;
 const pageUrls = [];
 const orderRecords = rows => [...rows].sort((a, b) => arFirst(a, b) || (b.year || 0) - (a.year || 0) || a.title.localeCompare(b.title));
 for (const t of topics) {
+  // صفحات التخصصات القديمة بقت تحويل على مجال ISCED المقابل (روابط قديمة ما تتكسرش)
+  const target = TOPIC_REDIRECT[t.slug] ? `../isced/${TOPIC_REDIRECT[t.slug]}.html` : '../isced.html';
+  const pages = Math.ceil(t.records.length / PER_PAGE);
+  for (let p = 1; p <= pages; p++) {
+    const file = p === 1 ? `topic/${t.slug}.html` : `topic/${t.slug}-${p}.html`;
+    const canon = `${BASE}/${file}`;
+    const abs = target.replace('../', BASE + '/');
+    write(file, `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(t.name)} · الفهرست</title><link rel="canonical" href="${abs}"><meta http-equiv="refresh" content="0;url=${target}"><meta name="robots" content="noindex"></head><body><p><a href="${target}">${esc(t.name)} — تصنيف الموضوعات ISCED-F 2013</a></p></body></html>`);
+    topicPages++;
+  }
+}
+if (false) for (const t of topics) {
   const rows = orderRecords(t.records);
   const pages = Math.ceil(rows.length / PER_PAGE);
   const hrefOf = n => (n === 1 ? `${t.slug}.html` : `${t.slug}-${n}.html`);
@@ -589,7 +613,7 @@ const topicsHtml = head({
   <div class="topics big">${UNIS.slice(0, 24).map(([u, n]) => { const m = UNI_META.get(u); return `<a class="topic" href="${encodeURI(m.url)}"><div class="symbol" aria-hidden="true">⌂</div><strong>${esc(trim(u, 34))}</strong><small>${num(n)} رسالة</small></a>`; }).join('')}</div>
 </main>
 ` + footer('');
-write('topics.html', topicsHtml);
+write('topics.html', `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>التخصصات · الفهرست</title><link rel="canonical" href="${BASE}/isced.html"><meta http-equiv="refresh" content="0;url=isced.html"><meta name="robots" content="noindex"></head><body><p><a href="isced.html">تصنيف الموضوعات ISCED-F 2013</a></p></body></html>`);
 
 /* ---------- universities index ---------- */
 const universitiesHtml = head({
