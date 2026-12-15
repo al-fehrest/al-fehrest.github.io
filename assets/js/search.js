@@ -1,6 +1,6 @@
 import { tokenize, variants, shardFile, norm, keyFor } from './text.js?v=2837d3bfa2';
 import { loadJSON } from './gz.js';
-import { showZeroHint, clearHint, renderGroups, renderFamCards } from './xfam.js?v=0d17060b11';
+import { showZeroHint, clearHint, renderGroups, renderFamCards } from './xfam.js?v=a5e609760a';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

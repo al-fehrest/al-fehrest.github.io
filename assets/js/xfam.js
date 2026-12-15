@@ -105,12 +105,11 @@ async function countMagazines(toks) {
   if (!journalsP) journalsP = loadJSON('data/art/journals.json');
   const list = await journalsP;
   if (!Array.isArray(list)) return 0;
-  const vs = [];
-  for (const t of toks) for (const v of variants(t)) vs.push(norm(v));
+  const perTok = toks.map(t => variants(t).map(v => norm(v)).filter(Boolean));
   let n = 0;
   for (const row of list) {
     const name = norm(row[0] || '');
-    if (vs.some(v => v && name.includes(v))) n++;
+    if (perTok.every(vs => vs.some(v => name.includes(v)))) n++;
   }
   return n;
 }
