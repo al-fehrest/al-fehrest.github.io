@@ -505,7 +505,7 @@ section[hidden]{display:none !important}
 }
 
 @media(max-width:640px){.hero-lead-row{flex-wrap:wrap;gap:10px}.hero-topics{font-size:12.5px;padding:5px 12px}}
-@media(max-width:760px){.navlinks{gap:9px}.navlinks a{font-size:12.5px;padding:3px 0}.navlinks a.opt{display:none}}
+@media(max-width:760px){.navlinks{gap:9px}.navlinks a{font-size:12px;padding:3px 0}.navlinks a.opt{display:none}}
 /* تدرّج مستويات جدول ISCED: واسع (ذهبي) → ضيق (cream) → تفصيلي (أبيض) */
 .isced-table tr.isced-broad{background:var(--gold-wash,#fdf3dd);border-top:2px solid #F2AF29}
 .isced-table tr.isced-broad td{font-weight:700;color:var(--navy);font-size:14.5px}
@@ -524,11 +524,9 @@ section[hidden]{display:none !important}
 
 .searchbox input::placeholder{font-size:13px;opacity:1}
 
-@media(max-width:420px){.navlinks{gap:5px}.navlinks a{font-size:11px;padding:2px 0;letter-spacing:-0.3px}}
+@media(max-width:420px){.navlinks{gap:2px}.navlinks a{font-size:12px;padding:2px 0;letter-spacing:-0.3px}}
 
-@media(max-width:340px){.navlinks{gap:3px}.navlinks a{font-size:10px;padding:1px 0;letter-spacing:-0.4px}}
+@media(max-width:340px){.navlinks{gap:1px}.navlinks a{font-size:12px;padding:1px 0;letter-spacing:-0.4px}}
 
-.nav-sep{display:inline-block;width:1px;height:12px;background:rgba(255,255,255,.28);margin:0 8px;vertical-align:middle;pointer-events:none;user-select:none}
-@media(max-width:760px){.nav-sep{margin:0 2px}.navlinks{gap:6px}.navlinks .nav-sep:has(+ a.opt),.navlinks a.opt + .nav-sep{display:none}}
-@media(max-width:420px){.nav-sep{margin:0 1px}.navlinks{gap:3px}}
-@media(max-width:340px){.nav-sep{margin:0}.navlinks{gap:2px}}
+.nav-sep{display:inline-block;width:1px;height:12px;background:rgba(255,255,255,.28);margin:0 4px;vertical-align:middle;pointer-events:none;user-select:none}
+@media(max-width:760px){.nav-sep{margin:0 4px}.navlinks .nav-sep:has(+ a.opt),.navlinks a.opt + .nav-sep{display:none}}

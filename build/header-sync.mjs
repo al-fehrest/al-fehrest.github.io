@@ -10,8 +10,8 @@ const FTPL = fs.readFileSync(path.join(ROOT, 'build/partials/footer.html'), 'utf
 const COUNT = process.argv[2] || '328,412';
 
 function render(rel, current) {
-  const lab = (h, l) => (h === 'isced.html' ? `<span class="lbl-long">${l}</span><span class="lbl-short">تخصصات</span>` : l);
-  const links = NAV.map(([h, l, cls]) => `<a href="${rel}${h}"${cls ? ` class="${cls}"` : ''}${current === h ? ' aria-current="page"' : ''}>${lab(h, l)}</a>`).join('<span class="nav-sep" aria-hidden="true"></span>');
+  const lab = (h, l, sh) => (sh ? `<span class="lbl-long">${l}</span><span class="lbl-short">${sh}</span>` : l);
+  const links = NAV.map(([h, l, cls, sh]) => `<a href="${rel}${h}"${cls ? ` class="${cls}"` : ''}${current === h ? ' aria-current="page"' : ''}>${lab(h, l, sh)}</a>`).join('<span class="nav-sep" aria-hidden="true"></span>');
   return TPL.replace(/\{\{REL\}\}/g, rel).replace('{{NAV}}', links).replace('{{COUNT}}', COUNT);
 }
 function renderFooter(rel) {
