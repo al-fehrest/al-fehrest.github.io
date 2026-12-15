@@ -52,8 +52,43 @@ const ART_TOTAL = (() => {
 const BOOKS_TOTAL = (() => {
   try { const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/books/manifest.json'), 'utf8')); return m.groups || m.count || 0; } catch { return 0; }
 })();
+
+// أعداد مقالات المجلات تُحسب من عائلة المقالات نفسها وقت البناء (مش رقم مخزّن)
+function recountJournals() {
+  const dir = path.join(ROOT, 'data', 'art', 'meta');
+  const counts = new Map();
+  let n = 0;
+  for (const f of fs.readdirSync(dir)) {
+    if (!/\.json(\.gz)?$/.test(f)) continue;
+    let raw = fs.readFileSync(path.join(dir, f));
+    if (f.endsWith('.gz')) { try { raw = zlib.gunzipSync(raw); } catch { continue; } }
+    let arr; try { arr = JSON.parse(raw.toString('utf8')); } catch { continue; }
+    if (!Array.isArray(arr)) continue;
+    for (const r of arr) {
+      const j = String((r && r[3]) || '').trim();
+      if (j) { counts.set(j, (counts.get(j) || 0) + 1); n++; }
+    }
+  }
+  return { counts, n };
+}
+
 const MAG_TOTAL = (() => {
-  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/art/journals.json'), 'utf8')).length || 0; } catch { return 0; }
+  try {
+    const p = path.join(ROOT, 'data/art/journals.json');
+    const list = JSON.parse(fs.readFileSync(p, 'utf8'));
+    const { counts } = recountJournals();
+    let fixed = 0;
+    const out = list.map(([name, oldCount]) => {
+      const c = counts.get(name);
+      if (c === undefined) return [name, oldCount];
+      if (c !== oldCount) fixed++;
+      return [name, c];
+    });
+    out.sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), 'ar'));
+    fs.writeFileSync(p, JSON.stringify(out));
+    console.log('journals recounted: ' + fixed + ' counts fixed, ' + out.length + ' journals');
+    return out.length;
+  } catch (e) { console.log('journals recount failed: ' + e.message); return 0; }
 })();
 const HERO_STATS = [
   ['الكتب', BOOKS_TOTAL, 'books.html'],
