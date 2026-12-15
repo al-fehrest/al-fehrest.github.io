@@ -5,6 +5,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { norm, indexTokens, shardKey, shardFile } from '../assets/js/text.js';
+import { renderHome } from './home.mjs';
 
 // تصنيف ISCED-F 2013 يُحدَّث من السجلات قبل بناء الصفحات (بدون أي تخمين: الحقول الصريحة فقط).
 try {
@@ -354,54 +355,11 @@ function heroBlock(action, ph, iid) {
   </section>`;
 }
 
-const home = head({
-  title: SLOGAN, ogTitle: SLOGAN, titleExact: `${SLOGAN} · فهرس الرسائل الجامعية العربية`,
-  desc: `${SLOGAN}. فهرس ${num(RECS.length)} رسالة جامعية من ${num(UNIS.length)} جامعة عربية: بحث فوري في العنوان والباحث والجامعة والكلية والمشرف، ورابط مباشر لملف كل رسالة من المصدر.`,
-  canonical: BASE + '/', rel: '', jsonld: homeJson,
-  extra: `<script type="module" src="assets/js/search.js?v=${ASSET_V}"></script><script type="module" src="assets/js/families.js?v=${ASSET_V}"></script><script type="module" src="assets/js/picks.js?v=${ASSET_V}"></script>`,
-}) + header('', '') + `
-<main>
-  ${heroBlock('index.html', 'ابحث بعنوان الرسالة أو المؤلف أو الجامعة...')}
-
-  <section class="picks" id="picks" hidden aria-label="أحدث الإضافات">
-    <div class="wrap">
-      <div class="picks-grid">
-        <div class="picks-group" id="picks-books"><h3>أحدث ما أضفناه في الكتب</h3><ol class="cards"></ol></div>
-        <div class="picks-group" id="picks-theses"><h3>أحدث ما أضفناه في الرسائل العلمية</h3><ol class="cards"></ol></div>
-        <div class="picks-group" id="picks-articles"><h3>أحدث ما أضفناه في المقالات العلمية</h3><ol class="cards"></ol></div>
-        <div class="picks-group" id="picks-magazines"><h3>أحدث ما أضفناه في المجلات العلمية</h3><ol class="cards"></ol></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="results-section" id="results" aria-live="polite" hidden>
-    <div class="wrap">
-      <div class="section-head">
-        <div><h2 id="res-title">أحدث ما في الفهرست</h2><p id="res-sub">سجلات حقيقية من قواعد البيانات الجامعية، الأحدث أولًا.</p></div>
-        <a class="text-link" href="isced.html">تصفح كل التخصصات ←</a>
-      </div>
-      <div class="fam-row" id="families" hidden></div>
-      <div class="filters" id="filters" hidden></div>
-      <div class="loading-bar" id="loadbar"><i></i></div>
-      <div class="result-top"><span id="res-count"></span><span class="res-time" id="res-time"></span></div>
-      <ol class="cards" id="res-list">${latest.map(r => recordCard(r)).join('')}</ol>
-      <div class="more-wrap"><button class="res-more" id="res-more" style="display:none" type="button">المزيد</button></div>
-    </div>
-  </section>
-
-  <section class="section" id="topics">
-    <div class="wrap">
-      <div class="section-head">
-        <div><h2>اكتشف حسب التخصص</h2><p>مجالات التصنيف الدولي ISCED-F 2013.</p></div>
-        <a class="text-link" href="isced.html">كل التخصصات (${num(Object.keys(ISCED_B).length)}) ←</a>
-      </div>
-      <div class="topics">${Object.keys(ISCED_B).map(b => `<a class="topic" href="isced/${b}.html"><div class="symbol" aria-hidden="true">${b}</div><strong>${esc(ISCED_B[b])}</strong><small>${num(ISCED_BCOUNT(b))} سجل</small></a>`).join('')}</div>
-    </div>
-  </section>
-
-  <noscript><div class="wrap" style="padding-bottom:40px"><div class="note-box"><p><strong>البحث محتاج جافاسكربت مفعّل.</strong> تقدر توصل للرسائل من <a href="isced.html">صفحة التخصصات</a> أو <a href="universities.html">صفحة الجامعات</a>.</p></div></div></noscript>
-</main>
-` + footer('');
+// الرئيسية: تُولَّد من build/home.mjs (قالب المولى، نسخة إنتاج) بنفس أرقام البناء.
+const home = renderHome({
+  ROOT, BASE, SLOGAN, BUILD_DATE, OG_IMAGE, jsonld: homeJson,
+  thesesCount: RECS.length, latestTheses: latest,
+});
 write('index.html', home);
 
 /* ---------- record shards + redirect stubs + single thesis page ---------- */
