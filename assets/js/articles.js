@@ -3,7 +3,7 @@ import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=2837d3b
 import { loadJSON } from './gz.js';
 import { manifest, records, abstractOf } from './artdata.js';
 import { loadFacets, detect } from './facets.js';
-import { showZeroHint, clearHint } from './xfam.js?v=ad39332859';
+import { showZeroHint, clearHint } from './xfam.js?v=7dfb237d8b';
 
 const BASE = 'data/art/';
 const PAGE = 40;

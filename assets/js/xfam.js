@@ -65,8 +65,7 @@ async function countFam(f, toks) {
   return (await refsFam(f, toks)).length;
 }
 
-// كتب: نجمّع النسخ في أعمال بنفس مفتاح books.js
-const META_CAP = 1200;
+// كتب: نجمّع النسخ في أعمال بفهرس جاهز وقت البناء (data/books/work/<shard>.json)
 async function booksCounts(f, toks, q) {
   let refs = await refsFam(f, toks);
   if (!refs.length && q) {
@@ -82,7 +81,6 @@ async function booksCounts(f, toks, q) {
     } catch (e) {}
   }
   if (!refs.length) return { n: 0, copies: 0 };
-  if (refs.length > META_CAP) return { n: refs.length, copies: refs.length, rough: true };
   const byShard = new Map();
   for (const ref of refs) {
     const i = ref.lastIndexOf(':');
@@ -92,12 +90,11 @@ async function booksCounts(f, toks, q) {
   }
   const works = new Set();
   for (const [sh, idxs] of byShard) {
-    const rows = await loadJSON('data/books/meta/' + sh + '.json');
-    if (!rows) continue;
+    const map = await loadJSON('data/books/work/' + sh + '.json');
+    if (!Array.isArray(map)) continue;
     for (const i of idxs) {
-      const b = rows[i];
-      if (!b) continue;
-      works.add(bookGroupKey(b.title, b.author));
+      if (map[i] == null) continue;
+      works.add(sh + ':' + map[i]);
     }
   }
   return { n: works.size, copies: refs.length };
@@ -362,12 +359,9 @@ export async function renderFamCards(q) {
     if (!r.n) {
       return '<div class="famcard empty"><b>' + label + '</b><span>' + (ZERO_TEXT[r.key] || 'لا نتائج') + '</span></div>';
     }
-    let txt;
-    if (r.key === 'books' && r.copies) {
-      // الكتب: نعرض عدد النسخ فقط (تجميع الأعمال بيحصل في صفحة الكتب نفسها)
-      txt = phrase(r.copies, ['نسخة واحدة', 'نسختان', 'نسخ', 'نسخة']);
-    } else {
-      txt = phrase(r.n, r.forms);
+    let txt = phrase(r.n, r.forms);
+    if (r.key === 'books' && r.copies && r.copies > r.n) {
+      txt += ' · ' + phrase(r.copies, ['نسخة واحدة', 'نسختان', 'نسخ', 'نسخة']);
     }
     return '<a class="famcard" href="' + r.url + '?q=' + encodeURIComponent(query) + '"><b>' + label
       + '</b><span>' + txt + '</span></a>';

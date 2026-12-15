@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")/.."
 find data/art/meta data/art/ix data/art/abs data/art/f data/abs data/rec data/sim \
-     data/picks.json data/books/meta data/books/ix data/patents/meta data/patents/ix search/idx search/docs \
+     data/picks.json data/books/work data/books/meta data/books/ix data/patents/meta data/patents/ix search/idx search/docs \
      -type f -name '*.json' ! -name 'manifest.json' -print0 2>/dev/null \
   | xargs -0 -r -P 4 -n 50 gzip -6 -f
 [ -f data/books/idmap.json ] && gzip -6 -f data/books/idmap.json
