@@ -411,10 +411,16 @@ export async function worksFromRefs(refs) {
     byShard.get(sh).push(idx);
   }
   const works = new Set();
-  for (const [sh, idxs] of byShard) {
-    const map = await loadJSON('data/books/work/' + sh + '.json', WORKS_V);
-    if (!Array.isArray(map)) continue;
-    for (const i of idxs) { if (map[i] != null) works.add(map[i]); }
+  const shards = [...byShard.keys()];
+  // بالتوازي على دفعات — التحميل المتسلسل كان بيعلّق البحث على الكلمات الشائعة
+  for (let i = 0; i < shards.length; i += 24) {
+    const chunk = shards.slice(i, i + 24);
+    const maps = await Promise.all(chunk.map(sh => loadJSON('data/books/work/' + sh + '.json', WORKS_V).catch(() => null)));
+    for (let j = 0; j < chunk.length; j++) {
+      const map = maps[j];
+      if (!Array.isArray(map)) continue;
+      for (const idx of byShard.get(chunk[j])) { if (map[idx] != null) works.add(map[idx]); }
+    }
   }
   return { works: works.size, copies };
 }
