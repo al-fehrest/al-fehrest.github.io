@@ -213,7 +213,10 @@ ${extra}
 }
 function header(rel, current) {
   const items = NAV;
-  const links = items.map(([h, l, cls]) => `<a href="${rel}${h}"${cls ? ` class="${cls}"` : ''}${current === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
+  const links = items.map(([h, l, cls]) => {
+    const label = h === 'isced.html' ? `<span class="lbl-long">${l}</span><span class="lbl-short">تخصصات</span>` : l;
+    return `<a href="${rel}${h}"${cls ? ` class="${cls}"` : ''}${current === h ? ' aria-current="page"' : ''}>${label}</a>`;
+  }).join('');
   return HEADER_TPL
     .replace(/\{\{REL\}\}/g, rel)
     .replace('{{NAV}}', links)
@@ -302,7 +305,7 @@ const home = head({
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-top">
-        <p class="hero-lead">ابدأ من هنا.</p>
+        <div class="hero-lead-row"><p class="hero-lead">ابدأ من هنا.</p><a class="hero-topics" href="isced.html">تصفح حسب التخصص</a></div>
         <div class="hero-stats">${HERO_STATS.map(([label, n, href]) => `<a class="hstat" href="${href}"><span>${num(n)}</span><b>${label}</b></a>`).join('')}</div>
       </div>
       <form class="searchbox" id="search-form" role="search" action="index.html" method="get">
@@ -310,7 +313,6 @@ const home = head({
         <input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة..." autocomplete="off" spellcheck="false" aria-label="ابحث في الرسائل">
         <button type="button" class="search-clear" id="clear" aria-label="مسح البحث">×</button>
         <button type="submit">ابحث الآن</button>
-        <a class="hero-topics" href="isced.html">تصفح حسب التخصص</a>
       </form>
     </div>
   </section>
