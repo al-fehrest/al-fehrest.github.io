@@ -529,6 +529,6 @@ section[hidden]{display:none !important}
 @media(max-width:340px){.navlinks{gap:3px}.navlinks a{font-size:10px;padding:1px 0;letter-spacing:-0.4px}}
 
 .nav-sep{display:inline-block;width:1px;height:12px;background:rgba(255,255,255,.28);margin:0 8px;vertical-align:middle;pointer-events:none;user-select:none}
-@media(max-width:760px){.nav-sep{margin:0 6px}.navlinks .nav-sep:has(+ a.opt),.navlinks a.opt + .nav-sep{display:none}}
-@media(max-width:420px){.nav-sep{margin:0 3px}}
-@media(max-width:340px){.nav-sep{margin:0 2px}}
+@media(max-width:760px){.nav-sep{margin:0 2px}.navlinks{gap:6px}.navlinks .nav-sep:has(+ a.opt),.navlinks a.opt + .nav-sep{display:none}}
+@media(max-width:420px){.nav-sep{margin:0 1px}.navlinks{gap:3px}}
+@media(max-width:340px){.nav-sep{margin:0}.navlinks{gap:2px}}
