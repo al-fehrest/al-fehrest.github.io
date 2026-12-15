@@ -376,6 +376,14 @@ def _mkpat(keys):
 KW_PAT = _mkpat(_KW_INDEX.keys())
 ANCH_PAT = _mkpat(_ANCH_INDEX.keys())
 
+# ---------- مؤهّلات لا تصنّف لوحدها ----------
+QUALIFIERS = set(norm(w) for w in [
+ 'الذكاء الاصطناعي','artificial intelligence','التعلم الآلي','machine learning','data science','علم البيانات',
+ 'انترنت الاشياء','internet of things','البيانات الضخمة','big data','الرقمنة','digitalization','التحول الرقمي',
+ 'digital transformation','الاستدامة','sustainability','الحوكمة','governance','الجودة','quality',
+ 'المخاطر','risk','risk management','الامن السيبراني','cybersecurity','cyber security','blockchain','البلوك تشين',
+])
+
 def _scan_text(text):
     """يرجّع (strong, weak): strong=(code,kw,how) وweak=(code,kw). مسح واحد للنص."""
     t = norm(text or '')
@@ -386,6 +394,8 @@ def _scan_text(text):
         w = m.group(0)
         for cand in ((w, w[2:]) if w.startswith('ال') else (w,)):
             for code, kw in _KW_INDEX.get(cand, ()):
+                if kw in QUALIFIERS:
+                    continue
                 hits[code].append(kw)
     if not hits:
         return None, None

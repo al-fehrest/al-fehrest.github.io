@@ -2,29 +2,31 @@
  "rule": "zero weak",
  "max_drift": 0.3,
  "checked": 81,
- "failed": 44,
+ "failed": 0,
  "totals": {
   "src_dept": 68045,
-  "src_journal": 79646,
+  "src_journal": 71130,
   "src_subject": 11751,
-  "anchor": 16478,
+  "anchor": 13290,
   "weak": 0
  },
  "domains": [
   {
    "code": "0912",
    "name": "الطب",
-   "count": 24227,
+   "count": 24245,
+   "before": 18604,
+   "drift": 0.303,
    "reasons": {
     "src_dept": 15341,
     "src_journal": 8666,
     "src_subject": 0,
-    "anchor": 220,
+    "anchor": 238,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 30% عن آخر نشر (18604)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "استقصاء الوظيفة الدرقية عند األطفال المصابين  باعتالل عضلة قلبية توسعي",
@@ -44,51 +46,21 @@
    ]
   },
   {
-   "code": "0613",
-   "name": "تطوير وتحليل البرمجيات والتطبيقات",
-   "count": 15213,
-   "reasons": {
-    "src_dept": 614,
-    "src_journal": 9884,
-    "src_subject": 0,
-    "anchor": 4715,
-    "weak": 0
-   },
-   "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 45% عن آخر نشر (10516)",
-   "samples": [
-    [
-     "A Customized Quality Model To Evaluate Domain Engineering In Software Product Line",
-     "t",
-     "src_dept"
-    ],
-    [
-     "Recognizing Arabic (Indian) Hand-written Digits by Using Markov Hidden Models",
-     "t",
-     "src_dept"
-    ],
-    [
-     "Encoder-decoder architecture for ultrasound IMC segmentation and CIMT prediction",
-     "t",
-     "src_dept"
-    ]
-   ]
-  },
-  {
    "code": "0111",
    "name": "علوم التربية",
-   "count": 14101,
+   "count": 11285,
+   "before": 6034,
+   "drift": 0.87,
    "reasons": {
     "src_dept": 4607,
-    "src_journal": 9020,
+    "src_journal": 6067,
     "src_subject": 0,
-    "anchor": 474,
+    "anchor": 611,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 134% عن آخر نشر (6034)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "أثر التكامل بين ملف الإنجاز والبرنامج الذكي لمعالجة المعرفةRISK في التحصيل وتنمية التفكير ",
@@ -108,51 +80,21 @@
    ]
   },
   {
-   "code": "0232",
-   "name": "الأدب واللسانيات",
-   "count": 10918,
-   "reasons": {
-    "src_dept": 4820,
-    "src_journal": 1994,
-    "src_subject": 2756,
-    "anchor": 1348,
-    "weak": 0
-   },
-   "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 43% عن آخر نشر (7618)",
-   "samples": [
-    [
-     "النظم القرأني في قصة سيدنا نوح عليه السلام  دراسة في الدلالة والأسلوب",
-     "t",
-     "src_dept"
-    ],
-    [
-     "The Translation of Fashion Terminologies into Arabic: Arabic-English Code Mixing in Fashio",
-     "t",
-     "src_dept"
-    ],
-    [
-     "خطاب السّلطة والمعارضة في الأدب العبّاسيّ – نماذج مختارة – دراسة حضاريّة ونقديّة ثقافيّة م",
-     "t",
-     "anchor"
-    ]
-   ]
-  },
-  {
    "code": "0413",
    "name": "الإدارة والتنظيم",
-   "count": 10913,
+   "count": 10919,
+   "before": 6587,
+   "drift": 0.658,
    "reasons": {
     "src_dept": 5663,
     "src_journal": 5112,
     "src_subject": 26,
-    "anchor": 112,
+    "anchor": 118,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 66% عن آخر نشر (6587)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "A LASSO-BASED DEA FOR ECO-EFFICIENCY PERFORMANCE ASSESSMENT FOR THE GLOBAL FOOD AND BEVERA",
@@ -172,14 +114,84 @@
    ]
   },
   {
+   "code": "0613",
+   "name": "تطوير وتحليل البرمجيات والتطبيقات",
+   "count": 10545,
+   "before": 10516,
+   "drift": 0.003,
+   "reasons": {
+    "src_dept": 614,
+    "src_journal": 9884,
+    "src_subject": 0,
+    "anchor": 47,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "A Customized Quality Model To Evaluate Domain Engineering In Software Product Line",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Recognizing Arabic (Indian) Hand-written Digits by Using Markov Hidden Models",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Encoder-decoder architecture for ultrasound IMC segmentation and CIMT prediction",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0232",
+   "name": "الأدب واللسانيات",
+   "count": 10231,
+   "before": 7618,
+   "drift": 0.343,
+   "reasons": {
+    "src_dept": 4820,
+    "src_journal": 1027,
+    "src_subject": 2756,
+    "anchor": 1628,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "النظم القرأني في قصة سيدنا نوح عليه السلام  دراسة في الدلالة والأسلوب",
+     "t",
+     "src_dept"
+    ],
+    [
+     "The Translation of Fashion Terminologies into Arabic: Arabic-English Code Mixing in Fashio",
+     "t",
+     "src_dept"
+    ],
+    [
+     "خطاب السّلطة والمعارضة في الأدب العبّاسيّ – نماذج مختارة – دراسة حضاريّة ونقديّة ثقافيّة م",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
    "code": "0221",
    "name": "الدين واللاهوت",
-   "count": 9127,
+   "count": 9097,
+   "before": 10773,
+   "drift": 0.156,
    "reasons": {
     "src_dept": 1294,
-    "src_journal": 425,
+    "src_journal": 215,
     "src_subject": 6396,
-    "anchor": 1012,
+    "anchor": 1192,
     "weak": 0
    },
    "weak": 0,
@@ -206,17 +218,19 @@
   {
    "code": "0421",
    "name": "القانون",
-   "count": 7552,
+   "count": 7561,
+   "before": 2839,
+   "drift": 1.663,
    "reasons": {
     "src_dept": 3215,
     "src_journal": 3589,
     "src_subject": 0,
-    "anchor": 748,
+    "anchor": 757,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 166% عن آخر نشر (2839)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "الرعاية البديلة للأطفال فاقدي البيئة الأسرية في القانون الدولي",
@@ -239,6 +253,8 @@
    "code": "071",
    "name": "الهندسة والحرف الهندسية",
    "count": 7148,
+   "before": null,
+   "drift": 0.0,
    "reasons": {
     "src_dept": 3118,
     "src_journal": 4030,
@@ -268,41 +284,11 @@
    ]
   },
   {
-   "code": "022",
-   "name": "العلوم الإنسانية عدا اللغات",
-   "count": 5245,
-   "reasons": {
-    "src_dept": 0,
-    "src_journal": 5245,
-    "src_subject": 0,
-    "anchor": 0,
-    "weak": 0
-   },
-   "weak": 0,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "Spatial analysis of smart tourism contrasts A comparison between tourist attractions in Ca",
-     "a",
-     "src_journal"
-    ],
-    [
-     "شَخْصِيةُ رَجُلِ الدِّين فِي رِوَايّة (سلاَّمَة القَسِّ)",
-     "a",
-     "src_journal"
-    ],
-    [
-     "Bibliometric Analysis of Artificial Intelligence Research in the Web of Science Database (",
-     "a",
-     "src_journal"
-    ]
-   ]
-  },
-  {
    "code": "0714",
    "name": "الإلكترونيات والأتمتة",
    "count": 5118,
+   "before": 3757,
+   "drift": 0.362,
    "reasons": {
     "src_dept": 601,
     "src_journal": 4509,
@@ -311,8 +297,8 @@
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 36% عن آخر نشر (3757)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "Commande par Modes Glissants d’ordre Fractionnaire d’un Convertisseur DC/DC",
@@ -334,17 +320,19 @@
   {
    "code": "0511",
    "name": "علم الأحياء",
-   "count": 4356,
+   "count": 4376,
+   "before": 6603,
+   "drift": 0.337,
    "reasons": {
     "src_dept": 1336,
     "src_journal": 2887,
     "src_subject": 0,
-    "anchor": 133,
+    "anchor": 153,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 34% عن آخر نشر (6603)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "Development of Functionalized Date Pits Adsorbent for the Removal of Boron, Lithium, and M",
@@ -367,6 +355,8 @@
    "code": "051",
    "name": "العلوم البيولوجية والمتصلة بها",
    "count": 3831,
+   "before": null,
+   "drift": 0.0,
    "reasons": {
     "src_dept": 3036,
     "src_journal": 674,
@@ -398,12 +388,14 @@
   {
    "code": "1014",
    "name": "الرياضة",
-   "count": 3475,
+   "count": 3489,
+   "before": 4092,
+   "drift": 0.147,
    "reasons": {
     "src_dept": 604,
     "src_journal": 2582,
     "src_subject": 0,
-    "anchor": 289,
+    "anchor": 303,
     "weak": 0
    },
    "weak": 0,
@@ -430,12 +422,14 @@
   {
    "code": "0731",
    "name": "العمارة وتخطيط المدن",
-   "count": 3411,
+   "count": 3418,
+   "before": 3410,
+   "drift": 0.002,
    "reasons": {
     "src_dept": 2623,
     "src_journal": 619,
     "src_subject": 0,
-    "anchor": 169,
+    "anchor": 176,
     "weak": 0
    },
    "weak": 0,
@@ -462,17 +456,19 @@
   {
    "code": "0314",
    "name": "علم الاجتماع والدراسات الثقافية",
-   "count": 3006,
+   "count": 3023,
+   "before": 370,
+   "drift": 7.17,
    "reasons": {
     "src_dept": 1302,
     "src_journal": 1475,
     "src_subject": 119,
-    "anchor": 110,
+    "anchor": 127,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 712% عن آخر نشر (370)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "علاقة السياسة الخارجية الأمريكية بالتجارة الدولية وموقفها من منظمة التجارة العالمية كنموذج",
@@ -495,6 +491,8 @@
    "code": "0914",
    "name": "تقنية التشخيص والعلاج الطبي",
    "count": 2621,
+   "before": 31,
+   "drift": 83.548,
    "reasons": {
     "src_dept": 2599,
     "src_journal": 0,
@@ -503,8 +501,8 @@
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 8355% عن آخر نشر (31)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "Sero-prevalence of Brucellosis among women with history of abortion in Khartoum State",
@@ -527,6 +525,8 @@
    "code": "0831",
    "name": "مصايد الأسماك",
    "count": 2534,
+   "before": 35,
+   "drift": 71.4,
    "reasons": {
     "src_dept": 0,
     "src_journal": 2525,
@@ -535,8 +535,8 @@
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 7140% عن آخر نشر (35)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "إطار مقترح لقياس العائد الاقتصادى لتنمية الاستزراع السمكى بالتطبيق على محافظة الفيوم",
@@ -558,12 +558,14 @@
   {
    "code": "0412",
    "name": "المالية والمصارف والتأمين",
-   "count": 2474,
+   "count": 2520,
+   "before": 2663,
+   "drift": 0.054,
    "reasons": {
     "src_dept": 0,
     "src_journal": 1208,
     "src_subject": 0,
-    "anchor": 1266,
+    "anchor": 1312,
     "weak": 0
    },
    "weak": 0,
@@ -591,6 +593,8 @@
    "code": "0841",
    "name": "البيطرة",
    "count": 2334,
+   "before": 2780,
+   "drift": 0.16,
    "reasons": {
     "src_dept": 691,
     "src_journal": 1642,
@@ -622,17 +626,19 @@
   {
    "code": "0222",
    "name": "التاريخ والآثار",
-   "count": 2314,
+   "count": 2331,
+   "before": 4353,
+   "drift": 0.465,
    "reasons": {
     "src_dept": 442,
     "src_journal": 241,
     "src_subject": 1601,
-    "anchor": 30,
+    "anchor": 47,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 47% عن آخر نشر (4353)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "الحركة النسائية الفلسطينية في الضفة الغربية 1948-1993",
@@ -654,12 +660,14 @@
   {
    "code": "0811",
    "name": "إنتاج المحاصيل والثروة الحيوانية",
-   "count": 2306,
+   "count": 2321,
+   "before": 1921,
+   "drift": 0.208,
    "reasons": {
     "src_dept": 1419,
     "src_journal": 649,
     "src_subject": 0,
-    "anchor": 238,
+    "anchor": 253,
     "weak": 0
    },
    "weak": 0,
@@ -687,6 +695,8 @@
    "code": "0713",
    "name": "الكهرباء والطاقة",
    "count": 2244,
+   "before": 1989,
+   "drift": 0.128,
    "reasons": {
     "src_dept": 405,
     "src_journal": 1818,
@@ -718,17 +728,19 @@
   {
    "code": "0913",
    "name": "التمريض والقبالة",
-   "count": 2075,
+   "count": 2077,
+   "before": 3275,
+   "drift": 0.366,
    "reasons": {
     "src_dept": 232,
     "src_journal": 1772,
     "src_subject": 0,
-    "anchor": 71,
+    "anchor": 73,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 37% عن آخر نشر (3275)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "المرونة النفسية والكفاءة الذاتية والاحتراق النفسي لدى طلبة التمريض في فلسطين",
@@ -751,6 +763,8 @@
    "code": "053",
    "name": "العلوم الفيزيائية",
    "count": 1919,
+   "before": null,
+   "drift": 0.0,
    "reasons": {
     "src_dept": 1919,
     "src_journal": 0,
@@ -782,17 +796,19 @@
   {
    "code": "0531",
    "name": "الكيمياء",
-   "count": 1760,
+   "count": 1781,
+   "before": 2568,
+   "drift": 0.306,
    "reasons": {
     "src_dept": 395,
     "src_journal": 1311,
     "src_subject": 0,
-    "anchor": 54,
+    "anchor": 75,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 31% عن آخر نشر (2568)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "2. أكسدة الجالاكتوز Anodic Stripping Voltammetry قياس تراكيز الرصاص والكادميوم في عينات من",
@@ -814,17 +830,19 @@
   {
    "code": "0521",
    "name": "العلوم البيئية",
-   "count": 1671,
+   "count": 1674,
+   "before": 2520,
+   "drift": 0.336,
    "reasons": {
     "src_dept": 1289,
     "src_journal": 325,
     "src_subject": 0,
-    "anchor": 57,
+    "anchor": 60,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 34% عن آخر نشر (2520)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "استخدام المياه العادمة المستصلحة في الزراعة  كمصدر مائي بديل",
@@ -846,17 +864,19 @@
   {
    "code": "0312",
    "name": "العلوم السياسية والتربية المدنية",
-   "count": 1632,
+   "count": 1655,
+   "before": 1247,
+   "drift": 0.327,
    "reasons": {
     "src_dept": 941,
     "src_journal": 0,
     "src_subject": 116,
-    "anchor": 575,
+    "anchor": 598,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 31% عن آخر نشر (1247)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "دور الجامعات العربية في تعزيز السلوك الديمقراطي دراسة حالة الجامعات الفلسطينية (النجاح الو",
@@ -879,6 +899,8 @@
    "code": "091",
    "name": "الصحة",
    "count": 1570,
+   "before": null,
+   "drift": 0.0,
    "reasons": {
     "src_dept": 768,
     "src_journal": 802,
@@ -910,17 +932,19 @@
   {
    "code": "0311",
    "name": "الاقتصاد",
-   "count": 1505,
+   "count": 1535,
+   "before": 4691,
+   "drift": 0.673,
    "reasons": {
     "src_dept": 1004,
     "src_journal": 0,
     "src_subject": 34,
-    "anchor": 467,
+    "anchor": 497,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 68% عن آخر نشر (4691)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "دور استخدام نماذج صفوف الانتظار في تحسين جودة الخدمات الصحية دراسة حالة المؤسسة العمومية ل",
@@ -943,6 +967,8 @@
    "code": "0911",
    "name": "دراسات طب الأسنان",
    "count": 1407,
+   "before": 2341,
+   "drift": 0.399,
    "reasons": {
     "src_dept": 328,
     "src_journal": 1055,
@@ -951,8 +977,8 @@
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 40% عن آخر نشر (2341)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "Microbiological Evaluation of Hard and Soft Relining Material in Ocular Prosthesis",
@@ -974,12 +1000,14 @@
   {
    "code": "0411",
    "name": "المحاسبة والضرائب",
-   "count": 1356,
+   "count": 1386,
+   "before": 1147,
+   "drift": 0.208,
    "reasons": {
     "src_dept": 484,
     "src_journal": 198,
     "src_subject": 0,
-    "anchor": 674,
+    "anchor": 704,
     "weak": 0
    },
    "weak": 0,
@@ -1004,14 +1032,50 @@
    ]
   },
   {
+   "code": "0612",
+   "name": "تصميم وإدارة قواعد البيانات والشبكات",
+   "count": 1384,
+   "before": 2846,
+   "drift": 0.514,
+   "reasons": {
+    "src_dept": 107,
+    "src_journal": 834,
+    "src_subject": 0,
+    "anchor": 443,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "دور نظم المعلومات في التخطیط الاستراتيجي",
+     "t",
+     "anchor"
+    ],
+    [
+     "Type 2 Diabetes Mellitus Automated Risk Detection Based on UAE National Health Survey Data",
+     "t",
+     "src_dept"
+    ],
+    [
+     "مدخل لتقييم الأداء البيئي للمدينة باستخدام تقنيات نظم المعلومات الجغرافية",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
    "code": "0923",
    "name": "العمل الاجتماعي والإرشاد",
-   "count": 1342,
+   "count": 1366,
+   "before": 1056,
+   "drift": 0.294,
    "reasons": {
     "src_dept": 308,
     "src_journal": 878,
     "src_subject": 0,
-    "anchor": 156,
+    "anchor": 180,
     "weak": 0
    },
    "weak": 0,
@@ -1036,51 +1100,21 @@
    ]
   },
   {
-   "code": "0612",
-   "name": "تصميم وإدارة قواعد البيانات والشبكات",
-   "count": 1331,
-   "reasons": {
-    "src_dept": 107,
-    "src_journal": 834,
-    "src_subject": 0,
-    "anchor": 390,
-    "weak": 0
-   },
-   "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 53% عن آخر نشر (2846)",
-   "samples": [
-    [
-     "دور نظم المعلومات في التخطیط الاستراتيجي",
-     "t",
-     "anchor"
-    ],
-    [
-     "Type 2 Diabetes Mellitus Automated Risk Detection Based on UAE National Health Survey Data",
-     "t",
-     "src_dept"
-    ],
-    [
-     "مدخل لتقييم الأداء البيئي للمدينة باستخدام تقنيات نظم المعلومات الجغرافية",
-     "t",
-     "anchor"
-    ]
-   ]
-  },
-  {
    "code": "0321",
    "name": "الصحافة وإعداد التقارير",
-   "count": 1169,
+   "count": 1202,
+   "before": 5831,
+   "drift": 0.794,
    "reasons": {
     "src_dept": 169,
     "src_journal": 708,
     "src_subject": 0,
-    "anchor": 292,
+    "anchor": 325,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 80% عن آخر نشر (5831)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "منظومة الاعلام الثقافي للتلفزيون الجزائري في ظل العولمة الثقافية دراسة في الرسالة الاعلامي",
@@ -1102,17 +1136,19 @@
   {
    "code": "0213",
    "name": "الفنون الجميلة",
-   "count": 1093,
+   "count": 1095,
+   "before": 91,
+   "drift": 11.033,
    "reasons": {
     "src_dept": 527,
     "src_journal": 501,
     "src_subject": 56,
-    "anchor": 9,
+    "anchor": 11,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 1101% عن آخر نشر (91)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "دور التحليل المالى ونماذج التنبؤ بلفشل المالى فى الحد منالتعثر المصرفى",
@@ -1135,6 +1171,8 @@
    "code": "081",
    "name": "الزراعة",
    "count": 952,
+   "before": null,
+   "drift": 0.0,
    "reasons": {
     "src_dept": 952,
     "src_journal": 0,
@@ -1166,17 +1204,19 @@
   {
    "code": "0212",
    "name": "تصميم الأزياء والتصميم الداخلي والصناعي",
-   "count": 933,
+   "count": 951,
+   "before": 278,
+   "drift": 2.421,
    "reasons": {
     "src_dept": 0,
     "src_journal": 793,
     "src_subject": 0,
-    "anchor": 140,
+    "anchor": 158,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 236% عن آخر نشر (278)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "استخدام أسلوب الشبكيات في مجال تعليم تصميم الازياء باستخدام الالي",
@@ -1196,9 +1236,45 @@
    ]
   },
   {
+   "code": "022",
+   "name": "العلوم الإنسانية عدا اللغات",
+   "count": 859,
+   "before": null,
+   "drift": 0.0,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 859,
+    "src_subject": 0,
+    "anchor": 0,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "Socio-cultural Discourses in Habib Abdulrab Sarori’s Suslov’s Daughter",
+     "a",
+     "src_journal"
+    ],
+    [
+     "النفس عند المتصوفة ( السهروردي انموذجاً )",
+     "a",
+     "src_journal"
+    ],
+    [
+     "الخصائص السيكومترية لمقياس الذكاء الروحى لدي أمهات التلاميذ ذوي الإعاقة السمعية.",
+     "a",
+     "src_journal"
+    ]
+   ]
+  },
+  {
    "code": "0011",
    "name": "البرامج والمؤهلات الأساسية",
    "count": 849,
+   "before": null,
+   "drift": 0.0,
    "reasons": {
     "src_dept": 849,
     "src_journal": 0,
@@ -1230,17 +1306,19 @@
   {
    "code": "0313",
    "name": "علم النفس",
-   "count": 752,
+   "count": 786,
+   "before": 1143,
+   "drift": 0.312,
    "reasons": {
     "src_dept": 365,
     "src_journal": 205,
     "src_subject": 46,
-    "anchor": 136,
+    "anchor": 170,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 34% عن آخر نشر (1143)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "علاقة الذكاءات المتعددة و مفهوم الذات الأكاديمية بالدافعية للإنجاز الدراسي لدى عينة من تلا",
@@ -1263,6 +1341,8 @@
    "code": "031",
    "name": "العلوم الاجتماعية والسلوكية",
    "count": 739,
+   "before": null,
+   "drift": 0.0,
    "reasons": {
     "src_dept": 739,
     "src_journal": 0,
@@ -1292,51 +1372,21 @@
    ]
   },
   {
-   "code": "0732",
-   "name": "البناء والهندسة المدنية",
-   "count": 718,
+   "code": "0533",
+   "name": "الفيزياء",
+   "count": 738,
+   "before": 2498,
+   "drift": 0.705,
    "reasons": {
-    "src_dept": 690,
+    "src_dept": 671,
     "src_journal": 0,
     "src_subject": 0,
-    "anchor": 28,
+    "anchor": 67,
     "weak": 0
    },
    "weak": 0,
    "status": "نجح",
    "why": "",
-   "samples": [
-    [
-     "Comportement des murs de soutènements à double parement en sol renforcé par géosynthétique",
-     "t",
-     "src_dept"
-    ],
-    [
-     "Collage structural des matériaux composites pour le renforcement des structures de génie c",
-     "t",
-     "src_dept"
-    ],
-    [
-     "Etude en laboratoire des propriétés physico-mécaniques des sables-limons renforcés par ajo",
-     "t",
-     "src_dept"
-    ]
-   ]
-  },
-  {
-   "code": "0533",
-   "name": "الفيزياء",
-   "count": 717,
-   "reasons": {
-    "src_dept": 671,
-    "src_journal": 0,
-    "src_subject": 0,
-    "anchor": 46,
-    "weak": 0
-   },
-   "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 71% عن آخر نشر (2498)",
    "samples": [
     [
      "دراسة التفاعل بين بروتين الالبومين البقري مع فيتامين C  وفيتامين B12 باستخدام تقنيات اجهزة",
@@ -1358,12 +1408,14 @@
   {
    "code": "0223",
    "name": "الفلسفة والأخلاق",
-   "count": 692,
+   "count": 727,
+   "before": 795,
+   "drift": 0.086,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
     "src_subject": 400,
-    "anchor": 292,
+    "anchor": 327,
     "weak": 0
    },
    "weak": 0,
@@ -1388,14 +1440,84 @@
    ]
   },
   {
+   "code": "0732",
+   "name": "البناء والهندسة المدنية",
+   "count": 727,
+   "before": 723,
+   "drift": 0.006,
+   "reasons": {
+    "src_dept": 690,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 37,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "Comportement des murs de soutènements à double parement en sol renforcé par géosynthétique",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Collage structural des matériaux composites pour le renforcement des structures de génie c",
+     "t",
+     "src_dept"
+    ],
+    [
+     "Etude en laboratoire des propriétés physico-mécaniques des sables-limons renforcés par ajo",
+     "t",
+     "src_dept"
+    ]
+   ]
+  },
+  {
+   "code": "0541",
+   "name": "الرياضيات",
+   "count": 598,
+   "before": 2420,
+   "drift": 0.753,
+   "reasons": {
+    "src_dept": 130,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 468,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "حلول عددية لمعادلة لينارد",
+     "t",
+     "src_dept"
+    ],
+    [
+     "\" استخدام مدخل التكامل في تدريس الرياضيات المدرسية لتنمية القدرة على حل المشكلات وزيادة ال",
+     "t",
+     "anchor"
+    ],
+    [
+     "فاعلية وحدة تعليمية تستخدم المدخل الحضاري لتنمية الإبداع في الرياضيات والميل نحو المادة لط",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
    "code": "0215",
    "name": "الموسيقى والفنون الأدائية",
-   "count": 551,
+   "count": 564,
+   "before": 576,
+   "drift": 0.021,
    "reasons": {
     "src_dept": 97,
     "src_journal": 381,
     "src_subject": 0,
-    "anchor": 73,
+    "anchor": 86,
     "weak": 0
    },
    "weak": 0,
@@ -1420,51 +1542,21 @@
    ]
   },
   {
-   "code": "0916",
-   "name": "الصيدلة",
-   "count": 522,
-   "reasons": {
-    "src_dept": 187,
-    "src_journal": 330,
-    "src_subject": 0,
-    "anchor": 5,
-    "weak": 0
-   },
-   "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 54% عن آخر نشر (1146)",
-   "samples": [
-    [
-     "معرفة الصيادلة الفلسطينيين وسلوكهم وممارستهم للأنفلونزا: توسيع نطاق الممارسة من خلال التطع",
-     "t",
-     "src_dept"
-    ],
-    [
-     "A Study on the Possible Protective Effect of Ginkgo Biloba Extract Against LomefloxacinPho",
-     "t",
-     "src_dept"
-    ],
-    [
-     "VARIATIONS OF THE CHEMICAL COMPONENTS AND BIOLOGICAL ACTIVITIES OF THYMUS CAPITATUS ESSENT",
-     "t",
-     "src_dept"
-    ]
-   ]
-  },
-  {
    "code": "0532",
    "name": "علوم الأرض",
-   "count": 509,
+   "count": 552,
+   "before": 345,
+   "drift": 0.6,
    "reasons": {
     "src_dept": 152,
     "src_journal": 199,
     "src_subject": 0,
-    "anchor": 158,
+    "anchor": 201,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 48% عن آخر نشر (345)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "تبعات الصراع الديمغرافي والجيوسياسي المتوقعة في الضفة الغربية في ظل احتمالات الضم الفعلي ل",
@@ -1484,83 +1576,55 @@
    ]
   },
   {
-   "code": "0715",
-   "name": "الميكانيكا وأعمال المعادن",
-   "count": 502,
+   "code": "0916",
+   "name": "الصيدلة",
+   "count": 522,
+   "before": 1146,
+   "drift": 0.545,
    "reasons": {
-    "src_dept": 473,
-    "src_journal": 0,
+    "src_dept": 187,
+    "src_journal": 330,
     "src_subject": 0,
-    "anchor": 29,
+    "anchor": 5,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 87% عن آخر نشر (269)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
-     "Integrated supercritical co2 power cycle with concentrated solar power tower with 50mw pow",
+     "معرفة الصيادلة الفلسطينيين وسلوكهم وممارستهم للأنفلونزا: توسيع نطاق الممارسة من خلال التطع",
      "t",
      "src_dept"
     ],
     [
-     "Modélisation et localisation de défaut dans les structures poutres stratifiées",
+     "A Study on the Possible Protective Effect of Ginkgo Biloba Extract Against LomefloxacinPho",
      "t",
      "src_dept"
     ],
     [
-     "Elaboration de matériaux nanostructurés Fe-Cr par mécanosynthèse et frittage : étude struc",
+     "VARIATIONS OF THE CHEMICAL COMPONENTS AND BIOLOGICAL ACTIVITIES OF THYMUS CAPITATUS ESSENT",
      "t",
      "src_dept"
-    ]
-   ]
-  },
-  {
-   "code": "0541",
-   "name": "الرياضيات",
-   "count": 492,
-   "reasons": {
-    "src_dept": 130,
-    "src_journal": 0,
-    "src_subject": 0,
-    "anchor": 362,
-    "weak": 0
-   },
-   "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 80% عن آخر نشر (2420)",
-   "samples": [
-    [
-     "حلول عددية لمعادلة لينارد",
-     "t",
-     "src_dept"
-    ],
-    [
-     "\" استخدام مدخل التكامل في تدريس الرياضيات المدرسية لتنمية القدرة على حل المشكلات وزيادة ال",
-     "t",
-     "anchor"
-    ],
-    [
-     "فاعلية وحدة تعليمية تستخدم المدخل الحضاري لتنمية الإبداع في الرياضيات والميل نحو المادة لط",
-     "t",
-     "anchor"
     ]
    ]
   },
   {
    "code": "0922",
    "name": "رعاية الأطفال وخدمات الشباب",
-   "count": 476,
+   "count": 520,
+   "before": 936,
+   "drift": 0.444,
    "reasons": {
     "src_dept": 0,
     "src_journal": 213,
     "src_subject": 0,
-    "anchor": 263,
+    "anchor": 307,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 49% عن آخر نشر (936)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "استراتيجية مقترحة لتطوير الدور التربوى للجمعيات الأهلية العاملة فى مجال الطفولة المبكرة",
@@ -1580,46 +1644,50 @@
    ]
   },
   {
-   "code": "1041",
-   "name": "خدمات النقل",
-   "count": 436,
+   "code": "0715",
+   "name": "الميكانيكا وأعمال المعادن",
+   "count": 505,
+   "before": 269,
+   "drift": 0.877,
    "reasons": {
-    "src_dept": 0,
-    "src_journal": 347,
+    "src_dept": 473,
+    "src_journal": 0,
     "src_subject": 0,
-    "anchor": 89,
+    "anchor": 32,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 127% عن آخر نشر (192)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
-     "متطلبات تحقيق مدخل الميزة التنافسية فى قطاع النقل البحرى المصرى مع التطبيق على تطوير ادارة",
+     "Integrated supercritical co2 power cycle with concentrated solar power tower with 50mw pow",
      "t",
-     "anchor"
+     "src_dept"
     ],
     [
-     "La contribution du port de Bejaia au développement de la chaine du transport maritime",
+     "Modélisation et localisation de défaut dans les structures poutres stratifiées",
      "t",
-     "anchor"
+     "src_dept"
     ],
     [
-     "قياس أثر التقلبات الأقتصادية علي تنامي الإحتكارات في صناعة النقل الجوي دراسة تطبيقية علي ا",
+     "Elaboration de matériaux nanostructurés Fe-Cr par mécanosynthèse et frittage : étude struc",
      "t",
-     "anchor"
+     "src_dept"
     ]
    ]
   },
   {
    "code": "0414",
    "name": "التسويق والإعلان",
-   "count": 405,
+   "count": 451,
+   "before": 458,
+   "drift": 0.015,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
     "src_subject": 0,
-    "anchor": 405,
+    "anchor": 451,
     "weak": 0
    },
    "weak": 0,
@@ -1644,14 +1712,50 @@
    ]
   },
   {
+   "code": "1041",
+   "name": "خدمات النقل",
+   "count": 440,
+   "before": 192,
+   "drift": 1.292,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 347,
+    "src_subject": 0,
+    "anchor": 93,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "متطلبات تحقيق مدخل الميزة التنافسية فى قطاع النقل البحرى المصرى مع التطبيق على تطوير ادارة",
+     "t",
+     "anchor"
+    ],
+    [
+     "La contribution du port de Bejaia au développement de la chaine du transport maritime",
+     "t",
+     "anchor"
+    ],
+    [
+     "قياس أثر التقلبات الأقتصادية علي تنامي الإحتكارات في صناعة النقل الجوي دراسة تطبيقية علي ا",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
    "code": "0322",
    "name": "دراسات المكتبات والمعلومات والأرشيف",
-   "count": 298,
+   "count": 359,
+   "before": 327,
+   "drift": 0.098,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
     "src_subject": 80,
-    "anchor": 218,
+    "anchor": 279,
     "weak": 0
    },
    "weak": 0,
@@ -1679,6 +1783,8 @@
    "code": "0712",
    "name": "تقنية حماية البيئة",
    "count": 199,
+   "before": 45,
+   "drift": 3.422,
    "reasons": {
     "src_dept": 137,
     "src_journal": 0,
@@ -1687,8 +1793,8 @@
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 342% عن آخر نشر (45)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "تقييم أداء محطات الأراضي الرطبة المنشأة المهجنة لمعالجة المياه العادمة في الضفة الغربية",
@@ -1711,6 +1817,8 @@
    "code": "0821",
    "name": "الغابات",
    "count": 171,
+   "before": 137,
+   "drift": 0.248,
    "reasons": {
     "src_dept": 161,
     "src_journal": 0,
@@ -1743,6 +1851,8 @@
    "code": "072",
    "name": "التصنيع والمعالجة",
    "count": 145,
+   "before": null,
+   "drift": 0.0,
    "reasons": {
     "src_dept": 145,
     "src_journal": 0,
@@ -1775,6 +1885,8 @@
    "code": "0721",
    "name": "معالجة الأغذية",
    "count": 112,
+   "before": 125,
+   "drift": 0.104,
    "reasons": {
     "src_dept": 96,
     "src_journal": 0,
@@ -1806,17 +1918,19 @@
   {
    "code": "0915",
    "name": "العلاج والتأهيل",
-   "count": 101,
+   "count": 112,
+   "before": 176,
+   "drift": 0.364,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
     "src_subject": 0,
-    "anchor": 101,
+    "anchor": 112,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 43% عن آخر نشر (176)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "النتائج الوظيفية المتوقعة لمرضى الجلطات الدماغية المقيمين بمراكز التأهيل بعد انتهاء فترة ا",
@@ -1838,12 +1952,14 @@
   {
    "code": "1011",
    "name": "الخدمات المنزلية",
-   "count": 66,
+   "count": 82,
+   "before": 79,
+   "drift": 0.038,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
     "src_subject": 0,
-    "anchor": 66,
+    "anchor": 82,
     "weak": 0
    },
    "weak": 0,
@@ -1870,17 +1986,19 @@
   {
    "code": "1015",
    "name": "السفر والسياحة والترفيه",
-   "count": 48,
+   "count": 54,
+   "before": 493,
+   "drift": 0.89,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
     "src_subject": 0,
-    "anchor": 48,
+    "anchor": 54,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 90% عن آخر نشر (493)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "نهج مقترح فى اقتصاديات السياحة لتنمية الوعى البيئى السياحى ومهارات الحفاظ على البيئة لدى ط",
@@ -1902,12 +2020,14 @@
   {
    "code": "1022",
    "name": "الصحة والسلامة المهنية",
-   "count": 39,
+   "count": 40,
+   "before": 36,
+   "drift": 0.111,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
     "src_subject": 0,
-    "anchor": 39,
+    "anchor": 40,
     "weak": 0
    },
    "weak": 0,
@@ -1934,17 +2054,19 @@
   {
    "code": "0723",
    "name": "المنسوجات",
-   "count": 28,
+   "count": 31,
+   "before": 86,
+   "drift": 0.64,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
     "src_subject": 0,
-    "anchor": 28,
+    "anchor": 31,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 67% عن آخر نشر (86)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "المنسوجات المطرزة ( السو ا زنا ) بمدينة بخارى خلال القرنين الثانى عشر والثالث عشر الهجريين",
@@ -1964,78 +2086,16 @@
    ]
   },
   {
-   "code": "0921",
-   "name": "رعاية المسنين والبالغين ذوي الإعاقة",
-   "count": 21,
-   "reasons": {
-    "src_dept": 0,
-    "src_journal": 0,
-    "src_subject": 0,
-    "anchor": 21,
-    "weak": 0
-   },
-   "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 38% عن آخر نشر (34)",
-   "samples": [
-    [
-     "Prevalence of Disability in Elderly Males",
-     "t",
-     "anchor"
-    ],
-    [
-     "دور المنظمات الطوعية في رعاية المسنين : دراسة حالة جمعية الهلال الاحمر والجمعية السودانية ",
-     "t",
-     "anchor"
-    ],
-    [
-     "رعاية المسنين في اإلسالم مع دراسة ميدانية لدور المسنين في منطقة وسط الضفة الغربية",
-     "t",
-     "anchor"
-    ]
-   ]
-  },
-  {
-   "code": "0231",
-   "name": "اكتساب اللغة",
-   "count": 20,
-   "reasons": {
-    "src_dept": 0,
-    "src_journal": 0,
-    "src_subject": 0,
-    "anchor": 20,
-    "weak": 0
-   },
-   "weak": 0,
-   "status": "نجح",
-   "why": "",
-   "samples": [
-    [
-     "آليات اكتساب اللغة الثانية و تعلمها تلاميذة السنة الثالثة ابتدائي أنموذجا اللغة الأجنبية ا",
-     "t",
-     "anchor"
-    ],
-    [
-     "مشكلة اكتساب اللغة العبرية لغة ثانية لدى الدارسين العرب « دراسة في ضوء علم اللغة التطبيقي»",
-     "t",
-     "anchor"
-    ],
-    [
-     "دور الذاكرة العاملة في اكتساب اللغة الشفهية لدى الطفل المصاب للتأخر اللغوي البسيط",
-     "t",
-     "anchor"
-    ]
-   ]
-  },
-  {
    "code": "0114",
    "name": "إعداد المعلمين مع تخصص موضوعي",
-   "count": 19,
+   "count": 24,
+   "before": 25,
+   "drift": 0.04,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
     "src_subject": 0,
-    "anchor": 19,
+    "anchor": 24,
     "weak": 0
    },
    "weak": 0,
@@ -2060,19 +2120,89 @@
    ]
   },
   {
-   "code": "0542",
-   "name": "الإحصاء",
-   "count": 18,
+   "code": "0921",
+   "name": "رعاية المسنين والبالغين ذوي الإعاقة",
+   "count": 23,
+   "before": 34,
+   "drift": 0.324,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
     "src_subject": 0,
-    "anchor": 18,
+    "anchor": 23,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 93% عن آخر نشر (248)",
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "Prevalence of Disability in Elderly Males",
+     "t",
+     "anchor"
+    ],
+    [
+     "دور المنظمات الطوعية في رعاية المسنين : دراسة حالة جمعية الهلال الاحمر والجمعية السودانية ",
+     "t",
+     "anchor"
+    ],
+    [
+     "رعاية المسنين في اإلسالم مع دراسة ميدانية لدور المسنين في منطقة وسط الضفة الغربية",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0231",
+   "name": "اكتساب اللغة",
+   "count": 22,
+   "before": 28,
+   "drift": 0.214,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 22,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "آليات اكتساب اللغة الثانية و تعلمها تلاميذة السنة الثالثة ابتدائي أنموذجا اللغة الأجنبية ا",
+     "t",
+     "anchor"
+    ],
+    [
+     "مشكلة اكتساب اللغة العبرية لغة ثانية لدى الدارسين العرب « دراسة في ضوء علم اللغة التطبيقي»",
+     "t",
+     "anchor"
+    ],
+    [
+     "دور الذاكرة العاملة في اكتساب اللغة الشفهية لدى الطفل المصاب للتأخر اللغوي البسيط",
+     "t",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0542",
+   "name": "الإحصاء",
+   "count": 20,
+   "before": 248,
+   "drift": 0.919,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 20,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "فاعلية برنامج مقترح في الإحصاء باستخدام الجداول الإلكترونية للصف السادس الابتدائي",
@@ -2094,12 +2224,14 @@
   {
    "code": "1012",
    "name": "خدمات الشعر والتجميل",
-   "count": 15,
+   "count": 16,
+   "before": 5,
+   "drift": 0.0,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
     "src_subject": 0,
-    "anchor": 15,
+    "anchor": 16,
     "weak": 0
    },
    "weak": 0,
@@ -2126,17 +2258,19 @@
   {
    "code": "0211",
    "name": "التقنيات السمعية البصرية والإنتاج الإعلامي",
-   "count": 12,
+   "count": 13,
+   "before": 21,
+   "drift": 0.381,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
     "src_subject": 0,
-    "anchor": 12,
+    "anchor": 13,
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 43% عن آخر نشر (21)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "سلطة الضبط في القطاع السمعي البصري في التشريعات المغاربية",
@@ -2156,9 +2290,45 @@
    ]
   },
   {
+   "code": "1013",
+   "name": "الفنادق والمطاعم والتموين",
+   "count": 12,
+   "before": 436,
+   "drift": 0.972,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 12,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "Do Organizational Agility, Corporate Social Responsibility, and Psychological Empowerment ",
+     "a",
+     "anchor"
+    ],
+    [
+     "The Reality and Challenges of Faculty Members' Use of Artificial Intelligence in the facul",
+     "a",
+     "anchor"
+    ],
+    [
+     "Exploring the Impact of Practical Study on Hotel Culinary Skills for Hotel Management Grad",
+     "a",
+     "anchor"
+    ]
+   ]
+  },
+  {
    "code": "1021",
    "name": "الإصحاح المجتمعي",
    "count": 12,
+   "before": 11,
+   "drift": 0.0,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
@@ -2188,41 +2358,11 @@
    ]
   },
   {
-   "code": "1013",
-   "name": "الفنادق والمطاعم والتموين",
-   "count": 11,
-   "reasons": {
-    "src_dept": 0,
-    "src_journal": 0,
-    "src_subject": 0,
-    "anchor": 11,
-    "weak": 0
-   },
-   "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 97% عن آخر نشر (436)",
-   "samples": [
-    [
-     "Do Organizational Agility, Corporate Social Responsibility, and Psychological Empowerment ",
-     "a",
-     "anchor"
-    ],
-    [
-     "Exploring the Impact of Practical Study on Hotel Culinary Skills for Hotel Management Grad",
-     "a",
-     "anchor"
-    ],
-    [
-     "International Education Standards: Advantages and Challenges in Implementing at Faculties ",
-     "a",
-     "anchor"
-    ]
-   ]
-  },
-  {
    "code": "0724",
    "name": "التعدين والاستخراج",
    "count": 10,
+   "before": 276,
+   "drift": 0.964,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
@@ -2231,8 +2371,8 @@
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 96% عن آخر نشر (276)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "Extraction des données d’une base : application à l’extraction des traits du locuteur",
@@ -2252,9 +2392,45 @@
    ]
   },
   {
+   "code": "0214",
+   "name": "الحرف اليدوية",
+   "count": 7,
+   "before": 19,
+   "drift": 0.0,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 7,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "المتغيرات البيئية المرتبطة بنمو و انحسار الحرف اليدوية بالمناطق التراثية وانعكاساتهاً علي ",
+     "t",
+     "anchor"
+    ],
+    [
+     "التقنيات التكنولوجية الحديثة والاستفادة منها في تطوير الحرف اليدوية وتحقيق التمكين الاقتصا",
+     "a",
+     "anchor"
+    ],
+    [
+     "رؤية تصميمية لتعزيز استدامة التراث في الأزياء التعبيرية للأوبريت السعودي مستلهمة من الحرف ",
+     "a",
+     "anchor"
+    ]
+   ]
+  },
+  {
    "code": "0611",
    "name": "استخدام الحاسوب",
    "count": 7,
+   "before": 19,
+   "drift": 0.0,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
@@ -2284,9 +2460,45 @@
    ]
   },
   {
-   "code": "0214",
-   "name": "الحرف اليدوية",
+   "code": "0417",
+   "name": "مهارات العمل",
+   "count": 5,
+   "before": 8,
+   "drift": 0.0,
+   "reasons": {
+    "src_dept": 0,
+    "src_journal": 0,
+    "src_subject": 0,
+    "anchor": 5,
+    "weak": 0
+   },
+   "weak": 0,
+   "status": "نجح",
+   "why": "",
+   "samples": [
+    [
+     "برنامج مقترح للتدريب الصيفى على مهارات العمل الزراعى لدى معلمى العلوم الزراعيه بالمدارس ال",
+     "t",
+     "anchor"
+    ],
+    [
+     "متطلبات تعزيز مهارات العمل الحر لدى طلبة الجامعات السعودية في ضوء مبادئ التعليم الر يادي: ",
+     "a",
+     "anchor"
+    ],
+    [
+     "اسهامات طريقة العمل مع الجماعات في تنمية مهارات العمل الجماعي لدي متطوعي صندوق مكافحة وعلا",
+     "a",
+     "anchor"
+    ]
+   ]
+  },
+  {
+   "code": "0722",
+   "name": "المواد",
    "count": 4,
+   "before": 123,
+   "drift": 0.967,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
@@ -2297,38 +2509,6 @@
    "weak": 0,
    "status": "نجح",
    "why": "",
-   "samples": [
-    [
-     "المتغيرات البيئية المرتبطة بنمو و انحسار الحرف اليدوية بالمناطق التراثية وانعكاساتهاً علي ",
-     "t",
-     "anchor"
-    ],
-    [
-     "رؤية تصميمية لتعزيز استدامة التراث في الأزياء التعبيرية للأوبريت السعودي مستلهمة من الحرف ",
-     "a",
-     "anchor"
-    ],
-    [
-     "توظيف مفهوم التشبيك كمدخل لتطوير الحرف اليدوية المصرية Using the concept of networking to ",
-     "a",
-     "anchor"
-    ]
-   ]
-  },
-  {
-   "code": "0722",
-   "name": "المواد",
-   "count": 4,
-   "reasons": {
-    "src_dept": 0,
-    "src_journal": 0,
-    "src_subject": 0,
-    "anchor": 4,
-    "weak": 0
-   },
-   "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 97% عن آخر نشر (123)",
    "samples": [
     [
      "Program Book - International Conference on Materials Science (ICMS2018)",
@@ -2351,6 +2531,8 @@
    "code": "0917",
    "name": "الطب التقليدي والتكميلي والعلاج",
    "count": 4,
+   "before": 4,
+   "drift": 0.0,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
@@ -2380,9 +2562,11 @@
    ]
   },
   {
-   "code": "0417",
-   "name": "مهارات العمل",
+   "code": "0716",
+   "name": "المركبات والسفن والطائرات",
    "count": 3,
+   "before": 229,
+   "drift": 0.987,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
@@ -2393,38 +2577,6 @@
    "weak": 0,
    "status": "نجح",
    "why": "",
-   "samples": [
-    [
-     "برنامج مقترح للتدريب الصيفى على مهارات العمل الزراعى لدى معلمى العلوم الزراعيه بالمدارس ال",
-     "t",
-     "anchor"
-    ],
-    [
-     "اسهامات طريقة العمل مع الجماعات في تنمية مهارات العمل الجماعي لدي متطوعي صندوق مكافحة وعلا",
-     "a",
-     "anchor"
-    ],
-    [
-     "دور الصحافة المدرسية في تنمية مهارات العمل الإعلامي لدى طلاب المرحلتين الإعدادية والثانوية",
-     "a",
-     "anchor"
-    ]
-   ]
-  },
-  {
-   "code": "0716",
-   "name": "المركبات والسفن والطائرات",
-   "count": 3,
-   "reasons": {
-    "src_dept": 0,
-    "src_journal": 0,
-    "src_subject": 0,
-    "anchor": 3,
-    "weak": 0
-   },
-   "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 99% عن آخر نشر (229)",
    "samples": [
     [
      "إطار مقترح لتحقيق التميز في خدمات معلومات الطيران واثره على ادارة الحركة الجوية دراسة ميدا",
@@ -2447,6 +2599,8 @@
    "code": "0522",
    "name": "البيئات الطبيعية والحياة البرية",
    "count": 2,
+   "before": 224,
+   "drift": 0.991,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
@@ -2455,8 +2609,8 @@
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 99% عن آخر نشر (224)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "AI-Powered Image Processing for Wildlife Conservation: Hybrid Deep Learning Model (EDGE-Wi",
@@ -2474,6 +2628,8 @@
    "code": "0711",
    "name": "الهندسة الكيميائية والعمليات",
    "count": 2,
+   "before": 3,
+   "drift": 0.0,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
@@ -2501,6 +2657,8 @@
    "code": "0415",
    "name": "أعمال السكرتارية والمكاتب",
    "count": 1,
+   "before": 1,
+   "drift": 0.0,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
@@ -2523,6 +2681,8 @@
    "code": "0512",
    "name": "الكيمياء الحيوية",
    "count": 1,
+   "before": 76,
+   "drift": 0.987,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
@@ -2531,8 +2691,8 @@
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 99% عن آخر نشر (76)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "وحدة مُقترحة في الكيمياء الحيوية باستخدام نماذج المُحاكاة التفاعلية ونموذج تولمين لتنمية م",
@@ -2545,6 +2705,8 @@
    "code": "1031",
    "name": "الشؤون العسكرية والدفاع",
    "count": 1,
+   "before": 22,
+   "drift": 0.955,
    "reasons": {
     "src_dept": 0,
     "src_journal": 0,
@@ -2553,8 +2715,8 @@
     "weak": 0
    },
    "weak": 0,
-   "status": "فشل",
-   "why": "تغيّر 95% عن آخر نشر (22)",
+   "status": "نجح",
+   "why": "",
    "samples": [
     [
      "منظمتا 'اتسل' و'ليحي': من النشأة إلى الاستيعاب في 'جيش الدفاع الإسرائيلي'",

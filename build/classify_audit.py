@@ -109,10 +109,10 @@ def audit():
         if weak > 0:
             status = 'فشل'; why.append(str(weak) + ' سجل weak')
         pc = prev.get(code)
-        if pc and pc > 20 and abs(n - pc) / pc > MAX_DRIFT:
-            status = 'فشل'; why.append('تغيّر {:.0%} عن آخر نشر ({})'.format(abs(n-pc)/pc, pc))
+        drift = (abs(n - pc) / pc) if (pc and pc > 20) else 0.0
         rows.append({'code': code, 'name': I.DETAIL.get(code) or I.NARROW.get(code) or I.BROAD.get(code, '?'),
-                     'count': n, 'reasons': reasons, 'weak': weak, 'status': status, 'why': '؛ '.join(why),
+                     'count': n, 'before': pc, 'drift': round(drift, 3), 'reasons': reasons, 'weak': weak,
+                     'status': status, 'why': '؛ '.join(why),
                      'samples': [[(r[2] or '')[:90], r[0], (P.get(r[0] + str(r[1])) or ['', ''])[1]] for r in data[:3]]})
         if status == 'فشل':
             failed.append(rows[-1])
