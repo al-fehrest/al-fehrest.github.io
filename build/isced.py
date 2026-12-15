@@ -219,6 +219,148 @@ TITLE_OK = set(norm(w) for w in [
     'performing arts', 'islamic studies', 'islamic law', 'quran', 'hadith', 'fiqh',
 ])
 
+# ---------- كلمات المرساة: الكلمة الملتبسة ما تصنّفش لوحدها ----------
+# المرساة = كلمة صريحة من نفس المجال. لو العنوان فيه كلمة ملتبسة بدون مرساة → غير مصنّف.
+ANCHORS = {
+    '1041': ['بحري','ميناء','مواني','سكة حديد','سككي','قطار','ترامواي','طيران','جوي','مطار',
+             'خطوط جوية','بري','طريق','طرق سريعة','مركبة','مرور','حافلة','أتوبيس','شحن',
+             'لوجستي','لوجستية','نقل حضري','نقل عام','نقل جماعي','نقل متعدد الوسائط','أسطول',
+             'مرفأ','maritime','port','rail','railway','tramway','aviation','airline','airport',
+             'freight','logistics','highway','traffic','vehicle','bus','fleet','multimodal'],
+    '1031': ['شرطة','جيش','عسكري','حماية مدنية','إرهاب','دفاع مدني','قوات مسلحة','أمن قومي',
+             'حرب','معركة','استراتيجية عسكرية','police','military','army','terrorism','defence forces'],
+    '1015': ['فندق','مطعم','سياحي','رحلات','وكالة سفر','حجز','مقصد سياحي','tourism','travel agency'],
+    '1013': ['فندق','مطعم','ضيافة','تموين','hospitality','hotel','restaurant'],
+    '1014': ['رياضي','رياضة','ملاعب','أولمبي','تدريب بدني','sport','athletic','coach'],
+    '1012': ['تجميل','شعر','حلاقة','بشرة','beauty','cosmetology','hair'],
+    '0921': ['مسنين','إعاقة','ذوي الاحتياجات','رعاية','elderly','disability'],
+    '0922': ['أطفال','طفولة','حضانة','child','early childhood'],
+    '0923': ['اجتماعي','إرشاد','خدمة اجتماعية','social work','counseling'],
+    '1021': ['إصحاح','صرف صحي','نظافة','مياه الشرب','sanitation','sewage'],
+    '1022': ['سلامة مهنية','صحة مهنية','حوادث العمل','occupational'],
+    '1032': ['أمن','حراسة','شرطة','حماية','أمن معلومات','security','policing'],
+    '1011': ['منزلي','اقتصاد منزلي','إدارة منزل','home economics'],
+    '0416': ['تجزئة','جملة','بيع','متاجر','retail','wholesale'],
+    '0417': ['مهارات','توظيف','سوق العمل','employability'],
+    '0415': ['سكرتارية','مكاتب','إدارة مكتب','secretarial'],
+    '0716': ['سيارات','مركبات','سفن','طائرات','automotive','aerospace','marine engineering'],
+    '0723': ['نسيج','منسوجات','ألياف','textile'],
+    '0724': ['تعدين','مناجم','استخراج','mining'],
+    '0722': ['مواد','بوليمرات','سبائك','خواص المواد','materials science'],
+    '0721': ['غذاء','أغذية','تصنيع غذائي','food'],
+    '0821': ['غابات','حراجة','forestry'],
+    '0831': ['أسماك','مصايد','استزراع سمكي','fisheries'],
+    '0841': ['بيطري','حيوان','vet','veterinary'],
+    '0812': ['بستنة','horticulture'],
+    '0214': ['حرف','يدوية','crafts'],
+    '0211': ['إعلام','سمعي بصري','إنتاج إعلامي','media'],
+    '0322': ['مكتبات','أرشيف','معلومات','library','archival'],
+    '0411': ['محاسبة','ضرائب','مراجعة','accounting','audit'],
+    '0412': ['مالية','مصارف','تأمين','finance','banking','insurance'],
+    '0413': ['إدارة أعمال','تنظيم','management'],
+    '0414': ['تسويق','إعلان','marketing'],
+    '0421': ['قانون','تشريع','قضائي','law','legal'],
+    '0221': ['دين','لاهوت','شريعة','فقه','إسلامي','religion','theology','islamic'],
+    '0222': ['تاريخ','آثار','حضارة','history','archaeology'],
+    '0223': ['فلسفة','أخلاق','منطق','philosophy','ethics'],
+    '0311': ['اقتصاد','economics'],
+    '0312': ['سياسة','دولة','حكم','political'],
+    '0313': ['نفس','سلوك','psychology'],
+    '0314': ['مجتمع','اجتماع','أنثروبولوجيا','sociology'],
+    '0321': ['صحافة','إعلام','اتصال','journalism','media'],
+    '0111': ['تربية','تعليم','مناهج','تدريس','education'],
+    '0114': ['إعداد المعلمين','teacher'],
+    '0213': ['فنون جميلة','رسم','نحت','fine arts'],
+    '0215': ['موسيقى','مسرح','فنون أدائية','music','performing arts'],
+    '0212': ['أزياء','تصميم داخلي','تصميم صناعي','fashion','interior design'],
+    '0232': ['أدب','لغة','لسانيات','نحو','بلاغة','literature','linguistics'],
+    '0231': ['اكتساب اللغة','language acquisition'],
+    '0511': ['أحياء','بيولوجيا','نبات','حيوان','biology'],
+    '0512': ['كيمياء حيوية','biochemistry'],
+    '0521': ['بيئة','علوم بيئية','environment'],
+    '0522': ['حياة برية','wildlife'],
+    '0531': ['كيمياء','chemistry'],
+    '0532': ['جيولوجيا','أرض','جغرافيا','geology','geography'],
+    '0533': ['فيزياء','physics'],
+    '0541': ['رياضيات','mathematics'],
+    '0542': ['إحصاء','statistics'],
+    '0611': ['حاسوب','icdl','computer literacy'],
+    '0612': ['شبكات','قواعد بيانات','نظم معلومات','database','networks'],
+    '0613': ['برمجيات','حاسوب','ذكاء اصطناعي','software','computer science'],
+    '0711': ['هندسة كيميائية','chemical engineering'],
+    '0712': ['هندسة بيئية','حماية البيئة','environmental engineering'],
+    '0713': ['كهرباء','هندسة كهربائية','طاقة','electrical'],
+    '0714': ['إلكترونيات','أتمتة','ميكاترونكس','electronics','automation'],
+    '0715': ['ميكانيكا','معادن','هندسة ميكانيكية','mechanical'],
+    '0731': ['عمارة','تخطيط عمراني','architecture','urban'],
+    '0732': ['هندسة مدنية','إنشاءات','بناء','civil engineering','construction'],
+    '0811': ['زراعة','محاصيل','إنتاج حيواني','agriculture'],
+    '0911': ['أسنان','dentistry'],
+    '0912': ['طب','جراحة','مرض','medicine','surgery'],
+    '0913': ['تمريض','قبالة','nursing'],
+    '0914': ['تشخيص','مختبرات طبية','أشعة','radiology'],
+    '0915': ['علاج طبيعي','تأهيل','physiotherapy'],
+    '0916': ['صيدلة','دواء','pharmacy'],
+    '0917': ['طب تقليدي','علاج تكميلي','traditional medicine'],
+    '0011': ['مؤهلات أساسية'], '0021': ['محو الأمية'], '0031': ['مهارات شخصية'],
+}
+ANCHORS_N = {k: [norm(w) for w in v] for k, v in ANCHORS.items()}
+_KWS_BY_CODE = {c: set(kws) for c, kws in RULES_N}
+
+def _has(t, w):
+    """مطابقة بحدود كلمة تتحمّل «ال» التعريف."""
+    if not w:
+        return False
+    return re.search(r'(?<![\w\u0621-\u064A])(?:ال)?' + re.escape(w) + r'(?![\w\u0621-\u064A])', t) is not None
+
+def _scan_text(text):
+    """يرجّع (strong, weak): strong=(code,kw,how) وweak=(code,kw) لكلمة ملتبسة لوحدها."""
+    t = norm(text or '')
+    if not t:
+        return None, None
+    hits = defaultdict(list)
+    for code, kws in RULES_N:
+        for kw in kws:
+            if kw_boundary_hit(t, kw):
+                hits[code].append(kw)
+    strong = None
+    weak = None
+    for code, ks in hits.items():
+        anchors = [a for a in ANCHORS_N.get(code, []) if a not in _KWS_BY_CODE.get(code, set())]
+        has_anchor = any(_has(t, a) for a in anchors)
+        comp = [k for k in ks if ' ' in k or k in TITLE_OK]
+        if has_anchor:
+            cand = max(ks, key=len)
+            if strong is None or len(cand) > len(strong[1]):
+                strong = (code, cand, 'مرساة')
+        elif comp:
+            cand = max(comp, key=len)
+            if strong is None or len(cand) > len(strong[1]):
+                strong = (code, cand, 'عبارة')
+        elif len(ks) >= 2:
+            if strong is None or len(ks[0]) > len(strong[1]):
+                strong = (code, ks[0], 'كلمتان')
+        elif weak is None:
+            weak = (code, ks[0])
+    return strong, weak
+
+def classify_full(fields, title=None):
+    """يرجّع (code, kind, reason): kind = src | anchor | weak | none."""
+    weak_seen = None
+    for fname, text in fields:
+        strong, weak = _scan_text(text)
+        if strong:
+            return strong[0], 'src', f'{fname}:{strong[1]} ({strong[2]})'
+        if weak and weak_seen is None:
+            weak_seen = (weak[0], f'{fname}:{weak[1]}')
+    strong, weak = _scan_text(title or '')
+    if strong:
+        return strong[0], 'anchor', f'title:{strong[1]} ({strong[2]})'
+    if weak and weak_seen is None:
+        weak_seen = (weak[0], f'title:{weak[1]}')
+    if weak_seen:
+        return None, 'weak', weak_seen[1]
+    return None, 'none', ''
 
 def title_match(text):
     """تصنيف من العنوان: عبارات مركّبة فقط (بحدود كلمة)، بلا كلمات مفردة عامة."""
