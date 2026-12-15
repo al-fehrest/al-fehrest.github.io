@@ -2771,24 +2771,52 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 175824
+  },
+  {
+   "at": "2026-12-15T21:52:47.957Z",
+   "file": "damascus_ingest.json",
+   "source": "damascus",
+   "university": "جامعة دمشق",
+   "country": "سوريا",
+   "received": 582,
+   "prepared": 433,
+   "added": 379,
+   "duplicates": 149,
+   "invalid": 0,
+   "rejectedNotPdf": 54,
+   "totalAfter": 176203
+  },
+  {
+   "at": "2026-12-15T21:53:07.161Z",
+   "file": "neelain_ingest2.json",
+   "source": "neelain",
+   "university": "جامعة النيلين",
+   "country": "السودان",
+   "received": 597,
+   "prepared": 597,
+   "added": 597,
+   "duplicates": 0,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 176800
   }
  ],
  "lastSource": "neelain",
  "lastBatch": {
-  "at": "2026-12-15T21:48:03.409Z",
-  "file": "neelain_ingest.json",
+  "at": "2026-12-15T21:53:07.161Z",
+  "file": "neelain_ingest2.json",
   "source": "neelain",
   "university": "جامعة النيلين",
   "country": "السودان",
-  "received": 491,
-  "prepared": 491,
-  "added": 491,
+  "received": 597,
+  "prepared": 597,
+  "added": 597,
   "duplicates": 0,
   "invalid": 0,
   "rejectedNotPdf": 0,
-  "totalAfter": 175824
+  "totalAfter": 176800
  },
- "updated": "2026-12-15T21:48:03.409Z",
- "totalRecords": 175824,
+ "updated": "2026-12-15T21:53:07.161Z",
+ "totalRecords": 176800,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
