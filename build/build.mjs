@@ -2,8 +2,15 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { norm, indexTokens, shardKey, shardFile } from '../assets/js/text.js';
+
+// تصنيف ISCED-F 2013 يُحدَّث من السجلات قبل بناء الصفحات (بدون أي تخمين: الحقول الصريحة فقط).
+try {
+  const ROOT0 = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+  execFileSync('python3', [path.join(ROOT0, 'build', 'isced.py')], { stdio: 'inherit' });
+} catch (e) { console.error('isced.py failed', e.message); }
 
 const DEPT_JUNK = /^(?:theses?|'?s\s+theses|doctoral\s+dissertations?|masters?\s+dissertations?|master'?s\s+theses|research|articles?|papers?|رسائل|رسائل الماجستير|رسائل الدكتوراه)$/i;
 function cleanDept(v) {
@@ -745,6 +752,81 @@ const manifest = {
   stats: { tokens: [...buckets.values()].reduce((a, b) => a + Object.keys(b).length, 0), indexBytes: idxBytes, docBytes, maxShard, maxKey },
 };
 fs.writeFileSync(path.join(ROOT, 'search/manifest.json'), JSON.stringify(manifest));
+
+/* ---------- صفحات تصنيف ISCED-F 2013 ---------- */
+try {
+  const ISCED = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'isced.json'), 'utf8'));
+  const B = ISCED.taxonomy.broad, N = ISCED.taxonomy.narrow, D = ISCED.taxonomy.detail;
+  const by = { theses: ISCED.counts.theses.by_code, books: ISCED.counts.books.by_code, articles: ISCED.counts.articles.by_code };
+  const exact = code => (by.theses[code] || 0) + (by.books[code] || 0) + (by.articles[code] || 0);
+  const prefix = pre => {
+    let t = 0, b = 0, a = 0;
+    for (const [c, n] of Object.entries(by.theses)) if (c && c.startsWith(pre)) t += n;
+    for (const [c, n] of Object.entries(by.books)) if (c && c.startsWith(pre)) b += n;
+    for (const [c, n] of Object.entries(by.articles)) if (c && c.startsWith(pre)) a += n;
+    return { t, b, a, total: t + b + a };
+  };
+  const UN = { t: by.theses[''] || 0, b: by.books[''] || 0, a: by.articles[''] || 0 };
+  const rowLine = (c, name) => {
+    const s = prefix(c);
+    return `<tr><td><a href="${'isced/' + c + '.html'}"><code>${c}</code> ${esc(name)}</a></td><td>${num(s.t)}</td><td>${num(s.b)}</td><td>${num(s.a)}</td><td><b>${num(s.total)}</b></td></tr>`;
+  };
+  const tableHead = '<tr><th>المجال والكود</th><th>رسائل</th><th>كتب</th><th>مقالات</th><th>الإجمالي</th></tr>';
+  const idx = Object.keys(B).map(b => {
+    const s = prefix(b);
+    const kids = Object.keys(N).filter(n => n.startsWith(b));
+    return `<tr><td><a href="isced/${b}.html"><code>${b}</code> ${esc(B[b])}</a></td><td>${num(s.t)}</td><td>${num(s.b)}</td><td>${num(s.a)}</td><td><b>${num(s.total)}</b></td></tr>`
+      + kids.map(n => `<tr class="isced-child"><td><a href="isced/${n}.html"><code>${n}</code> ${esc(N[n])}</a></td><td colspan="4"></td></tr>`).join('');
+  }).join('');
+  const unTotal = UN.t + UN.b + UN.a;
+  const idxHtml = head({
+    title: 'تصنيف الموضوعات ISCED-F 2013',
+    desc: 'تصنيف موضوعات الفهرست على التصنيف الدولي لمجالات التعليم ISCED-F 2013 بالأسماء والأكواد العربية الرسمية، مع عدد السجلات في كل مجال.',
+    canonical: BASE + '/isced.html', rel: '',
+    jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'تصنيف الموضوعات ISCED-F 2013', url: BASE + '/isced.html', inLanguage: 'ar', isPartOf: { '@type': 'WebSite', name: 'الفهرست', url: BASE + '/' } }),
+  }) + header('', '') + `
+<main><section class="wrap" style="padding:28px 0 10px">
+  <p class="crumbs"><a href="index.html">الفهرست</a> / <span>تصنيف الموضوعات</span></p>
+  <h1>تصنيف الموضوعات — ISCED-F 2013</h1>
+  <p class="rescount">الأسماء والأكواد من التصنيف الدولي لمجالات التعليم والتدريب ISCED-F 2013 (الترجمة العربية الرسمية). كل رقم محسوب من السجلات نفسها.</p>
+  <table class="isced-table"><thead>${tableHead}</thead><tbody>${idx}
+  <tr class="isced-unc"><td><a href="isced/unc.html">غير مصنّف</a></td><td>${num(UN.t)}</td><td>${num(UN.b)}</td><td>${num(UN.a)}</td><td><b>${num(unTotal)}</b></td></tr>
+  </tbody></table>
+</section></main>
+` + footer('');
+  write('isced.html', idxHtml);
+  const page = (code, name, kind) => {
+    const s = prefix(code);
+    const kids = kind === 'b' ? Object.keys(N).filter(n => n.startsWith(code) && n !== code)
+      : kind === 'n' ? Object.keys(D).filter(d => d.startsWith(code)) : [];
+    const kidsTable = kids.length
+      ? `<table class="isced-table"><thead>${tableHead}</thead><tbody>${kids.map(k => rowLine(k, kind === 'b' ? N[k] : D[k])).join('')}</tbody></table>`
+      : '';
+    const hasList = fs.existsSync(path.join(ROOT, 'data', 'isced', code + '.json')) || fs.existsSync(path.join(ROOT, 'data', 'isced', code + '.json.gz'));
+    const listBlock = hasList
+      ? `<h2>سجلات المجال</h2><p class="rescount">المعروض: <span id="isced-shown">0</span></p><ol class="isced-list" id="isced-list"></ol><div class="more-wrap"><button class="res-more" id="isced-more" type="button" style="display:none">المزيد</button></div>`
+      : '';
+    const html = head({
+      title: `${code} ${name}`,
+      desc: `${code} ${name} — ${num(s.total)} سجل في الفهرست (${num(s.t)} رسالة، ${num(s.b)} كتاب، ${num(s.a)} مقالة) حسب تصنيف ISCED-F 2013.`,
+      canonical: BASE + '/isced/' + code + '.html', rel: '../',
+      jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${code} ${name}`, url: BASE + '/isced/' + code + '.html', inLanguage: 'ar', numberOfItems: s.total, isPartOf: { '@type': 'WebSite', name: 'الفهرست', url: BASE + '/' } }),
+      extra: hasList ? `<script type="module" src="../assets/js/iscedlist.js?v=${ASSET_V}"></script>` : '',
+    }) + header('../', '') + `
+<main><section class="wrap" style="padding:28px 0 10px" data-code="${code}">
+  <p class="crumbs"><a href="../index.html">الفهرست</a> / <a href="../isced.html">تصنيف الموضوعات</a> / <span><code>${code}</code></span></p>
+  <h1><code>${code}</code> ${esc(name)}</h1>
+  <p class="rescount">${num(s.total)} سجل: ${num(s.t)} رسالة · ${num(s.b)} كتاب · ${num(s.a)} مقالة.</p>
+  ${kidsTable}${listBlock}
+</section></main>
+` + footer('../');
+    write('isced/' + code + '.html', html);
+  };
+  for (const b of Object.keys(B)) page(b, B[b], 'b');
+  for (const n of Object.keys(N)) page(n, N[n], 'n');
+  for (const d of Object.keys(D)) page(d, D[d], 'd');
+  page('unc', 'غير مصنّف', 'd');
+} catch (e) { console.error('isced pages failed', e.message); }
 
 /* ---------- robots (sitemap files are written by build/sitemap.mjs) ---------- */
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
