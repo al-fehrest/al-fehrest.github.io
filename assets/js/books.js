@@ -11,9 +11,21 @@ const $ = id => document.getElementById(id);
 const esc = s => decodeEnt(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = n => Number(n || 0).toLocaleString('en-US');
 
+// تظليل الكلمة المطابقة في النتائج — نفس منطق wordsHighlight بتاع صفحة الرسائل
+function markWords(text, toks) {
+  if (!text) return '';
+  if (!toks || !toks.length) return esc(text);
+  return String(text).split(/([^\p{L}\p{N}]+)/u).map(p => {
+    const n = norm(p);
+    if (!n) return esc(p);
+    const hit = toks.some(t => n === t || (t.length >= 3 && n.startsWith(t)) || (t.length >= 3 && variants(n).includes(t)));
+    return hit ? '<mark>' + esc(p) + '</mark>' : esc(p);
+  }).join('');
+}
+
 const FIELDS = ['id', 'title', 'author', 'publisher', 'place', 'date', 'language', 'pages', 'subject', 'handle', 'pdfLo', 'pdfHi', 'provider', 'sizes'];
 const cache = new Map();
-const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, facet: null, q: '' };
+const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, facet: null, q: '', hlToks: [] };
 
 function toObj(a) {
   const o = {};
@@ -107,10 +119,11 @@ function card(b) {
   const none = '';
   const st = splitTitle(cleanTitle(b.title));
   const mainTitle = st.main || String(b.title || '').trim() || String(b.handle || b.id || '');
+  const toks = state.hlToks || [];
   const title = (b.id
-    ? '<a href="book.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(mainTitle) + '</bdi></a>'
-    : esc(mainTitle))
-    + (st.sub ? '<span class="bk-sub"> — ' + esc(st.sub) + '</span>' : '');
+    ? '<a href="book.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + markWords(mainTitle, toks) + '</bdi></a>'
+    : markWords(mainTitle, toks))
+    + (st.sub ? '<span class="bk-sub"> — ' + markWords(st.sub, toks) + '</span>' : '');
   let copiesHtml = '';
   if (b.copies && b.copies.length > 1) {
     copiesHtml = '<details class="bk-copies-wrap"><summary>' + b.copies.length + ' نسخ في مكتبات مختلفة</summary><ul class="bk-copies">' + b.copies.map(c =>
@@ -120,7 +133,7 @@ function card(b) {
       + ' <a href="book.html?id=' + encodeURIComponent(c.id) + '">تفاصيل</a></li>').join('') + '</ul></details>';
   }
   return '<article class="art-card"><h3>' + title + '</h3>'
-    + '<p class="ab-auth"><bdi>' + esc(b.author || '') + '</bdi></p>'
+    + '<p class="ab-auth"><bdi>' + markWords(b.author || '', toks) + '</bdi></p>'
     + '<p class="ab-meta">' + meta.join(' · ') + '</p>'
     + copiesHtml
     + '<div class="ab-badges">' + lo + hi + none + badges.join('') + '</div></article>';
@@ -159,6 +172,7 @@ async function search(q, expanded) {
   const seq = ++state.seq;
   if (!expanded) { state.facet = null; state.q = q; }
   const toks = tokenize(q);
+  state.hlToks = toks;
   if (!toks.length) { state.mode = 'latest'; latest(); return; }
   state.mode = 'search';
   $('list').innerHTML = '<p class="rescount">بيبحث…</p>';
