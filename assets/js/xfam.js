@@ -383,6 +383,9 @@ export async function renderFamCards(q) {
   }
   const rows = await countsAll(query);
   famRows = rows; famQuery = query; famOver = {};
+  // العدد ممكن يكون وصل قبل ما الكروت تترسم — ناخده من search.js لو موجود
+  const t = window.__thesCounts;
+  if (t && t.q === famQuery) famOver.theses = t.total;
   paintFamCards();
   if (picks) picks.hidden = true;
 }
