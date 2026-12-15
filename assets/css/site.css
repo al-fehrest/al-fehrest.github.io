@@ -523,3 +523,5 @@ section[hidden]{display:none !important}
 .hero-lead-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
 
 .searchbox input::placeholder{font-size:13px;opacity:1}
+
+@media(max-width:420px){.navlinks{gap:5px}.navlinks a{font-size:11px;padding:2px 0;letter-spacing:-0.3px}}
