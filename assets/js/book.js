@@ -32,8 +32,7 @@ async function main() {
     row('اللغة', book.language),
     row('الموضوع', book.subject),
     row('عدد الصفحات', book.pages),
-    row('المكتبة المزوّدة', book.provider),
-    row('المعرّف', book.id)
+    row('المكتبة المزوّدة', book.provider)
   ].join('');
 
   const btns = [];

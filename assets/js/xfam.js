@@ -95,7 +95,7 @@ async function booksCounts(f, toks, q) {
     if (!Array.isArray(map)) continue;
     for (const i of idxs) {
       if (map[i] == null) continue;
-      works.add(sh + ':' + map[i]);
+      works.add(map[i]);
     }
   }
   return { n: works.size, copies: refs.length };
@@ -369,4 +369,24 @@ export async function renderFamCards(q) {
   }).join('') + '</div></div>';
   el.hidden = false;
   if (picks) picks.hidden = true;
+}
+
+// عدّ الأعمال والنسخ من كل الـrefs (مش من شريحة محمّلة)
+export async function worksFromRefs(refs) {
+  const copies = refs.length;
+  if (!copies) return { works: 0, copies: 0 };
+  const byShard = new Map();
+  for (const ref of refs) {
+    const i = ref.lastIndexOf(':');
+    const sh = ref.slice(0, i), idx = parseInt(ref.slice(i + 1), 10);
+    if (!byShard.has(sh)) byShard.set(sh, []);
+    byShard.get(sh).push(idx);
+  }
+  const works = new Set();
+  for (const [sh, idxs] of byShard) {
+    const map = await loadJSON('data/books/work/' + sh + '.json', WORKS_V);
+    if (!Array.isArray(map)) continue;
+    for (const i of idxs) { if (map[i] != null) works.add(map[i]); }
+  }
+  return { works: works.size, copies };
 }

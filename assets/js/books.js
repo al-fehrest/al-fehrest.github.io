@@ -3,7 +3,7 @@ import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=2837d3b
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
 import { cleanPublisher, cleanDate } from './bookdata.js?v=20261214u';
-import { showZeroHint, clearHint, phrase } from './xfam.js?v=48337cb1e8';
+import { showZeroHint, clearHint, phrase, worksFromRefs } from './xfam.js?v=0d17060b11';
 
 const BASE = 'data/books/';
 const PAGE = 30;
@@ -136,12 +136,13 @@ function render() {
   const total = state.mf ? (state.mf.groups || state.mf.count) : 0;
   const copies = rows.reduce((n, b) => n + ((b.copies && b.copies.length) || 1), 0);
   const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي كتب مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
-  const worksN = rows.length;
+  const worksN = state.mode === 'latest' ? rows.length : (state.worksTotal != null ? state.worksTotal : rows.length);
+  const copiesN = state.mode === 'latest' ? copies : (state.matchTotal || copies);
   const rcTxt = (state.mode === 'latest'
     ? 'عرض ' + rows.length + ' كتابًا عشوائيًا من إجمالي ' + nf(total) + ' كتاب'
     : (worksN
       ? 'عدد الكتب المطابقة: ' + phrase(worksN, ['كتاب واحد', 'كتابان', 'كتب', 'كتاب'])
-        + ' · ' + phrase(copies, ['نسخة واحدة', 'نسختان', 'نسخ', 'نسخة']) + ' من ' + nf(total) + ' سجل'
+        + ' · ' + phrase(copiesN, ['نسخة واحدة', 'نسختان', 'نسخ', 'نسخة']) + ' من ' + nf(total) + ' سجل'
       : 'عدد الكتب المطابقة: 0 من ' + nf(total) + ' سجل')) + fac;
   const rcOld = document.getElementById('rescount');
   if (rcOld) {
@@ -186,6 +187,8 @@ async function search(q, expanded) {
     if (!cur.size) break;
   }
   state.matchTotal = cur.size;
+  const allRefStrings = [...cur];
+  try { const wc = await worksFromRefs(allRefStrings); state.worksTotal = wc.works; } catch (e) { state.worksTotal = null; }
   const allRefs = [...cur].slice(0, 45).map(d => d.split(':'));
   const finish = (recs) => {
     let rows = recs;

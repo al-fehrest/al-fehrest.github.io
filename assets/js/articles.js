@@ -3,7 +3,7 @@ import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=2837d3b
 import { loadJSON } from './gz.js';
 import { manifest, records, abstractOf } from './artdata.js';
 import { loadFacets, detect } from './facets.js';
-import { showZeroHint, clearHint } from './xfam.js?v=48337cb1e8';
+import { showZeroHint, clearHint } from './xfam.js?v=0d17060b11';
 
 const BASE = 'data/art/';
 const PAGE = 40;
@@ -68,9 +68,10 @@ function render() {
     || '<p class="rescount">مفيش نتائج مطابقة. جرّب كلمة أقصر أو شيل الفلاتر.</p>';
   const total = state.mf ? state.mf.count : 0;
   const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي مقالات مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
+  const nMatch = state.mode === 'latest' ? rows.length : (state.matchTotal != null ? state.matchTotal : rows.length);
   rcEl.innerHTML = (state.mode === 'latest'
     ? rows.length.toLocaleString('en-US') + ' مقالة عشوائية من إجمالي ' + total.toLocaleString('en-US') + ' مقالة'
-    : 'عدد المقالات المطابقة: ' + rows.length.toLocaleString('en-US') + ' من ' + total.toLocaleString('en-US')) + fac;
+    : 'عدد المقالات المطابقة: ' + nMatch.toLocaleString('en-US') + ' من ' + total.toLocaleString('en-US') + ' مقالة') + fac;
   moreEl.style.display = rows.length > shown ? 'block' : 'none';
 }
 
@@ -132,6 +133,7 @@ async function search(q, expanded) {
   const withAll = arr.filter(c => c.hit === plan.length);
   if (withAll.length) arr = withAll;
   arr.sort((a, b) => b.score - a.score || b.hit - a.hit);
+  state.matchTotal = arr.length;
   arr = arr.slice(0, 160);
   const refs = arr.map(c => { const [s, i] = c.id.split(':'); return [s, parseInt(i, 10)]; });
   const recs = await records(refs);
