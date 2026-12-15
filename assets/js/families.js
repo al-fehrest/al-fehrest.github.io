@@ -176,7 +176,7 @@ async function update() {
       if (a2 || b2) { a = a2; bk = b2; }
     }
   }
-  last.articles = a; last.magazines = m; last.books = bk; last.patents = pt;
+  last.articles = a; last.magazines = m; last.books = bk; last.patents = 0;
   paint();
   paintFacetNote(facet && (a || bk) ? facet : null, used);
 }
