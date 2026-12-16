@@ -742,3 +742,10 @@ a.famcard:hover b{color:#0f766e !important}
   .hero .searchbox input{height:34px;font-size:13px}
   .hero .searchbox button[type="submit"]{height:34px;padding:0 14px;font-size:12.5px}
 }
+
+/* --- بقايا اللوحة القديمة --- */
+a{color:#0f766e}
+a:hover{color:#115e59}
+mark{background:#fef08a !important;color:#854d0e !important;border-radius:3px;padding:0 2px}
+.hero::before{border-color:rgba(15,118,110,.16) !important}
+.hero::after{border-color:rgba(2,132,199,.10) !important}
