@@ -81,6 +81,9 @@ for (const [id, fields] of map) {
       if (conflictSample.length < 5) conflictSample.push({ id, field: k, kept: String(cur).slice(0, 40), agent: String(v).slice(0, 40) });
     }
   }
+  if (fields.needs_review && typeof fields.needs_review === 'object') {
+    r.needs_review = { ...(r.needs_review || {}), ...fields.needs_review };
+  }
 }
 
 doc.meta = { ...(doc.meta || {}), count: doc.records.length };

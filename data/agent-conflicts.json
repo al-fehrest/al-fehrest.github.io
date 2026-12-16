@@ -1,37 +1,37 @@
 {
  "classify": {
-  "at": "2026-12-16T21:48:08.528Z",
-  "conflicts": 21,
+  "at": "2026-12-16T21:56:15.070Z",
+  "conflicts": 380,
   "sample": [
    {
-    "id": "asu-esearch-asu-edu-eg-handle-12345678-39690",
-    "field": "language",
-    "kept": "ar",
-    "agent": "en"
-   },
-   {
-    "id": "asu-esearch-asu-edu-eg-handle-12345678-14938",
-    "field": "language",
-    "kept": "en",
-    "agent": "fr"
-   },
-   {
-    "id": "asu-esearch-asu-edu-eg-handle-12345678-14938",
-    "field": "year",
-    "kept": "2010",
-    "agent": "1996"
-   },
-   {
-    "id": "asu-esearch-asu-edu-eg-handle-12345678-22791",
+    "id": "alquds-4430",
     "field": "language",
     "kept": "en",
     "agent": "ar"
    },
    {
-    "id": "asu-esearch-asu-edu-eg-handle-12345678-14446",
+    "id": "alquds-1221",
     "field": "language",
-    "kept": "ar",
-    "agent": "en"
+    "kept": "en",
+    "agent": "ar"
+   },
+   {
+    "id": "alquds-1221",
+    "field": "year",
+    "kept": "2017",
+    "agent": "1982"
+   },
+   {
+    "id": "alquds-1437",
+    "field": "language",
+    "kept": "en",
+    "agent": "ar"
+   },
+   {
+    "id": "alquds-1437",
+    "field": "college",
+    "kept": "Israelis Studies  الدراسات الإسرائيلية",
+    "agent": "‫معهد الدراسات اإلقميمية‪ /‬دراسات إسرائ"
    }
   ]
  },
