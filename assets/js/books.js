@@ -204,25 +204,33 @@ async function search(q, expanded) {
   state.matchTotal = cur.size;
   const allRefStrings = [...cur];
   try { const wc = await worksFromRefs(allRefStrings); state.worksTotal = wc.works; } catch (e) { state.worksTotal = null; }
-  const allRefs = [...cur].slice(0, 45).map(d => d.split(':'));
+  const pvNow = $('provider').value, lvNow = $('lang').value, tpNow = ($('topic') || {}).value;
+  const filtering = !!(pvNow || lvNow || tpNow);
+  const allRefs = [...cur].slice(0, filtering ? 2000 : 45).map(d => d.split(':'));
+  let filteredCopies = null;
   const finish = (recs) => {
     let rows = recs;
     const pv = $('provider').value, lv = $('lang').value;
     if (pv) rows = rows.filter(r => r.provider === pv);
     if (lv) rows = rows.filter(r => r.language === lv);
     sortRows(rows);
+    if (filtering) filteredCopies = rows.length;
     return groupRows(rows);
   };
   let recs = await records(allRefs.slice(0, 10));
   if (seq !== state.seq) return;
   let rows = finish(recs);
-  if (rows.length) { state.rows = await filterByTopic(rows); state.page = PAGE; render(); }
+  if (rows.length) {
+    state.rows = await filterByTopic(rows); state.page = PAGE;
+    if (filtering) { state.worksTotal = state.rows.length; state.matchTotal = filteredCopies; }
+    render();
+  }
   if (allRefs.length > 10) {
     const more = await records(allRefs.slice(10));
     if (seq !== state.seq) return;
     if (more.length) { recs = recs.concat(more); rows = finish(recs); }
   }
-  if (!rows.length && !expanded) {
+  if (!rows.length && !expanded && !filtering) {
     await loadFacets();
     const f = detect(q);
     if (f) {

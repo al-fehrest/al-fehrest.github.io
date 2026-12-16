@@ -156,7 +156,9 @@ async function search(q, expanded) {
   if (withAll.length) arr = withAll;
   arr.sort((a, b) => b.score - a.score || b.hit - a.hit);
   state.matchTotal = arr.length;
-  arr = arr.slice(0, 160);
+  // مع وجود فلتر بنحمّل كل المطابقات (بحد أقصى آمن) عشان الفلتر يشتغل على الكل مش على شرايحة
+  const filtering = !!(jv || yv || (tpEl && tpEl.value));
+  arr = arr.slice(0, filtering ? 1200 : 160);
   const refs = arr.map(c => { const [s, i] = c.id.split(':'); return [s, parseInt(i, 10)]; });
   const recs = await records(refs);
   if (seq !== state.seq) return;
@@ -166,7 +168,8 @@ async function search(q, expanded) {
   if (s === 'new') rows.sort((a, b) => (b.year || 0) - (a.year || 0));
   if (s === 'old') rows.sort((a, b) => (a.year || 0) - (b.year || 0));
   if (s === 'az') rows.sort((a, b) => String(a.title).localeCompare(String(b.title), 'ar'));
-  if (!rows.length && !expanded) {
+  // مسار detect بتاع «لا توجد نتائج حرفية» مالوش لازمة لما يكون فيه فلتر نشط
+  if (!rows.length && !expanded && !filtering) {
     await loadFacets();
     const f = detect(q);
     if (f) {
@@ -174,7 +177,10 @@ async function search(q, expanded) {
       return search(f.terms.slice(0, 6).join(' '), true);
     }
   }
-  state.rows = await filterByTopic(rows); state.page = PAGE; render();
+  state.rows = await filterByTopic(rows); state.page = PAGE;
+  // العدّاد يعكس النتيجة بعد الفلتر
+  if (filtering) state.matchTotal = state.rows.length;
+  render();
 }
 
 async function latest() {
