@@ -373,7 +373,7 @@ function boot() {
   };
   // مفيش بحث حي: الكتابة بتظهر بس زرار المسح، والبحث بيبدأ بـ«ابحث الآن» أو Enter
   input.addEventListener('input', () => box.classList.toggle('has-value', !!input.value));
-  form.addEventListener('submit', e => { e.preventDefault(); kick(0, true); });
+  form.addEventListener('submit', e => { e.preventDefault(); kick(0, false); });
   const clear = $('#clear');
   if (clear) clear.addEventListener('click', () => { input.value = ''; kick(0); input.focus(); });
   document.addEventListener('keydown', e => {
@@ -385,7 +385,7 @@ function boot() {
     if (!l) return;
     state.lang = l.getAttribute('data-lang');
     state.page = 1;
-    if (input.value.trim()) kick(0, true);
+    if (input.value.trim()) kick(0, false);
   });
   $('#filters').addEventListener('change', e => {
     if (e.target.id === 'f-deg') state.deg = e.target.value;
@@ -395,7 +395,7 @@ function boot() {
     if (e.target.id === 'f-sort') state.sort = e.target.value;
     state.page = 1;
     // تغيير الفلتر لازم يعيد النتائج فورًا بدل ما يستنى ضغط «ابحث»
-    if (input.value.trim()) kick(0, true);
+    if (input.value.trim()) kick(0, false);
   });
 
   document.addEventListener('click', e => {
