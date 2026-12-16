@@ -181,8 +181,8 @@ function renderNoAll() {
   const rsBox2 = document.getElementById('results');
   if (rsBox2) { rsBox2.hidden = false; setTimeout(function(){ if (rsBox2.hidden) rsBox2.hidden = false; }, 500); }
   const words = state.q.trim();
-  $('#res-list').innerHTML = '<li class="res-empty"><strong>مفيش نتايج بكل الكلمات</strong>' +
-    '<span>مفيش رسالة فيها كل كلمات «' + esc(words) + '» مع بعض.</span>' +
+  $('#res-list').innerHTML = '<li class="res-empty"><strong>لا توجد نتائج مطابقة لكل الكلمات</strong>' +
+    '<span>لا توجد رسالة تحتوي كل كلمات «' + esc(words) + '» معًا.</span>' +
     '<div><button class="res-more" id="try-any" type="button">جرّب البحث المتساهل</button></div></li>';
   $('#res-count').innerHTML = '0 نتيجة بكل الكلمات لـ <span class="q">«' + esc(words) + '»</span>';
   $('#res-time').textContent = '';
@@ -294,7 +294,7 @@ async function renderResults() {
       '<span class="tag">' + esc(langLabel) + '</span></div>' +
       '</div><a class="open-record" href="' + esc(rec[7]) + '" aria-label="افتح صفحة الرسالة">←</a></li>';
   }).join('');
-  list.innerHTML = html || '<li class="res-empty"><strong>مفيش رسائل بالكلمات دي</strong><span>جرّب كلمة أوسع، أو اكتب المصطلح بالإنجليزي، أو شيل الفلاتر.</span></li>';
+  list.innerHTML = html || '<li class="res-empty"><strong>لا توجد نتائج مطابقة</strong><span>جرّب كلمة أوسع، أو اكتب المصطلح بالإنجليزية، أو أزل عوامل التصفية.</span></li>';
   let pg = $('#res-pager');
   if (!pg) { pg = document.createElement('div'); pg.id = 'res-pager'; list.parentNode.insertBefore(pg, list.nextSibling); }
   pg.innerHTML = '';
@@ -320,8 +320,8 @@ function renderEmpty() {
   if (rsBox) { rsBox.hidden = false; setTimeout(function(){ if (rsBox.hidden) rsBox.hidden = false; }, 500); }
   const onHome = /(^\/|index\.html)$/.test(location.pathname);
   showZeroHint(state.q, onHome ? null : 'theses');
-  $('#res-list').innerHTML = '<li class="res-empty"><strong>مفيش نتايج للكلمة دي: «' + esc(state.q) + '»</strong>'
-    + 'مفيش رسالة فيها الكلمة دي ولا جذرها. جرّب كلمة تانية، أو شوف <a href="topics.html">التخصصات</a>.'
+  $('#res-list').innerHTML = '<li class="res-empty"><strong>لا توجد نتائج للكلمة: «' + esc(state.q) + '»</strong>'
+    + 'لا توجد رسالة تحتوي هذه الكلمة ولا جذرها. جرّب كلمة أخرى، أو شوف <a href="topics.html">التخصصات</a>.'
     + '<div><button class="res-more" id="try-loose" type="button">جرّب البحث المتساهل</button></div></li>';
   const lb = $('#try-loose');
   if (lb) lb.addEventListener('click', () => { state.mode = 'any'; runSearch(state.q).then(syncURL); });

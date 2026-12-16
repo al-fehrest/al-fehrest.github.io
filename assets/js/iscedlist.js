@@ -36,7 +36,7 @@ async function init() {
     rows = Array.isArray(data) ? data : [];
   } catch (e) { rows = []; }
   if (!Array.isArray(rows) || !rows.length) {
-    listEl.innerHTML = '<li class="isced-row"><span>مفيش سجلات في المجال ده.</span></li>';
+    listEl.innerHTML = '<li class="isced-row"><span>لا توجد سجلات في هذا المجال.</span></li>';
     if (moreEl) moreEl.style.display = 'none';
     return;
   }

@@ -54,9 +54,9 @@ function render() {
   const shown = Math.min(state.page, rows.length);
   const qv = ($('q') && $('q').value || '').trim();
   if (rows.length || !qv) clearHint(); else showZeroHint(qv, 'patents');
-  $('list').innerHTML = rows.slice(0, shown).map(card).join('') || '<p class="rescount">مفيش نتائج مطابقة.</p>';
+  $('list').innerHTML = rows.slice(0, shown).map(card).join('') || '<p class="rescount">لا توجد نتائج مطابقة.</p>';
   const total = state.mf ? state.mf.count : 0;
-  const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي براءات مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
+  const fac = state.facet ? '<div class="facet-note">لا توجد نتائج حرفية — هذه براءات مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
   $('rescount').innerHTML = (state.mode === 'latest'
     ? 'أحدث ' + rows.length + ' براءة من إجمالي ' + nf(total) + ' براءة'
     : 'عدد البراءات المطابقة: ' + nf(rows.length) + ' من ' + nf(total)) + fac;

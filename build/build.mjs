@@ -227,6 +227,9 @@ function head({ title, desc, canonical, rel, ogType = 'website', jsonld = '', ex
 <head>
 <meta charset="utf-8"><meta name="theme-color" content="#F7F3EA">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}">
@@ -638,6 +641,9 @@ function rechromeStatic(file, current, rel = '') {
   h = h.replace(/(<body[^>]*>)[\s\S]*?(<main[\s>])/, (m, bodyTag, mainTag) => bodyTag + '\n' + header(rel, current) + '\n' + mainTag);
   h = h.replace(/(<\/main>)[\s\S]*?(<script|<\/body>)/, (m, closeMain, next) => closeMain + '\n' + footerChrome(rel, current) + '\n' + next);
   h = h.replace(/<link[^>]*fonts\.googleapis\.com[^>]*>/g, '');
+  if (!/http-equiv="Cache-Control"/.test(h)) {
+    h = h.replace(/<meta name="viewport"[^>]*>/, m => m + '\n<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">\n<meta http-equiv="Pragma" content="no-cache">\n<meta http-equiv="Expires" content="0">');
+  }
   if (h !== before) fs.writeFileSync(fp, h);
   return h !== before;
 }
@@ -696,14 +702,14 @@ const aboutHtml = head({
   <section class="panel"><h3>ما يوجد في الفهرس</h3>
     <p class="rec-abs">${num(RECS.length)} سجل رسالة جامعية (ماجستير ودكتوراه) من ${num(UNIS.length)} جامعة عربية، ${num(LANG_COUNT.ar)} بالعربية و${num(LANG_COUNT.en)} بالإنجليزية. كل سجل فيه العنوان والباحث والمشرف والجامعة والكلية والسنة والدرجة واللغة، ورابط مباشر لملف الرسالة في مستودع جامعتها.</p></section>
   <section class="panel"><h3>من فين جات البيانات</h3>
-    <p class="rec-abs">كل السجلات مسحوبة من مستودعات جامعية مفتوحة الوصول عبر بروتوكول OAI-PMH أو واجهة DSpace العامة، ومن فهرس الرسائل العربية القديم اللي كان بيجمع مستودعات تانية. مفيش ملفات رسائل مستضافة هنا: زرار «تحميل PDF» بيوديك للملف عند الجامعة، والملف هناك على مسؤولية المستودع الأصلي.</p></section>
+    <p class="rec-abs">كل السجلات مسحوبة من مستودعات جامعية مفتوحة الوصول عبر بروتوكول OAI-PMH أو واجهة DSpace العامة، ومن فهرس الرسائل العربية القديم اللي كان بيجمع مستودعات تانية. لا توجد ملفات رسائل مستضافة هنا: زرار «تحميل PDF» بيوديك للملف عند الجامعة، والملف هناك على مسؤولية المستودع الأصلي.</p></section>
   <section class="panel"><h3>التخصصات</h3>
     <p class="rec-abs">التقسيم مبني على تصنيف ISCED-F 2013 للأسماء والأكواد الرسمية، ومحسوب من الكليات والأقسام والتصنيفات الموجودة فعلاً في المستودعات. صفحة كل رسالة بتعرض الكلية/القسم زي ما هو مكتوب في المصدر، ولو المصدر مش ذاكره بنسيبها «غير محددة».</p></section>
   <section class="panel"><h3>البحث</h3>
     <p class="rec-abs">البحث بيشتغل في المتصفح نفسه على فهرس مبني مسبقًا، بيفهم التشكيل والهمزات والتاء المربوطة والألف المقصورة، وبيدور في العنوان والموضوعات والباحث والمشرف والجامعة والكلية والسنة، عربي وإنجليزي، من غير تسجيل ولا إعلانات. الفلاتر كلها بتتحفظ في الرابط، فتقدر تشارك نتيجة بحث أو ترجع ليها بعدين.</p></section>
   <section class="panel"><h3>الملخصات</h3>
     <p class="rec-abs">الملخص بيظهر في صفحة الرسالة لو المستودع الأصلي بيوفّره. مش كل المستودعات بتوفر ملخصات، والسجلات اللي من غير ملخص بتظهر من غير القسم ده بدل ما نكتب حاجة من عندنا.</p></section>
-  <div class="fb"><div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5M3 18l9 5 9-5"/></svg></div>
+  <div class="fb"><div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg></div>
     <div class="fbt"><h3>الفهرست لا يستضيف الملفات</h3><p>الملف يُفتح دائماً عند مصدره. بلا تسجيل، بلا إعلانات، وبلا بيع للبيانات.</p></div>
     <div class="fbs"><div class="fb-s"><b>${num(UNIS.length)}</b><span>جامعة</span></div><div class="fb-s"><b>11</b><span>مجالًا</span></div><div class="fb-s"><b>5</b><span>عائلات</span></div></div></div>
 </main>

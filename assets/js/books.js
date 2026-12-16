@@ -146,10 +146,10 @@ function render() {
   const qv = ($('q') && $('q').value || '').trim();
   if (rows.length || !qv) clearHint(); else showZeroHint(qv, 'books');
   $('list').innerHTML = rows.slice(0, shown).map(card).join('')
-    || '<p class="rescount">مفيش نتائج مطابقة.</p>';
+    || '<p class="rescount">لا توجد نتائج مطابقة.</p>';
   const total = state.mf ? (state.mf.groups || state.mf.count) : 0;
   const copies = rows.reduce((n, b) => n + ((b.copies && b.copies.length) || 1), 0);
-  const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي كتب مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
+  const fac = state.facet ? '<div class="facet-note">لا توجد نتائج حرفية — هذه كتب مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
   const worksN = state.mode === 'latest' ? rows.length : (state.worksTotal != null ? state.worksTotal : rows.length);
   const copiesN = state.mode === 'latest' ? copies : (state.matchTotal || copies);
   const rcTxt = (state.mode === 'latest'

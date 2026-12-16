@@ -8,7 +8,7 @@ const readJSON = (p, fb) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')
 
 const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 const ICON_ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const ICON_FB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5M3 18l9 5 9-5"/></svg>';
+const ICON_FB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg>';
 
 function fbBand(num, unis, repos) {
   return `  <div class="fb">
@@ -110,13 +110,13 @@ ${defaults}
 
   /* ---------- الكتب والمخطوطات ---------- */
   const booksBody = `  <form class="filters" id="filters" onsubmit="return false">
-    <label for="topic">التخصص</label><select id="topic"><option value="">كل التخصصات</option></select>
-    <label for="provider">المكتبة</label><select id="provider"><option value="">كل المكتبات</option></select>
-    <label for="lang">اللغة</label><select id="lang"><option value="">كل اللغات</option></select>
-    <label for="sort">الترتيب</label><select id="sort">
+    <div class="fl"><label for="topic">التخصص</label><select id="topic"><option value="">كل التخصصات</option></select></div>
+    <div class="fl"><label for="provider">المكتبة</label><select id="provider"><option value="">كل المكتبات</option></select></div>
+    <div class="fl"><label for="lang">اللغة</label><select id="lang"><option value="">كل اللغات</option></select></div>
+    <div class="fl"><label for="sort">الترتيب</label><select id="sort">
       <option value="rand" selected>عشوائي</option><option value="new">الأحدث أولاً</option>
       <option value="old">الأقدم أولاً</option><option value="az">أبجديًا بالعنوان</option>
-    </select>
+    </select></div>
     <span class="spacer"></span>
     <button class="btn bg bsm" id="reset" type="button">مسح الفلاتر</button>
   </form>
@@ -136,14 +136,14 @@ ${defaults}
 
   /* ---------- المقالات العلمية ---------- */
   const articlesBody = `  <form class="filters" id="filters" onsubmit="return false">
-    <label for="topic">التخصص</label><select id="topic"><option value="">كل التخصصات</option></select>
-    <label for="journal">المجلة</label><select id="journal"><option value="">كل المجلات</option></select>
-    <label for="year">السنة</label><select id="year"><option value="">كل السنوات</option></select>
-    <label for="sort">الترتيب</label><select id="sort">
+    <div class="fl"><label for="topic">التخصص</label><select id="topic"><option value="">كل التخصصات</option></select></div>
+    <div class="fl"><label for="journal">المجلة</label><select id="journal"><option value="">كل المجلات</option></select></div>
+    <div class="fl"><label for="year">السنة</label><select id="year"><option value="">كل السنوات</option></select></div>
+    <div class="fl"><label for="sort">الترتيب</label><select id="sort">
       <option value="rand" selected>عشوائي</option><option value="new">الأحدث أولاً</option>
       <option value="cit">الأكثر استشهادًا</option><option value="old">الأقدم أولاً</option>
       <option value="az">أبجديًا بالعنوان</option>
-    </select>
+    </select></div>
     <span class="spacer"></span>
     <button class="btn bg bsm" id="reset" type="button">مسح الفلاتر</button>
   </form>
@@ -180,11 +180,11 @@ ${magRows}
 
   /* ---------- براءات الاختراع ---------- */
   const patentsBody = `  <form class="filters" id="filters" onsubmit="return false">
-    <label for="provider">الجهة المالكة</label><select id="provider"><option value="">كل الجهات المالكة</option></select>
-    <label for="lang">اللغة</label><select id="lang"><option value="">كل اللغات</option></select>
-    <label for="sort">الترتيب</label><select id="sort">
+    <div class="fl"><label for="provider">الجهة المالكة</label><select id="provider"><option value="">كل الجهات المالكة</option></select></div>
+    <div class="fl"><label for="lang">اللغة</label><select id="lang"><option value="">كل اللغات</option></select></div>
+    <div class="fl"><label for="sort">الترتيب</label><select id="sort">
       <option value="new" selected>الأحدث أولاً</option><option value="old">الأقدم أولاً</option><option value="az">أبجديًا بالعنوان</option>
-    </select>
+    </select></div>
     <span class="spacer"></span>
     <button class="btn bg bsm" id="reset" type="button">مسح الفلاتر</button>
   </form>

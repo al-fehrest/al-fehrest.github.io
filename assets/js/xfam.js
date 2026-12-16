@@ -182,8 +182,8 @@ export async function showZeroHint(q, exclude) {
   const parts = rows.map(r => '<a href="' + r.url + '?q=' + encodeURIComponent(query) + '">' + phrase(r.n, r.forms) + '</a>');
   el.classList.add('xfam-hint');
   el.innerHTML = parts.length
-    ? 'مفيش هنا، لكن فيه ' + parts.join(' · ')
-    : 'مفيش نتايج في الفهرست كله. جرّب كلمات أقل.';
+    ? 'لا توجد نتائج هنا، لكن توجد ' + parts.join(' · ')
+    : 'لا توجد نتائج في الفهرست. جرّب كلمات أقل.';
 }
 
 function crossEl() {
@@ -305,7 +305,7 @@ export async function renderGroups(q) {
   } catch (e) { /* تجاهل */ }
   if (!parts.length) { el.innerHTML = ''; el.hidden = true; return; }
   parts.sort((a, b) => b.order - a.order);
-  el.innerHTML = '<div class="wrap"><div class="section-head"><div><h2>نتايج في عائلات تانية</h2>'
+  el.innerHTML = '<div class="wrap"><div class="section-head"><div><h2>نتائج في عائلات أخرى</h2>'
     + '<p>نفس الكلمة في باقي الفهرست.</p></div></div><div class="xgrid">'
     + parts.map(p => p.html).join('') + '</div></div>';
   el.hidden = false;

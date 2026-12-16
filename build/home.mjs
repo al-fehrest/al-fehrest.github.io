@@ -121,6 +121,9 @@ export function renderHome(ctx) {
 <head>
 <meta charset="utf-8"><meta name="theme-color" content="#F7F3EA">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>${esc(SLOGAN)} · فهرس الرسائل الجامعية العربية</title>
 <meta name="description" content="${esc(`${SLOGAN}. فهرس ${num(total)} سجلًا عربيًا في 5 عائلات: ${num(thesesCount)} رسالة جامعية و${num(artCount)} مقالة علمية و${num(booksCount)} كتابًا و${num(patCount)} براءة اختراع و${num(magCount)} مجلة، مع رابط مباشر لملف كل سجل من مصدره.`)}">
 <link rel="canonical" href="${esc(BASE + '/')}">
@@ -231,7 +234,7 @@ ${items.map(feedCard).join('\n')}
   </section>
 
   <div class="fb">
-    <div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5M3 18l9 5 9-5"/></svg></div>
+    <div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg></div>
     <div class="fbt">
       <h3>الفهرست لا يستضيف الملفات</h3>
       <p>الملف يُفتح دائماً عند مصدره في المستودع الجامعي. بلا تسجيل، بلا إعلانات، وبلا بيع للبيانات.</p>

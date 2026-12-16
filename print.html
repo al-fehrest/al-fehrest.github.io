@@ -1,7 +1,10 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="theme-color" content="#000000"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="theme-color" content="#000000"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تحميل الكتاب PDF · الفهرست</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/css/site.css?v=7ffcc1eb61">
+<link rel="stylesheet" href="assets/css/site.css?v=d973513445">
 <style>
   .pr-wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
   .pr-head{background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:18px}
@@ -98,7 +101,7 @@
     <h1 id="ttl">…</h1>
     <p class="au" id="au"></p>
     <div class="pr-bar">
-      <button id="go" type="button" disabled>حمّل PDF</button>
+      <button id="go" class="btn bp" type="button" disabled>حمّل PDF <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg></button>
       <span class="pr-status" id="st">بنبدأ…</span>
     </div>
   </div>
@@ -277,14 +280,14 @@
   }
 
   async function run(){
-    if (!sid) { say('مفيش كتاب محدد في الرابط.', true); return; }
+    if (!sid) { say('لم يُحدَّد كتاب في الرابط.', true); return; }
     document.title = 'تحميل PDF · الفهرست';
     var t0 = performance.now();
     try {
       say('بنجيب بيانات الكتاب…');
       var mr = await fetch(API + '/api/book/' + sid);
       var meta = await mr.json();
-      if (!mr.ok) { say('الكتاب مش موجود في فهرس الشاملة.', true); return; }
+      if (!mr.ok) { say('الكتاب غير موجود في فهرس الشاملة.', true); return; }
       $('ttl').textContent = meta.title;
       $('au').textContent = meta.author || '';
 
@@ -298,7 +301,7 @@
         cursor = d.next;
         say('بيجيب النص من الشاملة… ' + ar(pages.length) + (meta.pagesDeclared ? ' / ' + ar(meta.pagesDeclared) : '') + ' صفحة');
       }
-      if (!pages.length) throw new Error('مفيش نص رجع — جرّب تاني');
+      if (!pages.length) throw new Error('لم يُرجع أي نص — حاول مرة أخرى');
 
       say('بيبني صفحة الطباعة…');
       if (document.fonts && document.fonts.load) {
@@ -312,7 +315,7 @@
       go.disabled = false;
       say('جاهز: ' + ar(pages.length) + ' صفحة نص في ' + ar((ms / 1000).toFixed(1)) + ' ثانية. دوس «حمّل PDF» واختار «حفظ كـ PDF».');
     } catch (e) {
-      say('مفيش استجابة دلوقتي — جرّب تاني بعد دقيقة.', true);
+      say('لا توجد استجابة الآن — حاول مرة أخرى بعد دقيقة.', true);
       console.error(e);
     }
   }

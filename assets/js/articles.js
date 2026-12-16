@@ -80,9 +80,9 @@ function render() {
   const qv = (qEl && qEl.value || '').trim();
   if (rows.length || !qv) clearHint(); else showZeroHint(qv, 'articles');
   listEl.innerHTML = rows.slice(0, shown).map(card).join('')
-    || '<p class="rescount">مفيش نتائج مطابقة. جرّب كلمة أقصر أو شيل الفلاتر.</p>';
+    || '<p class="rescount">لا توجد نتائج مطابقة. جرّب كلمة أقصر أو أزل عوامل التصفية.</p>';
   const total = state.mf ? state.mf.count : 0;
-  const fac = state.facet ? '<div class="facet-note">مفيش نتائج حرفية — دي مقالات مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
+  const fac = state.facet ? '<div class="facet-note">لا توجد نتائج حرفية — هذه مقالات مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
   const nMatch = state.mode === 'latest' ? rows.length : (state.matchTotal != null ? state.matchTotal : rows.length);
   const jTotal = state.mode === 'latest' ? (state.journalTotal || 0) : 0;
   const jLabel = state.journalName ? '«' + esc(state.journalName) + '»' : ('سنة ' + esc(state.journalYear));

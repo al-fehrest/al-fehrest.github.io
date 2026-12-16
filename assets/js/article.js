@@ -51,10 +51,10 @@ function facts(a) {
 
 async function init() {
   const doi = (new URLSearchParams(location.search).get('doi') || '').trim();
-  if (!doi) { $('title').textContent = 'مفيش مقال محدد'; return; }
+  if (!doi) { $('title').textContent = 'لم تُحدَّد مقالة'; return; }
   const a = await byDoi(doi);
   if (!a) {
-    $('title').textContent = 'المقال مش موجود';
+    $('title').textContent = 'المقالة غير موجودة';
     $('auth').textContent = 'الـDOI: ' + doi;
     return;
   }

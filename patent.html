@@ -3,26 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>بيانات البراءة · الفهرست</title>
 <meta name="description" content="بيانات براءة اختراع مصرية: العنوان والمخترعون والجهة المالكة وتواريخ النشر والإيداع، مع رابط البراءة عند المصدر وتحميل ملف بياناتها.">
-<link rel="stylesheet" href="assets/css/site.css?v=7ffcc1eb61">
-<style>
-.bk{max-width:860px;margin:0 auto;padding:26px 0 40px}
-.bk .crumbs{font-size:13.5px;color:var(--muted);margin:18px 0 10px}
-.bk h1{font-size:clamp(22px,3vw,32px);line-height:1.6;color:var(--navy);margin:0 0 10px}
-.bk .who{color:var(--who-ink);font-size:16px;margin:0 0 18px}
-.bk-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px}
-.bk-row{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
-.bk-row:last-child{border-bottom:0}
-.bk-row dt{color:var(--muted);font-size:13.5px;min-width:130px}
-.bk-row dd{margin:0;color:var(--ink);text-align:left;flex:1}
-.bk-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.ab-pdf{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--white);border-radius:10px;padding:11px 18px;font-weight:600;font-size:15px}
-.ab-pdf.alt{background:var(--mint);color:var(--mint-ink)}
-.bk-note{color:var(--muted);font-size:13.5px;margin-top:14px;line-height:1.8}
-.bk-abs{margin-top:22px}
-.bk-abs h2{font-size:19px;color:var(--navy);margin:0 0 8px}
-</style>
+<link rel="stylesheet" href="assets/css/site.css?v=d973513445">
+
 </head>
 <body>
 <div class="ribbon"><div class="rin">
@@ -105,11 +92,12 @@ else {
     ].join('');
   const b = [];
   const esp = espacenetOf(rec.id);
-  if (esp) b.push('<a class="ab-pdf" href="' + esc(esp) + '" target="_blank" rel="noopener">الوثيقة على Espacenet</a>');
-  if (rec.url) b.push('<a class="ab-pdf alt" href="' + esc(rec.url) + '" target="_blank" rel="noopener">صفحة البراءة على Google Patents</a>');
+  if (esp) b.push((window.FHDL||function(h,l){return '<a class="btn bp" href="'+h+'">'+(l||'حمّل PDF')+'</a>';})(esc(esp), 'حمّل PDF'));
+  if (rec.url) b.push('<a class="btn bg" href="' + esc(rec.url) + '" target="_blank" rel="noopener">صفحة البراءة على Google Patents</a>');
   $('dl').innerHTML = b.join('') + (rec.source ? '<span class="src-chip">مصدر الملف: <b><bdi>' + esc(rec.source) + '</bdi></b></span>' : '');
   if (rec.abstract) { $('abswrap').hidden = false; $('abs').textContent = rec.abstract; }
 }
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "610dcd6d4e8945fea90446efaf796e2f"}'></script><!-- End Cloudflare Web Analytics --></body>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "610dcd6d4e8945fea90446efaf796e2f"}'></script><!-- End Cloudflare Web Analytics --><script src="assets/js/dlbtn.js"></script>
+</body>
 </html>

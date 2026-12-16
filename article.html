@@ -3,64 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 
 <title>مقالة · الفهرست</title>
-<link rel="stylesheet" href="assets/css/site.css?v=7ffcc1eb61">
-<style>
-.page-head{background:var(--cream);border-bottom:1px solid var(--line);padding:34px 0 26px}
-.page-head h1{font-family:'Plex Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:38px;line-height:1.25;margin:6px 0 8px;color:var(--navy)}
-.page-head .lead{color:var(--muted);margin:0 0 18px;max-width:760px}
-.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-.filters select{background:var(--white);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;color:var(--ink);min-width:180px}
-.filters .reset{background:var(--mint-soft);border:1px solid var(--line-2);border-radius:10px;padding:10px 14px;color:var(--mint-ink)}
-.rescount{color:var(--muted);font-size:14px;margin:12px 0 0}
-.art-list{display:grid;gap:14px;padding:26px 0 10px}
-.art-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
-.art-card h3{margin:0 0 6px;font-size:19px;line-height:1.5}
-.art-card h3 a{color:var(--navy)}
-.art-card .ab-auth{color:var(--who-ink);font-size:14.5px;margin:0 0 8px}
-.art-card .ab-meta{color:var(--muted);font-size:14px;margin:0 0 10px}
-.art-card .meta b{color:var(--ink);font-weight:600}
-.art-card .ab-abs{color:var(--abs-ink);font-size:14.5px;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ab-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
-.ab-badge{background:var(--gold-wash);color:var(--gold-ink);border:1px solid var(--warn-line);border-radius:999px;padding:3px 10px;font-size:12.5px}
-.ab-badge.mint{background:var(--mint-soft);color:var(--mint-ink);border-color:var(--line-2)}
-.ab-badge.doi{background:var(--green-wash);color:var(--green-2);border-color:var(--line-3);font-family:'Plex Arabic',monospace;direction:ltr}
-.ab-pdf{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--white);border-radius:10px;padding:9px 16px;font-weight:600;font-size:14.5px}
-.ab-pdf:hover{background:var(--green-2);color:var(--white)}
-.ab-pdf.off{background:var(--line-2);color:var(--muted)}
-.more{display:block;margin:6px auto 40px;background:var(--mint);border:1px solid var(--line-3);border-radius:10px;padding:12px 26px;color:var(--mint-ink);font-weight:600}
-.plan{margin:10px 0 50px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
-.plan h2{font-family:'Plex Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:24px;margin:0 0 10px;color:var(--navy)}
-.plan p,.plan li{color:var(--prose-ink);font-size:14.5px}
-.plan code{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;display:inline-block}
-.plan table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
-.plan th,.plan td{border:1px solid var(--line);padding:8px 10px;text-align:right}
-.plan th{background:var(--cream);color:var(--navy)}
-.art-head{padding:30px 0 20px}
-.art-head h1{font-family:'Plex Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:32px;line-height:1.35;margin:8px 0 10px;color:var(--navy)}
-.art-head .ab-auth{color:var(--who-ink);margin:0 0 14px}
-.art-facts{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin:18px 0}
-.art-facts dl{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin:0}
-.art-facts dt{color:var(--muted);font-size:14px}
-.art-facts dd{margin:0;color:var(--ink);font-size:14.5px}
-.art-abs{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:18px 0 40px}
-.art-abs h2{font-family:'Plex Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:22px;margin:0 0 10px;color:var(--navy)}
-.art-abs p{color:var(--abs-ink);line-height:1.95;margin:0}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
-.ghost{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line-2);border-radius:10px;padding:9px 16px;color:var(--ink);font-weight:600;font-size:14.5px}
-.note{background:var(--gold-wash);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:10px;padding:10px 14px;font-size:13.5px;margin:0 0 18px}
-@media(max-width:900px){
-  .plan table{display:block;overflow-x:auto;white-space:nowrap}
-  .art-facts dl{grid-template-columns:1fr;gap:4px}
-  .art-facts dt{margin-top:8px}
-  .filters select{min-width:0;flex:1 1 140px}
-  .filters .reset{flex:1 1 100%}
-  .art-head h1{font-size:26px}
-  .page-head h1{font-size:30px}
-  code{word-break:break-all}
-}
-</style>
+<link rel="stylesheet" href="assets/css/site.css?v=d973513445">
+
 </head>
 <body>
 <div class="ribbon"><div class="rin">
@@ -78,7 +27,7 @@
   <h1 id="title">…</h1>
   <p class="ab-auth" id="auth"></p>
   <div class="cta">
-    <a class="ab-pdf" id="pdf" href="#" target="_blank" rel="noopener">تحميل ملف PDF</a>
+    <a class="btn bp" id="pdf" href="#" target="_blank" rel="noopener">حمّل PDF <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg></a>
     <a class="ghost" id="land" href="#" target="_blank" rel="noopener">صفحة المقال (DOI)</a>
   </div>
   <div class="art-facts"><dl id="facts"></dl></div>
@@ -122,6 +71,7 @@
   <a href="isced.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"/></svg>التخصصات</a>
 </nav>
 
-<script type="module" src="assets/js/article.js?v=7ffcc1eb61"></script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "610dcd6d4e8945fea90446efaf796e2f"}'></script><!-- End Cloudflare Web Analytics --><script src="assets/js/page.js?v=7ffcc1eb61" defer></script>
+<script type="module" src="assets/js/article.js?v=d973513445"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "610dcd6d4e8945fea90446efaf796e2f"}'></script><!-- End Cloudflare Web Analytics --><script src="assets/js/page.js?v=d973513445" defer></script>
+<script src="assets/js/dlbtn.js"></script>
 </body></html>

@@ -14,12 +14,12 @@ function row(label, value) {
 async function main() {
   const r0 = document.getElementById('rows');
   if (r0 && !r0.children.length) r0.innerHTML = '<div class="bk-row"><dt>الحالة</dt><dd>جارٍ تحميل بيانات الكتاب…</dd></div>';
-  if (!id) { $('title').textContent = 'مفيش كتاب محدد'; return; }
+  if (!id) { $('title').textContent = 'لم يُحدَّد كتاب'; return; }
   const book = await window.__bookById(id);
   if (!book) {
-    $('title').textContent = 'الكتاب مش موجود';
+    $('title').textContent = 'الكتاب غير موجود';
     $('who').textContent = '';
-    $('rows').innerHTML = '<div class="bk-row"><dt>ملاحظة</dt><dd>مفيش سجل بالمعرّف ده. جرّب ترجع لصفحة الكتب وتفتح الكتاب من نتايج البحث.</dd></div>';
+    $('rows').innerHTML = '<div class="bk-row"><dt>ملاحظة</dt><dd>لا يوجد سجل بهذا المعرّف. عُد إلى صفحة الكتب وافتح الكتاب من نتائج البحث.</dd></div>';
     return;
   }
   document.title = book.title + ' · الفهرست';
@@ -52,9 +52,9 @@ async function main() {
   const isShamela = /^shamela-/.test(book.id || '');
   if (isShamela) {
     const sid = String(book.id).replace('shamela-', '');
-    btns.push('<a class="ab-pdf gold" href="print.html?id=' + encodeURIComponent(sid) + '">حمّل PDF</a>');
+    btns.push((window.FHDL||function(h,l){return '<a class="btn bp" href="'+h+'">'+(l||'حمّل PDF')+'</a>';})('print.html?id=' + encodeURIComponent(sid), 'حمّل PDF', { newTab: false }));
   } else if (book.pdfLo) {
-    btns.push('<a class="ab-pdf" href="' + esc(book.pdfLo) + '" target="_blank" rel="noopener">' + fileLabel(book, 'تحميل PDF (حجم صغير)') + '</a>');
+    btns.push((window.FHDL||function(h,l){return '<a class="btn bp" href="'+h+'">'+(l||'حمّل PDF')+'</a>';})(esc(book.pdfLo), /صورة|صور|jpg|jpeg|png|tif/i.test(String(book.pdfLo)) ? 'حمّل الصور' : 'حمّل PDF'));
   }
 
 
@@ -74,7 +74,7 @@ async function main() {
     '<article class="art-card"><h3><a href="book.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(b.title) + '</bdi></a></h3>'
     + '<p class="ab-auth"><bdi>' + esc(b.author || '') + '</bdi></p>'
     + '<p class="ab-meta"><bdi>' + esc([b.publisher, b.date].filter(Boolean).join(' · ')) + '</bdi></p></article>').join('')
-    || '<p class="bk-note">مفيش كتب تانية من نفس المكتبة في الفهرست.</p>';
+    || '<p class="bk-note">لا توجد كتب أخرى من المكتبة نفسها في الفهرست.</p>';
 }
 
 main();
