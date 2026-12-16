@@ -140,6 +140,7 @@ function card(b) {
 }
 
 function render() {
+  if (window.FHLOAD) window.FHLOAD.end();
   const rows = state.rows;
   const shown = Math.min(state.page, rows.length);
   const qv = ($('q') && $('q').value || '').trim();
@@ -175,7 +176,7 @@ async function search(q, expanded) {
   state.hlToks = toks;
   if (!toks.length) { state.mode = 'latest'; latest(); return; }
   state.mode = 'search';
-  $('list').innerHTML = '<p class="rescount">بيبحث…</p>';
+  if (window.FHLOAD) window.FHLOAD.begin($('list'));
   const N = state.mf.count;
   const keys = new Set();
   for (const t of toks) for (const v of variants(t)) keys.add(keyFor(v, state.split));

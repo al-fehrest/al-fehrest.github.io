@@ -74,6 +74,7 @@ function card(a) {
 }
 
 function render() {
+  if (window.FHLOAD) window.FHLOAD.end();
   const rows = state.rows;
   const shown = Math.min(state.page, rows.length);
   const qv = (qEl && qEl.value || '').trim();
@@ -110,7 +111,7 @@ async function search(q, expanded) {
   if (!toks.length) { state.mode = 'latest'; await latest(); return; }
   state.mode = 'search';
   state.refs = null; state.journalName = ''; state.journalYear = ''; state.journalTotal = 0;
-  listEl.innerHTML = '<p class="rescount">بيبحث…</p>';
+  if (window.FHLOAD) window.FHLOAD.begin(listEl);
   const N = state.mf.count;
   const plan = toks.map(t => ({ t, vs: variants(t) }));
   const keys = new Set();

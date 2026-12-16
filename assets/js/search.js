@@ -82,7 +82,7 @@ async function runSearch(q) {
     return;
   }
   const t0 = performance.now();
-  $('#loadbar').classList.add('on');
+  if (window.FHLOAD) window.FHLOAD.begin(document.getElementById('res-list')); else $('#loadbar').classList.add('on');
   const N = state.manifest.count;
   const keys = new Set();
   const plan = toks.map((t, i) => {
@@ -177,7 +177,7 @@ async function applyPhraseBoost() {
 }
 
 function renderNoAll() {
-  $('#loadbar').classList.remove('on');
+  if (window.FHLOAD) window.FHLOAD.end(); else $('#loadbar').classList.remove('on');
   const rsBox2 = document.getElementById('results');
   if (rsBox2) { rsBox2.hidden = false; setTimeout(function(){ if (rsBox2.hidden) rsBox2.hidden = false; }, 500); }
   const words = state.q.trim();
@@ -310,12 +310,12 @@ async function renderResults() {
       more.onclick = null;
     }
   }
-  $('#loadbar').classList.remove('on');
+  if (window.FHLOAD) window.FHLOAD.end(); else $('#loadbar').classList.remove('on');
   clearHint();
 }
 
 function renderEmpty() {
-  $('#loadbar').classList.remove('on');
+  if (window.FHLOAD) window.FHLOAD.end(); else $('#loadbar').classList.remove('on');
   const rsBox = document.getElementById('results');
   if (rsBox) { rsBox.hidden = false; setTimeout(function(){ if (rsBox.hidden) rsBox.hidden = false; }, 500); }
   const onHome = /(^\/|index\.html)$/.test(location.pathname);

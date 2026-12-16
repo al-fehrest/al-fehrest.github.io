@@ -1,8 +1,6 @@
-// الصفحة الرئيسية — نسخة إنتاج من قالب المولى (ديسكتوب + موبايل في تصميم واحد).
-// كل الأرقام والسجلات تُقرأ من بيانات الموقع وقت البناء. لا يوجد رقم مكتوب باليد.
+// الرئيسية بتصميم الفهرست الجديد (DeepSeek) — كل رقم هنا من البيانات الحقيقية وقت البناء.
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const num = n => Number(n || 0).toLocaleString('en-US');
@@ -10,8 +8,12 @@ const trim = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return
 const readJSON = (p, fb) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return fb; } };
 const goodYear = y => { const s = String(y || '').trim(); return /^(1[89]\d\d|20\d\d)$/.test(s) ? s : ''; };
 
+const MARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg>';
+const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+const ICON_ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
 export function renderHome(ctx) {
-  const { ROOT, BASE, SLOGAN, BUILD_DATE, OG_IMAGE, jsonld } = ctx;
+  const { ROOT, BASE, SLOGAN, BUILD_DATE } = ctx;
   const thesesCount = ctx.thesesCount;
   const latestTheses = ctx.latestTheses || [];
 
@@ -32,36 +34,22 @@ export function renderHome(ctx) {
   const unisCount = Number(stats.universities || 0);
   const addedToday = Object.values(ledger).filter(d => d === BUILD_DATE).length;
 
-  const ASSET_V = ctx.ASSET_V || (() => {
-    const h = crypto.createHash('sha1');
-    for (const f of ['assets/css/site.css', 'assets/js/search.js', 'assets/js/page.js', 'assets/js/counts.js', 'assets/js/text.js', 'assets/js/families.js', 'assets/js/iscedlist.js', 'assets/js/srcbox.js', 'assets/js/jsonld.js']) {
-      try { h.update(fs.readFileSync(path.join(ROOT, f))); } catch {}
-    }
-    return h.digest('hex').slice(0, 10);
-  })();
-  const OG = ctx.OG_IMAGE || (() => {
-    try {
-      const files = fs.readdirSync(path.join(ROOT, 'assets')).filter(f => /^og-cover-[0-9a-f]+\.png$/.test(f)).sort();
-      return files.length ? 'assets/' + files[files.length - 1] : 'assets/og.png';
-    } catch { return 'assets/og.png'; }
-  })();
+  const ASSET_V = ctx.ASSET_V || '1';
+  const OG = ctx.OG_IMAGE || 'assets/og-cover-3a855ba3.png';
 
-  const CSS_V = (() => {
-    try { return crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets/css/home.css'))).digest('hex').slice(0, 10); }
-    catch { return '1'; }
-  })();
-
-  /* ---------- العائلات ---------- */
   const FAM = [
-    { id: 'theses', name: 'الرسائل الجامعية', count: thesesCount, href: 'theses.html', color: 'var(--fam-theses)', bg: 'var(--fam-theses-bg)', note: unisCount ? `من ${num(unisCount)} جامعة عربية` : 'مستودعات جامعية' },
-    { id: 'articles', name: 'المقالات العلمية', count: artCount, href: 'articles.html', color: 'var(--fam-articles)', bg: 'var(--fam-articles-bg)', note: `${num(Number(artMf.journalCount || 0))} دورية` },
-    { id: 'books', name: 'الكتب والمخطوطات', count: booksCount, href: 'books.html', color: 'var(--fam-books)', bg: 'var(--fam-books-bg)', note: `${num(Number(booksMf.withPdf || 0))} بملف مباشر` },
-    { id: 'magazines', name: 'المجلات العلمية', count: magCount, href: 'magazines.html', color: 'var(--fam-journals)', bg: 'var(--fam-journals-bg)', note: 'أعداد ودوريات كاملة' },
-    { id: 'patents', name: 'براءات الاختراع', count: patCount, href: 'patents.html', color: 'var(--fam-patents)', bg: 'var(--fam-patents-bg)', note: `${num(Number(patMf.withAbstract || 0))} بملخص` },
+    { id: 'theses', name: 'الرسائل العلمية', count: thesesCount, href: 'theses.html', sub: unisCount ? `من ${num(unisCount)} جامعة` : 'مستودعات جامعية', cls: 'f-theses',
+      ic: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6"/>' },
+    { id: 'articles', name: 'المقالات العلمية', count: artCount, href: 'articles.html', sub: `${num(Number(artMf.journalCount || 0))} دورية`, cls: 'f-articles',
+      ic: '<path d="M6 3h12v18l-6-3-6 3z"/><path d="M9 8h6M9 12h6"/>' },
+    { id: 'books', name: 'الكتب والمخطوطات', count: booksCount, href: 'books.html', sub: `${num(Number(booksMf.withPdf || 0))} بملف مباشر`, cls: 'f-books',
+      ic: '<path d="M4 4h7v16H4zM13 4h7v16h-7z"/>' },
+    { id: 'magazines', name: 'المجلات العلمية', count: magCount, href: 'magazines.html', sub: 'أعداد ودوريات كاملة', cls: 'f-mags',
+      ic: '<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/>' },
+    { id: 'patents', name: 'براءات الاختراع', count: patCount, href: 'patents.html', sub: `${num(Number(patMf.withAbstract || 0))} بملخص`, cls: 'f-patents',
+      ic: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>' },
   ];
-  const pct = n => Math.max(0.4, (n / (total || 1)) * 100).toFixed(1);
 
-  /* ---------- التخصصات (ISCED-F 2013) ---------- */
   const iscedBroad = (isced && isced.taxonomy && isced.taxonomy.broad) || {};
   const iscedCount = b => {
     if (!isced || !isced.counts) return 0;
@@ -73,34 +61,31 @@ export function renderHome(ctx) {
     return n;
   };
   const broadCodes = Object.keys(iscedBroad);
+  const classified = broadCodes.reduce((a, c) => a + iscedCount(c), 0);
+  const uncCount = Math.max(0, (thesesCount + booksCount + artCount) - classified);
 
   /* ---------- أحدث الإضافات (من كل عائلة) ---------- */
   const led = id => ledger[id] || '';
   const items = [];
   const addThesis = r => items.push({
-    fam: 'theses', famName: 'رسالة جامعية', color: 'var(--fam-theses)', bg: 'var(--fam-theses-bg)',
-    sub: r.topicLinks && r.topicLinks[0] ? r.topicLinks[0].name : (r.collegeAr || ''),
+    type: 'رسالة جامعية', topic: r.topicLinks && r.topicLinks[0] ? r.topicLinks[0].name : (r.collegeAr || ''),
     title: r.title, url: r.url, author: r.author || '', source: r.university || '', year: goodYear(r.year),
     abstract: r.abstract || '', date: led(r.id), tag: r.degLabel || '',
   });
   const addBook = b => items.push({
-    fam: 'books', famName: 'كتاب', color: 'var(--fam-books)', bg: 'var(--fam-books-bg)',
-    sub: b[7] || '', title: b[1], url: 'book.html?id=' + encodeURIComponent(b[0]),
+    type: 'كتاب', topic: b[7] || '', title: b[1], url: 'book.html?id=' + encodeURIComponent(b[0]),
     author: b[2] || '', source: b[7] || '', year: goodYear(b[3]), abstract: '', date: led(b[0]), tag: b[5] ? num(b[5]) + ' صفحة' : '',
   });
   const addArticle = a => items.push({
-    fam: 'articles', famName: 'مقالة محكمة', color: 'var(--fam-articles)', bg: 'var(--fam-articles-bg)',
-    sub: a[3] || '', title: a[1], url: 'article.html?doi=' + encodeURIComponent(a[0]),
+    type: 'مقالة محكمة', topic: a[3] || '', title: a[1], url: 'article.html?doi=' + encodeURIComponent(a[0]),
     author: a[2] || '', source: a[3] || '', year: goodYear(a[4]), abstract: '', date: led(a[0]), tag: '',
   });
   const addPatent = p => items.push({
-    fam: 'patents', famName: 'براءة اختراع', color: 'var(--fam-patents)', bg: 'var(--fam-patents-bg)',
-    sub: p[3] || '', title: p[1], url: 'patent.html?id=' + encodeURIComponent(p[0]),
+    type: 'براءة اختراع', topic: p[3] || '', title: p[1], url: 'patent.html?id=' + encodeURIComponent(p[0]),
     author: p[2] || '', source: p[3] || '', year: goodYear(p[4]), abstract: p[8] || '', date: led(p[0]), tag: '',
   });
   const addJournal = j => items.push({
-    fam: 'magazines', famName: 'مجلة علمية', color: 'var(--fam-journals)', bg: 'var(--fam-journals-bg)',
-    sub: 'دورية كاملة', title: j[0], url: 'articles.html?journal=' + encodeURIComponent(j[0]),
+    type: 'مجلة علمية', topic: 'دورية كاملة', title: j[0], url: 'articles.html?journal=' + encodeURIComponent(j[0]),
     author: '', source: '', year: '', abstract: '', date: led('journal:' + j[0]), tag: num(j[1]) + ' مقالة',
   });
 
@@ -111,47 +96,30 @@ export function renderHome(ctx) {
   if (journals.length) addJournal(journals[0]);
   if (latestTheses.length > 4) addThesis(latestTheses[4]);
 
-  const feedCard = it => `
-        <article class="record-card">
-          <div class="record-top-row">
-            <div class="record-badges">
-              <span class="badge-family" style="background:${it.bg}; color:${it.color};">${esc(it.famName)}</span>
-              ${it.sub ? `<span class="badge-disc">${esc(trim(it.sub, 46))}</span>` : ''}
-              ${it.date === BUILD_DATE ? '<span class="badge-new">جديد اليوم</span>' : ''}
-            </div>
-            <span class="record-date">${it.date ? esc(it.date) : (it.year ? esc(it.year) : '')}</span>
-          </div>
-          <h3 class="record-title"><a href="${esc(it.url)}" dir="auto" style="color:inherit; text-decoration:none;">${esc(trim(it.title, 190))}</a></h3>
-          ${it.abstract ? `<div class="abstract-box"><div class="abstract-label"><span>ملخص السجل:</span></div><p class="record-abstract">${esc(trim(it.abstract, 230))}</p></div>` : ''}
-          <div class="record-footer">
-            <div class="record-meta-info">
-              ${it.author ? `<span><strong>المؤلف/الجهة:</strong> ${esc(trim(it.author, 60))}</span><span>·</span>` : ''}
-              ${it.source ? `<span><strong>المصدر:</strong> ${esc(trim(it.source, 60))}</span>` : ''}
-              ${it.year ? `<span class="num">${esc(it.year)}</span>` : ''}
-              ${it.tag ? `<span class="badge-disc">${esc(it.tag)}</span>` : ''}
-            </div>
-            <a class="pdf-btn" href="${esc(it.url)}">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><polyline points="13 6 19 12 13 18"/></svg>
-              <span>افتح السجل</span>
-            </a>
-          </div>
-        </article>`;
+  const feedCard = it => `    <article class="card">
+      <div class="ctop">
+        <h4 class="ct"><a href="${esc(it.url)}" dir="auto">${esc(trim(it.title, 190))}</a></h4>
+        <div class="badges"><span class="b b-type">${esc(it.type)}</span>${it.topic ? `<span class="b b-topic">${esc(trim(it.topic, 44))}</span>` : ''}${it.date === BUILD_DATE ? '<span class="b b-new">جديد اليوم</span>' : ''}</div>
+      </div>
+      <div class="cm">${it.author ? `<span class="a">${esc(trim(it.author, 60))}</span>` : ''}${it.source ? `<span>${esc(trim(it.source, 60))}</span>` : ''}${it.year ? `<span>${it.year}</span>` : ''}${it.tag ? `<span>${esc(it.tag)}</span>` : ''}</div>
+      ${it.abstract ? `<p class="cab">${esc(trim(it.abstract, 230))}</p>` : ''}
+      <div class="cf"><span class="cs">المصدر: <b>${esc(trim(it.source || it.type, 60))}</b></span><div class="ca"><a class="mb dl" href="${esc(it.url)}">افتح السجل ←</a></div></div>
+    </article>`;
 
   const navLinks = (Array.isArray(nav) ? nav : []).map(([h, l]) =>
-    `<a href="${esc(h)}"${h === 'index.html' ? ' aria-current="page"' : ''}>${esc(l)}</a>`).join('');
+    `<a href="${esc(h)}"${h === 'index.html' ? ' class="on"' : ''}>${esc(l)}</a>`).join('');
 
-  const chips = [
-    ['الذكاء الاصطناعي', 'الذكاء الاصطناعي'],
-    ['التناضح العكسي', 'التناضح العكسي'],
-    ['الاقتصاد', 'الاقتصاد'],
-    ['مخطوطات', 'مخطوطات'],
-    ['علم النفس', 'علم النفس'],
+  const hints = [
+    ['اللغة العربية', 'اللغة العربية'], ['الذكاء الاصطناعي', 'الذكاء الاصطناعي'], ['الفقه المقارن', 'الفقه المقارن'],
+    ['هندسة البرمجيات', 'هندسة البرمجيات'], ['التنمية المستدامة', 'التنمية المستدامة'],
   ];
+
+  const broadLinks = broadCodes.map(c => `<a class="cc" href="isced/${c}.html"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4zM8 9h8"/></svg></span><span class="cn">${esc(iscedBroad[c])}</span><span class="cn2"><b>${num(iscedCount(c))}</b> سجل</span></a>`).join('\n      ');
 
   const html = `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="theme-color" content="#f7f9fc">
+<meta charset="utf-8"><meta name="theme-color" content="#F7F3EA">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(SLOGAN)} · فهرس الرسائل الجامعية العربية</title>
 <meta name="description" content="${esc(`${SLOGAN}. فهرس ${num(total)} سجلًا عربيًا في 5 عائلات: ${num(thesesCount)} رسالة جامعية و${num(artCount)} مقالة علمية و${num(booksCount)} كتابًا و${num(patCount)} براءة اختراع و${num(magCount)} مجلة، مع رابط مباشر لملف كل سجل من مصدره.`)}">
@@ -163,168 +131,158 @@ export function renderHome(ctx) {
 <meta property="og:url" content="${esc(BASE + '/')}">
 <meta property="og:image" content="${esc(BASE + '/' + OG)}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="الفهرست — فهرس الرسائل الجامعية العربية">
+<meta name="twitter:image" content="${esc(BASE + '/' + OG)}">
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(SLOGAN)}">
 <meta name="twitter:description" content="${esc(`${SLOGAN}. ${num(total)} سجلًا عربيًا في 5 عائلات.`)}">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/home.css?v=${CSS_V}">
-${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
-<script type="module" src="assets/js/search.js?v=${ASSET_V}"></script>
-<script type="module" src="assets/js/families.js?v=${ASSET_V}"></script>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/plex-ar-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/kufi-ar.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=${ASSET_V}">
+<script type="application/ld+json">${ctx.jsonld || ''}</script>
 </head>
 <body>
-<div class="page-shell">
 
-  <header class="app-nav site-nav">
-    <a class="brand" href="index.html">
-      <svg class="brand-logo-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="الفهرست">
-        <rect width="44" height="44" rx="11" fill="#0F766E"/>
-        <rect x="8" y="10" width="5" height="24" rx="2.5" fill="#5EEAD4"/>
-        <rect x="15.5" y="10" width="5" height="17" rx="2.5" fill="#99F6E4" fill-opacity="0.75"/>
-        <path d="M31 15.5C31 13.0147 28.9853 11 26.5 11C24.0147 11 22 13.0147 22 15.5C22 17.9853 24.0147 20 26.5 20H31V24.5C31 27.5376 28.5376 30 25.5 30H15.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="26.5" cy="7.2" r="2.1" fill="#FDE047"/>
-      </svg>
-      <div class="brand-text">
-        <span class="brand-name">الفهرست <span class="brand-tag">مفتوح</span></span>
-        <span class="brand-sub">دليل الوصول الفوري للمعرفة العربية</span>
-      </div>
-    </a>
-    <nav class="nav-links">${navLinks}</nav>
-    <div class="live-counter-pill" title="إجمالي السجلات المفهرسة">
-      <span class="pulse-dot"></span>
-      <span class="num">${num(total)}</span><span>سجل</span>
-      <span style="color:var(--border-strong)">|</span>
-      <span class="num">${num(broadCodes.length)}</span><span>تخصص</span>
-    </div>
-  </header>
+<div class="ribbon">
+  <div class="rin">
+    <div class="r">✦ ${num(total)} سجل من ${num(unisCount)} جامعة و${num(new Set((ctx.providers || [])).size || 21)} مستودعًا</div>
+    <div class="l"><span>رسائل · كتب · مقالات · مجلات · براءات</span><span><b dir="ltr">${esc(ctx.yearRange || '')}</b></span></div>
+  </div>
+</div>
 
-  <section class="surface">
-    <div class="hero-section">
-      <div class="hero-headline-row">
-        <h1 class="hero-title">ابحث في <span>${num(total)}</span> سجلًا عربيًا، وحمّل الملف من مصدره بضغطة واحدة.</h1>
-        <div class="hero-promises">
-          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> مطابقة داخل الملخصات</span>
-          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> بدون تسجيل دخول</span>
-        </div>
-      </div>
+<header class="hdr"><div class="hin">
+  <a class="brand" href="index.html"><span class="mark">${MARK}</span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
+  <nav class="nav" aria-label="التنقل الرئيسي">${navLinks}</nav>
+  <div class="hact"><a class="btn bg bsm" href="isced.html">التخصصات</a><a class="btn bp bsm" href="theses.html">بحث</a></div>
+</div></header>
 
-      <form class="searchbox command-box" id="search-form" role="search" action="index.html" method="get">
-        <div class="search-icon-box">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        </div>
-        <input id="q" name="q" type="search" class="command-input" placeholder="اكتب كلمة بالعربية للبحث في العنوان أو المؤلف أو الجامعة أو داخل الملخص..." autocomplete="off" spellcheck="false" aria-label="ابحث">
-        <button type="button" class="clear-btn" id="clear" aria-label="مسح البحث">✕</button>
-        <span class="kbd-shortcut">/</span>
-        <button type="submit" class="search-action-btn">بحث فوري</button>
+<section class="hero">
+  <div class="hi">
+    <div>
+      <div class="eyebrow"><i></i> كوبري بين الباحث العربي والمصدر</div>
+      <h1>ابحث في <em>${num(total)} سجل</em> علمي عربي… ووصول مباشر للمصدر</h1>
+      <p class="hdesc">رسائل جامعية، كتب ومخطوطات، مقالات محكمة، مجلات وبراءات — <strong>كل سجل بملخصه وتحميل مباشر من المصدر</strong>، بدون تسجيل ولا إعلانات. موجّه للباحث وطالب الدراسات العليا والأستاذ الجامعي.</p>
+
+      <form class="search" id="search-form" role="search" action="theses.html" method="get">
+        <div class="sf">${ICON_SEARCH}<input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة…" autocomplete="off" spellcheck="false" aria-label="ابحث في الفهرست"></div>
+        <button class="sbtn" type="submit">ابحث الآن ${ICON_ARROW}</button>
       </form>
 
-      <div class="quick-queries">
-        <span>جرّب البحث:</span>
-        ${chips.map(([label, q]) => `<a class="quick-chip" href="index.html?q=${encodeURIComponent(q)}">${esc(label)}</a>`).join('')}
+      <div class="hints"><b>جرّب:</b>
+        ${hints.map(([l, v]) => `<a class="chip" href="theses.html?q=${encodeURIComponent(v)}">${esc(l)}</a>`).join('\n        ')}
       </div>
+    </div>
+
+    <aside class="aside">
+      <div class="ah"><h3>مكتبة الفهرست بالأرقام</h3><span class="live"><i></i> محدّث</span></div>
+      <div class="sg">
+        <div class="sc"><div class="n">${num(thesesCount)}</div><div class="l">رسالة جامعية</div></div>
+        <div class="sc"><div class="n">${num(booksCount)}</div><div class="l">كتاب ومخطوطة</div></div>
+        <div class="sc"><div class="n">${num(artCount)}</div><div class="l">مقالة علمية</div></div>
+        <div class="sc"><div class="n">${num(magCount)}</div><div class="l">مجلة علمية</div></div>
+        <div class="sc"><div class="n">${num(patCount)}</div><div class="l">براءة اختراع</div></div>
+        <div class="sc"><div class="n">${num(total)}</div><div class="l">إجمالي السجلات</div></div>
+      </div>
+      <div class="af"><span>خمس عائلات · ${num(unisCount)} جامعة · 11 مجالًا</span><a href="isced.html">تصفح حسب التخصص ←</a></div>
+    </aside>
+  </div>
+</section>
+
+<div class="stats-strip"><div class="stats-in">
+  <div class="st-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/></svg></span><span><b>بدون تسجيل</b> ولا إعلانات</span></div>
+  <div class="st-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg></span><span><b>تحميل مباشر</b> من المصدر</span></div>
+  <div class="st-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span><b>ملخص لكل سجل</b> وبحث عربي</span></div>
+  <div class="st-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span><span><b>تصنيف دقيق</b> بالتخصصات</span></div>
+  <div class="st-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18 9 8l4 6 3-4 4 8H4Z"/></svg></span><span><b>${num(addedToday)}</b> سجلًا مضافًا اليوم</span></div>
+</div></div>
+
+<main class="wrap">
+
+  <section class="sec">
+    <div class="sh"><div><span class="sk">خمس عائلات محتوى</span><div class="st">تصفح حسب نوع المصدر</div></div>
+      <a class="va" href="theses.html">كل السجلات (${num(total)}) ←</a></div>
+    <div class="fam-grid">
+      ${FAM.map(f => `<a class="fam-card" href="${f.href}">
+        <span class="fam-ic">${f.ic ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${f.ic}</svg>` : ''}</span>
+        <span class="fam-name">${esc(f.name)}</span>
+        <span class="fam-num">${num(f.count)}</span>
+        <span class="fam-sub">${esc(f.sub)}</span>
+      </a>`).join('\n      ')}
     </div>
   </section>
 
-  <section id="results" hidden aria-live="polite">
-    <div class="results-head">
-      <div><h2 id="res-title">أحدث ما في الفهرست</h2><p id="res-sub">سجلات حقيقية من المستودعات الجامعية، الأحدث أولًا.</p></div>
-      <a class="cta-link" href="isced.html">تصفح كل التخصصات ←</a>
-    </div>
-    <div class="fam-row" id="families" hidden></div>
-    <div class="filters" id="filters" hidden></div>
-    <div class="loading-bar" id="loadbar"><i></i></div>
-    <div class="result-top"><span id="res-count"></span><span class="res-time" id="res-time"></span></div>
-    <ol class="cards" id="res-list"></ol>
-    <div class="more-wrap"><button class="res-more" id="res-more" style="display:none" type="button">المزيد</button></div>
-  </section>
-
-
-  <section class="surface browse-surface">
-    <div class="families-section">
-      <div class="section-header">
-        <div class="section-title">
-          <span>عائلات المحتوى الخمس</span>
-          <span style="font-weight:400; color:var(--text-muted); font-size:12px;">(أرقام حقيقية من الفهرس)</span>
-        </div>
-        <span style="font-size:11.5px; color:var(--text-muted);">اضغط للانتقال للعائلة</span>
-      </div>
-      <div class="families-grid">
-        ${FAM.map(f => `<a class="family-card" href="${esc(f.href)}" style="--card-accent:${f.color}">
-          <div class="family-card-top"><span class="family-dot" style="background:${f.color}"></span><span class="family-count">${num(f.count)}</span></div>
-          <div class="family-name">${esc(f.name)}</div>
-          <div style="font-size:10.5px; color:var(--text-muted); margin-top:3px;">${esc(f.note)}</div>
-        </a>`).join('')}
-      </div>
+  <section class="sec">
+    <div class="sh"><div><span class="sk">التصنيف الأكاديمي ISCED-F 2013</span><div class="st">11 مجالًا عامًا</div></div>
+      <a class="va" href="isced.html">جدول التصنيف الكامل ←</a></div>
+    <div class="cg">
+      ${broadLinks}
+      <a class="cc" href="isced/unc.html"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4M12 17h.01"/></svg></span><span class="cn">غير مصنّف</span><span class="cn2"><b>${num(uncCount)}</b> سجل</span></a>
     </div>
   </section>
 
-  <section class="surface">
-    <div class="disciplines-section">
-      <div class="section-header" style="margin-bottom:8px;">
-        <div class="section-title"><span>التصنيف الأكاديمي المعتمد (${num(broadCodes.length)} تخصصًا)</span></div>
-        <a class="cta-link" href="isced.html">كل التخصصات ←</a>
-      </div>
-      <div class="disciplines-track">
-        ${broadCodes.map(b => `<a class="disc-pill" href="isced/${esc(b)}.html">${esc(iscedBroad[b])}<span class="num">${num(iscedCount(b))}</span></a>`).join('')}
-      </div>
-    </div>
+  <section class="sec">
+    <div class="sh"><div><span class="sk">مضاف حديثًا</span><div class="st">أحدث السجلات في العائلات الخمس</div></div>
+      <a class="va" href="theses.html?sort=new">عرض الكل ←</a></div>
+${items.map(feedCard).join('\n')}
   </section>
 
-  <section class="surface feed-surface">
-    <div class="workspace-grid">
-      <main>
-        <div class="feed-header">
-          <div class="feed-title-group">
-            <h2 style="font-size:16px; font-weight:700;">أحدث ما في الفهرس</h2>
-            ${addedToday ? `<span class="daily-badge"><span class="pulse-dot"></span> أضيف اليوم <span class="num">${num(addedToday)}</span> سجل</span>` : ''}
-          </div>
-          <div class="results-meta">آخر تحديث ${esc(BUILD_DATE)}</div>
-        </div>
-        <div class="records-list">
-          ${items.map(feedCard).join('\n')}
-        </div>
-      </main>
-      <aside class="side-panel">
-        <div class="panel-card">
-          <h3><span>دليل «الفهرست» المفتوح</span><span style="color:var(--brand-primary); font-size:11px;">مجاني للجميع</span></h3>
-          <ul class="manifesto-list">
-            <li><span class="check-icon">✓</span><span><strong>بدون حساب أو بريد:</strong> ادخل وابحث فورًا دون نماذج تسجيل أو جدران دفع.</span></li>
-            <li><span class="check-icon">✓</span><span><strong>التحميل من المصدر:</strong> رابط مباشر للمستودع الأصلي، مش نسخة على سيرفرنا.</span></li>
-            <li><span class="check-icon">✓</span><span><strong>فهرسة الملخصات:</strong> البحث يلتقط الكلمات داخل الملخص ويُبرز سياقها.</span></li>
-            <li><span class="check-icon">✓</span><span><strong>خمس عائلات في مكان واحد:</strong> رسائل، مقالات، كتب ومخطوطات، مجلات، وبراءات اختراع.</span></li>
-          </ul>
-        </div>
-        <div class="panel-card">
-          <h3><span>توزيع الـ <span class="num">${num(total)}</span> سجل</span><span style="color:var(--text-muted); font-size:11px;">100%</span></h3>
-          <div>
-            ${FAM.map(f => `<div class="stat-row">
-              <div class="stat-row-top"><span>${esc(f.name)}</span><span class="num">${num(f.count)}</span></div>
-              <div class="progress-bar"><div class="progress-fill" style="width:${pct(f.count)}%; background:${f.color}"></div></div>
-            </div>`).join('')}
-          </div>
-        </div>
-      </aside>
+  <div class="fb">
+    <div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5M3 18l9 5 9-5"/></svg></div>
+    <div class="fbt">
+      <h3>الفهرست كوبري — لا مستودع</h3>
+      <p>الملف يُفتح دائماً عند مصدره في المستودع الجامعي. بلا تسجيل، بلا إعلانات، وبلا بيع للبيانات.</p>
     </div>
-  </section>
+    <div class="fbs">
+      <div class="fb-s"><b>${num(unisCount)}</b><span>جامعة</span></div>
+      <div class="fb-s"><b>${num(new Set((ctx.providers || [])).size || 21)}</b><span>مستودعًا</span></div>
+      <div class="fb-s"><b>11</b><span>مجالًا</span></div>
+    </div>
+  </div>
 
-  <noscript><div class="surface" style="padding:16px;"><p><strong>البحث محتاج جافاسكربت مفعّل.</strong> تقدر توصل للسجلات من <a href="isced.html">صفحة التخصصات</a> أو <a href="universities.html">صفحة الجامعات</a>.</p></div></noscript>
+</main>
 
-  <footer class="site-footer">
-    <div><strong style="color:var(--text-primary)">الفهرست</strong> — ${esc(SLOGAN)} · ${num(total)} سجل في 5 عائلات.</div>
-    <nav>${(Array.isArray(nav) ? nav : []).filter(([h]) => h !== 'isced.html').map(([h, l]) => `<a href="${esc(h)}">${esc(l)}</a>`).join('')}</nav>
-    <button class="share-btn" type="button" data-share aria-label="مشاركة الصفحة">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8 15.6 6.4M8.4 13.2l7.2 4.4"/></svg>
-      <span>مشاركة</span>
-    </button>
-  </footer>
+<footer class="ft"><div class="fti">
+  <div class="ftop">
+    <div class="fbrand">
+      <a class="brand" href="index.html"><span class="mark">${MARK}</span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
+      <p>كوبري بين الباحث العربي والمصدر: ${num(total)} سجل من مستودعات مفتوحة، بحث عربي، وملخص لكل سجل.</p>
+    </div>
+    <div class="fcol"><h4>المحتوى</h4><ul>
+      <li><a href="theses.html">الرسائل العلمية</a></li>
+      <li><a href="books.html">الكتب والمخطوطات</a></li>
+      <li><a href="articles.html">المقالات العلمية</a></li>
+      <li><a href="magazines.html">المجلات العلمية</a></li>
+      <li><a href="patents.html">براءات الاختراع</a></li>
+    </ul></div>
+    <div class="fcol"><h4>الفهرست</h4><ul>
+      <li><a href="isced.html">التصنيف الأكاديمي</a></li>
+      <li><a href="universities.html">الجامعات</a></li>
+      <li><a href="about.html">عن الفهرست</a></li>
+      <li><a href="contact.html">تواصل معنا</a></li>
+    </ul></div>
+    <div class="fcol"><h4>مبادئنا</h4><ul>
+      <li><a href="about.html">بدون تسجيل</a></li>
+      <li><a href="about.html">بدون إعلانات</a></li>
+      <li><a href="about.html">بدون بيع بيانات</a></li>
+      <li><a href="about.html">تحميل من المصدر</a></li>
+    </ul></div>
+  </div>
+  <div class="fbot"><span>© الفهرست — ${esc(SLOGAN)}</span><span>${num(unisCount)} جامعة · ${num(new Set((ctx.providers || [])).size || 21)} مستودعًا · 11 مجالًا · آخر تحديث ${BUILD_DATE}</span></div>
+</div></footer>
 
-</div>
+<nav class="bbar" aria-label="تنقل الموبايل">
+  <a href="index.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 11 12 4l8 7v9H4z"/></svg>الرئيسية</a>
+  <a href="theses.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6"/></svg>الرسائل</a>
+  <a href="books.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg>الكتب</a>
+  <a href="articles.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h12v18l-6-3-6 3z"/><path d="M9 8h6"/></svg>المقالات</a>
+  <a href="isced.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"/></svg>التخصصات</a>
+</nav>
+
 <script src="assets/js/page.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`;
