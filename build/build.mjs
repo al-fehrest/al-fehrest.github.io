@@ -268,11 +268,7 @@ const YEAR_RANGE = (() => { const y = YEARS.filter(Boolean); return y.length ? `
 
 function header(rel, current) {
   const links = NAV.map(([h, l]) => `<a href="${rel}${h}"${current === h ? ' class="on"' : ''}>${l}</a>`).join('');
-  return `<div class="ribbon"><div class="rin">
-  <div class="r">✦ ${num(GRAND())} سجل من ${num(UNIS.length)} جامعة و${num(REPO_COUNT)} مستودعًا</div>
-  <div class="l"><span>رسائل · كتب · مقالات · مجلات · براءات</span><span><b dir="ltr">${YEAR_RANGE}</b></span></div>
-</div></div>
-<header class="hdr"><div class="hin">
+  return `<header class="hdr"><div class="hin">
   <a class="brand" href="${rel}index.html"><span class="mark">${MARK_SVG}</span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
   <nav class="nav" aria-label="التنقل الرئيسي">${links}</nav>
   <div class="hact"><a class="btn bg bsm" href="${rel}isced.html">التخصصات</a><a class="btn bp bsm" href="${rel}theses.html">بحث</a></div>

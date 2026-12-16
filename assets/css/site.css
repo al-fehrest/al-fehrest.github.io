@@ -89,11 +89,6 @@ ul{list-style:none}
 h1,h2,h3,h4{font-family:var(--fk);font-weight:800;line-height:1.35}
 
 /* ===== الشريط العلوي ===== */
-.ribbon{background:var(--ink);color:#D9E3DE;font-size:12px}
-.rin{max-width:1180px;margin:auto;padding:8px 26px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.rin .r{display:flex;align-items:center;gap:7px;color:#E6D5AC;font-weight:500}
-.rin .l{display:flex;gap:16px;color:#A8BBB3;flex-wrap:wrap}
-.rin b{color:var(--p);font-weight:600}
 
 /* ===== الهيدر ===== */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
@@ -366,8 +361,6 @@ td a{font-weight:600}
   .ftop{grid-template-columns:1fr 1fr}
 }
 @media(max-width:720px){
-  .rin{padding:8px 14px}
-  .rin .l{display:none}
   .hin{padding:10px 14px;gap:8px}
 .nav{display:none}
   .hact .bg{display:none}

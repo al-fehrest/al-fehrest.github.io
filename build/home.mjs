@@ -151,13 +151,6 @@ export function renderHome(ctx) {
 </head>
 <body>
 
-<div class="ribbon">
-  <div class="rin">
-    <div class="r">✦ ${num(total)} سجل من ${num(unisCount)} جامعة و${num(new Set((ctx.providers || [])).size || 21)} مستودعًا</div>
-    <div class="l"><span>رسائل · كتب · مقالات · مجلات · براءات</span><span><b dir="ltr">${esc(ctx.yearRange || '')}</b></span></div>
-  </div>
-</div>
-
 <header class="hdr"><div class="hin">
   <a class="brand" href="index.html"><span class="mark">${MARK}</span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
   <nav class="nav" aria-label="التنقل الرئيسي">${navLinks}</nav>
