@@ -61,6 +61,10 @@ function readDir(dir) {
 const map = readDir(DIR);
 if (!map.size) { console.log('classify-merge: no agent files'); process.exit(0); }
 
+// تصفير ملفات الوسيطة قبل كل تشغيل (منع تكرار السجلات)
+for (const f of ['/tmp/theses.body.json', '/tmp/theses.body.json.head', '/tmp/theses.body.json.tail', '/tmp/theses.body.json.last', '/tmp/theses.new.json']) {
+  try { fs.unlinkSync(f); } catch {}
+}
 const text = zlib.gunzipSync(fs.readFileSync(THESES)).toString('utf8');
 const arrStart = text.indexOf('"records"');
 if (arrStart < 0) { console.error('no records array'); process.exit(3); }
