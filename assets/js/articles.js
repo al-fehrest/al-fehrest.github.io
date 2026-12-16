@@ -287,6 +287,15 @@ document.addEventListener('submit', e => {
   state.strict = true; state.page = PAGE;
   qEl.value.trim() ? search(qEl.value) : latest();
 });
+// تغيير أي فلتر يعيد النتائج فورًا
+['topic','journal','year','sort'].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('change', () => {
+    state.page = PAGE;
+    qEl.value.trim() ? search(qEl.value) : latest();
+  });
+});
 if (moreEl) moreEl.addEventListener('click', async () => {
   if (state.mode === 'latest' && state.refs && state.rows.length < state.refs.length) {
     const from = state.rows.length;

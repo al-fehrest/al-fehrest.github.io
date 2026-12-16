@@ -334,6 +334,16 @@ document.addEventListener('submit', e => {
   state.strict = true; state.page = PAGE;
   q.value.trim() ? search(q.value) : latest();
 });
+// تغيير أي فلتر يعيد النتائج فورًا بدل ما يستنى ضغط «ابحث»
+['provider','lang','topic','sort'].forEach(id => {
+  const el = $(id);
+  if (!el) return;
+  el.addEventListener('change', () => {
+    const q = $('q');
+    state.page = PAGE;
+    if (q && q.value.trim()) { state.strict = true; search(q.value); } else latest();
+  });
+});
 $('more').addEventListener('click', () => { state.page += PAGE; render(); });
 $('reset').addEventListener('click', () => {
   $('q').value = ''; $('provider').value = ''; $('lang').value = ''; $('sort').value = 'new';
