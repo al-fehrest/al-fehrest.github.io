@@ -68,7 +68,7 @@ async function runSearch(q) {
   state.q = q;
   document.body.classList.toggle('searching', toks.length > 0);
   const rsEl = document.getElementById('results');
-  const isHome = !!document.getElementById('picks');
+  const isHome = document.body.classList.contains('home');
   if (rsEl) rsEl.hidden = isHome ? true : toks.length === 0;
   const tpEl2 = document.getElementById('topics'); if (tpEl2) tpEl2.hidden = toks.length > 0;
   try { renderFamCards(q); } catch (e) {}

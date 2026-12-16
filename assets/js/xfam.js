@@ -267,7 +267,7 @@ function groupsEl() {
 
 export async function renderGroups(q) {
   // الرئيسية بقت بتعرض كروت الأعداد بس — مفيش مجموعات
-  if (document.getElementById('picks')) {
+  if (document.body.classList.contains('home') || document.getElementById('picks')) {
     const g0 = document.getElementById('xgroups');
     if (g0) { g0.innerHTML = ''; g0.hidden = true; }
     return;
@@ -312,7 +312,7 @@ export async function renderGroups(q) {
 }
 
 // ---------- كروت أعداد العائلات تحت خانة البحث ----------
-const CARD_KEYS = ['books', 'theses', 'articles', 'magazines'];
+const CARD_KEYS = ['books', 'theses', 'articles', 'magazines', 'patents'];
 const ZERO_TEXT = {
   books: 'لا توجد كتب في هذا الموضوع',
   theses: 'لا توجد رسائل علمية في هذا الموضوع',
@@ -366,7 +366,9 @@ function famCardHTML(r, query) {
 function paintFamCards() {
   const el = document.getElementById('fam-cards');
   if (!el || !famRows) return;
-  el.innerHTML = '<div class="wrap"><div class="famcards-grid">' + famRows.map(r => famCardHTML(r, famQuery)).join('') + '</div></div>';
+  const shown = famRows.filter(r => (famOver[r.key] !== undefined ? famOver[r.key] : r.n) > 0);
+  if (!shown.length) { el.innerHTML = ''; el.hidden = true; return; }
+  el.innerHTML = '<div class="wrap"><div class="famcards-grid">' + shown.map(r => famCardHTML(r, famQuery)).join('') + '</div></div>';
   el.hidden = false;
 }
 

@@ -149,7 +149,7 @@ export function renderHome(ctx) {
 <link rel="stylesheet" href="assets/css/site.css?v=${ASSET_V}">
 <script type="application/ld+json">${ctx.jsonld || ''}</script>
 </head>
-<body>
+<body class="home">
 
 <header class="hdr"><div class="hin">
   <a class="brand" href="index.html"><span class="mark">${MARK}</span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
@@ -189,6 +189,8 @@ export function renderHome(ctx) {
       </form>
   </div>
 </section>
+
+<section id="fam-cards" class="famcards" hidden></section>
 
 <div class="wrap" id="search-results-wrap">
   <section class="sec results-section" id="results" hidden>
