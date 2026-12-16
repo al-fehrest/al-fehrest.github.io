@@ -217,14 +217,22 @@ async function search(q, expanded) {
     if (filtering) filteredCopies = rows.length;
     return groupRows(rows);
   };
+  // مسار الفلترة: نحمّل كل المطابقات مرة واحدة، نفلتر، ونحسب الأعداد من المفلتر
+  if (filtering) {
+    const recsAll = await records(allRefs);
+    if (seq !== state.seq) return;
+    const grouped = finish(recsAll);
+    state.rows = await filterByTopic(grouped);
+    state.page = PAGE;
+    state.worksTotal = state.rows.length;
+    state.matchTotal = filteredCopies;
+    render();
+    return;
+  }
   let recs = await records(allRefs.slice(0, 10));
   if (seq !== state.seq) return;
   let rows = finish(recs);
-  if (rows.length) {
-    state.rows = await filterByTopic(rows); state.page = PAGE;
-    if (filtering) { state.worksTotal = state.rows.length; state.matchTotal = filteredCopies; }
-    render();
-  }
+  if (rows.length) { state.rows = await filterByTopic(rows); state.page = PAGE; render(); }
   if (allRefs.length > 10) {
     const more = await records(allRefs.slice(10));
     if (seq !== state.seq) return;
