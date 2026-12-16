@@ -39,7 +39,7 @@ const OG_IMAGE = (() => {
 const SHARE_HTML = fs.readFileSync(path.join(ROOT, 'build/partials/share.html'), 'utf8').trim();
 const ASSET_V = (() => {
   const h = crypto.createHash('sha1');
-  for (const f of ['assets/css/site.css', 'assets/js/search.js', 'assets/js/page.js', 'assets/js/counts.js', 'assets/js/text.js', 'assets/js/families.js', 'assets/js/iscedlist.js', 'assets/js/srcbox.js', 'assets/js/jsonld.js']) {
+  for (const f of ['assets/css/theme.css', 'assets/css/site.css', 'assets/js/search.js', 'assets/js/site.js', 'assets/js/page.js', 'assets/js/counts.js', 'assets/js/text.js', 'assets/js/families.js', 'assets/js/iscedlist.js', 'assets/js/srcbox.js', 'assets/js/jsonld.js']) {
     try { h.update(fs.readFileSync(path.join(ROOT, f))); } catch {}
   }
   return h.digest('hex').slice(0, 10);
@@ -255,6 +255,7 @@ function head({ title, desc, canonical, rel, ogType = 'website', jsonld = '', ex
 <link rel="apple-touch-icon" href="${rel}assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="${rel}assets/fonts/plex-ar-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="${rel}assets/fonts/kufi-ar.woff2" crossorigin>
+<link rel="stylesheet" href="${rel}assets/css/theme.css?v=${ASSET_V}">
 <link rel="stylesheet" href="${rel}assets/css/site.css?v=${ASSET_V}">
 ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
 ${extra}
@@ -316,6 +317,7 @@ function footerChrome(rel, current = '') {
 }
 function footer(rel, current = '') {
   return footerChrome(rel, current) + `
+<script src="${rel}assets/js/site.js?v=${ASSET_V}" defer></script>
 <script src="${rel}assets/js/page.js?v=${ASSET_V}" defer></script>
 <script type="module" src="${rel}assets/js/counts.js?v=${ASSET_V}"></script>
 </body>
@@ -706,7 +708,7 @@ const aboutHtml = head({
   <section class="panel"><h3>الملخصات</h3>
     <p class="rec-abs">الملخص بيظهر في صفحة الرسالة لو المستودع الأصلي بيوفّره. مش كل المستودعات بتوفر ملخصات، والسجلات اللي من غير ملخص بتظهر من غير القسم ده بدل ما نكتب حاجة من عندنا.</p></section>
   <div class="fb"><div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg></div>
-    <div class="fbt"><h3>الفهرست لا يستضيف الملفات</h3><p>الملف يُفتح دائماً عند مصدره. بلا تسجيل، بلا إعلانات، وبلا بيع للبيانات.</p></div>
+    <div class="fbt"><h3 data-site="callout.title">الفهرست لا يستضيف الملفات</h3><p data-site="callout.text">الملف يُفتح دائماً عند مصدره. بلا تسجيل، بلا إعلانات، وبلا بيع للبيانات.</p></div>
     <div class="fbs"><div class="fb-s"><b>${num(UNIS.length)}</b><span>جامعة</span></div><div class="fb-s"><b>11</b><span>مجالًا</span></div><div class="fb-s"><b>5</b><span>عائلات</span></div></div></div>
 </main>
 ` + footer('', 'about.html');

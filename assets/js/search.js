@@ -23,7 +23,7 @@ const topicOfMask = m => ((m >> 10) & 15) - 1;
 const yearOfMask = m => ((m >> 14) & 127) + 1970;
 const uniOfMask = m => (m >> 21) & 255;
 
-const state = { q: '', lang: '', deg: '', topic: '', uni: '', year: '', sort: 'rel', page: 1, per: 20, rows: [], cand: [], masks: new Map(), mode: 'all', relax: '',
+const state = { q: '', lang: '', deg: '', topic: '', uni: '', year: '', sort: 'rel', page: 1, per: (window.SITE && window.SITE.limits && +window.SITE.limits.cards_per_page) || 20, rows: [], cand: [], masks: new Map(), mode: 'all', relax: '',
   manifest: null, split: [], seq: 0, toks: [], t0: 0, docMap: {}, docShards: 512 };
 
 function wordsHighlight(text, toks) {
@@ -365,6 +365,8 @@ function syncURL() {
   const qs = p.toString();
   history.replaceState(null, '', qs ? location.pathname + '?' + qs : location.pathname);
 }
+
+document.addEventListener('site-ready', () => { const n = +(window.SITE && window.SITE.limits && window.SITE.limits.cards_per_page || 0); if (n > 0 && n !== state.per) { state.per = n; state.page = 1; } });
 
 function boot() {
   const input = $('#q');

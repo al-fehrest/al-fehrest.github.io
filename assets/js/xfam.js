@@ -362,7 +362,8 @@ function cardsEl() {
 let famRows = null, famQuery = '', famOver = {};
 
 function famCardHTML(r, query) {
-  const label = r.title || r.key;
+  const t = (window.SITE && window.SITE.texts) || {};
+  const label = t['family.' + r.key] || r.title || r.key;
   const n = famOver[r.key] !== undefined ? famOver[r.key] : r.n;
   if (!n) {
     return '<div class="famcard empty" data-fam="' + r.key + '"><b>' + label + '</b><span>' + (ZERO_TEXT[r.key] || 'لا نتائج') + '</span></div>';

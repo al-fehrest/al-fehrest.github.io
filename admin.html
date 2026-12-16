@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>كنترول الفهرست</title>
+<style>
+  :root{--bg:#0F1A16;--pan:#16241F;--pan2:#1D2E28;--ln:#2A3D36;--tx:#E8EFEA;--mut:#8FA79D;--acc:#B98524;--ok:#2F7D5F;--bad:#A6422A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.6 'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif}
+  header.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--pan);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:20}
+  header.bar h1{font-size:15px;margin:0}
+  .pill{font-size:12px;color:var(--mut);border:1px solid var(--ln);border-radius:999px;padding:3px 10px}
+  #gate{max-width:360px;margin:12vh auto;background:var(--pan);border:1px solid var(--ln);border-radius:14px;padding:22px}
+  #gate h2{margin:0 0 12px;font-size:16px}
+  input[type=password],input[type=text],select,textarea{width:100%;background:var(--pan2);border:1px solid var(--ln);border-radius:9px;color:var(--tx);padding:8px 10px;font:inherit}
+  button{cursor:pointer;font:inherit;border:1px solid var(--ln);background:var(--pan2);color:var(--tx);border-radius:9px;padding:7px 12px}
+  button.primary{background:var(--acc);border-color:var(--acc);color:#20180A;font-weight:700}
+  button.ghost{background:transparent}
+  #app{display:none;grid-template-columns:minmax(360px,440px) 1fr;gap:14px;padding:14px;align-items:start}
+  #side{background:var(--pan);border:1px solid var(--ln);border-radius:14px;padding:12px;max-height:calc(100vh - 90px);overflow:auto}
+  .sec{border:1px solid var(--ln);border-radius:11px;margin-bottom:9px;overflow:hidden}
+  .sec>summary{cursor:pointer;padding:9px 11px;background:var(--pan2);font-weight:700;font-size:13px}
+  .sec .body{padding:10px 11px;display:grid;gap:9px}
+  .row{display:grid;grid-template-columns:1fr 130px;gap:8px;align-items:center}
+  .row label{font-size:12.5px;color:var(--mut)}
+  .row input[type=range]{width:100%}
+  .row .num{display:flex;gap:6px;align-items:center}
+  .row input[type=number]{width:78px}
+  .row input[type=color]{width:44px;height:30px;padding:0;border-radius:7px}
+  #stage{background:var(--pan);border:1px solid var(--ln);border-radius:14px;padding:10px;position:sticky;top:64px}
+  #stage .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  #frame{width:100%;height:calc(100vh - 190px);border:1px solid var(--ln);border-radius:10px;background:#fff}
+  #frame.mob{width:390px;max-width:100%;margin:0 auto;display:block}
+  .note{font-size:12px;color:var(--mut)}
+  #publish{display:grid;gap:8px;margin-top:10px}
+  #log{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--mut);white-space:pre-wrap;max-height:120px;overflow:auto}
+  .err{color:#E8A08F}
+  .okc{color:#8FD3B6}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <h1>كنترول الفهرست</h1>
+  <span class="pill" id="who">مقفول</span>
+</header>
+
+<div id="gate">
+  <h2>الدخول</h2>
+  <input id="pw" type="password" placeholder="الكود" autocomplete="current-password">
+  <div style="display:flex;gap:8px;margin-top:10px">
+    <button class="primary" id="go">دخول</button>
+    <button class="ghost" id="out">خروج</button>
+  </div>
+  <p class="note" id="gateMsg" style="margin:10px 0 0"></p>
+</div>
+
+<div id="app">
+  <div id="side">
+    <div class="sec"><div class="body">
+      <div class="row"><label>توكن GitHub (Fine-grained · Contents: Read and write)</label><button id="saveToken" class="ghost">حفظ</button></div>
+      <input id="token" type="password" placeholder="github_pat_… (بيتخزن على جهازك بس)">
+      <p class="note">التوكن بيتخزن في localStorage على المتصفح ده، ومش بيتبعت لأي ملف على الموقع.</p>
+    </div></div>
+    <div id="controls"></div>
+    <div id="publish">
+      <button class="primary" id="btnPublish">انشر على main</button>
+      <div id="log"></div>
+    </div>
+  </div>
+  <div id="stage">
+    <div class="top">
+      <select id="page" style="max-width:220px">
+        <option value="index.html">الرئيسية</option>
+        <option value="theses.html">الرسائل</option>
+        <option value="articles.html">المقالات</option>
+        <option value="books.html">الكتب</option>
+        <option value="patents.html">البراءات</option>
+        <option value="magazines.html">المجلات</option>
+      </select>
+      <button id="desk" class="ghost">ديسكتوب 1280</button>
+      <button id="mob" class="ghost">موبايل 390</button>
+      <button id="reload" class="ghost">إعادة تحميل</button>
+      <span class="note" id="state"></span>
+    </div>
+    <iframe id="frame" src="index.html"></iframe>
+  </div>
+</div>
+
+<script>
+/* ───────────── قفل الدخول: SHA-256 في المتصفح ───────────── */
+const PASS_HASH = 'e2875bc22bb6aaeea33fccc97accad82d889d75a2c3b186546e1cbf3e5ae0413';
+const SESSION_KEY = 'fh_admin_session';
+const TOKEN_KEY = 'fh_admin_token';
+
+async function sha256(s) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function unlocked() { return sessionStorage.getItem(SESSION_KEY) === '1'; }
+function show() {
+  document.getElementById('gate').style.display = unlocked() ? 'none' : 'block';
+  document.getElementById('app').style.display = unlocked() ? 'grid' : 'none';
+  document.getElementById('who').textContent = unlocked() ? 'داخل' : 'مقفول';
+  if (unlocked()) {
+    document.getElementById('token').value = localStorage.getItem(TOKEN_KEY) || '';
+    if (!window.__loadedCurrent) { window.__loadedCurrent = true; loadCurrent(); }
+  }
+}
+document.getElementById('go').onclick = async () => {
+  const v = document.getElementById('pw').value;
+  const h = await sha256(v);
+  if (h === PASS_HASH) { sessionStorage.setItem(SESSION_KEY, '1'); document.getElementById('gateMsg').textContent = ''; show(); }
+  else { document.getElementById('gateMsg').textContent = 'الكود غلط.'; }
+};
+document.getElementById('out').onclick = () => { sessionStorage.removeItem(SESSION_KEY); show(); };
+document.getElementById('saveToken').onclick = () => {
+  localStorage.setItem(TOKEN_KEY, document.getElementById('token').value.trim());
+  log('التوكن اتحفظ على الجهاز.', 'okc');
+};
+document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('go').click(); });
+
+/* ───────────── مخطط المتغيرات ───────────── */
+/* css: متغير في theme.css — site: مسار في site.json */
+const SCHEMA = [
+  { id: 'home', title: 'الرئيسية', items: [
+    { key: '--wrap-max', label: 'عرض المحتوى الأقصى', type: 'px', def: 1180, min: 900, max: 1600 },
+    { key: '--search-max', label: 'عرض خانة البحث', type: 'px', def: 640, min: 380, max: 1000 },
+    { key: '--hero-pad-t', label: 'مسافة فوق الكتلة الخضراء', type: 'px', def: 56, min: 0, max: 120 },
+    { key: '--hero-pad-b', label: 'مسافة تحت الكتلة الخضراء', type: 'px', def: 50, min: 0, max: 120 },
+    { key: '--aside-pad', label: 'حشو الكتلة الخضراء', type: 'px', def: 28, min: 10, max: 60 },
+    { key: '--sc-pad-y', label: 'حشو بلوك الرقم (رأسي)', type: 'px', def: 14, min: 6, max: 40 },
+    { key: '--sc-radius', label: 'استدارة بلوك الرقم', type: 'px', def: 13, min: 0, max: 30 },
+    { key: '--fam-gap', label: 'المسافة بين كروت العائلات', type: 'px', def: 10, min: 4, max: 40 },
+    { key: '--card-radius', label: 'استدارة الكروت', type: 'px', def: 14, min: 0, max: 32 },
+    { key: '--card-pad-y', label: 'حشو الكارت (رأسي)', type: 'px', def: 11, min: 4, max: 30 },
+    { key: '--card-pad-x', label: 'حشو الكارت (أفقي)', type: 'px', def: 12, min: 4, max: 30 },
+    { key: 'site:limits.home_family_cards', label: 'عدد كروت العائلات الظاهرة', type: 'num', def: 5, min: 1, max: 5 }
+  ]},
+  { id: 'sub', title: 'الصفحات الفرعية', items: [
+    { key: 'site:limits.cards_per_page', label: 'كارت في الصفحة (نتائج)', type: 'num', def: 20, min: 6, max: 60 },
+    { key: 'site:limits.home_latest_cards', label: 'كروت «أحدث» في الرئيسية', type: 'num', def: 20, min: 4, max: 60 }
+  ]},
+  { id: 'colors', title: 'الألوان', items: [
+    { key: '--p', label: 'خلفية الصفحة', type: 'color', def: '#F7F3EA' },
+    { key: '--p2', label: 'خلفية ثانية', type: 'color', def: '#EFE9DC' },
+    { key: '--ink', label: 'لون النص الأساسي', type: 'color', def: '#14261F' },
+    { key: '--ink2', label: 'لون نص ثانوي', type: 'color', def: '#243A31' },
+    { key: '--soft', label: 'نص خفيف', type: 'color', def: '#54685F' },
+    { key: '--ln', label: 'الحدود', type: 'color', def: '#D8CFBC' },
+    { key: '--em', label: 'الكتلة الخضراء', type: 'color', def: '#1B5E49' },
+    { key: '--em2', label: 'الكتلة الخضراء (غامق)', type: 'color', def: '#124536' },
+    { key: '--br', label: 'الذهبي', type: 'color', def: '#B98524' },
+    { key: '--br2', label: 'الذهبي (غامق)', type: 'color', def: '#9A6E18' },
+    { key: '--w', label: 'الأبيض / الكروت', type: 'color', def: '#FFFFFF' },
+    { key: '--rust', label: 'لون التنبيه', type: 'color', def: '#A6422A' },
+    { key: '--blue', label: 'أزرق', type: 'color', def: '#35578A' },
+    { key: '--purple', label: 'بنفسجي', type: 'color', def: '#5B4394' }
+  ]},
+  { id: 'fonts', title: 'الخطوط والأحجام', items: [
+    { key: '--fk', label: 'خط العناوين', type: 'font', def: "'Noto Kufi Arabic','Segoe UI',Tahoma,Arial,sans-serif" },
+    { key: '--fb', label: 'خط النصوص', type: 'font', def: "'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" },
+    { key: '--h1-size', label: 'حجم عنوان الصفحة', type: 'text', def: 'clamp(34px,4.4vw,52px)' },
+    { key: '--h1-lh', label: 'ارتفاع سطر العنوان', type: 'num', def: 1.25, min: 1, max: 2, step: 0.05 },
+    { key: '--hdesc-size', label: 'حجم النص التعريفي', type: 'px', def: 15.5, min: 11, max: 24, step: 0.5 },
+    { key: '--hdesc-lh', label: 'ارتفاع سطر التعريف', type: 'num', def: 1.9, min: 1.2, max: 2.4, step: 0.05 },
+    { key: '--body-size', label: 'حجم النص العام', type: 'px', def: 15, min: 11, max: 22, step: 0.5 },
+    { key: '--body-lh', label: 'ارتفاع السطر العام', type: 'num', def: 1.85, min: 1.2, max: 2.4, step: 0.05 },
+    { key: '--r', label: 'استدارة صغيرة', type: 'px', def: 12, min: 0, max: 30 },
+    { key: '--r2', label: 'استدارة كبيرة', type: 'px', def: 18, min: 0, max: 40 }
+  ]},
+  { id: 'texts', title: 'النصوص', items: [
+    { key: 'site:texts.home.hero_title', label: 'عنوان الكتلة الخضراء', type: 'text', def: 'مكتبة الفهرست بالأرقام' },
+    { key: 'site:texts.home.search_placeholder', label: 'نص خانة البحث', type: 'text', def: 'ابحث بعنوان الرسالة أو المؤلف أو الجامعة…' },
+    { key: 'site:texts.home.search_button', label: 'نص زرار البحث', type: 'text', def: 'ابحث الآن' },
+    { key: 'site:texts.family.books', label: 'اسم عائلة الكتب', type: 'text', def: 'الكتب' },
+    { key: 'site:texts.family.theses', label: 'اسم عائلة الرسائل', type: 'text', def: 'الرسائل العلمية' },
+    { key: 'site:texts.family.articles', label: 'اسم عائلة المقالات', type: 'text', def: 'المقالات العلمية' },
+    { key: 'site:texts.family.magazines', label: 'اسم عائلة المجلات', type: 'text', def: 'المجلات العلمية' },
+    { key: 'site:texts.family.patents', label: 'اسم عائلة البراءات', type: 'text', def: 'براءات الاختراع' },
+    { key: 'site:texts.footer.about', label: 'سطر الفوتر', type: 'text', def: 'الفهرست لا يستضيف الملفات — الملف يُفتح دائماً عند مصدره.' }
+  ]}
+];
+
+const state = { css: {}, site: {} };
+const frame = document.getElementById('frame');
+const pageSel = document.getElementById('page');
+
+function getPath(obj, path) { return String(path).split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj); }
+function setPath(obj, path, val) {
+  const ks = String(path).split('.');
+  let o = obj;
+  for (let i = 0; i < ks.length - 1; i++) { o[ks[i]] = o[ks[i]] || {}; o = o[ks[i]]; }
+  o[ks[ks.length - 1]] = val;
+}
+
+function buildControls() {
+  const wrap = document.getElementById('controls');
+  wrap.innerHTML = '';
+  for (const sec of SCHEMA) {
+    const d = document.createElement('details');
+    d.className = 'sec'; d.open = sec.id === 'home';
+    d.innerHTML = '<summary>' + sec.title + '</summary><div class="body"></div>';
+    const body = d.querySelector('.body');
+    for (const it of sec.items) {
+      const row = document.createElement('div'); row.className = 'row';
+      const lab = document.createElement('label'); lab.textContent = it.label;
+      const box = document.createElement('div'); box.className = 'num';
+      let input;
+      if (it.type === 'color') { input = document.createElement('input'); input.type = 'color'; input.value = it.def; }
+      else if (it.type === 'px' || it.type === 'num') {
+        input = document.createElement('input'); input.type = 'range';
+        input.min = it.min; input.max = it.max; input.step = it.step || 1; input.value = it.def;
+        const num = document.createElement('input'); num.type = 'number';
+        num.min = it.min; num.max = it.max; num.step = it.step || 1; num.value = it.def; num.style.width = '78px';
+        input.addEventListener('input', () => { num.value = input.value; onChange(it, input.value); });
+        num.addEventListener('input', () => { input.value = num.value; onChange(it, num.value); });
+        it._inputs = [input, num];
+        box.appendChild(input); box.appendChild(num);
+        row.appendChild(lab); row.appendChild(box); body.appendChild(row); continue;
+      }
+      else if (it.type === 'font') {
+        input = document.createElement('select');
+        [["'Noto Kufi Arabic','Segoe UI',Tahoma,Arial,sans-serif", 'كوفي'],
+         ["'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif", 'IBM Plex'],
+         ["'Segoe UI',Tahoma,Arial,sans-serif", 'نظام']].forEach(([v, t]) => {
+          const o = document.createElement('option'); o.value = v; o.textContent = t; input.appendChild(o);
+        });
+        input.value = it.def;
+      }
+      else { input = document.createElement('input'); input.type = 'text'; input.value = it.def; }
+      input.addEventListener('input', () => onChange(it, input.value));
+      it._inputs = [input];
+      box.appendChild(input);
+      row.appendChild(lab); row.appendChild(box); body.appendChild(row);
+    }
+    wrap.appendChild(d);
+  }
+}
+
+function setInput(it, v) {
+  const [a, b] = it._inputs || [];
+  if (!a) return;
+  if (it.type === 'px') { a.value = parseFloat(v); if (b) b.value = parseFloat(v); }
+  else if (it.type === 'num') { a.value = v; if (b) b.value = v; }
+  else a.value = v;
+}
+
+/* يقرأ القيم الحالية من اللايف (theme.css + site.json) ويحمّلها في المتحكّمات */
+async function loadCurrent() {
+  try {
+    const [cssTxt, site] = await Promise.all([
+      fetch('assets/css/theme.css?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.text() : '')),
+      fetch('site.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))
+    ]);
+    const vars = {};
+    (cssTxt.match(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi) || []).forEach(m => { vars[m.split(':')[0].trim()] = m.slice(m.indexOf(':') + 1, -1).trim(); });
+    for (const sec of SCHEMA) for (const it of sec.items) {
+      if (it.key.startsWith('site:')) {
+        const v = getPath(site || {}, it.key.slice(5));
+        if (v !== undefined && v !== null) setInput(it, v);
+      } else if (vars[it.key]) setInput(it, vars[it.key]);
+    }
+    document.getElementById('state').textContent = 'القيم الحالية من اللايف ✓';
+  } catch (e) { log('تعذّر قراءة القيم الحالية: ' + e.message, 'err'); }
+}
+
+function onChange(item, raw) {
+  const isSite = item.key.startsWith('site:');
+  const path = item.key.slice(5);
+  const val = item.type === 'color' || item.type === 'text' || item.type === 'font' ? raw
+            : (item.type === 'px' ? raw + 'px' : Number(raw));
+  if (isSite) {
+    if (path.startsWith('limits.')) setPath(state.site, path, Number(raw));
+    else state.site[path.replace(/^texts\./, '')] = raw; // نصوص: مفاتيح مسطّحة داخل texts
+  }
+  else state.css[item.key] = val;
+  applyPreview();
+  document.getElementById('state').textContent = 'تغيير غير منشور';
+}
+
+function applyPreview() {
+  try {
+    const doc = frame.contentDocument;
+    if (!doc) return;
+    const root = doc.documentElement;
+    for (const [k, v] of Object.entries(state.css)) root.style.setProperty(k, v);
+    if (Object.keys(state.site).length && frame.contentWindow.__siteApply) {
+      const base = frame.contentWindow.SITE || {};
+      const merged = JSON.parse(JSON.stringify(base));
+      merged.texts = merged.texts || {}; merged.limits = merged.limits || {};
+      for (const [k, v] of Object.entries(state.site)) {
+        if (k.startsWith('limits.')) setPath(merged, k, v); else merged.texts[k] = v;
+      }
+      frame.contentWindow.__siteApply(merged);
+    }
+  } catch (e) { log('المعاينة مش متاحة: ' + e.message, 'err'); }
+}
+
+frame.addEventListener('load', () => { setTimeout(applyPreview, 350); });
+document.getElementById('desk').onclick = () => { frame.classList.remove('mob'); frame.style.width = '100%'; };
+document.getElementById('mob').onclick = () => { frame.classList.add('mob'); frame.style.width = '390px'; };
+document.getElementById('reload').onclick = () => { loadCurrent(); frame.src = pageSel.value + '?t=' + Date.now(); };
+pageSel.onchange = () => { frame.src = pageSel.value + '?t=' + Date.now(); };
+
+/* ───────────── النشر عبر GitHub API ───────────── */
+const OWNER = 'osamafwz', REPO = 'alfihrist';
+const BRANCH = new URLSearchParams(location.search).get('branch') || 'main'; // ?branch=… للتجربة على برانش تجريبي
+
+function b64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+function log(msg, cls) {
+  const el = document.getElementById('log');
+  el.innerHTML += '<span class="' + (cls || '') + '">' + msg.replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c])) + '</span>\n';
+}
+
+function themeCssFrom(values) {
+  const lines = [':root{'];
+  for (const [k, v] of Object.entries(values)) lines.push('  ' + k + ':' + v + ';');
+  lines.push('}');
+  return lines.join('\n') + '\n';
+}
+
+async function gh(path, opts) {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) throw new Error('مفيش توكن محفوظ');
+  const r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + path, Object.assign({
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }
+  }, opts || {}));
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j && j.message) || ('HTTP ' + r.status));
+  return j;
+}
+
+async function publish() {
+  const btn = document.getElementById('btnPublish');
+  btn.disabled = true;
+  log('— بدء النشر —');
+  try {
+    const ref = await gh('/git/ref/heads/' + BRANCH);
+    const baseSha = ref.object.sha;
+    const baseCommit = await gh('/git/commits/' + baseSha);
+    const baseTree = baseCommit.tree.sha;
+
+    // theme.css: نقرأ الحالي وندمج قيمنا فوقه
+    const cur = await gh('/contents/assets/css/theme.css?ref=' + BRANCH);
+    const curText = new TextDecoder().decode(Uint8Array.from(atob(cur.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
+    let newTheme = curText;
+    for (const [k, v] of Object.entries(state.css)) {
+      const re = new RegExp('(' + k.replace(/[-]/g, '\\-') + '\\s*:\\s*)([^;]+)(;)');
+      newTheme = re.test(newTheme) ? newTheme.replace(re, '$1' + v + '$3') : newTheme.replace(/\}\s*$/, '  ' + k + ':' + v + ';\n}\n');
+    }
+
+    // site.json: نقرأ الحالي وندمج
+    const curSite = await gh('/contents/site.json?ref=' + BRANCH);
+    const siteText = new TextDecoder().decode(Uint8Array.from(atob(curSite.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
+    const siteObj = JSON.parse(siteText);
+    for (const [k, v] of Object.entries(state.site)) {
+      if (k.startsWith('limits.')) setPath(siteObj, k, v); else siteObj.texts[k] = v;
+    }
+    const newSite = JSON.stringify(siteObj, null, 2) + '\n';
+
+    const files = [['assets/css/theme.css', newTheme], ['site.json', newSite]];
+    const blobs = [];
+    for (const [p, content] of files) {
+      const b = await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content, encoding: 'utf-8' }) });
+      blobs.push({ path: p, mode: '100644', type: 'blob', sha: b.sha });
+    }
+    const tree = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: baseTree, tree: blobs }) });
+    const msg = 'كنترول: تحديث الشكل والنصوص' + (Object.keys(state.css).length ? ' (' + Object.keys(state.css).length + ' متغير)' : '');
+    const commit = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: msg, tree: tree.sha, parents: [baseSha] }) });
+    await gh('/git/refs/heads/' + BRANCH, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) });
+    log('تم النشر ✓ الكوميت: ' + commit.sha, 'okc');
+    log('مهم: GitHub Pages بياخد ٢–٣ دقايق لحد ما الموقع يتحدّث. لحد ساعتها اللايف هيفضل على النسخة القديمة.', 'okc');
+    document.getElementById('state').textContent = 'منشور: ' + commit.sha.slice(0, 10) + ' — اللايف بيتحدّث خلال ٢–٣ دقايق';
+  } catch (e) {
+    log('فشل النشر: ' + e.message, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+}
+document.getElementById('btnPublish').onclick = publish;
+
+buildControls();
+show();
+</script>
+</body>
+</html>

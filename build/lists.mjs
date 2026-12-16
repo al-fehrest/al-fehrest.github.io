@@ -14,8 +14,8 @@ function fbBand(num, unis, repos) {
   return `  <div class="fb">
     <div class="fbi">${ICON_FB}</div>
     <div class="fbt">
-      <h3>الفهرست لا يستضيف الملفات</h3>
-      <p>الملف يُفتح دائماً عند مصدره في المستودع الجامعي. بلا تسجيل، بلا إعلانات، وبلا بيع للبيانات.</p>
+      <h3 data-site="callout.title">الفهرست لا يستضيف الملفات</h3>
+      <p data-site="callout.text">الملف يُفتح دائماً عند مصدره في المستودع الجامعي. بلا تسجيل، بلا إعلانات، وبلا بيع للبيانات.</p>
     </div>
     <div class="fbs">
       <div class="fb-s"><b>${num(unis)}</b><span>جامعة</span></div>
@@ -66,7 +66,7 @@ export function writeListPages(ctx) {
   ].map(([l, v]) => `<a class="chip" href="${q}?q=${encodeURIComponent(v)}">${l}</a>`).join('');
 
   const searchForm = (file, inputId, ph) => `  <form class="search searchbox" id="search-form" role="search" action="${file}" method="get" style="max-width:100%;margin-bottom:14px">
-    <div class="sf">${ICON_SEARCH}<input id="${inputId}" name="q" type="search" placeholder="${esc(ph)}" autocomplete="off" spellcheck="false" aria-label="${esc(ph)}"></div>
+    <div class="sf">${ICON_SEARCH}<input id="${inputId}" name="q" type="search" data-site-ph="page.search_placeholder" placeholder="${esc(ph)}" autocomplete="off" spellcheck="false" aria-label="${esc(ph)}"></div>
     <button class="sbtn" type="submit">ابحث ${ICON_ARROW}</button>
   </form>`;
 

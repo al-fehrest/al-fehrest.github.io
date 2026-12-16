@@ -147,6 +147,7 @@ export function renderHome(ctx) {
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plex-ar-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/kufi-ar.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/theme.css?v=${ASSET_V}">
 <link rel="stylesheet" href="assets/css/site.css?v=${ASSET_V}">
 <script type="application/ld+json">${ctx.jsonld || ''}</script>
 </head>
@@ -170,7 +171,7 @@ export function renderHome(ctx) {
     </div>
 
     <aside class="aside">
-      <div class="ah"><h3>مكتبة الفهرست بالأرقام</h3><span class="live"><i></i> محدّث</span></div>
+      <div class="ah"><h3 data-site="home.hero_title">مكتبة الفهرست بالأرقام</h3><span class="live"><i></i> محدّث</span></div>
       <div class="sg">
         <div class="sc"><div class="n">${num(thesesCount)}</div><div class="l">رسالة جامعية</div></div>
         <div class="sc"><div class="n">${num(booksCount)}</div><div class="l">كتاب ومخطوطة</div></div>
@@ -185,8 +186,8 @@ export function renderHome(ctx) {
     <p class="hdesc">ابحث في ${num(total)} سجل علمي عربي… ووصول مباشر للمصدر</p>
 
     <form class="search" id="search-form" role="search" method="get">
-        <div class="sf">${ICON_SEARCH}<input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة…" autocomplete="off" spellcheck="false" aria-label="ابحث في الفهرست"></div>
-        <button class="sbtn" type="submit">ابحث الآن ${ICON_ARROW}</button>
+        <div class="sf">${ICON_SEARCH}<input id="q" name="q" type="search" data-site-ph="home.search_placeholder" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة…" autocomplete="off" spellcheck="false" aria-label="ابحث في الفهرست"></div>
+        <button class="sbtn" type="submit"><span data-site="home.search_button">ابحث الآن</span> ${ICON_ARROW}</button>
       </form>
   </div>
 </section>
@@ -248,7 +249,7 @@ ${items.map(feedCard).join('\n')}
   <div class="fb">
     <div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg></div>
     <div class="fbt">
-      <h3>الفهرست لا يستضيف الملفات</h3>
+      <h3 data-site="callout.title">الفهرست لا يستضيف الملفات</h3>
       <p>الملف يُفتح دائماً عند مصدره في المستودع الجامعي. بلا تسجيل، بلا إعلانات، وبلا بيع للبيانات.</p>
     </div>
     <div class="fbs">
@@ -297,6 +298,7 @@ ${items.map(feedCard).join('\n')}
   <a href="isced.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"/></svg>التخصصات</a>
 </nav>
 
+<script src="assets/js/site.js?v=${ASSET_V}" defer></script>
 <script src="assets/js/page.js?v=${ASSET_V}" defer></script>
 <script src="assets/js/loading.js?v=${ASSET_V}"></script>
 <script type="module" src="assets/js/search.js?v=${ASSET_V}"></script>

@@ -6,7 +6,8 @@ import { showZeroHint, clearHint } from './xfam.js?v=0909c79049';
 import { srcChip } from './srcbox.js';
 
 const BASE = 'data/patents/';
-const PAGE = 30;
+let PAGE = 30;
+document.addEventListener('site-ready', () => { const n = +(window.SITE && window.SITE.limits && window.SITE.limits.cards_per_page || 0); if (n > 0 && n !== PAGE) { PAGE = n; state.page = n; if (state.rows && state.rows.length) render(); } });
 const $ = id => document.getElementById(id);
 function decodeEnt(v) {
   let t = String(v == null ? '' : v);
@@ -37,6 +38,10 @@ function card(b) {
   if (b.pubdate) meta.push('نشر ' + esc(b.pubdate));
   if (b.filing) meta.push('إيداع ' + esc(b.filing));
   if (b.language) meta.push(esc(b.language));
+  const esp = espacenetOf(b.id);
+  const pdfBtn = esp
+    ? '<a class="ab-pdf" href="' + esc(esp) + '" target="_blank" rel="noopener">الوثيقة على Espacenet</a>'
+    : '';
   const docBtn = b.doc_url
     ? '<a class="ab-pdf" href="' + esc(b.doc_url) + '" target="_blank" rel="noopener">الوثيقة من المصدر</a>'
     : '';
@@ -44,7 +49,7 @@ function card(b) {
   return '<article class="art-card"><h3><a href="patent.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(b.title || b.id) + '</bdi></a></h3>'
     + (b.inventors ? '<p class="ab-auth"><bdi>' + esc(b.inventors) + '</bdi></p>' : '')
     + '<p class="ab-meta">' + meta.join(' · ') + '</p>'
-    + '<div class="ab-badges">' + docBtn + srcChip(b.source) + src + (b.id ? '<span class="ab-badge">' + esc(b.id) + '</span>' : '') + '</div></article>';
+    + '<div class="ab-badges">' + pdfBtn + docBtn + srcChip(b.source) + src + (b.id ? '<span class="ab-badge">' + esc(b.id) + '</span>' : '') + '</div></article>';
 }
 
 function render() {

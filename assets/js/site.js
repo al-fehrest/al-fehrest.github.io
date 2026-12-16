@@ -1,0 +1,50 @@
+// site.json: النصوص والتخطيط اللي بتتغير من صفحة الكنترول من غير بناء
+(function () {
+  const KEY = 'fihrist-site-v1';
+  window.SITE = window.SITE || { texts: {}, limits: { cards_per_page: 20, home_family_cards: 5, home_latest_cards: 20 } };
+
+  function get(path, obj) {
+    if (obj && Object.prototype.hasOwnProperty.call(obj, path)) return obj[path];
+    return String(path || '').split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+  }
+
+  function apply(cfg) {
+    window.SITE = cfg || window.SITE;
+    const texts = (cfg && cfg.texts) || {};
+    const limits = (cfg && cfg.limits) || {};
+    window.SITE.texts = texts;
+    window.SITE.limits = Object.assign({ cards_per_page: 20, home_family_cards: 5, home_latest_cards: 20 }, limits);
+
+    document.querySelectorAll('[data-site]').forEach(el => {
+      const v = get(el.getAttribute('data-site'), texts);
+      if (v != null && v !== '') el.textContent = v;
+    });
+    document.querySelectorAll('[data-site-ph]').forEach(el => {
+      const v = get(el.getAttribute('data-site-ph'), texts);
+      if (v) el.setAttribute('placeholder', v);
+    });
+    // خانة البحث والزرار: لو مش معلّمين بـ data-site
+    const q = document.getElementById('q');
+    if (q && !q.hasAttribute('data-site-ph') && texts['home.search_placeholder'] && document.body.classList.contains('home')) {
+      q.setAttribute('placeholder', texts['home.search_placeholder']);
+    }
+    const btn = document.querySelector('.searchbox .sbtn, #search-form .sbtn');
+    if (btn && texts['home.search_button'] && !btn.hasAttribute('data-site')) {
+      for (const node of btn.childNodes) {
+        if (node.nodeType === 3 && node.textContent.trim()) { node.textContent = texts['home.search_button'] + ' '; break; }
+      }
+    }
+    document.dispatchEvent(new CustomEvent('site-ready', { detail: window.SITE }));
+  }
+
+  function load() {
+    fetch('site.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(cfg => { if (cfg) apply(cfg); })
+      .catch(() => {});
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
+  else load();
+  window.__siteApply = apply;
+})();
