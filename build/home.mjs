@@ -14,6 +14,7 @@ const ICON_ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" 
 
 export function renderHome(ctx) {
   const { ROOT, BASE, SLOGAN, BUILD_DATE } = ctx;
+  const SHARE_HTML = fs.readFileSync(path.join(ROOT, 'build/partials/share.html'), 'utf8').trim();
   const thesesCount = ctx.thesesCount;
   const latestTheses = ctx.latestTheses || [];
 
@@ -285,7 +286,7 @@ ${items.map(feedCard).join('\n')}
       <li><a href="about.html">تحميل من المصدر</a></li>
     </ul></div>
   </div>
-  <div class="fbot"><span>© الفهرست — ${esc(SLOGAN)}</span><span>${num(unisCount)} جامعة · ${num(new Set((ctx.providers || [])).size || 21)} مستودعًا · 11 مجالًا · آخر تحديث ${BUILD_DATE}</span></div>
+  <div class="fbot"><span>© الفهرست — ${esc(SLOGAN)}</span>${SHARE_HTML}<span>${num(unisCount)} جامعة · ${num(new Set((ctx.providers || [])).size || 21)} مستودعًا · 11 مجالًا · آخر تحديث ${BUILD_DATE}</span></div>
 </div></footer>
 
 <nav class="bbar" aria-label="تنقل الموبايل">
