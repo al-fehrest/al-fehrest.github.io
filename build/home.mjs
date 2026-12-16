@@ -233,7 +233,7 @@ ${items.map(feedCard).join('\n')}
   <div class="fb">
     <div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5M3 18l9 5 9-5"/></svg></div>
     <div class="fbt">
-      <h3>الفهرست كوبري — لا مستودع</h3>
+      <h3>الفهرست لا يستضيف الملفات</h3>
       <p>الملف يُفتح دائماً عند مصدره في المستودع الجامعي. بلا تسجيل، بلا إعلانات، وبلا بيع للبيانات.</p>
     </div>
     <div class="fbs">
@@ -249,7 +249,7 @@ ${items.map(feedCard).join('\n')}
   <div class="ftop">
     <div class="fbrand">
       <a class="brand" href="index.html"><span class="mark">${MARK}</span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
-      <p>كوبري بين الباحث العربي والمصدر: ${num(total)} سجل من مستودعات مفتوحة، بحث عربي، وملخص لكل سجل.</p>
+      <p>فهرس ${num(total)} سجل من مستودعات مفتوحة، بحث عربي، وملخص لكل سجل.</p>
     </div>
     <div class="fcol"><h4>المحتوى</h4><ul>
       <li><a href="theses.html">الرسائل العلمية</a></li>

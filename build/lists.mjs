@@ -14,7 +14,7 @@ function fbBand(num, unis, repos) {
   return `  <div class="fb">
     <div class="fbi">${ICON_FB}</div>
     <div class="fbt">
-      <h3>الفهرست كوبري — لا مستودع</h3>
+      <h3>الفهرست لا يستضيف الملفات</h3>
       <p>الملف يُفتح دائماً عند مصدره في المستودع الجامعي. بلا تسجيل، بلا إعلانات، وبلا بيع للبيانات.</p>
     </div>
     <div class="fbs">
