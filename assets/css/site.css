@@ -127,7 +127,9 @@ h1,h2,h3,h4{font-family:var(--fk);font-weight:800;line-height:1.35}
 .phead .meta b{color:var(--ink2);font-weight:700}
 
 /* ===== شارات ===== */
-.badges{display:flex;gap:5px;flex-wrap:wrap}
+.badges{display:flex;gap:5px;flex-wrap:nowrap;min-width:0;max-width:100%;overflow:hidden}
+.badges .b{flex:0 0 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.badges .b-topic{flex:0 1 auto;min-width:0}
 .b{font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:6px;white-space:nowrap}
 .b-type{background:var(--ems);color:var(--em2)}
 .b-lang{background:var(--p2);color:var(--soft);border:1px solid var(--ln)}
@@ -802,8 +804,8 @@ body.home.searching .hero{padding-bottom:16px}
 
 /* شارات البيانات الطويلة (المصدر/المجلة/الجامعة) كانت بتوسّع صفحة المقالة على الموبايل */
 @media(max-width:760px){
-  .badges{flex-wrap:wrap;min-width:0;max-width:100%}
-  .badges .b{white-space:normal;max-width:100%;overflow-wrap:anywhere;word-break:break-word;line-height:1.5}
+  .badges{flex-wrap:nowrap;min-width:0;max-width:100%;overflow:hidden}
+  .badges .b{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .rec-head{max-width:100%;overflow:hidden}
 }
 
