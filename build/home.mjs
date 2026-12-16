@@ -231,7 +231,21 @@ ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
     </div>
   </section>
 
-  <section class="surface">
+  <section id="results" hidden aria-live="polite">
+    <div class="results-head">
+      <div><h2 id="res-title">أحدث ما في الفهرست</h2><p id="res-sub">سجلات حقيقية من المستودعات الجامعية، الأحدث أولًا.</p></div>
+      <a class="cta-link" href="isced.html">تصفح كل التخصصات ←</a>
+    </div>
+    <div class="fam-row" id="families" hidden></div>
+    <div class="filters" id="filters" hidden></div>
+    <div class="loading-bar" id="loadbar"><i></i></div>
+    <div class="result-top"><span id="res-count"></span><span class="res-time" id="res-time"></span></div>
+    <ol class="cards" id="res-list"></ol>
+    <div class="more-wrap"><button class="res-more" id="res-more" style="display:none" type="button">المزيد</button></div>
+  </section>
+
+
+  <section class="surface browse-surface">
     <div class="families-section">
       <div class="section-header">
         <div class="section-title">
@@ -262,7 +276,7 @@ ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
     </div>
   </section>
 
-  <section class="surface">
+  <section class="surface feed-surface">
     <div class="workspace-grid">
       <main>
         <div class="feed-header">
@@ -297,19 +311,6 @@ ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
         </div>
       </aside>
     </div>
-  </section>
-
-  <section id="results" hidden aria-live="polite">
-    <div class="results-head">
-      <div><h2 id="res-title">أحدث ما في الفهرست</h2><p id="res-sub">سجلات حقيقية من المستودعات الجامعية، الأحدث أولًا.</p></div>
-      <a class="cta-link" href="isced.html">تصفح كل التخصصات ←</a>
-    </div>
-    <div class="fam-row" id="families" hidden></div>
-    <div class="filters" id="filters" hidden></div>
-    <div class="loading-bar" id="loadbar"><i></i></div>
-    <div class="result-top"><span id="res-count"></span><span class="res-time" id="res-time"></span></div>
-    <ol class="cards" id="res-list"></ol>
-    <div class="more-wrap"><button class="res-more" id="res-more" style="display:none" type="button">المزيد</button></div>
   </section>
 
   <noscript><div class="surface" style="padding:16px;"><p><strong>البحث محتاج جافاسكربت مفعّل.</strong> تقدر توصل للسجلات من <a href="isced.html">صفحة التخصصات</a> أو <a href="universities.html">صفحة الجامعات</a>.</p></div></noscript>

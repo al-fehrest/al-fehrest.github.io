@@ -27,7 +27,7 @@ function cleanDept(v) {
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://osamafwz.github.io/alfihrist';
 const SLOGAN = 'الفهرست: مفتاح الرسالة';
-const LOGO = 'assets/logo-gold-96.png';
+const LOGO = 'assets/logo-96.png';
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const PER_PAGE = 30;
 // cache-busting version for static assets: changes whenever css/js change
@@ -331,7 +331,7 @@ const homeJson = JSON.stringify({
     },
     {
       '@type': 'Organization', '@id': BASE + '/#organization', name: 'الفهرست', alternateName: 'Al-Fihrist',
-      url: BASE + '/', logo: { '@type': 'ImageObject', url: BASE + '/assets/logo-gold-96.png' },
+      url: BASE + '/', logo: { '@type': 'ImageObject', url: BASE + '/assets/logo-96.png' },
     },
   ],
 });
