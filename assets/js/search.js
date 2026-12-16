@@ -385,6 +385,7 @@ function boot() {
     if (!l) return;
     state.lang = l.getAttribute('data-lang');
     state.page = 1;
+    if (input.value.trim()) kick(0, true);
   });
   $('#filters').addEventListener('change', e => {
     if (e.target.id === 'f-deg') state.deg = e.target.value;
@@ -393,6 +394,8 @@ function boot() {
     if (e.target.id === 'f-year') state.year = e.target.value;
     if (e.target.id === 'f-sort') state.sort = e.target.value;
     state.page = 1;
+    // تغيير الفلتر لازم يعيد النتائج فورًا بدل ما يستنى ضغط «ابحث»
+    if (input.value.trim()) kick(0, true);
   });
 
   document.addEventListener('click', e => {

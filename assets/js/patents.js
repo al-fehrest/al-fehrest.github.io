@@ -166,6 +166,16 @@ if (pform) pform.addEventListener('submit', e => {
   const qv = $('q').value.trim();
   qv ? search(qv) : latest();
 });
+// تغيير أي فلتر يعيد النتائج فورًا
+['provider','lang','sort'].forEach(id => {
+  const el = $(id);
+  if (!el) return;
+  el.addEventListener('change', () => {
+    state.page = PAGE;
+    const qv = $('q').value.trim();
+    qv ? search(qv) : latest();
+  });
+});
 $('more').addEventListener('click', () => { state.page += PAGE; render(); });
 $('reset').addEventListener('click', () => { $('q').value = ''; $('provider').value = ''; $('lang').value = ''; $('sort').value = 'new'; state.page = PAGE; latest(); });
 init();
