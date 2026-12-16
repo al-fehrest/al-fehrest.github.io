@@ -15,6 +15,17 @@
     window.SITE.texts = texts;
     window.SITE.limits = Object.assign({ cards_per_page: 20, home_family_cards: 5, home_latest_cards: 20 }, limits);
 
+    // مفاتيح مربوطة بمحدِّدات جاهزة (تشتغل على الصفحات الحالية من غير بناء)
+    const SEL = {
+      'home.hero_title': '.hero .ah h3',
+      'callout.title': '.fb .fbt h3',
+      'callout.text': '.fb .fbt p'
+    };
+    for (const [key, sel] of Object.entries(SEL)) {
+      const v = texts[key];
+      if (v == null || v === '') continue;
+      document.querySelectorAll(sel).forEach(el => { if (!el.hasAttribute('data-site')) el.textContent = v; });
+    }
     document.querySelectorAll('[data-site]').forEach(el => {
       const v = get(el.getAttribute('data-site'), texts);
       if (v != null && v !== '') el.textContent = v;
