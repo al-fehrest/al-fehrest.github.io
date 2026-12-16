@@ -2883,24 +2883,52 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 176667
+  },
+  {
+   "at": "2026-12-16T05:55:11.179Z",
+   "file": "toubkal_ingest6.json",
+   "source": "toubkal",
+   "university": "جامعة القاضي عياض",
+   "country": "المغرب",
+   "received": 337,
+   "prepared": 6,
+   "added": 6,
+   "duplicates": 331,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 176673
+  },
+  {
+   "at": "2026-12-16T05:57:44.883Z",
+   "file": "toubkal_ingest7.json",
+   "source": "toubkal",
+   "university": "جامعة القاضي عياض",
+   "country": "المغرب",
+   "received": 599,
+   "prepared": 0,
+   "added": 0,
+   "duplicates": 599,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 176673
   }
  ],
  "lastSource": "toubkal",
  "lastBatch": {
-  "at": "2026-12-16T05:49:29.774Z",
-  "file": "toubkal_ingest5.json",
+  "at": "2026-12-16T05:57:44.883Z",
+  "file": "toubkal_ingest7.json",
   "source": "toubkal",
   "university": "جامعة القاضي عياض",
   "country": "المغرب",
-  "received": 236,
-  "prepared": 1,
-  "added": 1,
-  "duplicates": 235,
+  "received": 599,
+  "prepared": 0,
+  "added": 0,
+  "duplicates": 599,
   "invalid": 0,
   "rejectedNotPdf": 0,
-  "totalAfter": 176667
+  "totalAfter": 176673
  },
- "updated": "2026-12-16T05:49:29.774Z",
- "totalRecords": 176667,
+ "updated": "2026-12-16T05:57:44.883Z",
+ "totalRecords": 176673,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
