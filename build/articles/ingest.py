@@ -196,15 +196,25 @@ def write_all(recs):
     os.makedirs(os.path.join(ART, 'abs'), exist_ok=True)
     for name in os.listdir(os.path.join(ART, 'meta')):
         os.remove(os.path.join(ART, 'meta', name))
-    for name in os.listdir(os.path.join(ART, 'abs')):
-        os.remove(os.path.join(ART, 'abs', name))
     for s, rows in shards.items():
         with open(os.path.join(ART, 'meta', s + '.json'), 'w', encoding='utf-8') as f:
             json.dump(rows, f, ensure_ascii=False, separators=(',', ':'))
-        ab = {r[0]: ABS[r[0]] for r in rows if r[0] in ABS}
-        if ab:
-            with open(os.path.join(ART, 'abs', s + '.json'), 'w', encoding='utf-8') as f:
-                json.dump(ab, f, ensure_ascii=False, separators=(',', ':'))
+        # دمج مع الشارد الموجود: الدفعات السابقة (EKB) بتحمل ملخصات مش في السجل نفسه
+        ap = os.path.join(ART, 'abs', s + '.json.gz')
+        cur = {}
+        if os.path.exists(ap):
+            try:
+                with gzip.open(ap, 'rt', encoding='utf-8') as f:
+                    cur = json.load(f)
+            except Exception:
+                cur = {}
+        for r in rows:
+            if r[0] in ABS:
+                cur[r[0]] = ABS[r[0]]
+        if cur:
+            with gzip.open(ap + '.tmp', 'wt', encoding='utf-8', compresslevel=6) as f:
+                json.dump(cur, f, ensure_ascii=False, separators=(',', ':'))
+            os.replace(ap + '.tmp', ap)
     return shards
 
 FACETS = {}
