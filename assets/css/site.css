@@ -773,8 +773,8 @@ body.searching #fam-cards,body.searching .famcards,body.searching #xfam-cross,bo
 
 /* السلوجان وسطر البحث: نصّ الحجم المحسوب + توسيط. مفيش أي لمسة للهيدر */
 .hero .hi-stack h1{font-size:17px;text-align:center}
-.hero .hi-stack .hdesc{font-size:7.75px;max-width:none;width:100%;text-align:center;white-space:nowrap}
+.hero .hdesc{font-size:10.85px;max-width:none;width:100%;text-align:center;white-space:nowrap;margin:8px 0 0}
 @media(max-width:720px){
   .hero .hi-stack h1{font-size:12px}
-  .hero .hi-stack .hdesc{font-size:7.75px}
+  .hero .hdesc{font-size:10.85px;margin:6px 0 0}
 }

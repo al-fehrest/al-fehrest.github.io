@@ -161,7 +161,6 @@ export function renderHome(ctx) {
   <div class="hi hi-stack">
     <div>
       <h1>بوابتك الرقمية إلى كنوز المعرفة العربية</h1>
-      <p class="hdesc">ابحث في ${num(total)} سجل علمي عربي… ووصول مباشر للمصدر</p>
     </div>
 
 
@@ -180,6 +179,8 @@ export function renderHome(ctx) {
       </div>
       <div class="af"><span>خمس عائلات · ${num(unisCount)} جامعة · 11 مجالًا</span><a href="isced.html">تصفح حسب التخصص</a></div>
     </aside>
+
+    <p class="hdesc">ابحث في ${num(total)} سجل علمي عربي… ووصول مباشر للمصدر</p>
 
     <form class="search" id="search-form" role="search" action="theses.html" method="get">
         <div class="sf">${ICON_SEARCH}<input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة…" autocomplete="off" spellcheck="false" aria-label="ابحث في الفهرست"></div>
