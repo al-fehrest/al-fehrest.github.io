@@ -330,6 +330,10 @@ async function renderResults() {
     : 'لا نتائج لـ <span class="q">«' + esc(state.q.trim()) + '»</span>';
   $('#res-time').textContent = (ms / 1000).toFixed(2) + ' ث';
   renderGroups(state.q);
+  // الرئيسية: شريط الأقسام + السرد الموحّد لازم يظهروا مع أي بحث (مش بس وقت الكتابة)
+  if (document.body.classList.contains('home') && state.q.trim()) {
+    try { await renderTypeBar(state.q, 'all'); } catch (e) {}
+  }
   renderFilters();
   const list = $('#res-list');
   const html = slice.map(r => {
