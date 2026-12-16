@@ -269,16 +269,16 @@ const YEAR_RANGE = (() => { const y = YEARS.filter(Boolean); return y.length ? `
 
 function header(rel, current) {
   const links = NAV.map(([h, l]) => `<a href="${rel}${h}"${current === h ? ' class="on"' : ''}>${l}</a>`).join('');
-  return `<header class="hdr"><div class="hin">
+  return `<header class="hdr" data-el="site.header" data-el-name="الهيدر"><div class="hin">
   <a class="brand" href="${rel}index.html"><span class="mark">${MARK_SVG}</span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
-  <nav class="nav" aria-label="التنقل الرئيسي">${links}</nav>
+  <nav class="nav" data-el="site.nav" data-el-name="قائمة التنقل" aria-label="التنقل الرئيسي">${links}</nav>
   <div class="hact"><a class="btn bg bsm" href="${rel}isced.html">التخصصات</a><a class="btn bp bsm" href="${rel}theses.html">بحث</a></div>
 </div></header>`;
 }
 
 function footerChrome(rel, current = '') {
   const G = num(GRAND());
-  return `<footer class="ft"><div class="fti">
+  return `<footer class="ft" data-el="site.footer" data-el-name="الفوتر"><div class="fti">
   <div class="ftop">
     <div class="fbrand">
       <a class="brand" href="${rel}index.html"><span class="mark">${MARK_SVG}</span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
@@ -708,7 +708,7 @@ const aboutHtml = head({
   <section class="panel"><h3>الملخصات</h3>
     <p class="rec-abs">الملخص بيظهر في صفحة الرسالة لو المستودع الأصلي بيوفّره. مش كل المستودعات بتوفر ملخصات، والسجلات اللي من غير ملخص بتظهر من غير القسم ده بدل ما نكتب حاجة من عندنا.</p></section>
   <div class="fb"><div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg></div>
-    <div class="fbt"><h3 data-site="callout.title">الفهرست لا يستضيف الملفات</h3><p data-site="callout.text">الملف يُفتح دائماً عند مصدره. بلا تسجيل، بلا إعلانات، وبلا بيع للبيانات.</p></div>
+    <div class="fbt"><h3 data-site="callout.title" data-el="site.callout-title" data-el-name="عنوان بلوك الفهارس">الفهرست لا يستضيف الملفات</h3><p data-site="callout.text" data-el="site.callout-text" data-el-name="نص بلوك الفهارس">الملف يُفتح دائماً عند مصدره. بلا تسجيل، بلا إعلانات، وبلا بيع للبيانات.</p></div>
     <div class="fbs"><div class="fb-s"><b>${num(UNIS.length)}</b><span>جامعة</span></div><div class="fb-s"><b>11</b><span>مجالًا</span></div><div class="fb-s"><b>5</b><span>عائلات</span></div></div></div>
 </main>
 ` + footer('', 'about.html');
@@ -963,3 +963,36 @@ try {
     updated: new Date().toISOString().slice(0, 10)
   }, null, 1));
 } catch (e) { console.error('stats.json failed', e.message); }
+
+// ── elements.json: كل عنصر ظاهر ليه data-el، بمعرّفه واسمه العربي ونصه ──
+try {
+  const pages = ['index.html', 'theses.html', 'books.html', 'articles.html', 'patents.html', 'magazines.html'];
+  const seen = new Map();
+  for (const pg of pages) {
+    let html = '';
+    try { html = fs.readFileSync(path.join(ROOT, pg), 'utf8'); } catch { continue; }
+    const re = /<([a-z0-9]+)([^>]*?)data-el="([^"]+)"([^>]*?)>/gi;
+    let m;
+    while ((m = re.exec(html))) {
+      const attrs = m[2] + m[4];
+      const id = m[3];
+      const nameM = /data-el-name="([^"]*)"/.exec(attrs);
+      const dataM = /data-data="1"/.test(attrs);
+      const phM = /data-site-ph="([^"]*)"/.test(attrs);
+      const textM = /data-site="([^"]*)"/.exec(attrs);
+      if (seen.has(id)) continue;
+      seen.set(id, {
+        id,
+        name: nameM ? nameM[1] : id,
+        page: pg,
+        tag: m[1].toLowerCase(),
+        editable: !dataM,
+        data: !!dataM,
+        placeholder: phM,
+        siteKey: textM ? textM[1] : null
+      });
+    }
+  }
+  fs.writeFileSync(path.join(ROOT, 'elements.json'), JSON.stringify({ generated: new Date().toISOString(), elements: [...seen.values()] }, null, 1));
+  console.log('elements.json: ' + seen.size + ' عنصر');
+} catch (e) { console.error('elements.json failed', e.message); }

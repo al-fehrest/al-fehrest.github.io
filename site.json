@@ -21,5 +21,6 @@
     "home_family_cards": 5,
     "home_latest_cards": 20,
     "hero_stats": 5
-  }
+  },
+  "elements": {}
 }

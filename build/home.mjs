@@ -171,23 +171,23 @@ export function renderHome(ctx) {
     </div>
 
     <aside class="aside">
-      <div class="ah"><h3 data-site="home.hero_title">مكتبة الفهرست بالأرقام</h3><span class="live"><i></i> محدّث</span></div>
+      <div class="ah"><h3 data-site="home.hero_title" data-el="home.hero-title" data-el-name="عنوان الكتلة الخضراء">مكتبة الفهرست بالأرقام</h3><span class="live" data-el="home.badge" data-el-name="شارة محدّث"><i></i> محدّث</span></div>
       <div class="sg">
-        <div class="sc"><div class="n">${num(thesesCount)}</div><div class="l">رسالة جامعية</div></div>
-        <div class="sc"><div class="n">${num(booksCount)}</div><div class="l">كتاب ومخطوطة</div></div>
-        <div class="sc"><div class="n">${num(artCount)}</div><div class="l">مقالة علمية</div></div>
-        <div class="sc"><div class="n">${num(magCount)}</div><div class="l">مجلة علمية</div></div>
-        <div class="sc"><div class="n">${num(patCount)}</div><div class="l">براءة اختراع</div></div>
+        <div class="sc" data-el="home.stat.theses" data-el-name="بلوك: رسالة جامعية"><div class="n" data-el="home.stat.theses.n" data-el-name="رقم الرسائل" data-data="1">${num(thesesCount)}</div><div class="l" data-el="home.stat.theses.l" data-el-name="ليبل الرسائل">رسالة جامعية</div></div>
+        <div class="sc" data-el="home.stat.books" data-el-name="بلوك: كتاب ومخطوطة"><div class="n" data-el="home.stat.books.n" data-el-name="رقم الكتب" data-data="1">${num(booksCount)}</div><div class="l" data-el="home.stat.books.l" data-el-name="ليبل الكتب">كتاب ومخطوطة</div></div>
+        <div class="sc" data-el="home.stat.articles" data-el-name="بلوك: مقالة علمية"><div class="n" data-el="home.stat.articles.n" data-el-name="رقم المقالات" data-data="1">${num(artCount)}</div><div class="l" data-el="home.stat.articles.l" data-el-name="ليبل المقالات">مقالة علمية</div></div>
+        <div class="sc" data-el="home.stat.mags" data-el-name="بلوك: مجلة علمية"><div class="n" data-el="home.stat.mags.n" data-el-name="رقم المجلات" data-data="1">${num(magCount)}</div><div class="l" data-el="home.stat.mags.l" data-el-name="ليبل المجلات">مجلة علمية</div></div>
+        <div class="sc" data-el="home.stat.patents" data-el-name="بلوك: براءة اختراع"><div class="n" data-el="home.stat.patents.n" data-el-name="رقم البراءات" data-data="1">${num(patCount)}</div><div class="l" data-el="home.stat.patents.l" data-el-name="ليبل البراءات">براءة اختراع</div></div>
         <div class="sc sc-total"><div class="n">${num(total)}</div><div class="l">إجمالي السجلات</div></div>
       </div>
-      <div class="af"><span>خمس عائلات · ${num(unisCount)} جامعة · 11 مجالًا</span><a href="isced.html">تصفح حسب التخصص</a></div>
+      <div class="af"><span data-el="home.hero-foot" data-el-name="سطر: خمس عائلات وجامعات" data-data="1">خمس عائلات · ${num(unisCount)} جامعة · 11 مجالًا</span><a href="isced.html" data-el="home.hero-foot-link" data-el-name="لينك تصفح حسب التخصص">تصفح حسب التخصص</a></div>
     </aside>
 
-    <p class="hdesc">ابحث في ${num(total)} سجل علمي عربي… ووصول مباشر للمصدر</p>
+    <p class="hdesc" data-el="home.search-hint" data-el-name="سطر: ابحث في السجلات" data-data="1">ابحث في ${num(total)} سجل علمي عربي… ووصول مباشر للمصدر</p>
 
     <form class="search" id="search-form" role="search" method="get">
-        <div class="sf">${ICON_SEARCH}<input id="q" name="q" type="search" data-site-ph="home.search_placeholder" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة…" autocomplete="off" spellcheck="false" aria-label="ابحث في الفهرست"></div>
-        <button class="sbtn" type="submit"><span data-site="home.search_button">ابحث الآن</span> ${ICON_ARROW}</button>
+        <div class="sf">${ICON_SEARCH}<input id="q" name="q" type="search" data-el="home.search-input" data-el-name="خانة البحث" data-site-ph="home.search_placeholder" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة…" autocomplete="off" spellcheck="false" aria-label="ابحث في الفهرست"></div>
+        <button class="sbtn" type="submit" data-el="home.search-button" data-el-name="زرار البحث"><span data-site="home.search_button">ابحث الآن</span> ${ICON_ARROW}</button>
       </form>
   </div>
 </section>
@@ -219,7 +219,7 @@ export function renderHome(ctx) {
     <div id="xgroups"></div>
 
   <section class="sec" id="fam-sec">
-    <div class="sh"><div><span class="sk">خمس عائلات محتوى</span><div class="st">تصفح حسب نوع المصدر</div></div>
+    <div class="sh"><div><span class="sk" data-el="home.fam-kicker" data-el-name="سطر فوق عنوان العائلات">خمس عائلات محتوى</span><div class="st" data-el="home.fam-title" data-el-name="عنوان قسم العائلات">تصفح حسب نوع المصدر</div></div>
       <a class="va" href="theses.html">كل السجلات (${num(total)}) ←</a></div>
     <div class="fam-grid">
       ${FAM.map(f => `<a class="fam-card" href="${f.href}">

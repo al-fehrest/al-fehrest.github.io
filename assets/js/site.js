@@ -51,6 +51,18 @@
       const cells = [...document.querySelectorAll('.hero .sg .sc')].filter(c => !c.classList.contains('sc-total'));
       cells.forEach((c, i) => { c.style.display = i < stats ? '' : 'none'; });
     }
+    const els = (cfg && cfg.elements) || {};
+    for (const id of Object.keys(els)) {
+      const v = els[id];
+      if (!v || typeof v.text !== 'string') continue;
+      let el = null;
+      try {
+        el = id.startsWith('sel:') ? document.querySelector(id.slice(4))
+           : document.querySelector('[data-el="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+      } catch (e) { el = null; }
+      if (!el || el.hasAttribute('data-data')) continue;
+      el.textContent = v.text;
+    }
     document.dispatchEvent(new CustomEvent('site-ready', { detail: window.SITE }));
   }
 

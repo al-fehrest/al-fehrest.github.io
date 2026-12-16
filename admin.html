@@ -167,7 +167,8 @@ const MAP = [
   { sel: '.hero', name: 'منطقة الهيرو', secs: ['green'] }
 ];
 
-const state = { values: {}, tokens: [], sections: [], site: {}, selected: null };
+const state = { values: {}, tokens: [], sections: [], site: {}, selected: null, els: {}, rules: {}, pickedEl: null };
+let ELMETA = {};
 const frame = document.getElementById('frame');
 const pageSel = document.getElementById('page');
 let TOKENS = null;
@@ -187,30 +188,25 @@ const toHex = v => {
 };
 
 /* ───── بناء المتحكّمات ───── */
-function renderPanel(sectionIds, note) {
+function sectionPanel(sec) {
+  const d = document.createElement('details'); d.className = 'sec'; d.open = true;
+  const sum = document.createElement('summary');
+  sum.innerHTML = '<span>' + sec.title + '</span>';
+  const reset = document.createElement('button');
+  reset.className = 'mini ghost'; reset.textContent = 'رجّع الافتراضي';
+  reset.onclick = e => { e.preventDefault(); resetSection(sec); };
+  sum.appendChild(reset); d.appendChild(sum);
+  const body = document.createElement('div'); body.className = 'body';
+  for (const t of sec.tokens) body.appendChild(rowFor(t));
+  d.appendChild(body);
+  return d;
+}
+
+function renderPanel(sectionIds) {
   const wrap = document.getElementById('controls');
   wrap.innerHTML = '';
-  if (note) {
-    const p = document.createElement('p'); p.className = 'note'; p.style.margin = '0 0 8px'; p.textContent = note;
-    wrap.appendChild(p);
-  }
   const secs = state.sections.filter(s => sectionIds.includes(s.id));
-  if (!secs.length) {
-    const p = document.createElement('p'); p.className = 'note'; p.textContent = 'مفيش متغيرات للعنصر ده.';
-    wrap.appendChild(p); return;
-  }
-  for (const sec of secs) {
-    const d = document.createElement('details'); d.className = 'sec'; d.open = true;
-    const sum = document.createElement('summary');
-    sum.innerHTML = '<span>' + sec.title + '</span>';
-    const reset = document.createElement('button');
-    reset.className = 'mini ghost'; reset.textContent = 'رجّع الافتراضي';
-    reset.onclick = e => { e.preventDefault(); resetSection(sec); };
-    sum.appendChild(reset); d.appendChild(sum);
-    const body = document.createElement('div'); body.className = 'body';
-    for (const t of sec.tokens) body.appendChild(rowFor(t));
-    d.appendChild(body); wrap.appendChild(d);
-  }
+  for (const sec of secs) wrap.appendChild(sectionPanel(sec));
   applyFilter();
 }
 
@@ -270,7 +266,7 @@ function saveDraft() {
   draftTimer = setTimeout(() => {
     try {
       if (!dirty) return;
-      localStorage.setItem(DRAFT_KEY, JSON.stringify({ values: state.values, site: state.site, ts: Date.now() }));
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ values: state.values, site: state.site, els: state.els, rules: state.rules, ts: Date.now() }));
       document.getElementById('draftbar').style.display = 'flex';
       document.getElementById('draftInfo').textContent = 'محفوظة تلقائيًا ' + new Date().toLocaleTimeString('ar-EG');
     } catch (e) {}
@@ -284,6 +280,8 @@ function restoreDraft() {
     if (!d || !d.ts) return;
     Object.assign(state.values, d.values || {});
     Object.assign(state.site, d.site || {});
+    Object.assign(state.els, d.els || {});
+    Object.assign(state.rules, d.rules || {});
     dirty = true;
     document.getElementById('draftbar').style.display = 'flex';
     document.getElementById('draftInfo').textContent = 'استرجعت مسودة من ' + new Date(d.ts).toLocaleString('ar-EG');
@@ -337,22 +335,152 @@ function entryFor(el) {
   }
   return null;
 }
+const GENERIC = [
+  { prop: 'font-size', label: 'حجم الخط', type: 'px', min: 8, max: 80 },
+  { prop: 'font-weight', label: 'وزن الخط', type: 'select', options: ['300', '400', '500', '600', '700', '800', '900'] },
+  { prop: 'color', label: 'لون النص', type: 'color' },
+  { prop: 'line-height', label: 'ارتفاع السطر', type: 'num', min: 0.8, max: 3, step: 0.05 },
+  { prop: 'text-align', label: 'المحاذاة', type: 'select', options: ['right', 'center', 'left', 'justify'] },
+  { prop: 'background-color', label: 'الخلفية', type: 'color' },
+  { prop: 'padding', label: 'الحشو', type: 'text' },
+  { prop: 'margin', label: 'المسافات الخارجية', type: 'text' },
+  { prop: 'border-radius', label: 'الاستدارة', type: 'px', min: 0, max: 60 },
+  { prop: 'border-width', label: 'سُمك الحدود', type: 'px', min: 0, max: 10 },
+  { prop: 'width', label: 'العرض', type: 'text' },
+  { prop: 'height', label: 'الارتفاع', type: 'text' }
+];
+
+function setRule(id, el, prop, val) {
+  if (val === '' || val == null) return;
+  state.rules[id] = state.rules[id] || {};
+  state.rules[id][prop] = val;
+  el.style.setProperty(prop, val);
+  dirty = true; saveDraft();
+  document.getElementById('state').textContent = 'تغيير غير منشور';
+}
+
+function genericPanel(el, id, name) {
+  const d = document.createElement('details'); d.className = 'sec'; d.open = true;
+  const sum = document.createElement('summary');
+  sum.innerHTML = '<span>خصائص العنصر: ' + name + '</span>';
+  const reset = document.createElement('button');
+  reset.className = 'mini ghost'; reset.textContent = 'رجّع الافتراضي';
+  reset.onclick = ev => {
+    ev.preventDefault();
+    delete state.rules[id];
+    for (const g of GENERIC) el.style.removeProperty(g.prop);
+    dirty = true; saveDraft();
+    document.getElementById('state').textContent = 'رجّعت الافتراضي';
+  };
+  sum.appendChild(reset); d.appendChild(sum);
+  const body = document.createElement('div'); body.className = 'body';
+  const info = document.createElement('p'); info.className = 'note';
+  info.textContent = 'المعرّف: ' + id + (el.hasAttribute('data-data') ? ' — النص جاي من الداتا، الشكل بس اللي بيتحكم فيه' : '');
+  body.appendChild(info);
+
+  if (!el.hasAttribute('data-data') && !el.hasAttribute('data-site-ph') && el.children.length === 0) {
+    const row = document.createElement('div'); row.className = 'row wide';
+    const lab = document.createElement('label'); lab.textContent = 'النص';
+    const inp = document.createElement('input'); inp.type = 'text';
+    inp.value = state.els[id] !== undefined ? state.els[id] : el.textContent.trim();
+    inp.addEventListener('input', () => {
+      state.els[id] = inp.value;
+      el.textContent = inp.value;
+      dirty = true; saveDraft();
+      document.getElementById('state').textContent = 'تغيير غير منشور';
+    });
+    row.appendChild(lab); row.appendChild(inp); body.appendChild(row);
+  }
+
+  for (const g of GENERIC) {
+    const row = document.createElement('div'); row.className = 'row';
+    row.dataset.search = (g.label + ' ' + g.prop).toLowerCase();
+    const lab = document.createElement('label'); lab.textContent = g.label;
+    const ctl = document.createElement('div'); ctl.className = 'ctl';
+    const cur = (state.rules[id] && state.rules[id][g.prop]) || getComputedStyle(el).getPropertyValue(g.prop) || '';
+    let input;
+    if (g.type === 'color') {
+      input = document.createElement('input'); input.type = 'color'; input.value = toHex(cur);
+      input.addEventListener('input', () => setRule(id, el, g.prop, input.value));
+    } else if (g.type === 'px' || g.type === 'num') {
+      input = document.createElement('input'); input.type = 'range';
+      input.min = g.min; input.max = g.max; input.step = g.step || (g.type === 'px' ? 1 : 0.05);
+      input.value = parseFloat(cur) || 0;
+      const num = document.createElement('input'); num.type = 'number';
+      num.min = g.min; num.max = g.max; num.step = input.step; num.value = parseFloat(cur) || 0;
+      input.addEventListener('input', () => { num.value = input.value; setRule(id, el, g.prop, g.type === 'px' ? input.value + 'px' : input.value); });
+      num.addEventListener('input', () => { input.value = num.value; setRule(id, el, g.prop, g.type === 'px' ? num.value + 'px' : num.value); });
+      ctl.appendChild(input); ctl.appendChild(num);
+      row.appendChild(lab); row.appendChild(ctl); body.appendChild(row); continue;
+    } else if (g.type === 'select') {
+      input = document.createElement('select');
+      g.options.forEach(o => { const op = document.createElement('option'); op.value = o; op.textContent = o; input.appendChild(op); });
+      input.value = String(cur).trim();
+      input.addEventListener('change', () => setRule(id, el, g.prop, input.value));
+    } else {
+      input = document.createElement('input'); input.type = 'text'; input.value = cur;
+      input.addEventListener('input', () => setRule(id, el, g.prop, input.value));
+    }
+    ctl.appendChild(input);
+    row.appendChild(lab); row.appendChild(ctl); body.appendChild(row);
+  }
+  d.appendChild(body);
+  return d;
+}
+
+function cssPath(el) {
+  const parts = [];
+  let cur = el;
+  while (cur && cur.nodeType === 1 && parts.length < 6) {
+    if (cur.id) { parts.unshift(cur.tagName.toLowerCase() + '#' + cur.id); break; }
+    let p = cur.tagName.toLowerCase();
+    if (cur.className && typeof cur.className === 'string') {
+      const cls = cur.className.trim().split(/\s+/).filter(Boolean).slice(0, 3);
+      if (cls.length) p += '.' + cls.join('.');
+    }
+    const parent = cur.parentElement;
+    if (parent) {
+      const sibs = [...parent.children].filter(x => x.tagName === cur.tagName);
+      if (sibs.length > 1) p += ':nth-of-type(' + (sibs.indexOf(cur) + 1) + ')';
+    }
+    parts.unshift(p);
+    cur = parent;
+  }
+  return parts.join(' > ');
+}
+
 function pickFromFrame(el) {
   const hit = entryFor(el);
-  if (!hit) {
-    document.getElementById('selName').textContent = 'عنصر من غير متغيرات';
-    document.getElementById('selHint').textContent = 'مفيش متغيرات للعنصر ده — دوس على عنصر تاني.';
-    renderPanel([]);
-    return;
+  const host = hit ? hit.el : el;
+  const id = host.getAttribute('data-el') || el.getAttribute('data-el') || ('sel:' + cssPath(host));
+  const name = (id && ELMETA[id] && ELMETA[id].name) || host.getAttribute('data-el-name') || (hit ? hit.m.name : el.tagName.toLowerCase());
+  state.pickedEl = host;
+  state.selected = hit ? hit.m : null;
+  document.getElementById('selName').textContent = name;
+  document.getElementById('selHint').textContent = (hit && hit.direct) ? 'العنصر المحدد' : (hit ? 'دي متغيرات: ' + hit.m.name : 'خصائص العنصر');
+  const wrap = document.getElementById('controls');
+  wrap.innerHTML = '';
+  if (hit) {
+    for (const sec of state.sections.filter(x => hit.m.secs.includes(x.id))) wrap.appendChild(sectionPanel(sec));
   }
-  state.selected = hit.m;
-  document.getElementById('selName').textContent = hit.m.name;
-  document.getElementById('selHint').textContent = hit.direct ? 'العنصر المحدد' : 'مفيش متغيرات للعنصر ده، دي متغيرات: ' + hit.m.name;
-  renderPanel(hit.m.secs);
+  if (id) wrap.appendChild(genericPanel(host, id, name));
+  else {
+    const p = document.createElement('p'); p.className = 'note';
+    p.textContent = 'العنصر ده مش متعَلَّم بـ data-el — جرّب عنصر تاني جواه.';
+    wrap.appendChild(p);
+  }
+  applyFilter();
   try {
     const doc = frame.contentDocument;
     doc.querySelectorAll('.fh-pick').forEach(x => x.classList.remove('fh-pick'));
-    hit.el.classList.add('fh-pick');
+    host.classList.add('fh-pick');
+  } catch (e) {}
+}
+
+async function loadElements() {
+  try {
+    const j = await fetch('elements.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json());
+    for (const e of (j.elements || [])) ELMETA[e.id] = e;
   } catch (e) {}
 }
 document.getElementById('btnResetSel').onclick = () => {
@@ -402,6 +530,23 @@ function wirePicker() {
       ev.preventDefault(); ev.stopPropagation();
       pickFromFrame(ev.target);
     }, true);
+    doc.addEventListener('dblclick', ev => {
+      const el = ev.target.closest('[data-el]');
+      if (!el || el.hasAttribute('data-data')) return;
+      ev.preventDefault(); ev.stopPropagation();
+      el.setAttribute('contenteditable', 'true');
+      el.focus();
+      const done = () => {
+        el.removeAttribute('contenteditable');
+        const id = el.getAttribute('data-el');
+        state.els[id] = el.textContent.trim();
+        dirty = true; saveDraft();
+        pickFromFrame(el);
+        document.getElementById('state').textContent = 'تغيير غير منشور';
+      };
+      el.addEventListener('blur', done, { once: true });
+      el.addEventListener('keydown', ke => { if (ke.key === 'Enter') { ke.preventDefault(); el.blur(); } });
+    }, true);
   } catch (e) {}
 }
 
@@ -429,7 +574,22 @@ function applyPreview() {
     }
   } catch (e) {}
 }
-frame.addEventListener('load', () => setTimeout(() => { applyPreview(); wirePicker(); }, 350));
+frame.addEventListener('load', () => setTimeout(() => {
+  applyPreview();
+  wirePicker();
+  try {
+    const doc = frame.contentDocument;
+    const find = id => id.startsWith('sel:') ? doc.querySelector(id.slice(4)) : doc.querySelector('[data-el="' + id + '"]');
+    for (const [id, props] of Object.entries(state.rules)) {
+      const el = find(id);
+      if (el) for (const [k, v] of Object.entries(props)) el.style.setProperty(k, v);
+    }
+    for (const [id, text] of Object.entries(state.els)) {
+      const el = find(id);
+      if (el && !el.hasAttribute('data-data')) el.textContent = text;
+    }
+  } catch (e) {}
+}, 350));
 document.getElementById('desk').onclick = () => { frame.classList.remove('mob'); frame.style.width = '100%'; };
 document.getElementById('mob').onclick = () => { frame.classList.add('mob'); frame.style.width = '390px'; };
 document.getElementById('reload').onclick = () => { loadCurrent(); frame.src = pageSel.value + '?t=' + Date.now(); };
@@ -466,6 +626,7 @@ async function boot() {
   } catch (e) { log('تعذّر تحميل design-tokens.json', 'err'); return; }
   state.sections = TOKENS.sections;
   state.tokens = TOKENS.sections.flatMap(s => s.tokens);
+  await loadElements();
   renderPanel([]);
   await loadCurrent();
   restoreDraft();
@@ -497,6 +658,17 @@ function buildThemeCss(currentText) {
   }
   out.push('  --search-max:var(--search-w);');
   out.push('}');
+  const ruleIds = Object.keys(state.rules);
+  if (ruleIds.length) {
+    out.push('');
+    out.push('/* تعديلات عناصر */');
+    for (const id of ruleIds) {
+      const props = state.rules[id];
+      const decl = Object.keys(props).map(k => k + ':' + props[k]).join(';');
+      const sel = id.startsWith('sel:') ? id.slice(4) : '[data-el="' + id + '"]';
+      out.push(sel + '{' + decl + '}');
+    }
+  }
   return out.join('\n') + '\n';
 }
 
@@ -523,13 +695,16 @@ document.getElementById('btnPublish').onclick = async () => {
     const cur = await gh('/contents/assets/css/theme.css?ref=' + BRANCH);
     const curText = new TextDecoder().decode(Uint8Array.from(atob(cur.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
     const files = [['assets/css/theme.css', buildThemeCss(curText)]];
-    if (Object.keys(state.site).length) {
+    if (Object.keys(state.site).length || Object.keys(state.els).length) {
       const curSite = await gh('/contents/site.json?ref=' + BRANCH);
       const siteText = new TextDecoder().decode(Uint8Array.from(atob(curSite.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
       const siteObj = JSON.parse(siteText);
-      siteObj.texts = siteObj.texts || {}; siteObj.limits = siteObj.limits || {};
+      siteObj.texts = siteObj.texts || {}; siteObj.limits = siteObj.limits || {}; siteObj.elements = siteObj.elements || {};
       for (const [k, v] of Object.entries(state.site)) {
         if (k.startsWith('limits.')) siteObj.limits[k.slice(7)] = v; else siteObj.texts[k] = v;
+      }
+      for (const [id, text] of Object.entries(state.els)) {
+        siteObj.elements[id] = Object.assign({}, siteObj.elements[id], { text });
       }
       files.push(['site.json', JSON.stringify(siteObj, null, 2) + '\n']);
     }
