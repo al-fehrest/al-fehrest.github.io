@@ -773,10 +773,10 @@ body.searching #fam-cards,body.searching .famcards,body.searching #xfam-cross,bo
 
 /* السلوجان وسطر البحث: نصّ الحجم المحسوب + توسيط. مفيش أي لمسة للهيدر */
 .hero .hi-stack h1{font-size:17px;text-align:center}
-.hero .hdesc{font-size:10.85px;max-width:none;width:100%;text-align:center;white-space:nowrap;margin:8px 0 0}
+.hero .hdesc{font-size:11.718px;max-width:none;width:100%;text-align:center;white-space:nowrap;margin:8px 0 0}
 @media(max-width:720px){
   .hero .hi-stack h1{font-size:12px}
-  .hero .hdesc{font-size:10.85px;margin:6px 0 0}
+  .hero .hdesc{font-size:11.718px;margin:6px 0 0}
 }
 
 /* الرئيسية: السلوجان مخفي مؤقتًا، والكتلة الخضراء ملزوقة في الهيدر من تحت */
