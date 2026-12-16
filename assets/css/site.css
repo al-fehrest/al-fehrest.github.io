@@ -717,3 +717,28 @@ a.famcard:hover b{color:#0f766e !important}
 .footer a{color:#0f172a !important}
 .footer a:hover{color:#0f766e !important}
 .footer-bottom{border-top-color:#e1e7ef !important;color:#64748b !important}
+
+/* --- ضبط تخطيط الهيرو في الصفحات الداخلية (خانة بحث بعرض كامل + صف أرقام مرتّب) --- */
+.hero-inner{padding:26px 0 24px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.hero-lead-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-lead{font-size:clamp(21px,2.6vw,30px) !important;line-height:1.4;margin:0 !important}
+.hero-stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hstat{padding:6px 12px;border-radius:10px;min-width:92px}
+.hstat span{font-size:15px}
+.hstat b{font-size:11px}
+.hero .searchbox{display:flex;align-items:center;gap:8px;width:100% !important;max-width:none !important;height:auto !important;min-height:54px;padding:7px 9px;border-radius:15px;background:#fff !important}
+.hero .searchbox .glass{font-size:17px;padding:0 8px;color:#0f766e}
+.hero .searchbox input{flex:1 1 auto;min-width:0;height:38px;font-size:14px;color:#0f172a !important}
+.hero .searchbox button[type="submit"]{flex:0 0 auto;height:38px;padding:0 20px;border-radius:10px;font-size:13.5px;font-weight:600;background:#0f766e !important;color:#fff !important}
+.hero .searchbox button[type="submit"]:hover{background:#115e59 !important}
+.hero .searchbox .search-clear{align-self:center;font-size:20px}
+@media(max-width:640px){
+  .hero-inner{padding:18px 0 16px}
+  .hero-lead{font-size:20px !important}
+  .hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;width:100%}
+  .hstat{min-width:0}
+  .hero .searchbox{min-height:48px}
+  .hero .searchbox input{height:34px;font-size:13px}
+  .hero .searchbox button[type="submit"]{height:34px;padding:0 14px;font-size:12.5px}
+}
