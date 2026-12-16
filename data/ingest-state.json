@@ -2841,24 +2841,38 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 176665
+  },
+  {
+   "at": "2026-12-16T05:44:34.548Z",
+   "file": "toubkal_ingest3.json",
+   "source": "toubkal",
+   "university": "جامعة القاضي عياض",
+   "country": "المغرب",
+   "received": 600,
+   "prepared": 0,
+   "added": 0,
+   "duplicates": 600,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 176665
   }
  ],
  "lastSource": "toubkal",
  "lastBatch": {
-  "at": "2026-12-16T05:35:18.046Z",
-  "file": "toubkal_ingest.json",
+  "at": "2026-12-16T05:44:34.548Z",
+  "file": "toubkal_ingest3.json",
   "source": "toubkal",
   "university": "جامعة القاضي عياض",
   "country": "المغرب",
-  "received": 1200,
-  "prepared": 80,
-  "added": 80,
-  "duplicates": 1120,
+  "received": 600,
+  "prepared": 0,
+  "added": 0,
+  "duplicates": 600,
   "invalid": 0,
   "rejectedNotPdf": 0,
   "totalAfter": 176665
  },
- "updated": "2026-12-16T05:35:18.046Z",
+ "updated": "2026-12-16T05:44:34.548Z",
  "totalRecords": 176665,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
