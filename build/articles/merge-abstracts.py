@@ -66,7 +66,8 @@ def main():
                 cur = json.load(f)
         changed = False
         for doi, ab in items.items():
-            if cur.get(doi) == ab:
+            prev = cur.get(doi)
+            if prev is not None and len(prev) >= len(ab):
                 unchanged += 1
                 continue
             cur[doi] = ab
