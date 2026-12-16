@@ -164,9 +164,8 @@ export function renderHome(ctx) {
 <section class="hero">
   <div class="hi">
     <div>
-      <div class="eyebrow"><i></i> كوبري بين الباحث العربي والمصدر</div>
-      <h1>ابحث في <em>${num(total)} سجل</em> علمي عربي… ووصول مباشر للمصدر</h1>
-      <p class="hdesc">رسائل جامعية، كتب ومخطوطات، مقالات محكمة، مجلات وبراءات — <strong>كل سجل بملخصه وتحميل مباشر من المصدر</strong>، بدون تسجيل ولا إعلانات. موجّه للباحث وطالب الدراسات العليا والأستاذ الجامعي.</p>
+      <h1>بوابتك الرقمية إلى كنوز المعرفة العربية</h1>
+      <p class="hdesc">ابحث في ${num(total)} سجل علمي عربي… ووصول مباشر للمصدر</p>
 
       <form class="search" id="search-form" role="search" action="theses.html" method="get">
         <div class="sf">${ICON_SEARCH}<input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة…" autocomplete="off" spellcheck="false" aria-label="ابحث في الفهرست"></div>
