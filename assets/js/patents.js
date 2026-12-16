@@ -124,7 +124,9 @@ async function search(q) {
     cur = next;
     if (!cur.size) break;
   }
-  const refs = [...cur].slice(0, 300).map(d => d.split(':'));
+  // لو فيه فلتر نشط: الفلترة على مستوى الـrefs قبل التحميل، وسقف أعلى للتحميل
+  const filtering = !!($('provider').value || $('lang').value);
+  const refs = [...cur].slice(0, filtering ? 3000 : 300).map(d => d.split(':'));
   const recs = await records(refs);
   if (seq !== state.seq) return;
   let rows = recs;
@@ -159,7 +161,7 @@ async function init() {
 
 let timer = null;
 // البحث بيبدأ بـ«ابحث» بس — الفورم كان onsubmit="return false" ومفيهوش أي مستمع
-const pform = document.getElementById('f');
+const pform = document.getElementById('search-form') || document.getElementById('f');
 if (pform) pform.addEventListener('submit', e => {
   e.preventDefault();
   state.page = PAGE;

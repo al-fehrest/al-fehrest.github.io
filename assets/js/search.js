@@ -320,7 +320,7 @@ function renderEmpty() {
   if (rsBox) { rsBox.hidden = false; setTimeout(function(){ if (rsBox.hidden) rsBox.hidden = false; }, 500); }
   const onHome = /(^\/|index\.html)$/.test(location.pathname);
   showZeroHint(state.q, onHome ? null : 'theses');
-  $('#res-list').innerHTML = '<li class="res-empty"><strong>لا توجد نتائج للكلمة: «' + esc(state.q) + '»</strong>'
+  $('#res-list').innerHTML = '<li class="res-empty"><strong>لا توجد نتائج للكلمة: «' + esc(state.q) + '»</strong><br>'
     + 'لا توجد رسالة تحتوي هذه الكلمة ولا جذرها. جرّب كلمة أخرى، أو شوف <a href="topics.html">التخصصات</a>.'
     + '<div><button class="res-more" id="try-loose" type="button">جرّب البحث المتساهل</button></div></li>';
   const lb = $('#try-loose');
