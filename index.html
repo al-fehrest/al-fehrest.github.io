@@ -57,13 +57,6 @@
         <button class="sbtn" type="submit">ابحث الآن <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
 
-      <div class="hints"><b>جرّب:</b>
-        <a class="chip" href="theses.html?q=%D8%A7%D9%84%D9%84%D8%BA%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9">اللغة العربية</a>
-        <a class="chip" href="theses.html?q=%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A">الذكاء الاصطناعي</a>
-        <a class="chip" href="theses.html?q=%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B1%D9%86">الفقه المقارن</a>
-        <a class="chip" href="theses.html?q=%D9%87%D9%86%D8%AF%D8%B3%D8%A9%20%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D9%8A%D8%A7%D8%AA">هندسة البرمجيات</a>
-        <a class="chip" href="theses.html?q=%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AF%D8%A7%D9%85%D8%A9">التنمية المستدامة</a>
-      </div>
     </div>
 
     <aside class="aside">
@@ -91,10 +84,22 @@
 
 <main class="wrap">
 
+  <div id="picks" hidden></div>
+  <section class="sec results-section" id="results" hidden>
+    <div class="sh"><div><span class="sk" id="res-sub"></span><div class="st" id="res-title"></div></div></div>
+    <div class="result-top"><span class="res-count" id="res-count"></span><span class="res-time" id="res-time"></span></div>
+    <div class="filters" id="filters"></div>
+    <div class="ld-bar" id="loadbar"><i></i></div>
+    <div class="cards" id="res-list"></div>
+    <div class="more-wrap"><button class="res-more" id="res-more" type="button" style="display:none">المزيد</button></div>
+    <nav class="pager" id="res-pager"></nav>
+  </section>
+  <div id="xgroups"></div>
+
   <section class="sec">
     <div class="sh"><div><span class="sk">خمس عائلات محتوى</span><div class="st">تصفح حسب نوع المصدر</div></div>
       <a class="va" href="theses.html">كل السجلات (428,476) ←</a></div>
-    <div class="fam-grid">
+    <div class="fam-grid" id="fam-cards">
       <a class="fam-card" href="theses.html">
         <span class="fam-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6"/></svg></span>
         <span class="fam-name">الرسائل العلمية</span>
@@ -304,5 +309,8 @@
 </nav>
 
 <script src="assets/js/page.js?v=623389af0a" defer></script>
+<script src="assets/js/loading.js?v=0031d5a200"></script>
+<script type="module" src="assets/js/search.js?v=623389af0a"></script>
+<script type="module" src="assets/js/xfam.js?v=623389af0a"></script>
 </body>
 </html>

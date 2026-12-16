@@ -82,7 +82,6 @@ ${header('', file)}
 </div></div>
 <main class="wrap">
 ${searchForm(file, inputId, ph)}
-  <div class="hints"><b>اقتراحات:</b> ${chips(file)}</div>
 ${body}
 ${fbBand(num, UNIS.length, repos)}
 </main>
