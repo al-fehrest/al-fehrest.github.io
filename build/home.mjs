@@ -184,7 +184,7 @@ export function renderHome(ctx) {
 
     <p class="hdesc">ابحث في ${num(total)} سجل علمي عربي… ووصول مباشر للمصدر</p>
 
-    <form class="search" id="search-form" role="search" action="theses.html" method="get">
+    <form class="search" id="search-form" role="search" method="get">
         <div class="sf">${ICON_SEARCH}<input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة…" autocomplete="off" spellcheck="false" aria-label="ابحث في الفهرست"></div>
         <button class="sbtn" type="submit">ابحث الآن ${ICON_ARROW}</button>
       </form>

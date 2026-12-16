@@ -62,6 +62,24 @@ async function ensureDocs(ids) {
   }));
 }
 
+async function famLive(q) {
+  const isHome = document.body.classList.contains('home');
+  const v = String(q || '').trim();
+  try { await renderFamCards(v); } catch (e) {}
+  if (!isHome) return;
+  const old = document.getElementById('fam-empty');
+  if (old) old.remove();
+  if (!v) return;
+  const el = document.getElementById('fam-cards');
+  if (el && !el.hidden && el.querySelector('a.famcard')) return;
+  const msg = document.createElement('p');
+  msg.id = 'fam-empty';
+  msg.style.cssText = 'text-align:center;color:var(--soft,#6b7280);font-size:14.5px;padding:14px 16px;margin:0';
+  msg.textContent = 'لا توجد نتائج للكلمة «' + v + '» في الفهرست. جرّب كلمة أقل أو أعم.';
+  const anchorEl = el || document.querySelector('.hero') || document.body;
+  anchorEl.insertAdjacentElement('afterend', msg);
+}
+
 async function runSearch(q) {
   const seq = ++state.seq;
   const toks = tokenize(q);
@@ -71,7 +89,7 @@ async function runSearch(q) {
   const isHome = document.body.classList.contains('home');
   if (rsEl) rsEl.hidden = isHome ? true : toks.length === 0;
   const tpEl2 = document.getElementById('topics'); if (tpEl2) tpEl2.hidden = toks.length > 0;
-  try { renderFamCards(q); } catch (e) {}
+  famLive(q);
   if (!toks.length) {
     $('#res-list').innerHTML = window.__DEFAULT_CARDS || ''; $('#res-count').textContent = ''; $('#filters').innerHTML = '';
     const pg0 = $('#res-pager'); if (pg0) pg0.innerHTML = '';
@@ -372,7 +390,13 @@ function boot() {
     }, delay);
   };
   // مفيش بحث حي: الكتابة بتظهر بس زرار المسح، والبحث بيبدأ بـ«ابحث الآن» أو Enter
-  input.addEventListener('input', () => box.classList.toggle('has-value', !!input.value));
+  let famTimer = null;
+  input.addEventListener('input', () => {
+    box.classList.toggle('has-value', !!input.value);
+    if (!document.body.classList.contains('home')) return;
+    clearTimeout(famTimer);
+    famTimer = setTimeout(() => famLive(input.value), 300);
+  });
   form.addEventListener('submit', e => { e.preventDefault(); kick(0, false); });
   const clear = $('#clear');
   if (clear) clear.addEventListener('click', () => { input.value = ''; kick(0); input.focus(); });
