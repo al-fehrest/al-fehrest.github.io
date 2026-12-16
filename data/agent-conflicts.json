@@ -1,0 +1,44 @@
+{
+ "classify": {
+  "at": "2026-12-16T21:41:41.690Z",
+  "conflicts": 21,
+  "sample": [
+   {
+    "id": "asu-esearch-asu-edu-eg-handle-12345678-39690",
+    "field": "language",
+    "kept": "ar",
+    "agent": "en"
+   },
+   {
+    "id": "asu-esearch-asu-edu-eg-handle-12345678-14938",
+    "field": "language",
+    "kept": "en",
+    "agent": "fr"
+   },
+   {
+    "id": "asu-esearch-asu-edu-eg-handle-12345678-14938",
+    "field": "year",
+    "kept": "2010",
+    "agent": "1996"
+   },
+   {
+    "id": "asu-esearch-asu-edu-eg-handle-12345678-22791",
+    "field": "language",
+    "kept": "en",
+    "agent": "ar"
+   },
+   {
+    "id": "asu-esearch-asu-edu-eg-handle-12345678-14446",
+    "field": "language",
+    "kept": "ar",
+    "agent": "en"
+   }
+  ]
+ },
+ "books": {
+  "records": 40918,
+  "filled": 0,
+  "conflicts": 0,
+  "missing": 0
+ }
+}

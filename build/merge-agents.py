@@ -171,6 +171,13 @@ def main():
         book_fields.setdefault(k, {}).update(v)
     # تصنيف الرسائل بيتعمل في build/merge-classify.mjs (Node)
     res = {'books': merge_books(book_fields)}
+    try:
+        lp = os.path.join(ROOT, 'data', 'agent-conflicts.json')
+        log = json.load(open(lp, encoding='utf-8')) if os.path.exists(lp) else {}
+        log['books'] = res['books']
+        json.dump(log, open(lp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
     print('agents-merge: ' + json.dumps(res, ensure_ascii=False))
 
 

@@ -85,4 +85,13 @@ for (const [id, fields] of map) {
 
 doc.meta = { ...(doc.meta || {}), count: doc.records.length };
 fs.writeFileSync(THESES, zlib.gzipSync(Buffer.from(JSON.stringify(doc))));
+// سجل التعارضات للمراجعة (الأصل بيفوز دايمًا)
+try {
+  const logPath = path.join(ROOT, 'data', 'agent-conflicts.json');
+  let log = {};
+  try { log = JSON.parse(fs.readFileSync(logPath, 'utf8')); } catch {}
+  log.classify = { at: new Date().toISOString(), conflicts, sample: conflictSample };
+  fs.writeFileSync(logPath, JSON.stringify(log, null, 1));
+} catch {}
+
 console.log('classify-merge: ' + JSON.stringify({ files: map.size, records: doc.records.length, filled, conflicts, missing, conflictSample }, null, 0));
