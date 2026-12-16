@@ -76,6 +76,19 @@ def main():
     import hashlib
     tmp = os.path.join(IX, '_postings.tsv')
     per, nrec = {}, 0
+    # خرائط الأعمال: shard -> [work id لكل سجل] — بنحطها جوه الـposting عشان عدّ الأعمال
+    # يبقى من غير أي طلب زيادة وقت البحث (كان بيعمل 185 طلب صغير للكلمة الشائعة).
+    WORK = {}
+    wdir = os.path.join(BK, 'work')
+    if os.path.isdir(wdir):
+        for n in os.listdir(wdir):
+            if not n.endswith('.json'):
+                continue
+            try:
+                with open(os.path.join(wdir, n), encoding='utf-8') as fh:
+                    WORK[n[:-5]] = json.load(fh)
+            except Exception:
+                pass
     with gzip.open(MASTER, 'rt', encoding='utf-8') as f, open(tmp, 'w', encoding='utf-8') as out:
         for line in f:
             line = line.strip()
@@ -97,9 +110,16 @@ def main():
             for t in tokens(r[8]):
                 for v in variants(t):
                     seen.setdefault(v, 2)
+            wmap = WORK.get(s)
+            wid = -1
+            if isinstance(wmap, list) and i < len(wmap) and wmap[i] is not None:
+                try:
+                    wid = int(wmap[i])
+                except Exception:
+                    wid = -1
             for tok, w in seen.items():
                 key = tok if len(tok) <= 2 else tok[:2]
-                out.write(f'{key}\t{tok}\t{s}\t{i}\t{w | (has_pdf << 4)}\n')
+                out.write(f'{key}\t{tok}\t{s}\t{i}\t{w | (has_pdf << 4)}\t{wid}\n')
     res = subprocess.run(['sort', '-S', '128M', '-T', '/tmp', '-k1,1', '-k2,2', '-o', tmp, tmp],
                          capture_output=True, text=True)
     if res.returncode != 0:
@@ -108,13 +128,15 @@ def main():
     cur_key, cur, files, postings = None, {}, 0, 0
     with open(tmp, encoding='utf-8') as f:
         for line in f:
-            key, tok, s, i, m = line.rstrip('\n').split('\t')
+            parts = line.rstrip('\n').split('\t')
+            key, tok, s, i, m = parts[0], parts[1], parts[2], parts[3], parts[4]
+            wid = int(parts[5]) if len(parts) > 5 else -1
             if key != cur_key:
                 if cur_key is not None:
                     write_shard(os.path.join(IX, shard_file(cur_key) + '.json.gz'), cur)
                     files += 1
                 cur_key, cur = key, {}
-            cur.setdefault(tok, []).append([s, int(i), int(m)])
+            cur.setdefault(tok, []).append([s, int(i), int(m), wid])
             postings += 1
     if cur_key is not None:
         write_shard(os.path.join(IX, shard_file(cur_key) + '.json.gz'), cur)

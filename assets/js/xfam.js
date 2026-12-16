@@ -1,7 +1,7 @@
 // عدّ نتائج كلمة بحث في العائلات التانية — بيشتغل وقت الصفر بس.
-import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js?v=49a2f55d82';
+import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js?v=cabd67e32d';
 import { loadJSON } from './gz.js';
-import { thesisCard, bookCard, articleCard, patentCard, abstractNote, highlight } from './rcard.js?v=49a2f55d82';
+import { thesisCard, bookCard, articleCard, patentCard, abstractNote, highlight } from './rcard.js?v=cabd67e32d';
 import { abstractOf } from './artdata.js';
 
 const FAM = [
@@ -32,6 +32,8 @@ async function splitFor(url) {
 }
 
 // اتحاد postings لكل بدائل التوكن (ال، وال، بال… + اللواحق)، كل بديل من شظيته
+const WORKID = new Map();  // ref -> رقم العمل (من الـposting نفسه، مفيش طلبات work)
+
 async function postingsUnion(f, split, tok, relax) {
   const set = new Set();
   for (const v of variants(tok)) {
@@ -45,7 +47,7 @@ async function postingsUnion(f, split, tok, relax) {
       if (parts.length) post = [].concat(...parts);
     }
     if (!post) continue;
-    if (Array.isArray(post)) { for (const p of post) set.add(p[0] + ':' + p[1]); }
+    if (Array.isArray(post)) { for (const p of post) { const ref = p[0] + ':' + p[1]; set.add(ref); if (p.length > 3 && p[3] >= 0) WORKID.set(ref, p[3]); } }
     else { for (const kk of Object.keys(post)) set.add(kk); }
   }
   return set;
@@ -233,20 +235,28 @@ async function booksCounts(f, toks, q) {
     } catch (e) {}
   }
   if (!refs.length) return { n: 0, copies: 0 };
-  const byShard = new Map();
-  for (const ref of refs) {
-    const i = ref.lastIndexOf(':');
-    const sh = ref.slice(0, i), idx = parseInt(ref.slice(i + 1), 10);
-    if (!byShard.has(sh)) byShard.set(sh, []);
-    byShard.get(sh).push(idx);
-  }
+  // عدّ الأعمال من أرقام الأعمال اللي جوه الـpostings نفسها — من غير أي طلب زيادة
   const works = new Set();
-  for (const [sh, idxs] of byShard) {
-    const map = await loadJSON('data/books/work/' + sh + '.json', WORKS_V);
-    if (!Array.isArray(map)) continue;
-    for (const i of idxs) {
-      if (map[i] == null) continue;
-      works.add(map[i]);
+  const missing = [];
+  for (const ref of refs) {
+    const w = WORKID.get(ref);
+    if (w !== undefined && w >= 0) works.add(w); else missing.push(ref);
+  }
+  if (missing.length) {
+    const byShard = new Map();
+    for (const ref of missing) {
+      const i = ref.lastIndexOf(':');
+      const sh = ref.slice(0, i), idx = parseInt(ref.slice(i + 1), 10);
+      if (!byShard.has(sh)) byShard.set(sh, []);
+      byShard.get(sh).push(idx);
+    }
+    for (const [sh, idxs] of byShard) {
+      const map = await loadJSON('data/books/work/' + sh + '.json', WORKS_V);
+      if (!Array.isArray(map)) continue;
+      for (const i of idxs) {
+        if (map[i] == null) continue;
+        works.add(map[i]);
+      }
     }
   }
   return { n: works.size, copies: refs.length };
