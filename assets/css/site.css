@@ -921,8 +921,8 @@ body.home.searching .hero{padding-bottom:16px}
 .res-snippet,.res-list li p{font-size:var(--res-snippet,13px)}
 mark,.hl{color:var(--hl-color,#B98524)}
 /* تظليل كلمة البحث: الكلمة بلونها الطبيعي وخلفية صفراء (نفس أصفر الموقع) */
-mark,.hl{background:var(--hl-bg,#F2AF29);color:inherit;border-radius:3px;padding:0 2px}
-.card .cab mark{background:var(--hl-bg,#F2AF29);color:inherit}
+mark,.hl{background:var(--hl-bg,#F2AF29);color:inherit;border-radius:2px;padding:0}
+.card .cab mark{background:var(--hl-bg,#F2AF29);color:inherit;padding:0}
 
 
 /* ١١) عام */
