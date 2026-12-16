@@ -176,7 +176,7 @@ export function renderHome(ctx) {
         <div class="sc"><div class="n">${num(artCount)}</div><div class="l">مقالة علمية</div></div>
         <div class="sc"><div class="n">${num(magCount)}</div><div class="l">مجلة علمية</div></div>
         <div class="sc"><div class="n">${num(patCount)}</div><div class="l">براءة اختراع</div></div>
-        <div class="sc"><div class="n">${num(total)}</div><div class="l">إجمالي السجلات</div></div>
+        <div class="sc sc-total"><div class="n">${num(total)}</div><div class="l">إجمالي السجلات</div></div>
       </div>
       <div class="af"><span>خمس عائلات · ${num(unisCount)} جامعة · 11 مجالًا</span><a href="isced.html">تصفح حسب التخصص</a></div>
     </aside>
