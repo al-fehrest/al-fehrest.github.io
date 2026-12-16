@@ -107,6 +107,7 @@
     <div style="display:flex;gap:6px;margin-bottom:8px">
       <button class="mini" id="btnAll">كل العناصر</button>
       <button class="mini ghost" id="btnClearSel">إلغاء التحديد</button>
+      <button class="mini ghost" id="btnResetLayout">رجّع التخطيط الافتراضي</button>
     </div>
     <div id="controls"></div>
     <div id="publish">
@@ -167,7 +168,7 @@ const MAP = [
   { sel: '.hero', name: 'منطقة الهيرو', secs: ['green'] }
 ];
 
-const state = { values: {}, tokens: [], sections: [], site: {}, selected: null, els: {}, rules: {}, pickedEl: null };
+const state = { values: {}, tokens: [], sections: [], site: {}, selected: null, els: {}, rules: {}, pickedEl: null, layout: { hidden: [], moved: [], order: {}, align: {} } };
 let ELMETA = {};
 const frame = document.getElementById('frame');
 const pageSel = document.getElementById('page');
@@ -266,7 +267,7 @@ function saveDraft() {
   draftTimer = setTimeout(() => {
     try {
       if (!dirty) return;
-      localStorage.setItem(DRAFT_KEY, JSON.stringify({ values: state.values, site: state.site, els: state.els, rules: state.rules, ts: Date.now() }));
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ values: state.values, site: state.site, els: state.els, rules: state.rules, layout: state.layout, ts: Date.now() }));
       document.getElementById('draftbar').style.display = 'flex';
       document.getElementById('draftInfo').textContent = 'محفوظة تلقائيًا ' + new Date().toLocaleTimeString('ar-EG');
     } catch (e) {}
@@ -282,6 +283,7 @@ function restoreDraft() {
     Object.assign(state.site, d.site || {});
     Object.assign(state.els, d.els || {});
     Object.assign(state.rules, d.rules || {});
+    if (d.layout) state.layout = Object.assign({ hidden: [], moved: [], order: {}, align: {} }, d.layout);
     dirty = true;
     document.getElementById('draftbar').style.display = 'flex';
     document.getElementById('draftInfo').textContent = 'استرجعت مسودة من ' + new Date(d.ts).toLocaleString('ar-EG');
@@ -472,6 +474,7 @@ function pickFromFrame(el) {
     const doc = frame.contentDocument;
     doc.querySelectorAll('.fh-pick').forEach(x => x.classList.remove('fh-pick'));
     target.classList.add('fh-pick');
+    if (doc.defaultView && doc.defaultView.__fhPlaceBar) doc.defaultView.__fhPlaceBar(target);
   } catch (e) {}
 }
 
@@ -525,9 +528,134 @@ function wirePicker() {
     }, true);
     doc.addEventListener('mouseleave', () => { tip.style.display = 'none'; if (hovered) hovered.classList.remove('fh-hover'); }, true);
     doc.addEventListener('click', ev => {
+      const t = ev.target;
+      if (t && t.closest && t.closest('#fh-bar')) return;   // أزرار الشريط ليها معالجها
       ev.preventDefault(); ev.stopPropagation();
-      pickFromFrame(ev.target);
+      pickFromFrame(t);
     }, true);
+    // ── شريط أدوات العنصر المحدد + سحب وإفلات ──
+    const bar = doc.createElement('div');
+    bar.id = 'fh-bar';
+    bar.style.cssText = 'position:fixed;z-index:2147483646;display:none;gap:2px;background:#14261F;border:1px solid #3A544A;border-radius:8px;padding:3px;box-shadow:0 6px 18px rgba(0,0,0,.35);direction:rtl';
+    const BTNS = [
+      ['🗑', 'حذف', () => act('delete')],
+      ['👁', 'إخفاء', () => act('hide')],
+      ['↑', 'لأعلى', () => act('up')],
+      ['↓', 'لأسفل', () => act('down')],
+      ['≡', 'وسط', () => act('align:center')],
+      ['⇥', 'يمين', () => act('align:right')],
+      ['⇤', 'شمال', () => act('align:left')],
+      ['↔', 'عرض كامل', () => act('align:full')],
+      ['⧉', 'تكرار', () => act('dup')],
+      ['✥', 'اسحب', null]
+    ];
+    for (const [icon, title, fn] of BTNS) {
+      const btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.textContent = icon;
+      btn.title = title;
+      btn.style.cssText = 'font:13px/1 Tahoma,sans-serif;color:#F5E8C8;background:#1D2E28;border:1px solid #2A3D36;border-radius:6px;padding:5px 7px;cursor:pointer';
+      if (fn) btn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); fn(); }, true);
+      else {
+        btn.style.cursor = 'grab';
+        btn.addEventListener('mousedown', ev => { ev.preventDefault(); ev.stopPropagation(); startDrag(ev); }, true);
+      }
+      bar.appendChild(btn);
+    }
+    doc.body.appendChild(bar);
+
+    function elId(el) {
+      return el.getAttribute('data-el') || ('sel:' + cssPath(el));
+    }
+    function placeBar(el) {
+      const r = el.getBoundingClientRect();
+      bar.style.display = 'flex';
+      bar.style.top = Math.max(4, r.top - 34) + 'px';
+      bar.style.left = Math.max(4, Math.min(r.left, doc.documentElement.clientWidth - 320)) + 'px';
+    }
+    doc.defaultView.__fhPlaceBar = placeBar;
+
+    function recordOrder(container) {
+      if (!container) return;
+      const cid = elId(container);
+      const ids = [...container.children].filter(x => x.nodeType === 1 && x.id !== 'fh-bar' && x.id !== 'fh-tip').map(elId);
+      state.layout.order[cid] = ids;
+    }
+    function markDirty() { dirty = true; saveDraft(); document.getElementById('state').textContent = 'تغيير غير منشور'; }
+
+    function act(kind) {
+      const el = state.pickedEl;
+      if (!el) return;
+      const parent = el.parentElement;
+      if (kind === 'delete') {
+        state.layout.hidden.push(elId(el));
+        el.remove(); markDirty(); bar.style.display = 'none'; return;
+      }
+      if (kind === 'hide') {
+        state.layout.hidden.push(elId(el));
+        el.style.display = 'none'; markDirty(); bar.style.display = 'none'; return;
+      }
+      if (kind === 'up' && el.previousElementSibling) { parent.insertBefore(el, el.previousElementSibling); }
+      if (kind === 'down' && el.nextElementSibling) { parent.insertBefore(el.nextElementSibling, el); }
+      if (kind === 'dup') {
+        const clone = el.cloneNode(true);
+        clone.removeAttribute('data-el');
+        clone.removeAttribute('id');
+        el.after(clone);
+      }
+      if (kind.indexOf('align:') === 0) {
+        const v = kind.slice(6);
+        el.setAttribute('data-align', v);
+        state.layout.align[elId(el)] = v;
+      }
+      recordOrder(parent);
+      markDirty();
+      try { placeBar(el); } catch (e) {}
+    }
+
+    // سحب وإفلات
+    let dragEl = null, dropLine = null;
+    function startDrag(ev) {
+      dragEl = state.pickedEl;
+      if (!dragEl) return;
+      dropLine = doc.createElement('div');
+      dropLine.style.cssText = 'position:fixed;z-index:2147483645;background:#1B5E49;height:3px;border-radius:2px;pointer-events:none;display:none';
+      doc.body.appendChild(dropLine);
+      const move = e => {
+        const target = e.target;
+        if (!target || target === dropLine || !target.closest) return;
+        let host = target;
+        while (host && host !== doc.body && !(host.parentElement && host.parentElement.children.length > 1)) host = host.parentElement;
+        if (!host || host === doc.body) { dropLine.style.display = 'none'; return; }
+        const r = host.getBoundingClientRect();
+        const before = (e.clientY - r.top) < r.height / 2;
+        dropLine.style.display = 'block';
+        dropLine.style.top = (before ? r.top : r.bottom) - 1 + 'px';
+        dropLine.style.left = r.left + 'px';
+        dropLine.style.width = r.width + 'px';
+        dropLine._host = host; dropLine._before = before;
+      };
+      const up = e => {
+        doc.removeEventListener('mousemove', move, true);
+        doc.removeEventListener('mouseup', up, true);
+        if (dropLine && dropLine._host && dragEl && dropLine._host !== dragEl) {
+          const host = dropLine._host;
+          const oldParent = dragEl.parentElement;
+          const newParent = host.parentElement;
+          if (dropLine._before) newParent.insertBefore(dragEl, host);
+          else newParent.insertBefore(dragEl, host.nextSibling);
+          state.layout.moved = (state.layout.moved || []).filter(m => m.id !== elId(dragEl));
+          if (oldParent !== newParent) state.layout.moved.push({ id: elId(dragEl), to: elId(newParent) });
+          recordOrder(oldParent); recordOrder(newParent);
+          markDirty();
+        }
+        if (dropLine) dropLine.remove();
+        dropLine = null; dragEl = null;
+      };
+      doc.addEventListener('mousemove', move, true);
+      doc.addEventListener('mouseup', up, true);
+    }
+
     doc.addEventListener('dblclick', ev => {
       const el = ev.target.closest('[data-el]');
       if (!el || el.hasAttribute('data-data')) return;
@@ -693,7 +821,7 @@ document.getElementById('btnPublish').onclick = async () => {
     const cur = await gh('/contents/assets/css/theme.css?ref=' + BRANCH);
     const curText = new TextDecoder().decode(Uint8Array.from(atob(cur.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
     const files = [['assets/css/theme.css', buildThemeCss(curText)]];
-    if (Object.keys(state.site).length || Object.keys(state.els).length) {
+    if (Object.keys(state.site).length || Object.keys(state.els).length || Object.keys(state.rules).length) {
       const curSite = await gh('/contents/site.json?ref=' + BRANCH);
       const siteText = new TextDecoder().decode(Uint8Array.from(atob(curSite.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
       const siteObj = JSON.parse(siteText);
@@ -703,6 +831,15 @@ document.getElementById('btnPublish').onclick = async () => {
       }
       for (const [id, text] of Object.entries(state.els)) {
         siteObj.elements[id] = Object.assign({}, siteObj.elements[id], { text });
+      }
+      const L = state.layout;
+      if ((L.hidden || []).length || (L.moved || []).length || Object.keys(L.order || {}).length || Object.keys(L.align || {}).length) {
+        siteObj.layout = {
+          hidden: [...new Set(L.hidden || [])],
+          moved: L.moved || [],
+          order: L.order || {},
+          align: L.align || {}
+        };
       }
       files.push(['site.json', JSON.stringify(siteObj, null, 2) + '\n']);
     }
@@ -723,6 +860,12 @@ document.getElementById('btnPublish').onclick = async () => {
   } finally { btn.disabled = false; }
 };
 
+document.getElementById('btnResetLayout').onclick = () => {
+  state.layout = { hidden: [], moved: [], order: {}, align: {} };
+  dirty = true; saveDraft();
+  frame.src = pageSel.value + '?t=' + Date.now();
+  document.getElementById('state').textContent = 'التخطيط رجع لافتراضي (لسه محتاج نشر)';
+};
 document.getElementById('btnClearDraft').onclick = () => { clearDraft(); document.getElementById('state').textContent = 'المسودة اتمسحت'; };
 window.addEventListener('beforeunload', e => {
   if (!dirty) return;

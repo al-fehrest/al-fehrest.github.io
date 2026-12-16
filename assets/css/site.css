@@ -921,3 +921,9 @@ mark,.hl{color:var(--hl-color,#B98524)}
 body{font-size:var(--body-size,15px);line-height:var(--body-lh,1.85);background:var(--p,#F7F3EA)}
 a{color:var(--link-c,#1B5E49)}
 a:hover{color:var(--link-hover,#B98524)}
+
+/* محاذاة العناصر من الكنترول */
+[data-align="center"]{margin-left:auto !important;margin-right:auto !important;text-align:center !important}
+[data-align="right"]{margin-left:0 !important;margin-right:auto !important;text-align:right !important}
+[data-align="left"]{margin-left:auto !important;margin-right:0 !important;text-align:left !important}
+[data-align="full"]{width:100% !important;max-width:none !important;margin-left:0 !important;margin-right:0 !important}

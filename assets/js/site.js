@@ -63,6 +63,28 @@
       if (!el || el.hasAttribute('data-data')) continue;
       el.textContent = v.text;
     }
+    // التخطيط: إخفاء/حذف، نقل بين الحاويات، ترتيب، محاذاة
+    const L = (cfg && cfg.layout) || {};
+    const findEl = id => {
+      try {
+        return id && id.indexOf('sel:') === 0 ? document.querySelector(id.slice(4))
+          : (id ? document.querySelector('[data-el="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]') : null);
+      } catch (e) { return null; }
+    };
+    (L.hidden || []).forEach(id => { const el = findEl(id); if (el) el.style.display = 'none'; });
+    (L.moved || []).forEach(m => {
+      const el = findEl(m.id), to = findEl(m.to);
+      if (el && to && !to.contains(el)) to.appendChild(el);
+    });
+    Object.keys(L.order || {}).forEach(cid => {
+      const c = findEl(cid);
+      if (!c) return;
+      (L.order[cid] || []).forEach(id => { const el = findEl(id); if (el && el.parentElement !== c) c.appendChild(el); });
+    });
+    Object.keys(L.align || {}).forEach(id => {
+      const el = findEl(id);
+      if (el) el.setAttribute('data-align', L.align[id]);
+    });
     document.dispatchEvent(new CustomEvent('site-ready', { detail: window.SITE }));
   }
 
