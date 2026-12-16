@@ -693,3 +693,5 @@ ol.cards,ul.cards{list-style:none;padding:0;margin:0;display:flex;flex-direction
 .abs-src{font-size:11.5px;color:var(--soft);margin-top:8px}
 /* الفلاتر بتتولّد من JS — تخفي الشريط الفاضي */
 #filters:empty{display:none;padding:0;border:0;box-shadow:none}
+/* شريط المزايا: خمسة في صف واحد على الديسكتوب (أولوية أعلى من طبقة الضبط القديمة) */
+@media(min-width:721px){.stats-strip .stats-in{grid-template-columns:repeat(5,1fr)!important}.stats-strip .st-item{grid-column:auto!important}}
