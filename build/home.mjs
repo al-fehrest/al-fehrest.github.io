@@ -47,7 +47,7 @@ export function renderHome(ctx) {
       ic: '<path d="M4 4h7v16H4zM13 4h7v16h-7z"/>' },
     { id: 'magazines', name: 'المجلات العلمية', count: magCount, href: 'magazines.html', sub: 'أعداد ودوريات كاملة', cls: 'f-mags',
       ic: '<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/>' },
-    { id: 'patents', name: 'براءات الاختراع', count: patCount, href: 'patents.html', sub: `${num(Number(patMf.withAbstract || 0))} بملخص`, cls: 'f-patents',
+    { id: 'patents', name: 'براءات الاختراع', count: patCount, href: 'patents.html', sub: `${num(Number(patMf.withCount || patCount || 0))} براءة`, cls: 'f-patents',
       ic: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>' },
   ];
 
@@ -209,7 +209,7 @@ export function renderHome(ctx) {
 <div class="stats-strip"><div class="stats-in">
   <div class="st-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/></svg></span><span><b>بدون تسجيل</b> ولا إعلانات</span></div>
   <div class="st-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg></span><span><b>تحميل مباشر</b> من المصدر</span></div>
-  <div class="st-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span><b>ملخص لكل سجل</b> وبحث عربي</span></div>
+  <div class="st-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span><b>بحث عربي دقيق</b> في العنوان والمؤلف والجهة</span></div>
   <div class="st-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span><span><b>تصنيف دقيق</b> بالتخصصات</span></div>
   <div class="st-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18 9 8l4 6 3-4 4 8H4Z"/></svg></span><span><b>${num(addedToday)}</b> سجلًا مضافًا اليوم</span></div>
 </div></div>
@@ -265,7 +265,7 @@ ${items.map(feedCard).join('\n')}
   <div class="ftop">
     <div class="fbrand">
       <a class="brand" href="index.html"><span class="mark">${MARK}</span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
-      <p>فهرس ${num(total)} سجل من مستودعات مفتوحة، بحث عربي، وملخص لكل سجل.</p>
+      <p>فهرس ${num(total)} سجل من مستودعات مفتوحة، بحث عربي في العنوان والمؤلف والجهة.</p>
     </div>
     <div class="fcol"><h4>المحتوى</h4><ul>
       <li><a href="theses.html">الرسائل العلمية</a></li>

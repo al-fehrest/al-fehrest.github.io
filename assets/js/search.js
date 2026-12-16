@@ -198,7 +198,10 @@ async function runSearch(q) {
     return;
   }
   state.masks = masks;
-  state.cand = [...cand.entries()].map(([d, meta]) => ({ d, score: meta.score, m: masks.get(d) || 0 }));
+  // مطابقة العنوان/المؤلف/الجهة/الدرجة/اللغة بس — السجلات اللي مطابقتها من الملخص بس بتتشال
+  state.cand = [...cand.entries()]
+    .map(([d, meta]) => ({ d, score: meta.score, m: masks.get(d) || 0 }))
+    .filter(c => (c.m & FIELD) !== 32);
   state.t0 = t0;
   state.toks = toks;
   state.page = 1;

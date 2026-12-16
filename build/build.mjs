@@ -282,7 +282,7 @@ function footerChrome(rel, current = '') {
   <div class="ftop">
     <div class="fbrand">
       <a class="brand" href="${rel}index.html"><span class="mark">${MARK_SVG}</span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
-      <p>فهرس ${G} سجل من مستودعات مفتوحة، بحث عربي، وملخص لكل سجل.</p>
+      <p>فهرس ${G} سجل من مستودعات مفتوحة، بحث عربي في العنوان والمؤلف والجهة.</p>
     </div>
     <div class="fcol"><h4>المحتوى</h4><ul>
       <li><a href="${rel}theses.html">الرسائل العلمية</a></li>
@@ -492,7 +492,7 @@ const TP_SCRIPT = `(function(){
     h+= src? '<a class="rel" href="'+esc(src)+'" target="_blank" rel="noopener"><span class="rel-title">فتح السجل الجامعي ↗</span><span class="rel-meta">'+esc(srcName||'المصدر')+'</span></a>' : '<div class="note-box">رابط المصدر غير متاح في السجل.</div>';
     h+='<a class="rel" href="contact.html"><span class="rel-title">الإبلاغ عن خطأ في البيانات</span><span class="rel-meta">صفحة التواصل</span></a>';
     h+='</div></section></div>';
-    h+='<section class="panel" id="abs-sec" style="display:none"><h3>الملخص</h3><p class="rec-abs" dir="auto" id="abs"></p></section>';
+;
     h+='<section class="panel" id="cite-sec"><h3>الاقتباس الجاهز</h3><div class="quote"><span id="cite-text">'+esc(citation)+'</span></div><button class="btn bg bsm" type="button" data-copy="cite-text">نسخ الاقتباس</button></section>';
     h+='<section class="panel" id="simsec" style="display:none"><h3>رسائل قريبة في الموضوع</h3><div class="rel-list" id="sim"></div></section>';
     box.innerHTML=h;
@@ -534,12 +534,6 @@ const TP_SCRIPT = `(function(){
         return new Response(st).text().then(function(t){ return JSON.parse(t); });
       });
     }
-    loadGz('data/abs/'+hashId(id)+'.json').then(function(ab){
-      var txt=ab[id];
-      if(!txt) return;
-      document.getElementById('abs').textContent=txt;
-      document.getElementById('abs-sec').style.display='';
-    }).catch(function(){});
     loadGz('data/sim/'+hashId(id)+'.json').then(function(sm){
       var list=(sm&&sm[id])||[];
       if(!list.length) return;
@@ -705,8 +699,6 @@ const aboutHtml = head({
     <p class="rec-abs">التقسيم مبني على تصنيف ISCED-F 2013 للأسماء والأكواد الرسمية، ومحسوب من الكليات والأقسام والتصنيفات الموجودة فعلاً في المستودعات. صفحة كل رسالة بتعرض الكلية/القسم زي ما هو مكتوب في المصدر، ولو المصدر مش ذاكره بنسيبها «غير محددة».</p></section>
   <section class="panel"><h3>البحث</h3>
     <p class="rec-abs">البحث بيشتغل في المتصفح نفسه على فهرس مبني مسبقًا، بيفهم التشكيل والهمزات والتاء المربوطة والألف المقصورة، وبيدور في العنوان والموضوعات والباحث والمشرف والجامعة والكلية والسنة، عربي وإنجليزي، من غير تسجيل ولا إعلانات. الفلاتر كلها بتتحفظ في الرابط، فتقدر تشارك نتيجة بحث أو ترجع ليها بعدين.</p></section>
-  <section class="panel"><h3>الملخصات</h3>
-    <p class="rec-abs">الملخص بيظهر في صفحة الرسالة لو المستودع الأصلي بيوفّره. مش كل المستودعات بتوفر ملخصات، والسجلات اللي من غير ملخص بتظهر من غير القسم ده بدل ما نكتب حاجة من عندنا.</p></section>
   <div class="fb"><div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg></div>
     <div class="fbt"><h3 data-site="callout.title" data-el="site.callout-title" data-el-name="عنوان بلوك الفهارس">الفهرست لا يستضيف الملفات</h3><p data-site="callout.text" data-el="site.callout-text" data-el-name="نص بلوك الفهارس">الملف يُفتح دائماً عند مصدره. بلا تسجيل، بلا إعلانات، وبلا بيع للبيانات.</p></div>
     <div class="fbs"><div class="fb-s"><b>${num(UNIS.length)}</b><span>جامعة</span></div><div class="fb-s"><b>11</b><span>مجالًا</span></div><div class="fb-s"><b>5</b><span>عائلات</span></div></div></div>
