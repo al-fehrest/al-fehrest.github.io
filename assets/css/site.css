@@ -808,3 +808,116 @@ body.home.searching .hero{padding-bottom:16px}
   .hero.hero-home .aside{max-width:var(--wrap-max);margin-inline:auto}
   .hero.hero-home .search{max-width:var(--search-max);width:100%;margin-inline:auto}
 }
+
+/* ═══════════ خريطة الثيم: كل مكوّن بيقرأ قيمه من متغيّرات theme.css ═══════════
+   كل var() هنا معاها fallback = القيمة الحالية بالحرف، فلو متغيّر مش موجود الشكل مايتغيّرش. */
+
+/* ١) الكتلة الخضراء */
+.aside{
+  max-width:var(--green-max-w,1180px);
+  min-height:var(--green-min-h,0px);
+  padding:calc(var(--green-pad-y,28px)) calc(var(--green-pad-x,28px));
+  border-radius:var(--green-radius,18px);
+  background:linear-gradient(var(--green-angle,160deg),var(--green-bg1,#17392D),var(--green-bg2,#102A21));
+  border:var(--green-border-w,1px) solid var(--green-border-c,#244A3D);
+  box-shadow:var(--green-shadow,0 18px 40px rgba(16,42,33,.22));
+  margin-inline:auto;
+}
+.hero .sg{padding:var(--green-inner-pad,0px)}
+.sg{grid-template-columns:repeat(var(--green-cols,2),minmax(0,1fr));gap:var(--green-gap,10px)}
+
+/* ٢) بلوك الرقم */
+.sc{
+  background:var(--num-bg,#213B33);
+  border:var(--num-border-w,1px) solid var(--num-border-c,#2C4A41);
+  border-radius:var(--num-radius,13px);
+  padding:calc(var(--num-pad-y,14px)) calc(var(--num-pad-x,15px));
+}
+.sc .n{
+  font-size:var(--num-size,26px);
+  font-weight:var(--num-weight,800);
+  color:var(--num-color,#F7D98C);
+  letter-spacing:var(--num-ls,-0.3px);
+}
+.sc .l{font-size:var(--num-label-size,12px);color:var(--num-label-color,#B7CCC3)}
+
+/* ٣) عنوان الكتلة والشارة */
+.ah h3{font-size:var(--ahtitle-size,13.5px);font-weight:var(--ahtitle-weight,700);color:var(--ahtitle-color,#F5E8C8)}
+.ah .live{font-size:var(--badge-size,11px);color:var(--badge-color,#9EC2B4)}
+.ah .live i{background:var(--dot-color,#4CC38A)}
+
+/* ٤) خانة البحث */
+.search{
+  max-width:var(--search-w,640px);
+  padding:var(--search-pad-y,7px) var(--search-pad-x,7px);
+  border-radius:var(--search-radius,16px);
+  background:var(--search-bg,#FFFFFF);
+  border:var(--search-border-w,1px) solid var(--search-border-c,#C6BBA2);
+  box-shadow:var(--search-shadow,0 4px 14px rgba(20,38,31,.08),0 12px 30px rgba(20,38,31,.06));
+}
+.search input,.searchbox input{font-size:var(--search-font,14px)}
+.search input::placeholder,.searchbox input::placeholder{color:var(--search-ph,#889A91)}
+.sbtn{
+  background:var(--btn-bg,#B98524);
+  color:var(--btn-color,#1E1504);
+  font-size:var(--btn-size,13px);
+  border-radius:var(--btn-radius,10px);
+  padding:var(--btn-pad-y,11px) var(--btn-pad-x,19px);
+}
+
+/* ٥) الهيدر */
+.hdr{background:var(--hdr-bg,#F7F3EA);border-bottom-color:var(--hdr-border-c,#D8CFBC)}
+.hin{padding-top:var(--hdr-pad-y,12px);padding-bottom:var(--hdr-pad-y,12px);gap:var(--hdr-gap,18px)}
+.mark{width:var(--logo-size,40px);height:var(--logo-size,40px)}
+.mark svg{width:calc(var(--logo-size,40px) * .55);height:calc(var(--logo-size,40px) * .55)}
+.nav a{font-size:var(--nav-size,14px);color:var(--nav-color,#243A31)}
+.nav a:hover,.nav a[aria-current]{color:var(--nav-hover,#1B5E49)}
+
+/* ٦) كروت العائلات */
+.famcards-grid{grid-template-columns:repeat(var(--fam-cols,5),minmax(0,1fr));gap:var(--fam-gap,10px)}
+.famcard{
+  border-radius:var(--famcard-radius,14px);
+  background:var(--famcard-bg,#F5F1E7);
+  border-color:var(--famcard-border-c,#D8CFBC);
+  padding:var(--famcard-pad-y,11px) var(--famcard-pad-x,12px);
+  min-height:var(--famcard-min-h,0px);
+}
+.famcard b{font-size:var(--famcard-title-size,13.5px);color:var(--famcard-title-c,#14261F)}
+
+/* ٧) بلوك «الفهرست لا يستضيف الملفات» */
+.fb{
+  background:linear-gradient(135deg,var(--fb-bg1,#F2EBDC),var(--fb-bg2,#EAE1CE));
+  border-color:var(--fb-border-c,#C6BBA2);
+  padding:var(--fb-pad-y,24px) var(--fb-pad-x,26px);
+  border-radius:var(--fb-radius,18px);
+}
+.fbi{width:var(--fb-icon,54px);height:var(--fb-icon,54px)}
+.fbi svg{width:calc(var(--fb-icon,54px) * .5);height:calc(var(--fb-icon,54px) * .5)}
+.fbt p{font-size:var(--fb-text,13px);color:var(--fb-text-c,#54685F)}
+
+/* ٨) الفوتر */
+.ft{background:var(--ft-bg,#14261F);padding:var(--ft-pad-y,34px) var(--ft-pad-x,26px) 20px}
+.ftop{gap:var(--ft-gap,24px)}
+.fcol a,.fbrand p,.fbot{font-size:var(--ft-text,12px);color:var(--ft-text-c,#9FB5AC)}
+
+/* ٩) كروت الصفحات الفرعية */
+.art-card{
+  padding:var(--card-pad-y,14px) var(--card-pad-x,16px);
+  border-radius:var(--card-radius,12px);
+  border-color:var(--card-border-c,#D8CFBC);
+  min-height:var(--card-min-h,0px);
+}
+.art-card h3,.art-card h3 a{font-size:var(--card-title,15px)}
+.art-card p,.ab-auth,.ab-meta,.ab-badge{font-size:var(--card-text,13px)}
+.cards,.res-list{gap:var(--cards-gap,14px)}
+.filters select,.fselect,.fchip{font-size:var(--filters-size,12.5px)}
+
+/* ١٠) نتائج البحث */
+.st{font-size:var(--res-title,23px)}
+.res-snippet,.res-list li p{font-size:var(--res-snippet,13px)}
+mark,.hl{color:var(--hl-color,#B98524)}
+
+/* ١١) عام */
+body{font-size:var(--body-size,15px);line-height:var(--body-lh,1.85);background:var(--p,#F7F3EA)}
+a{color:var(--link-c,#1B5E49)}
+a:hover{color:var(--link-hover,#B98524)}
