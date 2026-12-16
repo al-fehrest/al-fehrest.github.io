@@ -175,16 +175,7 @@ function extraTexts(fam, r) {
 }
 
 async function noteFor(fam, r, toks) {
-  const texts = extraTexts(fam, r);
-  if (fam === 'theses') {
-    const full = await thesisFull(r);
-    if (Array.isArray(full)) {
-      const shown = new Set(DISPLAY_FIELDS.theses(r).map(v => String(v || '')));
-      full.forEach(v => { const t = String(v == null ? '' : v).trim(); if (t && !shown.has(t) && t.length > 12) texts.push(t); });
-    }
-  }
-  const abs = await famAbs(fam, r);
-  if (abs) texts.unshift(abs);
+  const texts = [];
   const missing = toks.filter(t => {
     const tt = norm(t);
     return tt && !texts.some(x => norm(x).indexOf(tt) >= 0) && !visibleHit(fam, r, [t]);
@@ -497,15 +488,24 @@ export async function countsAll(q) {
   return out;
 }
 
+// مكان شريط البحث: الكروت (شريط الأقسام + كروت التصنيفات) بتتحط تحته مباشرة وقبل النتائج
+function searchAnchor() {
+  return document.getElementById('search-form') || document.querySelector('.searchbox') ||
+    document.querySelector('form.search') || document.querySelector('.search') || null;
+}
+
 function cardsEl() {
   let el = document.getElementById('fam-cards');
   if (el) return el;
-  const hero = document.querySelector('.hero');
-  if (!hero) return null;
   el = document.createElement('section');
   el.id = 'fam-cards';
   el.className = 'famcards';
   el.hidden = true;
+  const tb = document.getElementById('typebar');
+  const a = tb || searchAnchor();
+  if (a) { a.insertAdjacentElement('afterend', el); return el; }
+  const hero = document.querySelector('.hero');
+  if (!hero) return null;
   hero.insertAdjacentElement('afterend', el);
   return el;
 }
@@ -538,6 +538,10 @@ function paintFamCards() {
 }
 
 export async function renderFamCards(q) {
+  // كروت العائلات الأربعة اتشالت خلاص — مفيش إلا شريط الأقسام الصغير
+  const old = document.getElementById('fam-cards');
+  if (old) old.remove();
+  return;
   const el = cardsEl();
   if (!el) return;
   const query = String(q || '').trim();
@@ -639,7 +643,11 @@ export async function renderTypeBar(q, cur) {
     loadMergedHome(query, rows).catch(() => {});
   } else {
     const target = document.querySelector('.result-top') || document.getElementById('rescount') || document.getElementById('res-list') || document.getElementById('list');
-    if (target && !bar.isConnected) target.insertAdjacentElement('beforebegin', bar);
+    if (!bar.isConnected) {
+      const a = searchAnchor();
+      if (a) a.insertAdjacentElement('afterend', bar);
+      else if (target) target.insertAdjacentElement('beforebegin', bar);
+    }
   }
 }
 

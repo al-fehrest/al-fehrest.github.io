@@ -31,8 +31,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plex-ar-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/kufi-ar.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/theme.css?v=4fc195ea88">
-<link rel="stylesheet" href="assets/css/site.css?v=4fc195ea88">
+<link rel="stylesheet" href="assets/css/theme.css?v=c7a6fd15ce">
+<link rel="stylesheet" href="assets/css/site.css?v=c7a6fd15ce">
 
 
 </head>
@@ -52,7 +52,7 @@
   <div class="ftop">
     <div class="fbrand">
       <a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg></span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
-      <p>فهرس 537,557 سجل من مستودعات مفتوحة، بحث عربي، وملخص لكل سجل.</p>
+      <p>فهرس 537,557 سجل من مستودعات مفتوحة، بحث عربي في العنوان والمؤلف والجهة.</p>
     </div>
     <div class="fcol"><h4>المحتوى</h4><ul>
       <li><a href="theses.html">الرسائل العلمية</a></li>
@@ -84,9 +84,9 @@
   <a href="isced.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"/></svg>التخصصات</a>
 </nav>
 
-<script src="assets/js/site.js?v=4fc195ea88" defer></script>
-<script src="assets/js/page.js?v=4fc195ea88" defer></script>
-<script type="module" src="assets/js/counts.js?v=d8f410d48b"></script>
+<script src="assets/js/site.js?v=c7a6fd15ce" defer></script>
+<script src="assets/js/page.js?v=c7a6fd15ce" defer></script>
+<script type="module" src="assets/js/counts.js?v=3d26f6423b"></script>
 <script>(function(){
   var SHARDS = 256;
   function hashId(s){ var h=0; for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))%100003; } return h%SHARDS; }
@@ -142,7 +142,7 @@
     h+= src? '<a class="rel" href="'+esc(src)+'" target="_blank" rel="noopener"><span class="rel-title">فتح السجل الجامعي ↗</span><span class="rel-meta">'+esc(srcName||'المصدر')+'</span></a>' : '<div class="note-box">رابط المصدر غير متاح في السجل.</div>';
     h+='<a class="rel" href="contact.html"><span class="rel-title">الإبلاغ عن خطأ في البيانات</span><span class="rel-meta">صفحة التواصل</span></a>';
     h+='</div></section></div>';
-    h+='<section class="panel" id="abs-sec" style="display:none"><h3>الملخص</h3><p class="rec-abs" dir="auto" id="abs"></p></section>';
+;
     h+='<section class="panel" id="cite-sec"><h3>الاقتباس الجاهز</h3><div class="quote"><span id="cite-text">'+esc(citation)+'</span></div><button class="btn bg bsm" type="button" data-copy="cite-text">نسخ الاقتباس</button></section>';
     h+='<section class="panel" id="simsec" style="display:none"><h3>رسائل قريبة في الموضوع</h3><div class="rel-list" id="sim"></div></section>';
     box.innerHTML=h;
@@ -184,12 +184,6 @@
         return new Response(st).text().then(function(t){ return JSON.parse(t); });
       });
     }
-    loadGz('data/abs/'+hashId(id)+'.json').then(function(ab){
-      var txt=ab[id];
-      if(!txt) return;
-      document.getElementById('abs').textContent=txt;
-      document.getElementById('abs-sec').style.display='';
-    }).catch(function(){});
     loadGz('data/sim/'+hashId(id)+'.json').then(function(sm){
       var list=(sm&&sm[id])||[];
       if(!list.length) return;

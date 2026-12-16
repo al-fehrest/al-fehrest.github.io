@@ -100,7 +100,7 @@ ${defaults}
 
   fs.writeFileSync(path.join(ROOT, 'theses.html'), page({
     file: 'theses.html', h1: 'الرسائل العلمية', inputId: 'q',
-    desc: 'رسائل ماجستير ودكتوراه ودبلوم عالي من مستودعات جامعية عربية وأجنبية وفهرس رسائل عربي قديم. البحث بالعنوان والموضوعات والباحث والمشرف والكلية والجامعة والسنة والملخص.',
+    desc: 'رسائل ماجستير ودكتوراه ودبلوم عالي من مستودعات جامعية عربية وأجنبية وفهرس رسائل عربي قديم. البحث بالعنوان والموضوعات والباحث والمشرف والكلية والجامعة والسنة.',
     meta: [[num(RECS.length), 'سجل'], [num(UNIS.length), 'جامعة'], [num(repos), 'مستودعًا'], [num(LANG_COUNT.ar), 'بالعربية'], [yearRange, '']],
     ph: 'ابحث بعنوان الرسالة أو الباحث أو المشرف أو الجامعة…',
     body: thesesBody,
@@ -155,7 +155,7 @@ ${defaults}
   fs.writeFileSync(path.join(ROOT, 'articles.html'), page({
     file: 'articles.html', h1: 'المقالات العلمية',
     desc: 'مقالات من دوريات ومؤتمرات علمية عبر معرّف DOI أو معرّف ASJP، مع بحث بالعنوان والمؤلفين، وتصفية حسب المجلة والسنة والتخصص، ووصول مباشر إلى الملف عند الناشر.',
-    meta: [[num(artCount), 'مقالة'], [num(journalNames || 3886), 'مجلة'], [num(Number(artMf.withPdf || 0)), 'ملف PDF'], [num(Number(artMf.withAbs || 0)), 'بملخص'], artYears.length ? [`${Math.min(...artYears)}–${Math.max(...artYears)}`, ''] : ['', '']].filter(x => x[0]),
+    meta: [[num(artCount), 'مقالة'], [num(journalNames || 3886), 'مجلة'], [num(Number(artMf.withPdf || 0)), 'ملف PDF'], artYears.length ? [`${Math.min(...artYears)}–${Math.max(...artYears)}`, ''] : ['', '']].filter(x => x[0]),
     ph: 'ابحث بعنوان المقالة أو المؤلف أو المجلة…',
     body: articlesBody,
   }).replace('</body>', `<script src="assets/js/loading.js?v=${ASSET_V}"></script>
@@ -195,8 +195,8 @@ ${magRows}
   const patYears = patMf.years ? Object.keys(patMf.years).map(Number).filter(Boolean) : [];
   fs.writeFileSync(path.join(ROOT, 'patents.html'), page({
     file: 'patents.html', h1: 'براءات الاختراع',
-    desc: 'براءات مسجّلة في مصر من مصدرين: WIPO PATENTSCOPE وGoogle Patents. بحث في العنوان والمخترعين والجهة المالكة والملخص، مع روابط للوثيقة عند المصدر.',
-    meta: [[num(patCount), 'براءة'], [num(Number(patMf.withAbstract || 0)), 'بملخص'], patYears.length ? [`${Math.min(...patYears)}–${Math.max(...patYears)}`, ''] : ['', '']].filter(x => x[0]),
+    desc: 'براءات مسجّلة في مصر من مصدرين: WIPO PATENTSCOPE وGoogle Patents. بحث في العنوان والمخترعين والجهة المالكة، مع روابط للوثيقة عند المصدر.',
+    meta: [[num(patCount), 'براءة'], patYears.length ? [`${Math.min(...patYears)}–${Math.max(...patYears)}`, ''] : ['', '']].filter(x => x[0]),
     ph: 'ابحث بعنوان البراءة أو المخترع أو الجهة…',
     body: patentsBody,
   }).replace('</body>', `<script src="assets/js/loading.js?v=${ASSET_V}"></script>
