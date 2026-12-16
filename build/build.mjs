@@ -303,7 +303,7 @@ function footerChrome(rel, current = '') {
       <li><a href="${rel}about.html">تحميل من المصدر</a></li>
     </ul></div>
   </div>
-  <div class="fbot"><span>© الفهرست — ${esc(SLOGAN)}</span><span>${num(UNIS.length)} جامعة · ${num(REPO_COUNT)} مستودعًا · 11 مجالًا · آخر تحديث ${BUILD_DATE}</span></div>
+  <div class="fbot"><span>© الفهرست — ${esc(SLOGAN)}</span>${SHARE_HTML}<span>${num(UNIS.length)} جامعة · ${num(REPO_COUNT)} مستودعًا · 11 مجالًا · آخر تحديث ${BUILD_DATE}</span></div>
 </div></footer>
 <nav class="bbar" aria-label="تنقل الموبايل">
   <a href="${rel}index.html"${current === 'index.html' ? ' class="on"' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 11 12 4l8 7v9H4z"/></svg>الرئيسية</a>
