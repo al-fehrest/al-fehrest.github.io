@@ -827,3 +827,10 @@ body.home.searching .hero{padding-bottom:16px}
   .note-box,.share-btn{max-width:100%}
   .bk,.wrap{max-width:100%}
 }
+
+/* شارات البيانات الطويلة (المصدر/المجلة/الجامعة) كانت بتوسّع صفحة المقالة على الموبايل */
+@media(max-width:760px){
+  .badges{flex-wrap:wrap;min-width:0;max-width:100%}
+  .badges .b{white-space:normal;max-width:100%;overflow-wrap:anywhere;word-break:break-word;line-height:1.5}
+  .rec-head{max-width:100%;overflow:hidden}
+}
