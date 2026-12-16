@@ -47,7 +47,11 @@ for (const f of files) {
   const before = s;
   const hdr = render('', f);
 
-  if (/<header class="topbar">[\s\S]*?<\/header>/.test(s)) {
+  // الهيدر المنسّق .hdr (من build.mjs) هو الوحيد المسموح. أي نسخة قديمة .topbar بتتشال،
+  // وإحنا مش بنضيف هيدر تاني لصفحة عندها .hdr أصلاً — ده اللي كان بيعمل هيدرين فوق بعض.
+  if (/<header class="hdr"[\s\S]*?<\/header>/.test(s)) {
+    s = s.replace(/<header class="topbar"[\s\S]*?<\/header>\s*/g, '');
+  } else if (/<header class="topbar">[\s\S]*?<\/header>/.test(s)) {
     s = s.replace(/<header class="topbar">[\s\S]*?<\/header>/, () => hdr);
   } else {
     s = s.replace(/<body>\s*(<nav class="navlinks">[\s\S]*?<\/nav>)?/, () => '<body>\n' + hdr + '\n');
