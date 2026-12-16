@@ -202,8 +202,7 @@ export function renderHome(ctx) {
 
 <main class="wrap">
 
-  <div id="picks" hidden></div>
-  <section class="sec results-section" id="results" hidden>
+    <section class="sec results-section" id="results" hidden>
     <div class="sh"><div><span class="sk" id="res-sub"></span><div class="st" id="res-title"></div></div></div>
     <div class="result-top"><span class="res-count" id="res-count"></span><span class="res-time" id="res-time"></span></div>
     <div class="filters" id="filters"></div>
@@ -217,7 +216,7 @@ export function renderHome(ctx) {
   <section class="sec">
     <div class="sh"><div><span class="sk">خمس عائلات محتوى</span><div class="st">تصفح حسب نوع المصدر</div></div>
       <a class="va" href="theses.html">كل السجلات (${num(total)}) ←</a></div>
-    <div class="fam-grid" id="fam-cards">
+    <div class="fam-grid">
       ${FAM.map(f => `<a class="fam-card" href="${f.href}">
         <span class="fam-ic">${f.ic ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${f.ic}</svg>` : ''}</span>
         <span class="fam-name">${esc(f.name)}</span>
@@ -297,7 +296,6 @@ ${items.map(feedCard).join('\n')}
 <script src="assets/js/page.js?v=${ASSET_V}" defer></script>
 <script src="assets/js/loading.js?v=${ASSET_V}"></script>
 <script type="module" src="assets/js/search.js?v=${ASSET_V}"></script>
-<script type="module" src="assets/js/xfam.js?v=${ASSET_V}"></script>
 </body>
 </html>`;
   return html;
