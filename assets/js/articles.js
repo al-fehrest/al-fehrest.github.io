@@ -76,6 +76,14 @@ function card(a) {
   });
 }
 
+// لوحة الفلاتر تظهر طول ما فيه نتائج — مش مخفية ورا «البحث المخصص»
+function revealFilters(has) {
+  if (!has) return;
+  document.body.classList.remove('cs-closed');
+  const b = document.querySelector('.cs-link');
+  if (b) b.setAttribute('aria-expanded', 'true');
+}
+
 function render() {
   if (window.FHLOAD) window.FHLOAD.end();
   const rows = state.rows;
@@ -85,6 +93,7 @@ function render() {
   renderTypeBar(qv, 'articles');
   listEl.innerHTML = rows.slice(0, shown).map(card).join('')
     || emptyMsg('جرّب كلمة أقصر.');
+  revealFilters(rows.length > 0);
   const total = state.mf ? state.mf.count : 0;
   const fac = state.facet ? '<div class="facet-note">لا توجد نتائج حرفية — هذه مقالات مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
   const nMatch = state.mode === 'latest' ? rows.length : (state.matchTotal != null ? state.matchTotal : rows.length);
