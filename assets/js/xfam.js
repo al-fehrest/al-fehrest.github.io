@@ -744,7 +744,8 @@ export async function loadMergedHome(q, rows) {
       const recs = await titlesFor(f, refs, 24);
       const res = await enrich(f.key, recs, toks, 24);
       ML.items[f.key] = res.items;
-      ML.rows[f.key] = res.count;
+      // الكتب: الرقم المعروض = عدد الأعمال زي صفحة الكتب (مش عدد النسخ)
+      ML.rows[f.key] = f.key === 'books' ? (ML.rows[f.key] || res.count) : res.count;
     } catch (e) {}
   }));
   const t = window.__thesList;
