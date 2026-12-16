@@ -770,3 +770,11 @@ body.searching .stats-strip,body.searching #fam-sec,body.searching #isced-sec,bo
 }
 /* وقت البحث: مفيش كروت عائلات فوق النتايج */
 body.searching #fam-cards,body.searching .famcards,body.searching #xfam-cross,body.searching #xfam-hint{display:none!important}
+
+/* السلوجان وسطر البحث: نصّ الحجم المحسوب + توسيط. مفيش أي لمسة للهيدر */
+.hero .hi-stack h1{font-size:17px;text-align:center}
+.hero .hi-stack .hdesc{font-size:7.75px;max-width:none;width:100%;text-align:center;white-space:nowrap}
+@media(max-width:720px){
+  .hero .hi-stack h1{font-size:12px}
+  .hero .hi-stack .hdesc{font-size:7.75px}
+}
