@@ -1,13 +1,25 @@
 {
  "classify": {
-  "at": "2026-12-16T22:15:40.058Z",
-  "conflicts": 1081,
+  "at": "2026-12-16T22:29:18.065Z",
+  "conflicts": 1823,
   "sample": [
    {
-    "id": "alquds-4430",
+    "id": "alquds-5262",
     "field": "language",
     "kept": "en",
     "agent": "ar"
+   },
+   {
+    "id": "alquds-1238",
+    "field": "language",
+    "kept": "en",
+    "agent": "ar"
+   },
+   {
+    "id": "alquds-1238",
+    "field": "year",
+    "kept": "2016",
+    "agent": "2012"
    },
    {
     "id": "alquds-1221",
@@ -20,18 +32,6 @@
     "field": "year",
     "kept": "2017",
     "agent": "1982"
-   },
-   {
-    "id": "alquds-1437",
-    "field": "language",
-    "kept": "en",
-    "agent": "ar"
-   },
-   {
-    "id": "alquds-1437",
-    "field": "college",
-    "kept": "Israelis Studies  الدراسات الإسرائيلية",
-    "agent": "‫معهد الدراسات اإلقميمية‪ /‬دراسات إسرائ"
    }
   ]
  },
