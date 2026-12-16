@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>كنترول الفهرست</title>
 <style>
-  :root{--bg:#0F1A16;--pan:#16241F;--pan2:#1D2E28;--ln:#2A3D36;--tx:#E8EFEA;--mut:#8FA79D;--acc:#B98524;--ok:#2F7D5F;--bad:#A6422A}
+  :root{--bg:#0F1A16;--pan:#16241F;--pan2:#1D2E28;--ln:#2A3D36;--tx:#E8EFEA;--mut:#8FA79D;--acc:#B98524}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--tx);font:13.5px/1.6 'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif}
   header.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px;background:var(--pan);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:20}
@@ -18,8 +18,18 @@
   button.primary{background:var(--acc);border-color:var(--acc);color:#20180A;font-weight:700}
   button.ghost{background:transparent}
   button.mini{padding:3px 8px;font-size:11.5px}
-  #app{display:none;grid-template-columns:minmax(400px,470px) 1fr;gap:12px;padding:12px;align-items:start}
-  #side{background:var(--pan);border:1px solid var(--ln);border-radius:13px;padding:11px;max-height:calc(100vh - 70px);overflow:auto}
+  /* البريفيو شمال واللوحة يمين */
+  #app{display:none;grid-template-columns:1fr minmax(360px,430px);gap:12px;padding:12px;align-items:start;direction:ltr}
+  #stage,#side{direction:rtl}
+  #stage{background:var(--pan);border:1px solid var(--ln);border-radius:13px;padding:9px}
+  #side{background:var(--pan);border:1px solid var(--ln);border-radius:13px;padding:11px;max-height:calc(100vh - 70px);overflow:auto;position:sticky;top:58px}
+  #stage .top{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+  .frameWrap{height:calc(100vh - 150px);overflow:auto;border:1px solid var(--ln);border-radius:9px;background:#fff}
+  #frame{width:100%;height:2200px;border:0;display:block;background:#fff}
+  #frame.mob{width:390px;max-width:100%;margin:0 auto}
+  .note{font-size:11.5px;color:var(--mut)}
+  .selbar{display:flex;align-items:center;gap:8px;background:var(--pan2);border:1px solid var(--ln);border-radius:9px;padding:7px 10px;margin-bottom:8px}
+  .selbar b{font-size:13px}
   #qfilter{margin-bottom:8px}
   .sec{border:1px solid var(--ln);border-radius:10px;margin-bottom:8px;overflow:hidden}
   .sec>summary{cursor:pointer;padding:8px 10px;background:var(--pan2);font-weight:700;font-size:12.5px;display:flex;justify-content:space-between;gap:8px}
@@ -30,17 +40,16 @@
   .ctl input[type=range]{width:100%}
   .ctl input[type=number]{width:70px}
   .ctl input[type=color]{width:40px;height:28px;padding:0;border-radius:6px}
-  #stage{background:var(--pan);border:1px solid var(--ln);border-radius:13px;padding:9px;position:sticky;top:58px}
-  #stage .top{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
-  .frameWrap{height:calc(100vh - 175px);overflow:auto;border:1px solid var(--ln);border-radius:9px;background:#fff}
-  #frame{width:100%;height:2200px;border:0;display:block;background:#fff}
-  #frame.mob{width:390px;max-width:100%;margin:0 auto}
   .row.wide{grid-template-columns:1fr}
   .row.wide input[type=text]{font-size:11.5px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace}
-  .note{font-size:11.5px;color:var(--mut)}
   #publish{display:grid;gap:7px;margin-top:9px}
   #log{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--mut);white-space:pre-wrap;max-height:110px;overflow:auto}
   .err{color:#E8A08F}.okc{color:#8FD3B6}
+  @media(max-width:900px){
+    #app{grid-template-columns:1fr}
+    #side{position:static;max-height:none}
+    .frameWrap{height:70vh}
+  }
 </style>
 </head>
 <body>
@@ -60,21 +69,9 @@
 </div>
 
 <div id="app">
-  <div id="side">
-    <div class="sec"><div class="body">
-      <div class="row"><label>توكن GitHub (Contents: Read and write)</label><button id="saveToken" class="mini ghost">حفظ</button></div>
-      <input id="token" type="password" placeholder="github_pat_… (على جهازك بس)">
-    </div></div>
-    <input id="qfilter" type="search" placeholder="ابحث في المتحكّمات بالاسم…">
-    <div id="controls"></div>
-    <div id="publish">
-      <button class="primary" id="btnPublish">انشر على main</button>
-      <div id="log"></div>
-    </div>
-  </div>
   <div id="stage">
     <div class="top">
-      <select id="page" style="max-width:190px">
+      <select id="page" style="max-width:180px">
         <option value="index.html">الرئيسية</option>
         <option value="theses.html">الرسائل</option>
         <option value="books.html">الكتب</option>
@@ -88,6 +85,29 @@
       <span class="note" id="state"></span>
     </div>
     <div class="frameWrap"><iframe id="frame" src="index.html"></iframe></div>
+    <p class="note" style="margin:7px 2px 0">دوس على أي عنصر في الصفحة عشان تظهر متغيراته على اليمين.</p>
+  </div>
+
+  <div id="side">
+    <div class="selbar">
+      <b id="selName">مفيش عنصر محدد</b>
+      <span class="note" id="selHint" style="flex:1">دوس على عنصر في البريفيو</span>
+      <button class="mini ghost" id="btnResetSel">رجّع الافتراضي</button>
+    </div>
+    <div class="sec"><div class="body">
+      <div class="row"><label>توكن GitHub (Contents: Read and write)</label><button id="saveToken" class="mini ghost">حفظ</button></div>
+      <input id="token" type="password" placeholder="github_pat_… (على جهازك بس)">
+    </div></div>
+    <input id="qfilter" type="search" placeholder="ابحث في المتحكّمات بالاسم…">
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <button class="mini" id="btnAll">كل العناصر</button>
+      <button class="mini ghost" id="btnClearSel">إلغاء التحديد</button>
+    </div>
+    <div id="controls"></div>
+    <div id="publish">
+      <button class="primary" id="btnPublish">انشر على main</button>
+      <div id="log"></div>
+    </div>
   </div>
 </div>
 
@@ -121,8 +141,28 @@ document.getElementById('saveToken').onclick = () => {
   log('التوكن اتحفظ على جهازك.', 'okc');
 };
 
-/* ───── الحالة ───── */
-const state = { values: {}, tokens: [], sections: [], site: {} };
+/* ───── خريطة العناصر ← الأقسام ───── */
+const MAP = [
+  { sel: '.aside', name: 'الكتلة الخضراء', secs: ['green'] },
+  { sel: '.sc', name: 'بلوك الرقم', secs: ['num'] },
+  { sel: '.ah h3', name: 'عنوان الكتلة', secs: ['ahtitle'] },
+  { sel: '.ah .live', name: 'شارة «محدّث»', secs: ['ahtitle'] },
+  { sel: '.search', name: 'خانة البحث', secs: ['search'] },
+  { sel: '.sbtn', name: 'زرار البحث', secs: ['search'] },
+  { sel: '.hdr', name: 'الهيدر', secs: ['header'] },
+  { sel: '.nav a', name: 'لينكات الهيدر', secs: ['header'] },
+  { sel: '.mark', name: 'اللوجو', secs: ['header'] },
+  { sel: '.famcard', name: 'كارت العائلة', secs: ['famcards'] },
+  { sel: '.famcards-grid', name: 'صف كروت العائلات', secs: ['famcards'] },
+  { sel: '.fb', name: 'بلوك الفهارس', secs: ['fb'] },
+  { sel: '.ft', name: 'الفوتر', secs: ['footer'] },
+  { sel: '.art-card', name: 'كارت نتيجة', secs: ['cards'] },
+  { sel: '.st', name: 'عنوان النتائج', secs: ['results'] },
+  { sel: '.filters', name: 'أدوات الفلترة', secs: ['cards'] },
+  { sel: '.hero', name: 'منطقة الهيرو', secs: ['green'] }
+];
+
+const state = { values: {}, tokens: [], sections: [], site: {}, selected: null };
 const frame = document.getElementById('frame');
 const pageSel = document.getElementById('page');
 let TOKENS = null;
@@ -131,96 +171,95 @@ function log(msg, cls) {
   const el = document.getElementById('log');
   el.innerHTML += '<span class="' + (cls || '') + '">' + String(msg).replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c])) + '</span>\n';
 }
+const cssValue = (t, raw) => t.type === 'px' ? raw + 'px' : (t.type === 'num' ? raw + (t.unit || '') : raw);
+const rawFrom = (t, cssVal) => (t.type === 'px' || t.type === 'num') ? parseFloat(cssVal) : cssVal;
+const toHex = v => {
+  v = String(v || '').trim();
+  if (/^#[0-9a-f]{6}$/i.test(v)) return v;
+  const m = v.match(/rgba?\(([^)]+)\)/); if (!m) return '#000000';
+  const p = m[1].split(',').map(Number);
+  return '#' + p.slice(0, 3).map(n => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0')).join('');
+};
 
-function cssValue(t, raw) {
-  if (t.type === 'px') return raw + 'px';
-  if (t.type === 'num') return raw + (t.unit || '');
-  return raw;
-}
-function rawFrom(t, cssVal) {
-  if (t.type === 'px') return parseFloat(cssVal);
-  if (t.type === 'num') return parseFloat(cssVal);
-  return cssVal;
-}
-
-/* ───── بناء المتحكّمات من design-tokens.json ───── */
-function buildControls() {
+/* ───── بناء المتحكّمات ───── */
+function renderPanel(sectionIds, note) {
   const wrap = document.getElementById('controls');
   wrap.innerHTML = '';
-  for (const sec of state.sections) {
-    const d = document.createElement('details');
-    d.className = 'sec'; d.open = sec.id === 'green';
-    d.dataset.section = sec.id;
+  if (note) {
+    const p = document.createElement('p'); p.className = 'note'; p.style.margin = '0 0 8px'; p.textContent = note;
+    wrap.appendChild(p);
+  }
+  const secs = state.sections.filter(s => sectionIds.includes(s.id));
+  if (!secs.length) {
+    const p = document.createElement('p'); p.className = 'note'; p.textContent = 'مفيش متغيرات للعنصر ده.';
+    wrap.appendChild(p); return;
+  }
+  for (const sec of secs) {
+    const d = document.createElement('details'); d.className = 'sec'; d.open = true;
     const sum = document.createElement('summary');
     sum.innerHTML = '<span>' + sec.title + '</span>';
     const reset = document.createElement('button');
     reset.className = 'mini ghost'; reset.textContent = 'رجّع الافتراضي';
     reset.onclick = e => { e.preventDefault(); resetSection(sec); };
-    sum.appendChild(reset);
-    d.appendChild(sum);
+    sum.appendChild(reset); d.appendChild(sum);
     const body = document.createElement('div'); body.className = 'body';
-    for (const t of sec.tokens) {
-      const row = document.createElement('div'); row.className = 'row';
-      row.dataset.search = (t.label + ' ' + t.k + ' ' + sec.title).toLowerCase();
-      const lab = document.createElement('label'); lab.textContent = t.label;
-      const ctl = document.createElement('div'); ctl.className = 'ctl';
-      const val = state.values[t.k] !== undefined ? state.values[t.k] : rawFrom(t, cssValue(t, t.def));
-      let input;
-      if (t.type === 'color') {
-        input = document.createElement('input'); input.type = 'color';
-        input.value = toHex(state.values[t.k] || t.def);
-        input.addEventListener('input', () => setTok(t, input.value));
-      } else if (t.type === 'px' || t.type === 'num') {
-        input = document.createElement('input'); input.type = 'range';
-        input.min = t.min; input.max = t.max; input.step = t.step || (t.type === 'px' ? 1 : 0.05);
-        input.value = parseFloat(val);
-        const num = document.createElement('input'); num.type = 'number';
-        num.min = t.min; num.max = t.max; num.step = input.step; num.value = parseFloat(val);
-        input.addEventListener('input', () => { num.value = input.value; setTok(t, parseFloat(input.value)); });
-        num.addEventListener('input', () => { input.value = num.value; setTok(t, parseFloat(num.value)); });
-        ctl.appendChild(input); ctl.appendChild(num);
-        t._inputs = [input, num];
-        row.appendChild(lab); row.appendChild(ctl); body.appendChild(row); continue;
-      } else if (t.type === 'select') {
-        input = document.createElement('select');
-        (t.options || []).forEach(([v, txt]) => { const o = document.createElement('option'); o.value = v; o.textContent = txt; input.appendChild(o); });
-        input.value = state.values[t.k] !== undefined ? state.values[t.k] : t.def;
-        input.addEventListener('change', () => setTok(t, input.value));
-      } else if (t.type === 'font') {
-        input = document.createElement('select');
-        [["'Noto Kufi Arabic','Segoe UI',Tahoma,Arial,sans-serif", 'كوفي'], ["'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif", 'IBM Plex'], ["'Segoe UI',Tahoma,Arial,sans-serif", 'نظام']].forEach(([v, txt]) => { const o = document.createElement('option'); o.value = v; o.textContent = txt; input.appendChild(o); });
-        input.value = state.values[t.k] !== undefined ? state.values[t.k] : t.def;
-        input.addEventListener('change', () => setTok(t, input.value));
-      } else {
-        row.classList.add('wide');
-        input = document.createElement('input'); input.type = 'text';
-        const cur = t.k.startsWith('site:') ? (state.site[t.k.slice(5)] !== undefined ? state.site[t.k.slice(5)] : t.def) : (state.values[t.k] !== undefined ? state.values[t.k] : t.def);
-        input.value = cur;
-        input.addEventListener('input', () => {
-          if (t.k.startsWith('site:')) { state.site[t.k.slice(5)] = input.value; applyPreview(); document.getElementById('state').textContent = 'تغيير غير منشور'; }
-          else setTok(t, input.value);
-        });
-      }
-      t._input = input;
-      ctl.appendChild(input);
-      row.appendChild(lab); row.appendChild(ctl); body.appendChild(row);
-    }
-    d.appendChild(body);
-    wrap.appendChild(d);
+    for (const t of sec.tokens) body.appendChild(rowFor(t));
+    d.appendChild(body); wrap.appendChild(d);
   }
+  applyFilter();
 }
 
-function toHex(v) {
-  v = String(v || '').trim();
-  if (/^#[0-9a-f]{6}$/i.test(v)) return v;
-  const m = v.match(/rgba?\(([^)]+)\)/);
-  if (!m) return '#000000';
-  const p = m[1].split(',').map(x => parseFloat(x));
-  return '#' + p.slice(0, 3).map(n => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0')).join('');
+function rowFor(t) {
+  const row = document.createElement('div'); row.className = 'row';
+  row.dataset.search = (t.label + ' ' + t.k).toLowerCase();
+  const lab = document.createElement('label'); lab.textContent = t.label;
+  const ctl = document.createElement('div'); ctl.className = 'ctl';
+  const isSite = t.k.startsWith('site:');
+  const cur = isSite ? (state.site[t.k.slice(5)] !== undefined ? state.site[t.k.slice(5)] : t.def)
+                     : (state.values[t.k] !== undefined ? state.values[t.k] : rawFrom(t, cssValue(t, t.def)));
+  let input;
+  if (t.type === 'color') {
+    input = document.createElement('input'); input.type = 'color';
+    input.value = toHex(state.values[t.k] || t.def);
+    input.addEventListener('input', () => setTok(t, input.value));
+  } else if (t.type === 'px' || t.type === 'num') {
+    input = document.createElement('input'); input.type = 'range';
+    input.min = t.min; input.max = t.max; input.step = t.step || (t.type === 'px' ? 1 : 0.05);
+    input.value = parseFloat(cur);
+    const num = document.createElement('input'); num.type = 'number';
+    num.min = t.min; num.max = t.max; num.step = input.step; num.value = parseFloat(cur);
+    input.addEventListener('input', () => { num.value = input.value; setTok(t, parseFloat(input.value)); });
+    num.addEventListener('input', () => { input.value = num.value; setTok(t, parseFloat(num.value)); });
+    ctl.appendChild(input); ctl.appendChild(num);
+    t._inputs = [input, num]; t._input = null;
+    row.appendChild(lab); row.appendChild(ctl); return row;
+  } else if (t.type === 'select') {
+    input = document.createElement('select');
+    (t.options || []).forEach(([v, txt]) => { const o = document.createElement('option'); o.value = v; o.textContent = txt; input.appendChild(o); });
+    input.value = cur;
+    input.addEventListener('change', () => setTok(t, input.value));
+  } else if (t.type === 'font') {
+    input = document.createElement('select');
+    [["'Noto Kufi Arabic','Segoe UI',Tahoma,Arial,sans-serif", 'كوفي'], ["'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif", 'IBM Plex'], ["'Segoe UI',Tahoma,Arial,sans-serif", 'نظام']].forEach(([v, txt]) => { const o = document.createElement('option'); o.value = v; o.textContent = txt; input.appendChild(o); });
+    input.value = cur;
+    input.addEventListener('change', () => setTok(t, input.value));
+  } else {
+    row.classList.add('wide');
+    input = document.createElement('input'); input.type = 'text'; input.value = cur;
+    input.addEventListener('input', () => {
+      if (isSite) { state.site[t.k.slice(5)] = input.value; applyPreview(); document.getElementById('state').textContent = 'تغيير غير منشور'; }
+      else setTok(t, input.value);
+    });
+  }
+  t._input = input; t._inputs = null;
+  ctl.appendChild(input);
+  row.appendChild(lab); row.appendChild(ctl);
+  return row;
 }
 
 function setTok(t, raw) {
-  state.values[t.k] = raw;
+  if (t.k.startsWith('site:')) state.site[t.k.slice(5)] = raw;
+  else state.values[t.k] = raw;
   applyPreview();
   document.getElementById('state').textContent = 'تغيير غير منشور';
 }
@@ -228,24 +267,105 @@ function setTok(t, raw) {
 function resetSection(sec) {
   for (const t of sec.tokens) {
     delete state.values[t.k];
-    const v = t.type === 'px' || t.type === 'num' ? parseFloat(t.def) : t.def;
+    if (t.k.startsWith('site:')) delete state.site[t.k.slice(5)];
+    const v = (t.type === 'px' || t.type === 'num') ? parseFloat(t.def) : t.def;
     if (t._inputs) { t._inputs[0].value = v; t._inputs[1].value = v; }
     else if (t._input) t._input.value = t.type === 'color' ? toHex(t.def) : v;
   }
   applyPreview();
+  document.getElementById('state').textContent = 'رجّعت الافتراضي';
 }
 
-document.getElementById('qfilter').addEventListener('input', e => {
-  const q = e.target.value.trim().toLowerCase();
+function applyFilter() {
+  const q = (document.getElementById('qfilter').value || '').trim().toLowerCase();
   document.querySelectorAll('#controls .row').forEach(r => { r.style.display = !q || r.dataset.search.includes(q) ? '' : 'none'; });
   document.querySelectorAll('#controls details').forEach(d => {
     const any = [...d.querySelectorAll('.row')].some(r => r.style.display !== 'none');
     d.style.display = any ? '' : 'none';
     if (q && any) d.open = true;
   });
-});
+}
+document.getElementById('qfilter').addEventListener('input', applyFilter);
 
-/* ───── المعاينة الحيّة ───── */
+/* ───── التحديد من البريفيو ───── */
+function entryFor(el) {
+  for (const m of MAP) { try { if (el.matches(m.sel)) return { m, el, direct: true }; } catch (e) {} }
+  let cur = el.parentElement;
+  while (cur) {
+    for (const m of MAP) { try { if (cur.matches(m.sel)) return { m, el: cur, direct: false }; } catch (e) {} }
+    cur = cur.parentElement;
+  }
+  return null;
+}
+function pickFromFrame(el) {
+  const hit = entryFor(el);
+  if (!hit) {
+    document.getElementById('selName').textContent = 'عنصر من غير متغيرات';
+    document.getElementById('selHint').textContent = 'مفيش متغيرات للعنصر ده — دوس على عنصر تاني.';
+    renderPanel([]);
+    return;
+  }
+  state.selected = hit.m;
+  document.getElementById('selName').textContent = hit.m.name;
+  document.getElementById('selHint').textContent = hit.direct ? 'العنصر المحدد' : 'مفيش متغيرات للعنصر ده، دي متغيرات: ' + hit.m.name;
+  renderPanel(hit.m.secs);
+  try {
+    const doc = frame.contentDocument;
+    doc.querySelectorAll('.fh-pick').forEach(x => x.classList.remove('fh-pick'));
+    hit.el.classList.add('fh-pick');
+  } catch (e) {}
+}
+document.getElementById('btnResetSel').onclick = () => {
+  if (!state.selected) return;
+  for (const id of state.selected.secs) { const s = state.sections.find(x => x.id === id); if (s) resetSection(s); }
+};
+document.getElementById('btnAll').onclick = () => {
+  document.getElementById('selName').textContent = 'كل العناصر';
+  document.getElementById('selHint').textContent = 'كل الأقسام';
+  renderPanel(state.sections.map(s => s.id));
+};
+document.getElementById('btnClearSel').onclick = () => {
+  try { frame.contentDocument.querySelectorAll('.fh-pick').forEach(x => x.classList.remove('fh-pick')); } catch (e) {}
+  state.selected = null;
+  document.getElementById('selName').textContent = 'مفيش عنصر محدد';
+  document.getElementById('selHint').textContent = 'دوس على عنصر في البريفيو';
+  renderPanel([]);
+};
+
+/* حقن أدوات التحديد جوه الـiframe */
+function wirePicker() {
+  try {
+    const doc = frame.contentDocument;
+    if (!doc || doc.__fhWired) return;
+    doc.__fhWired = true;
+    const st = doc.createElement('style');
+    st.textContent = '.fh-hover{outline:1px solid #B98524 !important;outline-offset:1px !important;cursor:crosshair !important}'
+      + '.fh-pick{outline:3px solid #1B5E49 !important;outline-offset:-2px !important;background:rgba(27,94,73,.06) !important}'
+      + '#fh-tip{position:fixed;z-index:2147483647;background:#14261F;color:#F5E8C8;font:11px/1.4 "IBM Plex Sans Arabic",Tahoma,sans-serif;padding:3px 8px;border-radius:6px;pointer-events:none;direction:rtl}';
+    doc.head.appendChild(st);
+    const tip = doc.createElement('div'); tip.id = 'fh-tip'; tip.style.display = 'none'; doc.body.appendChild(tip);
+    let hovered = null;
+    doc.addEventListener('mousemove', ev => {
+      const el = ev.target;
+      if (!el || el.id === 'fh-tip') return;
+      const hit = entryFor(el);
+      if (hovered && hovered !== (hit ? hit.el : el)) hovered.classList.remove('fh-hover');
+      hovered = hit ? hit.el : el;
+      hovered.classList.add('fh-hover');
+      tip.textContent = hit ? hit.m.name : (el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).split(' ')[0] : ''));
+      tip.style.display = 'block';
+      tip.style.left = Math.min(ev.clientX + 12, doc.documentElement.clientWidth - 140) + 'px';
+      tip.style.top = (ev.clientY + 16) + 'px';
+    }, true);
+    doc.addEventListener('mouseleave', () => { tip.style.display = 'none'; if (hovered) hovered.classList.remove('fh-hover'); }, true);
+    doc.addEventListener('click', ev => {
+      ev.preventDefault(); ev.stopPropagation();
+      pickFromFrame(ev.target);
+    }, true);
+  } catch (e) {}
+}
+
+/* ───── المعاينة ───── */
 function applyPreview() {
   try {
     const doc = frame.contentDocument;
@@ -263,27 +383,19 @@ function applyPreview() {
       const merged = JSON.parse(JSON.stringify(frame.contentWindow.SITE || {}));
       merged.texts = merged.texts || {}; merged.limits = merged.limits || {};
       for (const [k, v] of Object.entries(state.site)) {
-        if (k.startsWith('limits.')) { const ks = k.split('.'); merged.limits[ks[1]] = v; } else merged.texts[k] = v;
+        if (k.startsWith('limits.')) merged.limits[k.slice(7)] = v; else merged.texts[k] = v;
       }
       frame.contentWindow.__siteApply(merged);
     }
-  } catch (e) { /* iframe لسه بيحمّل */ }
+  } catch (e) {}
 }
-frame.addEventListener('load', () => {
-  setTimeout(() => {
-    applyPreview();
-    try {
-      const h = frame.contentDocument.documentElement.scrollHeight;
-      if (h) frame.style.height = Math.max(1200, h + 40) + 'px';
-    } catch (e) {}
-  }, 300);
-});
+frame.addEventListener('load', () => setTimeout(() => { applyPreview(); wirePicker(); }, 350));
 document.getElementById('desk').onclick = () => { frame.classList.remove('mob'); frame.style.width = '100%'; };
 document.getElementById('mob').onclick = () => { frame.classList.add('mob'); frame.style.width = '390px'; };
 document.getElementById('reload').onclick = () => { loadCurrent(); frame.src = pageSel.value + '?t=' + Date.now(); };
 pageSel.onchange = () => { frame.src = pageSel.value + '?t=' + Date.now(); };
 
-/* ───── قراءة القيم الحالية من اللايف ───── */
+/* ───── قراءة القيم الحالية ───── */
 async function loadCurrent() {
   try {
     const [cssTxt, site] = await Promise.all([
@@ -293,6 +405,7 @@ async function loadCurrent() {
     const cur = {};
     cssTxt.replace(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi, (m, k, v) => { cur[k] = v.trim(); return m; });
     for (const t of state.tokens) {
+      if (t.k.startsWith('site:')) continue;
       if (cur[t.k] !== undefined) {
         state.values[t.k] = rawFrom(t, cur[t.k]);
         const v = state.values[t.k];
@@ -313,7 +426,7 @@ async function boot() {
   } catch (e) { log('تعذّر تحميل design-tokens.json', 'err'); return; }
   state.sections = TOKENS.sections;
   state.tokens = TOKENS.sections.flatMap(s => s.tokens);
-  buildControls();
+  renderPanel([]);
   loadCurrent();
 }
 
@@ -327,8 +440,10 @@ function buildThemeCss(currentText) {
   const tokenKeys = new Set(state.tokens.map(t => t.k));
   const out = [':root{'];
   for (const sec of state.sections) {
+    const cssTokens = sec.tokens.filter(t => t.k.startsWith('--'));
+    if (!cssTokens.length) continue;
     out.push('  /* ' + sec.title + ' */');
-    for (const t of sec.tokens) {
+    for (const t of cssTokens) {
       const v = state.values[t.k] !== undefined ? cssValue(t, state.values[t.k]) : (cur[t.k] !== undefined ? cur[t.k] : cssValue(t, t.def));
       out.push('  ' + t.k + ':' + v + ';');
     }
@@ -365,8 +480,7 @@ document.getElementById('btnPublish').onclick = async () => {
     const baseTree = (await gh('/git/commits/' + baseSha)).tree.sha;
     const cur = await gh('/contents/assets/css/theme.css?ref=' + BRANCH);
     const curText = new TextDecoder().decode(Uint8Array.from(atob(cur.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
-    const newTheme = buildThemeCss(curText);
-    const files = [['assets/css/theme.css', newTheme]];
+    const files = [['assets/css/theme.css', buildThemeCss(curText)]];
     if (Object.keys(state.site).length) {
       const curSite = await gh('/contents/site.json?ref=' + BRANCH);
       const siteText = new TextDecoder().decode(Uint8Array.from(atob(curSite.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
@@ -383,8 +497,7 @@ document.getElementById('btnPublish').onclick = async () => {
       entries.push({ path: p, mode: '100644', type: 'blob', sha: b.sha });
     }
     const tree = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: baseTree, tree: entries }) });
-    const n = Object.keys(state.values).length;
-    const commit = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'كنترول: تحديث الشكل والنصوص (' + n + ' متغيّر)', tree: tree.sha, parents: [baseSha] }) });
+    const commit = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'كنترول: تحديث الشكل والنصوص (' + Object.keys(state.values).length + ' متغيّر)', tree: tree.sha, parents: [baseSha] }) });
     await gh('/git/refs/heads/' + BRANCH, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) });
     log('تم النشر ✓ الكوميت: ' + commit.sha, 'okc');
     log('مهم: GitHub Pages بياخد ٢–٣ دقايق لحد ما الموقع يتحدّث. لحد ساعتها اللايف هيفضل على النسخة القديمة.', 'okc');
