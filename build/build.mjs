@@ -47,9 +47,19 @@ const OG_IMAGE = (() => {
 })();
 const SHARE_HTML = fs.readFileSync(path.join(ROOT, 'build/partials/share.html'), 'utf8').trim();
 const ASSET_V = (() => {
+  // نفس حساب build/stamp-assets.py: كل ملفات css/js بعد شيل أي ?v= قديم
   const h = crypto.createHash('sha1');
-  for (const f of ['assets/css/theme.css', 'assets/css/site.css', 'assets/js/search.js', 'assets/js/site.js', 'assets/js/page.js', 'assets/js/counts.js', 'assets/js/text.js', 'assets/js/families.js', 'assets/js/iscedlist.js', 'assets/js/srcbox.js', 'assets/js/jsonld.js']) {
-    try { h.update(fs.readFileSync(path.join(ROOT, f))); } catch {}
+  const dirs = ['assets/css', 'assets/js'];
+  const files = [];
+  for (const d of dirs) {
+    for (const f of fs.readdirSync(path.join(ROOT, d)).sort()) {
+      if (/\.(css|js)$/.test(f)) files.push(path.join(d, f));
+    }
+  }
+  for (const f of files) {
+    let buf = fs.readFileSync(path.join(ROOT, f));
+    buf = Buffer.from(buf.toString('utf8').replace(/\?v=[0-9a-z]+/g, ''), 'utf8');
+    h.update(buf);
   }
   return h.digest('hex').slice(0, 10);
 })();

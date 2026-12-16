@@ -1,7 +1,7 @@
 // One search box on the homepage -> results grouped by family with counts.
 // Theses numbers come from search.js (it owns the theses index and knows the
 // final filtered count); articles and magazines are counted here.
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=0db7e756c7';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=49a2f55d82';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect, noteFor } from './facets.js';
 
@@ -85,7 +85,7 @@ async function bookCount(toks, mode = 'all') {
   if (!books) books = await loadJSON('data/books/manifest.json');
   if (!books || !toks.length) return 0;
   if (!bookIx) { bookIx = await loadJSON('data/books/ix/manifest.json'); }
-  const keyOf = v => keyFor(v, []);
+  const keyOf = v => keyFor(v, (bookIx && bookIx.split) || []);
   const keys = [...new Set(toks.flatMap(t => variants(t).map(keyOf)))];
   const shards = await Promise.all(keys.map(k => loadJSON('data/books/ix/' + shardFile(k) + '.json')));
   const byKey = new Map(keys.map((k, i) => [k, shards[i]]));
@@ -118,7 +118,7 @@ async function patentCount(toks) {
   if (!toks.length) return 0;
   if (!ptIx) ptIx = await loadJSON('data/patents/manifest.json');
   if (!ptIx) return 0;
-  const keyOf = v => keyFor(v, []);
+  const keyOf = v => keyFor(v, (ptIx && ptIx.split) || []);
   const keys = [...new Set(toks.flatMap(t => variants(t).map(keyOf)))];
   const shards = await Promise.all(keys.map(k => loadJSON('data/patents/ix/' + shardFile(k) + '.json')));
   const byKey = new Map(keys.map((k, i) => [k, shards[i]]));

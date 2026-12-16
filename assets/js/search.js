@@ -1,7 +1,7 @@
-import { tokenize, variants, shardFile, norm, keyFor } from './text.js?v=0db7e756c7';
+import { tokenize, variants, shardFile, norm, keyFor } from './text.js?v=49a2f55d82';
 import { loadJSON } from './gz.js';
-import { showZeroHint, clearHint, renderGroups, renderFamCards, renderTypeBar } from './xfam.js?v=rc4';
-import { thesisCard } from './rcard.js?v=rc4';
+import { showZeroHint, clearHint, renderGroups, renderFamCards, renderTypeBar } from './xfam.js?v=49a2f55d82';
+import { thesisCard } from './rcard.js?v=49a2f55d82';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -89,6 +89,8 @@ async function famLive(q) {
   if (!v) return;
   const el = document.getElementById('fam-cards');
   if (el && !el.hidden && el.querySelector('a.famcard')) return;
+  // لو السرد الموحّد فيه نتائج مش محتاجين رسالة «مفيش نتائج»
+  if (document.querySelectorAll('.mlist-wrap .card').length) return;
   const msg = document.createElement('p');
   msg.id = 'fam-empty';
   msg.style.cssText = 'text-align:center;color:var(--soft,#6b7280);font-size:14.5px;padding:14px 16px;margin:0';
@@ -186,9 +188,17 @@ async function runSearch(q) {
   if (!cand.size) {
     // الرئيسية: مطابقة تامة ١٠٠٪ — مفيش بادئة ولا «أي كلمة» ولا أي توسيع
     if (document.body.classList.contains('home')) {
+      // صفر في الرسائل مش صفر في الفهرست: السرد الموحّد لازم يفضل يدوّر في باقي العائلات
       window.__thesList = { q: state.q.trim(), total: 0, rows: [] };
+      window.__thesCounts = { q: state.q, total: 0, ma: 0, phd: 0 };
       document.dispatchEvent(new CustomEvent('thes-list'));
-      renderHomeZero();
+      document.dispatchEvent(new CustomEvent('thes-counts'));
+      const rc0 = $('#res-count');
+      if (rc0) rc0.innerHTML = '0 نتيجة في الرسائل العلمية لـ <span class="q">«' + esc(state.q.trim()) + '»</span>';
+      const rt0 = $('#res-time'); if (rt0) rt0.textContent = '';
+      const rl0 = $('#res-list'); if (rl0) rl0.innerHTML = '';
+      try { await renderTypeBar(state.q, 'all'); } catch (e) {}
+      if (window.FHLOAD) window.FHLOAD.end(); else { const lb0 = $('#loadbar'); if (lb0) lb0.classList.remove('on'); }
       return;
     }
     // سلم التوسيع: كلمة كاملة → بادئة كلمة → أي كلمة

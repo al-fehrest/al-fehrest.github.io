@@ -1,7 +1,7 @@
 // عدّ نتائج كلمة بحث في العائلات التانية — بيشتغل وقت الصفر بس.
-import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js?v=0db7e756c7';
+import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js?v=49a2f55d82';
 import { loadJSON } from './gz.js';
-import { thesisCard, bookCard, articleCard, patentCard, abstractNote, highlight } from './rcard.js?v=rc4';
+import { thesisCard, bookCard, articleCard, patentCard, abstractNote, highlight } from './rcard.js?v=49a2f55d82';
 import { abstractOf } from './artdata.js';
 
 const FAM = [
@@ -360,18 +360,18 @@ export async function showCrossLine(q) {
 
 // ---------- مجموعات الرئيسية ----------
 const GROUPS = [
-  { key: 'books', title: 'الكتب', url: 'books.html', base: 'data/books/ix/', meta: 'data/books/meta/', kind: 'arr',
+  { key: 'books', title: 'الكتب', url: 'books.html', base: 'data/books/ix/', meta: 'data/books/meta/', splitUrl: 'data/books/ix/manifest.json', kind: 'arr',
     link: r => 'book.html?id=' + encodeURIComponent(r[0]), titleOf: r => r[1], subOf: r => r[2] || '' },
-  { key: 'articles', title: 'المقالات العلمية', url: 'articles.html', base: 'data/art/ix/', meta: 'data/art/meta/', kind: 'arr',
+  { key: 'articles', title: 'المقالات العلمية', url: 'articles.html', base: 'data/art/ix/', meta: 'data/art/meta/', splitUrl: 'data/art/ix/manifest.json', kind: 'arr',
     link: r => 'article.html?doi=' + encodeURIComponent(r[0]), titleOf: r => r[1], subOf: r => (r[3] || '') },
-  { key: 'patents', title: 'البراءات', url: 'patents.html', base: 'data/patents/ix/', meta: 'data/patents/meta/', kind: 'arr',
+  { key: 'patents', title: 'البراءات', url: 'patents.html', base: 'data/patents/ix/', meta: 'data/patents/meta/', splitUrl: 'data/patents/manifest.json', kind: 'arr',
     link: r => 'patent.html?id=' + encodeURIComponent(r[0]), titleOf: r => r[1], subOf: r => (r[3] || '') },
 ];
 
-async function refsArr(base, toks) {
+async function refsArr(base, toks, split) {
   const sets = [];
   for (const t of toks) {
-    const d = await loadJSON(base + shardKeyOf(t) + '.json');
+    const d = await loadJSON(base + shardFile(keyFor(t, split || [])) + '.json');
     if (!d) return [];
     let post = d[t];
     if (!post) { for (const k in d) { if (k.startsWith(t)) { post = d[k]; break; } } }
@@ -433,7 +433,7 @@ export async function renderGroups(q) {
   const parts = [];
   await Promise.all(GROUPS.map(async f => {
     let refs = [];
-    try { refs = await refsArr(f.base, toks); } catch (e) { refs = []; }
+    try { refs = await refsArr(f.base, toks, await splitFor(f.splitUrl)); } catch (e) { refs = []; }
     if (!refs.length) return;
     const rows = await titlesFor(f, refs);
     const items = rows.map(r => '<li><a href="' + f.link(r) + '"><bdi>' + esc(f.titleOf(r)) + '</bdi></a>'
@@ -706,6 +706,13 @@ function mlPaint() {
     if (it.k === 'patents') return patentCard(r, { note: note, titleHtml: highlight(r[1], toks) });
     return '';
   };
+  // فيه نتائج في السرد الموحّد → نشيل رسالة «لا توجد نتائج» اللي ممكن تكون جاية من مسار الرسائل
+  if (shown.length) {
+    clearHint();
+    document.querySelectorAll('.search-hint, #xfam-hint, #fam-empty').forEach(function (e) {
+      if (/لا توجد نتائج/.test(e.textContent || '')) e.remove();
+    });
+  }
   list.innerHTML = shown.length
     ? '<div class="cards">' + shown.map(cardOf).join('') + '</div>'
       + (rows.length > shown.length ? '<div class="more-wrap"><button class="res-more" id="ml-more" type="button" style="display:block">المزيد</button></div>' : '')
@@ -740,11 +747,12 @@ export async function loadMergedHome(q, rows) {
   const toks = [...new Set(tokenize(query))].filter(Boolean);
   await Promise.all(GROUPS.map(async f => {
     try {
-      const refs = await refsArr(f.base, toks);
-      const recs = await titlesFor(f, refs, 80);
+      const refs = await refsArr(f.base, toks, await splitFor(f.splitUrl));
+      const recs = await titlesFor(f, refs, 24);
       const res = await enrich(f.key, recs, toks, 24);
       ML.items[f.key] = res.items;
-      ML.rows[f.key] = res.count;
+      // الكتب: الرقم المعروض = عدد الأعمال زي صفحة الكتب (مش عدد النسخ)
+      ML.rows[f.key] = f.key === 'books' ? (ML.rows[f.key] || res.count) : res.count;
     } catch (e) {}
   }));
   const t = window.__thesList;
