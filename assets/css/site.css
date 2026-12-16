@@ -695,3 +695,6 @@ ol.cards,ul.cards{list-style:none;padding:0;margin:0;display:flex;flex-direction
 #filters:empty{display:none;padding:0;border:0;box-shadow:none}
 /* شريط المزايا: خمسة في صف واحد على الديسكتوب (أولوية أعلى من طبقة الضبط القديمة) */
 @media(min-width:721px){.stats-strip .stats-in{grid-template-columns:repeat(5,1fr)!important}.stats-strip .st-item{grid-column:auto!important}}
+/* سهم «افتح السجل» في قايمة الرسائل: رسم بالـCSS بدل الحرف عشان يظهر على كل الأجهزة */
+.open-record{color:transparent;position:relative}
+.open-record::after{content:"";position:absolute;top:50%;left:50%;width:7px;height:7px;border-left:2px solid var(--em);border-bottom:2px solid var(--em);transform:translate(-50%,-50%) rotate(45deg)}

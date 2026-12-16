@@ -103,7 +103,7 @@ export function renderHome(ctx) {
       </div>
       <div class="cm">${it.author ? `<span class="a">${esc(trim(it.author, 60))}</span>` : ''}${it.source ? `<span>${esc(trim(it.source, 60))}</span>` : ''}${it.year ? `<span>${it.year}</span>` : ''}${it.tag ? `<span>${esc(it.tag)}</span>` : ''}</div>
       ${it.abstract ? `<p class="cab">${esc(trim(it.abstract, 230))}</p>` : ''}
-      <div class="cf"><span class="cs">المصدر: <b>${esc(trim(it.source || it.type, 60))}</b></span><div class="ca"><a class="mb dl" href="${esc(it.url)}">افتح السجل ←</a></div></div>
+      <div class="cf"><span class="cs">المصدر: <b>${esc(trim(it.source || it.type, 60))}</b></span><div class="ca"><a class="mb dl" href="${esc(it.url)}">افتح السجل</a></div></div>
     </article>`;
 
   const navLinks = (Array.isArray(nav) ? nav : []).map(([h, l]) =>
@@ -187,7 +187,7 @@ export function renderHome(ctx) {
         <div class="sc"><div class="n">${num(patCount)}</div><div class="l">براءة اختراع</div></div>
         <div class="sc"><div class="n">${num(total)}</div><div class="l">إجمالي السجلات</div></div>
       </div>
-      <div class="af"><span>خمس عائلات · ${num(unisCount)} جامعة · 11 مجالًا</span><a href="isced.html">تصفح حسب التخصص ←</a></div>
+      <div class="af"><span>خمس عائلات · ${num(unisCount)} جامعة · 11 مجالًا</span><a href="isced.html">تصفح حسب التخصص</a></div>
     </aside>
   </div>
 </section>
@@ -226,7 +226,7 @@ export function renderHome(ctx) {
 
   <section class="sec">
     <div class="sh"><div><span class="sk">مضاف حديثًا</span><div class="st">أحدث السجلات في العائلات الخمس</div></div>
-      <a class="va" href="theses.html?sort=new">عرض الكل ←</a></div>
+      <a class="va" href="theses.html?sort=new">عرض الكل</a></div>
 ${items.map(feedCard).join('\n')}
   </section>
 

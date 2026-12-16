@@ -53,7 +53,7 @@ export function writeListPages(ctx) {
   </div>
   <div class="cm">${r.author ? `<span class="a">${esc(trim(r.author, 46))}</span>` : ''}<span>${esc(canonUni(r.university))}</span>${r.year ? `<span>${esc(r.year)}</span>` : ''}${r.collegeAr ? `<span>${esc(trim(r.collegeAr, 40))}</span>` : ''}</div>
   ${r.abstract ? `<p class="cab">${esc(trim(r.abstract, 230))}</p>` : ''}
-  <div class="cf"><span class="cs">المصدر: <b>${esc(src)}</b></span><div class="ca"><a class="mb dl" href="${esc(r.url)}">افتح السجل ←</a></div></div>
+  <div class="cf"><span class="cs">المصدر: <b>${esc(src)}</b></span><div class="ca"><a class="mb dl" href="${esc(r.url)}">افتح السجل</a></div></div>
 </article>`;
   };
 

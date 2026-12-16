@@ -345,7 +345,7 @@ const recordCard = (r, rel = '') => `<article class="card">
   </div>
   <div class="cm">${r.author ? `<span class="a">${esc(trim(r.author, 46))}</span>` : ''}<span>${esc(canonUni(r.university))}</span>${r.year ? `<span>${esc(r.year)}</span>` : ''}${r.collegeAr ? `<span>${esc(trim(r.collegeAr, 40))}</span>` : ''}</div>
   ${r.abstract ? `<p class="cab">${esc(trim(r.abstract, 230))}</p>` : ''}
-  <div class="cf"><span class="cs">المصدر: <b>${esc(r.sourceName || canonUni(r.university))}</b></span><div class="ca"><a class="mb dl" href="${rel}${r.url}">افتح السجل ←</a></div></div>
+  <div class="cf"><span class="cs">المصدر: <b>${esc(r.sourceName || canonUni(r.university))}</b></span><div class="ca"><a class="mb dl" href="${rel}${r.url}">افتح السجل</a></div></div>
 </article>`;
 
 /* ---------- ISCED-F 2013 (تصنيف التخصصات الموحد) ---------- */
@@ -618,7 +618,7 @@ for (const [name, meta] of UNI_META) {
 <main class="wrap">
   <div class="sec cards">${chunk.map(r => recordCard(r, '../')).join('')}</div>
   ${pager(p, pages, hrefOf)}
-  <p style="margin-top:26px"><a class="btn bg bsm" href="../universities.html">كل الجامعات ←</a></p>
+  <p style="margin-top:26px"><a class="btn bg bsm" href="../universities.html">كل الجامعات</a></p>
 </main>
 ` + footer('../', 'universities.html');
     write(file, html);
@@ -655,7 +655,7 @@ const topicsHtml = head({
   <h1 class="page-title">تصفح حسب التخصص</h1>
   <p class="page-sub">${num(RECS.length)} رسالة موزعة على ${num(topics.length)} تخصصًا، مأخوذة من الكليات والأقسام والتصنيفات الموجودة في المستودعات نفسها.</p>
   <div class="topics big">${topics.map(t => `<a class="topic" href="${t.url}"><div class="symbol" aria-hidden="true">${t.icon}</div><strong>${esc(t.name)}</strong><small>${num(t.count)} رسالة</small></a>`).join('')}</div>
-  <div class="section-head" style="margin-top:44px"><div><h2>حسب الجامعة</h2><p>${num(UNIS.length)} جامعة ومصدرًا في الفهرست.</p></div><a class="text-link" href="universities.html">كل الجامعات ←</a></div>
+  <div class="section-head" style="margin-top:44px"><div><h2>حسب الجامعة</h2><p>${num(UNIS.length)} جامعة ومصدرًا في الفهرست.</p></div><a class="text-link" href="universities.html">كل الجامعات</a></div>
   <div class="topics big">${UNIS.slice(0, 24).map(([u, n]) => { const m = UNI_META.get(u); return `<a class="topic" href="${encodeURI(m.url)}"><div class="symbol" aria-hidden="true">⌂</div><strong>${esc(trim(u, 34))}</strong><small>${num(n)} رسالة</small></a>`; }).join('')}</div>
 </main>
 ` + footer('');
@@ -895,7 +895,7 @@ try {
   <div class="meta"><span><b>${num(Object.keys(B).length)}</b> مجالًا عامًا</span><span><b>${num(RECS.length)}</b> رسالة</span><span>جدول كامل بالفروع</span></div>
 </div></div>
 <main class="wrap">
-  <div class="sh"><div><span class="sk">جدول التصنيف</span><div class="st">المجالات العامة وفروعها</div></div><a class="va" href="isced/unc.html">صفحة غير مصنّف ←</a></div>
+  <div class="sh"><div><span class="sk">جدول التصنيف</span><div class="st">المجالات العامة وفروعها</div></div><a class="va" href="isced/unc.html">صفحة غير مصنّف</a></div>
   <div class="tbl-wrap"><table><thead>${tableHead}</thead><tbody>${idx}
   <tr class="isced-unc"><td><a href="isced/unc.html">غير مصنّف</a></td><td class="num">${num(UN.t)}</td><td class="num">${num(UN.b)}</td><td class="num">${num(UN.a)}</td><td class="num"><b>${num(unTotal)}</b></td></tr>
   </tbody></table></div>
@@ -927,7 +927,7 @@ try {
   <div class="meta"><span><b>${num(s.total)}</b> سجل</span><span><b>${num(s.t)}</b> رسالة</span><span><b>${num(s.b)}</b> كتاب</span><span><b>${num(s.a)}</b> مقالة</span></div>
 </div></div>
 <main class="wrap" data-code="${code}">
-  ${kidsTable ? `<div class="sh"><div><span class="sk">فروع المجال</span><div class="st">الفروع المباشرة</div></div><a class="va" href="../isced.html">كل التصنيف ←</a></div><div class="tbl-wrap">${kidsTable}</div>` : ''}
+  ${kidsTable ? `<div class="sh"><div><span class="sk">فروع المجال</span><div class="st">الفروع المباشرة</div></div><a class="va" href="../isced.html">كل التصنيف</a></div><div class="tbl-wrap">${kidsTable}</div>` : ''}
   ${listBlock}
 </main>
 ` + footer('../', 'isced.html');
