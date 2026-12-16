@@ -451,29 +451,27 @@ function cssPath(el) {
 
 function pickFromFrame(el) {
   const hit = entryFor(el);
-  const host = hit ? hit.el : el;
-  const id = host.getAttribute('data-el') || el.getAttribute('data-el') || ('sel:' + cssPath(host));
-  const name = (id && ELMETA[id] && ELMETA[id].name) || host.getAttribute('data-el-name') || (hit ? hit.m.name : el.tagName.toLowerCase());
-  state.pickedEl = host;
+  const target = el;                                   // العنصر اللي اتداس عليه بالظبط
+  const id = target.getAttribute('data-el') || ('sel:' + cssPath(target));
+  const meta = id.startsWith('sel:') ? null : ELMETA[id];
+  const name = (meta && meta.name) || target.getAttribute('data-el-name') || (hit ? hit.m.name : target.tagName.toLowerCase());
+  state.pickedEl = target;
   state.selected = hit ? hit.m : null;
   document.getElementById('selName').textContent = name;
-  document.getElementById('selHint').textContent = (hit && hit.direct) ? 'العنصر المحدد' : (hit ? 'دي متغيرات: ' + hit.m.name : 'خصائص العنصر');
+  document.getElementById('selHint').textContent = hit
+    ? (hit.direct ? 'العنصر المحدد' : 'نفس مجموعة: ' + hit.m.name)
+    : 'خصائص العنصر';
   const wrap = document.getElementById('controls');
   wrap.innerHTML = '';
   if (hit) {
     for (const sec of state.sections.filter(x => hit.m.secs.includes(x.id))) wrap.appendChild(sectionPanel(sec));
   }
-  if (id) wrap.appendChild(genericPanel(host, id, name));
-  else {
-    const p = document.createElement('p'); p.className = 'note';
-    p.textContent = 'العنصر ده مش متعَلَّم بـ data-el — جرّب عنصر تاني جواه.';
-    wrap.appendChild(p);
-  }
+  wrap.appendChild(genericPanel(target, id, name));
   applyFilter();
   try {
     const doc = frame.contentDocument;
     doc.querySelectorAll('.fh-pick').forEach(x => x.classList.remove('fh-pick'));
-    host.classList.add('fh-pick');
+    target.classList.add('fh-pick');
   } catch (e) {}
 }
 
