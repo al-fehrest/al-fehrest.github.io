@@ -81,7 +81,6 @@ async function refsLadder(f, toks) {
 }
 
 async function countFam(f, toks) {
-  if (isHome()) return (await refsFam(f, toks, false)).length;
   return (await refsLadder(f, toks)).length;
 }
 
@@ -220,8 +219,8 @@ async function enrichTheses(rows, toks, limit) {
 
 // كتب: نجمّع النسخ في أعمال بفهرس جاهز وقت البناء (data/books/work/<shard>.json)
 async function booksCounts(f, toks, q) {
-  let refs = isHome() ? await refsFam(f, toks, false) : await refsLadder(f, toks);
-  if (!refs.length && q && !isHome()) {
+  let refs = await refsLadder(f, toks);
+  if (!refs.length && q) {
     try {
       await loadFacets();
       const fc = detect(q);
@@ -639,7 +638,13 @@ export async function renderTypeBar(q, cur) {
   if (cur === 'all') { bar.setAttribute('data-merged', '1'); }
   if (cur === 'all') {
     const fc = document.getElementById('fam-cards');
-    if (fc && bar.nextElementSibling !== fc) fc.insertAdjacentElement('beforebegin', bar);
+    if (fc) { if (bar.nextElementSibling !== fc) fc.insertAdjacentElement('beforebegin', bar); }
+    else if (!bar.isConnected) {
+      const a = searchAnchor();
+      const target = document.querySelector('.result-top') || document.getElementById('res-count') || document.getElementById('res-list');
+      if (a) a.insertAdjacentElement('afterend', bar);
+      else if (target) target.insertAdjacentElement('beforebegin', bar);
+    }
     loadMergedHome(query, rows).catch(() => {});
   } else {
     const target = document.querySelector('.result-top') || document.getElementById('rescount') || document.getElementById('res-list') || document.getElementById('list');
