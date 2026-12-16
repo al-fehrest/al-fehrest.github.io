@@ -89,6 +89,8 @@ async function famLive(q) {
   if (!v) return;
   const el = document.getElementById('fam-cards');
   if (el && !el.hidden && el.querySelector('a.famcard')) return;
+  // لو السرد الموحّد فيه نتائج مش محتاجين رسالة «مفيش نتائج»
+  if (document.querySelectorAll('.mlist-wrap .card').length) return;
   const msg = document.createElement('p');
   msg.id = 'fam-empty';
   msg.style.cssText = 'text-align:center;color:var(--soft,#6b7280);font-size:14.5px;padding:14px 16px;margin:0';

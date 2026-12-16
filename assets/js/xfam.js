@@ -706,6 +706,13 @@ function mlPaint() {
     if (it.k === 'patents') return patentCard(r, { note: note, titleHtml: highlight(r[1], toks) });
     return '';
   };
+  // فيه نتائج في السرد الموحّد → نشيل رسالة «لا توجد نتائج» اللي ممكن تكون جاية من مسار الرسائل
+  if (shown.length) {
+    clearHint();
+    document.querySelectorAll('.search-hint, #xfam-hint, #fam-empty').forEach(function (e) {
+      if (/لا توجد نتائج/.test(e.textContent || '')) e.remove();
+    });
+  }
   list.innerHTML = shown.length
     ? '<div class="cards">' + shown.map(cardOf).join('') + '</div>'
       + (rows.length > shown.length ? '<div class="more-wrap"><button class="res-more" id="ml-more" type="button" style="display:block">المزيد</button></div>' : '')
