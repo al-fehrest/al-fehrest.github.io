@@ -3,7 +3,7 @@ import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=0db7e75
 import { loadJSON } from './gz.js';
 import { manifest, records, abstractOf } from './artdata.js';
 import { loadFacets, detect } from './facets.js';
-import { showZeroHint, clearHint } from './xfam.js?v=167bcce007';
+import { showZeroHint, clearHint } from './xfam.js?v=0909c79049';
 import { setJsonLd } from './jsonld.js';
 import { srcChip, pdfSourceLabel } from './srcbox.js';
 

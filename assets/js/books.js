@@ -4,7 +4,7 @@ import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
 import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=20261214u';
 import { srcChip } from './srcbox.js';
-import { showZeroHint, clearHint, phrase, worksFromRefs } from './xfam.js?v=167bcce007';
+import { showZeroHint, clearHint, phrase, worksFromRefs } from './xfam.js?v=0909c79049';
 
 const BASE = 'data/books/';
 const PAGE = 30;
