@@ -346,7 +346,7 @@ function syncURL() {
 function boot() {
   const input = $('#q');
   const form = $('#search-form');
-  const box = input.closest('.searchbox');
+  const box = input.closest('.searchbox') || form;
   const params = new URLSearchParams(location.search);
   const rl = $('#res-list');
   if (rl && !params.get('q')) {

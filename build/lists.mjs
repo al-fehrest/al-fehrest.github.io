@@ -65,7 +65,7 @@ export function writeListPages(ctx) {
     ['التعليم المدمج', 'التعليم المدمج'], ['السياسة النقدية', 'السياسة النقدية'],
   ].map(([l, v]) => `<a class="chip" href="${q}?q=${encodeURIComponent(v)}">${l}</a>`).join('');
 
-  const searchForm = (file, inputId, ph) => `  <form class="search" id="search-form" role="search" action="${file}" method="get" style="max-width:100%;margin-bottom:14px">
+  const searchForm = (file, inputId, ph) => `  <form class="search searchbox" id="search-form" role="search" action="${file}" method="get" style="max-width:100%;margin-bottom:14px">
     <div class="sf">${ICON_SEARCH}<input id="${inputId}" name="q" type="search" placeholder="${esc(ph)}" autocomplete="off" spellcheck="false" aria-label="${esc(ph)}"></div>
     <button class="sbtn" type="submit">ابحث ${ICON_ARROW}</button>
   </form>`;
@@ -90,7 +90,8 @@ ${footer('', file)}`;
 
   /* ---------- الرسائل العلمية ---------- */
   const thesesBody = `  <div class="filters" id="filters"></div>
-  <div class="res-count" id="res-count"></div>
+  <div hidden><h2 id="res-title"></h2><p id="res-sub"></p></div>
+  <div class="result-top"><span class="res-count" id="res-count"></span><span class="res-time" id="res-time"></span></div>
   <div class="ld-bar" id="loadbar"><i></i></div>
   <div class="sec cards" id="res-list">
 ${defaults}

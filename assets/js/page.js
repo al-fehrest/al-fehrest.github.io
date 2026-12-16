@@ -56,8 +56,10 @@ document.addEventListener('click', function (e) {
 
 // height of the sticky header, used to pin the hero right below it at every breakpoint
 (function () {
+  var topbar = document.querySelector('.topbar') || document.querySelector('.hdr');
+  if (!topbar) return;
   function sync() {
-    var h = document.querySelector('.topbar');
+    var h = topbar;
     if (!h) return;
     var px = Math.round(h.getBoundingClientRect().height * 10) / 10;
     if (px > 0) document.documentElement.style.setProperty('--header-h', px + 'px');
@@ -68,6 +70,6 @@ document.addEventListener('click', function (e) {
   window.addEventListener('resize', sync);
   window.addEventListener('orientationchange', sync);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', sync);
-  if (window.ResizeObserver) new ResizeObserver(sync).observe(h);
+  if (window.ResizeObserver) new ResizeObserver(sync).observe(topbar);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
 })();
