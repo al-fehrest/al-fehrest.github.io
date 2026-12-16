@@ -98,6 +98,11 @@
       <div class="row"><label>توكن GitHub (Contents: Read and write)</label><button id="saveToken" class="mini ghost">حفظ</button></div>
       <input id="token" type="password" placeholder="github_pat_… (على جهازك بس)">
     </div></div>
+    <div id="draftbar" class="selbar" style="display:none;background:#1E2E28;border-color:#3A544A">
+      <b style="font-size:12px">مسودة محفوظة</b>
+      <span class="note" id="draftInfo" style="flex:1"></span>
+      <button class="mini ghost" id="btnClearDraft">امسح المسودة</button>
+    </div>
     <input id="qfilter" type="search" placeholder="ابحث في المتحكّمات بالاسم…">
     <div style="display:flex;gap:6px;margin-bottom:8px">
       <button class="mini" id="btnAll">كل العناصر</button>
@@ -247,7 +252,7 @@ function rowFor(t) {
     row.classList.add('wide');
     input = document.createElement('input'); input.type = 'text'; input.value = cur;
     input.addEventListener('input', () => {
-      if (isSite) { state.site[t.k.slice(5)] = input.value; applyPreview(); document.getElementById('state').textContent = 'تغيير غير منشور'; }
+      if (isSite) { state.site[t.k.slice(5)] = input.value; dirty = true; saveDraft(); applyPreview(); document.getElementById('state').textContent = 'تغيير غير منشور'; }
       else setTok(t, input.value);
     });
   }
@@ -257,9 +262,43 @@ function rowFor(t) {
   return row;
 }
 
+const DRAFT_KEY = 'fh_admin_draft';
+let dirty = false;
+let draftTimer = null;
+function saveDraft() {
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => {
+    try {
+      if (!dirty) return;
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ values: state.values, site: state.site, ts: Date.now() }));
+      document.getElementById('draftbar').style.display = 'flex';
+      document.getElementById('draftInfo').textContent = 'محفوظة تلقائيًا ' + new Date().toLocaleTimeString('ar-EG');
+    } catch (e) {}
+  }, 600);
+}
+function restoreDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (!d || !d.ts) return;
+    Object.assign(state.values, d.values || {});
+    Object.assign(state.site, d.site || {});
+    dirty = true;
+    document.getElementById('draftbar').style.display = 'flex';
+    document.getElementById('draftInfo').textContent = 'استرجعت مسودة من ' + new Date(d.ts).toLocaleString('ar-EG');
+    document.getElementById('state').textContent = 'مسودة غير منشورة';
+  } catch (e) {}
+}
+function clearDraft() {
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  dirty = false;
+  document.getElementById('draftbar').style.display = 'none';
+}
 function setTok(t, raw) {
   if (t.k.startsWith('site:')) state.site[t.k.slice(5)] = raw;
   else state.values[t.k] = raw;
+  dirty = true; saveDraft();
   applyPreview();
   document.getElementById('state').textContent = 'تغيير غير منشور';
 }
@@ -272,6 +311,7 @@ function resetSection(sec) {
     if (t._inputs) { t._inputs[0].value = v; t._inputs[1].value = v; }
     else if (t._input) t._input.value = t.type === 'color' ? toHex(t.def) : v;
   }
+  dirty = true; saveDraft();
   applyPreview();
   document.getElementById('state').textContent = 'رجّعت الافتراضي';
 }
@@ -427,7 +467,9 @@ async function boot() {
   state.sections = TOKENS.sections;
   state.tokens = TOKENS.sections.flatMap(s => s.tokens);
   renderPanel([]);
-  loadCurrent();
+  await loadCurrent();
+  restoreDraft();
+  renderPanel([]);
 }
 
 /* ───── النشر ───── */
@@ -499,6 +541,7 @@ document.getElementById('btnPublish').onclick = async () => {
     const tree = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: baseTree, tree: entries }) });
     const commit = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'كنترول: تحديث الشكل والنصوص (' + Object.keys(state.values).length + ' متغيّر)', tree: tree.sha, parents: [baseSha] }) });
     await gh('/git/refs/heads/' + BRANCH, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) });
+    dirty = false; clearDraft();
     log('تم النشر ✓ الكوميت: ' + commit.sha, 'okc');
     log('مهم: GitHub Pages بياخد ٢–٣ دقايق لحد ما الموقع يتحدّث. لحد ساعتها اللايف هيفضل على النسخة القديمة.', 'okc');
     document.getElementById('state').textContent = 'منشور: ' + commit.sha.slice(0, 10) + ' — اللايف بيتحدّث خلال ٢–٣ دقايق';
@@ -507,6 +550,13 @@ document.getElementById('btnPublish').onclick = async () => {
   } finally { btn.disabled = false; }
 };
 
+document.getElementById('btnClearDraft').onclick = () => { clearDraft(); document.getElementById('state').textContent = 'المسودة اتمسحت'; };
+window.addEventListener('beforeunload', e => {
+  if (!dirty) return;
+  e.preventDefault();
+  e.returnValue = 'في تغييرات مش منشورة — لو خرجت مش هتتحفظ على الموقع (في مسودة على الجهاز).';
+  return e.returnValue;
+});
 show();
 </script>
 </body>
