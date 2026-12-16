@@ -837,8 +837,6 @@ body.home.searching .hero{padding-bottom:16px}
 
 /* الرئيسية (ديسكتوب): الكتلة الخضراء وخانة البحث جوه نفس عرض المحتوى ومتوسطة — الموبايل زي ما هو */
 @media(min-width:721px){
-  .hero .hi-stack{grid-template-columns:minmax(0,1fr)}
-  .hero .hi-stack > *{min-width:0}
-  .hero .hi-stack .aside{max-width:100%}
-  .hero .hi-stack .search{max-width:640px;width:100%;margin:0 auto}
+  .hero.hero-home .aside{max-width:1180px;margin-inline:auto}
+  .hero.hero-home .search{max-width:640px;width:100%;margin-inline:auto}
 }
