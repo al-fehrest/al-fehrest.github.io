@@ -3,7 +3,7 @@
 import hashlib, glob, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FILES = ['assets/css/site.css', 'assets/js/search.js', 'assets/js/page.js',
+FILES = ['assets/css/theme.css', 'assets/css/site.css', 'assets/js/site.js', 'assets/js/search.js', 'assets/js/page.js',
          'assets/js/text.js', 'assets/js/families.js',
          'assets/js/book.js', 'assets/js/bookdata.js', 'assets/js/article.js',
          'assets/js/articles.js', 'assets/js/artdata.js', 'assets/js/magazines.js',
@@ -16,7 +16,7 @@ for f in FILES:
     with open(os.path.join(ROOT, f), 'rb') as fh:
         h.update(fh.read())
 V = h.hexdigest()[:10]
-NAMES = ['site.css', 'search.js', 'page.js', 'text.js', 'families.js',
+NAMES = ['theme.css', 'site.css', 'site.js', 'search.js', 'page.js', 'text.js', 'families.js',
          'book.js', 'bookdata.js', 'article.js', 'articles.js', 'artdata.js',
          'magazines.js', 'books.js', 'patents.js', 'jsonld.js', 'gz.js', 'md5.js',
          'facets.js', 'xfam.js', 'pdf.js', 'pdfimg.js', 'picks.js']

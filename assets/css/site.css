@@ -1,3 +1,4 @@
+@import url("theme.css");
 @font-face{font-family:'Noto Kufi Arabic';src:url('../fonts/kufi-ar.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
 @font-face{font-family:'Noto Kufi Arabic';src:url('../fonts/kufi-lat.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 @font-face{font-family:'IBM Plex Sans Arabic';src:url('../fonts/plex-ar-400.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
@@ -10,40 +11,7 @@
 @font-face{font-family:'IBM Plex Sans Arabic';src:url('../fonts/plex-lat-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 
 :root{
-  /* الألوان */
-  --p:#F7F3EA;
-  --p2:#EFE9DC;
-  --p3:#E6DEC9;
-  --ink:#14261F;
-  --ink2:#243A31;
-  --soft:#54685F;
-  --mute:#889A91;
-  --ln:#D8CFBC;
-  --lnd:#C6BBA2;
-  --em:#1B5E49;
-  --em2:#124536;
-  --ems:#E2EFE9;
-  --br:#B98524;
-  --br2:#9A6E18;
-  --brs:#F6ECD4;
-  --rust:#A6422A;
-  --rusts:#F1E4DE;
-  --blue:#35578A;
-  --blues:#E4EAF4;
-  --purple:#5B4394;
-  --purples:#EAE5F3;
-  --w:#FFFFFF;
-  --sh:0 2px 10px rgba(20,38,31,.07);
-  --sh2:0 4px 14px rgba(20,38,31,.08),0 12px 30px rgba(20,38,31,.06);
-  --r:12px;
-  --r2:18px;
-
-  /* الخطوط */
-  --fk:'Noto Kufi Arabic','Segoe UI',Tahoma,Arial,sans-serif;
-  --fb:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
-  --fm:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-
-  /* أرقام الموقع الحقيقية — متغيرات مركزية */
+/* أرقام الموقع الحقيقية — متغيرات مركزية */
   --n-total:428476;
   --n-theses:176593;
   --n-books:36641;
@@ -92,7 +60,7 @@ h1,h2,h3,h4{font-family:var(--fk);font-weight:800;line-height:1.35}
 
 /* ===== الهيدر ===== */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
-.hin{max-width:1180px;margin:auto;padding:12px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.hin{max-width:var(--wrap-max);margin:auto;padding:12px var(--wrap-pad);display:flex;align-items:center;justify-content:space-between;gap:18px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto}
 .brand:hover{text-decoration:none}
 .mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(145deg,var(--em),var(--em2));display:flex;align-items:center;justify-content:center;color:#F3E7C9;box-shadow:0 3px 10px rgba(18,69,54,.28);flex:0 0 auto}
@@ -121,7 +89,7 @@ h1,h2,h3,h4{font-family:var(--fk);font-weight:800;line-height:1.35}
 .bfull{width:100%}
 
 /* ===== البحث ===== */
-.search{background:var(--w);border:1px solid var(--lnd);border-radius:15px;padding:6px;display:flex;align-items:center;gap:6px;box-shadow:var(--sh2);max-width:640px}
+.search{background:var(--w);border:1px solid var(--lnd);border-radius:15px;padding:6px;display:flex;align-items:center;gap:6px;box-shadow:var(--sh2);max-width:var(--search-max)}
 .sf{flex:1;display:flex;align-items:center;gap:8px;padding:0 10px;min-width:0}
 .sf svg{width:18px;height:18px;color:var(--soft);flex:0 0 auto}
 .sf input{border:0;outline:0;background:transparent;width:100%;font-size:14px;color:var(--ink);padding:9px 0}
@@ -130,7 +98,7 @@ h1,h2,h3,h4{font-family:var(--fk);font-weight:800;line-height:1.35}
 .sbtn:hover{background:#C99633}
 
 /* ===== الحاوية ===== */
-.wrap{max-width:1180px;margin:auto;padding:36px 26px 16px}
+.wrap{max-width:var(--wrap-max);margin:auto;padding:36px var(--wrap-pad) 16px}
 .wrap-sm{max-width:900px;margin:auto;padding:36px 26px 16px}
 
 /* ===== العناوين والأقسام ===== */
@@ -151,7 +119,7 @@ h1,h2,h3,h4{font-family:var(--fk);font-weight:800;line-height:1.35}
 
 /* ===== رأس الصفحة الداخلي ===== */
 .phead{background:var(--p2);border-bottom:1px solid var(--ln);padding:30px 26px 26px}
-.phead-in{max-width:1180px;margin:auto}
+.phead-in{max-width:var(--wrap-max);margin:auto}
 .phead h1{font-size:26px;margin-bottom:8px;color:var(--ink)}
 .phead p{font-size:14px;color:var(--soft);max-width:720px;line-height:1.8}
 .phead .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--soft)}
@@ -279,7 +247,7 @@ td a{font-weight:600}
 
 /* ===== شريط الإحصاءات ===== */
 .stats-strip{background:var(--p2);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
-.stats-in{max-width:1180px;margin:auto;padding:12px 26px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.stats-in{max-width:var(--wrap-max);margin:auto;padding:12px var(--wrap-pad);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .st-item{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2);font-weight:500}
 .st-item .ic{width:27px;height:27px;border-radius:8px;background:var(--ems);color:var(--em);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .st-item .ic svg{width:14px;height:14px}
@@ -330,7 +298,7 @@ td a{font-weight:600}
 
 /* ===== التذييل ===== */
 .ft{background:var(--ink);color:#B8C9C1;padding:34px 26px 20px;margin-top:36px}
-.fti{max-width:1180px;margin:auto}
+.fti{max-width:var(--wrap-max);margin:auto}
 .ftop{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:24px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.1)}
 .fcol h4{font-family:var(--fk);font-size:12.5px;font-weight:700;color:#F5E8C8;margin-bottom:10px}
 .fcol ul{display:flex;flex-direction:column;gap:7px}
@@ -418,12 +386,12 @@ td a{font-weight:600}
   .quote{font-size:11.5px}
 }/* ١. عنوان الهيرو */
 .hero h1{
-  font-size:clamp(34px,4.4vw,52px);
-  line-height:1.25;
+  font-size:var(--h1-size);
+  line-height:var(--h1-lh);
   letter-spacing:-.6px;
 }
-.hero{padding:56px 26px 50px}
-.hdesc{font-size:15.5px;line-height:1.9;max-width:580px;margin-bottom:28px}
+.hero{padding:var(--hero-pad-t) var(--hero-pad-x) var(--hero-pad-b)}
+.hdesc{font-size:var(--hdesc-size);line-height:var(--hdesc-lh);max-width:580px;margin-bottom:28px}
 
 /* ٢. الكلمة المميزة: ذهبية + خط ذهبي سميك */
 .hero h1 em{
@@ -441,7 +409,7 @@ td a{font-weight:600}
 /* ٣. لوحة مكتبة الفهرست بالأرقام */
 .aside{
   border-radius:18px;
-  padding:28px;
+  padding:var(--aside-pad);
 }
 .aside .ah{margin-bottom:18px}
 .aside .ah h3{font-size:14px}
@@ -796,8 +764,8 @@ body.searching #xfam-cross,body.searching #xfam-hint{display:none!important}
 /* كروت عائلات النتائج تحت خانة البحث — ألوان من نفس بالِت الشرائح الصغيرة */
 .famcards{padding:0 0 4px;position:relative;z-index:3}
 .famcards .wrap{max-width:1180px;margin:auto;padding:0 26px}
-.famcards-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;justify-content:start}
-.famcard{display:flex;flex-direction:column;gap:3px;background:var(--cs,#F5F1E7);border:1px solid var(--cl,var(--ln));border-radius:14px;padding:11px 12px;text-decoration:none;box-shadow:0 1px 3px rgba(20,38,31,.05);transition:transform .15s ease,box-shadow .15s ease}
+.famcards-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--fam-gap);justify-content:start}
+.famcard{display:flex;flex-direction:column;gap:3px;background:var(--cs,#F5F1E7);border:1px solid var(--cl,var(--ln));border-radius:var(--card-radius);padding:var(--card-pad-y) var(--card-pad-x);text-decoration:none;box-shadow:0 1px 3px rgba(20,38,31,.05);transition:transform .15s ease,box-shadow .15s ease}
 .famcard:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,38,31,.11)}
 .famcard b{font-family:var(--fk);font-size:13px;font-weight:800;color:var(--cc,var(--ink));line-height:1.5}
 .famcard span{font-size:12px;font-weight:600;color:var(--ink2);line-height:1.5}
@@ -837,6 +805,6 @@ body.home.searching .hero{padding-bottom:16px}
 
 /* الرئيسية (ديسكتوب): الكتلة الخضراء وخانة البحث جوه نفس عرض المحتوى ومتوسطة — الموبايل زي ما هو */
 @media(min-width:721px){
-  .hero.hero-home .aside{max-width:1180px;margin-inline:auto}
-  .hero.hero-home .search{max-width:640px;width:100%;margin-inline:auto}
+  .hero.hero-home .aside{max-width:var(--wrap-max);margin-inline:auto}
+  .hero.hero-home .search{max-width:var(--search-max);width:100%;margin-inline:auto}
 }

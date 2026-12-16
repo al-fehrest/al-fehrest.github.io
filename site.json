@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "texts": {
+    "home.hero_title": "مكتبة الفهرست بالأرقام",
+    "home.hero_desc": "ابحث في كل السجلات العلمية العربية… ووصول مباشر للمصدر",
+    "home.search_placeholder": "ابحث بعنوان الرسالة أو المؤلف أو الجامعة…",
+    "home.search_button": "ابحث الآن",
+    "home.families_title": "تصفّح حسب نوع المصدر",
+    "family.books": "الكتب",
+    "family.theses": "الرسائل العلمية",
+    "family.articles": "المقالات العلمية",
+    "family.magazines": "المجلات العلمية",
+    "family.patents": "براءات الاختراع",
+    "footer.about": "الفهرست لا يستضيف الملفات — الملف يُفتح دائماً عند مصدره.",
+    "callout.title": "الفهرست لا يستضيف الملفات",
+    "callout.text": "الملف يُفتح دائماً عند مصدره في المستودع الجامعي. بلا تسجيل، بلا إعلانات، وبلا بيع للبيانات.",
+    "page.search_placeholder": "ابحث بالعنوان أو المؤلف أو الكلمة المفتاحية…"
+  },
+  "limits": {
+    "cards_per_page": 20,
+    "home_family_cards": 5,
+    "home_latest_cards": 20,
+    "hero_stats": 5
+  }
+}

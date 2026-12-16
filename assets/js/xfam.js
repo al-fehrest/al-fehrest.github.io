@@ -362,7 +362,8 @@ function cardsEl() {
 let famRows = null, famQuery = '', famOver = {};
 
 function famCardHTML(r, query) {
-  const label = r.title || r.key;
+  const t = (window.SITE && window.SITE.texts) || {};
+  const label = t['family.' + r.key] || r.title || r.key;
   const n = famOver[r.key] !== undefined ? famOver[r.key] : r.n;
   if (!n) {
     return '<div class="famcard empty" data-fam="' + r.key + '"><b>' + label + '</b><span>' + (ZERO_TEXT[r.key] || 'لا نتائج') + '</span></div>';
@@ -378,7 +379,8 @@ function famCardHTML(r, query) {
 function paintFamCards() {
   const el = document.getElementById('fam-cards');
   if (!el || !famRows) return;
-  const shown = famRows.filter(r => (famOver[r.key] !== undefined ? famOver[r.key] : r.n) > 0);
+  const cap = +(window.SITE && window.SITE.limits && window.SITE.limits.home_family_cards || 5);
+  const shown = famRows.filter(r => (famOver[r.key] !== undefined ? famOver[r.key] : r.n) > 0).slice(0, Math.max(1, cap));
   if (!shown.length) { el.innerHTML = ''; el.hidden = true; return; }
   el.innerHTML = '<div class="wrap"><div class="famcards-grid">' + shown.map(r => famCardHTML(r, famQuery)).join('') + '</div></div>';
   el.hidden = false;

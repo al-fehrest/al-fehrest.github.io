@@ -8,7 +8,8 @@ import { setJsonLd } from './jsonld.js';
 import { srcChip, pdfSourceLabel } from './srcbox.js';
 
 const BASE = 'data/art/';
-const PAGE = 40;
+let PAGE = 40;
+document.addEventListener('site-ready', () => { const n = +(window.SITE && window.SITE.limits && window.SITE.limits.cards_per_page || 0); if (n > 0 && n !== PAGE) { PAGE = n; state.page = n; if (state.rows && state.rows.length) render(); } });
 function shuffled(a, n) {
   const c = a.slice();
   for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }

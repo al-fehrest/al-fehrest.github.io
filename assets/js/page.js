@@ -73,3 +73,14 @@ document.addEventListener('click', function (e) {
   if (window.ResizeObserver) new ResizeObserver(sync).observe(topbar);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
 })();
+// site.json: بنحمّل site.js من هنا عشان كل الصفحات تاخده من غير بناء
+(function () {
+  if (document.querySelector('script[data-fh-site]')) return;
+  const s = document.createElement('script');
+  const me = document.currentScript && document.currentScript.src || '';
+  const v = (me.split('?v=')[1] || '').split('&')[0];
+  s.src = 'assets/js/site.js' + (v ? '?v=' + v : '');
+  s.defer = true;
+  s.setAttribute('data-fh-site', '1');
+  document.head.appendChild(s);
+})();

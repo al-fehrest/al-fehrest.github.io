@@ -7,7 +7,8 @@ import { srcChip } from './srcbox.js';
 import { showZeroHint, clearHint, phrase, worksFromRefs } from './xfam.js?v=0909c79049';
 
 const BASE = 'data/books/';
-const PAGE = 30;
+let PAGE = 30;
+document.addEventListener('site-ready', () => { const n = +(window.SITE && window.SITE.limits && window.SITE.limits.cards_per_page || 0); if (n > 0 && n !== PAGE) { PAGE = n; state.page = n; if (state.rows && state.rows.length) render(); } });
 const $ = id => document.getElementById(id);
 const esc = s => decodeEnt(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = n => Number(n || 0).toLocaleString('en-US');
