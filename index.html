@@ -23,20 +23,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/home.css?v=f73b0b04e5">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://osamafwz.github.io/alfihrist/#website","name":"الفهرست","alternateName":"Al-Fihrist","url":"https://osamafwz.github.io/alfihrist/","inLanguage":"ar","potentialAction":{"@type":"SearchAction","target":"https://osamafwz.github.io/alfihrist/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://osamafwz.github.io/alfihrist/#organization","name":"الفهرست","alternateName":"Al-Fihrist","url":"https://osamafwz.github.io/alfihrist/","logo":{"@type":"ImageObject","url":"https://osamafwz.github.io/alfihrist/assets/logo-gold-96.png"}}]}</script>
-<script type="module" src="assets/js/search.js?v=a45bca9de8"></script>
-<script type="module" src="assets/js/families.js?v=a45bca9de8"></script>
+<link rel="stylesheet" href="assets/css/home.css?v=cc21382f70">
+
+<script type="module" src="assets/js/search.js?v=ab17e83bac"></script>
+<script type="module" src="assets/js/families.js?v=ab17e83bac"></script>
 </head>
 <body>
-<header class="topbar"><div class="wrap nav">
-  <a class="brand" href="index.html">
-    <img class="brand-logo" src="assets/logo-gold-96.png" alt="" width="40" height="36" decoding="async">
-    <span class="brand-name">الفهرست<small>ALFIHRIST</small></span>
-  </a>
-  <nav class="navlinks"><a href="index.html" aria-current="page">الرئيسية</a><span class="nav-sep" aria-hidden="true"></span><a href="books.html">الكتب</a><span class="nav-sep" aria-hidden="true"></span><a href="theses.html">الرسائل العلمية</a><span class="nav-sep" aria-hidden="true"></span><a href="articles.html">المقالات العلمية</a><span class="nav-sep" aria-hidden="true"></span><a href="magazines.html">المجلات العلمية</a><span class="nav-sep" aria-hidden="true"></span><a href="isced.html">التخصصات</a><span class="nav-sep" aria-hidden="true"></span><a href="about.html" class="opt">عن الفهرست</a><span class="nav-sep" aria-hidden="true"></span><a href="contact.html" class="opt">تواصل</a></nav>
-</div></header>
-
 <div class="page-shell">
 
   <header class="app-nav site-nav">
@@ -89,7 +81,21 @@
     </div>
   </section>
 
-  <section class="surface">
+  <section id="results" hidden aria-live="polite">
+    <div class="results-head">
+      <div><h2 id="res-title">أحدث ما في الفهرست</h2><p id="res-sub">سجلات حقيقية من المستودعات الجامعية، الأحدث أولًا.</p></div>
+      <a class="cta-link" href="isced.html">تصفح كل التخصصات ←</a>
+    </div>
+    <div class="fam-row" id="families" hidden></div>
+    <div class="filters" id="filters" hidden></div>
+    <div class="loading-bar" id="loadbar"><i></i></div>
+    <div class="result-top"><span id="res-count"></span><span class="res-time" id="res-time"></span></div>
+    <ol class="cards" id="res-list"></ol>
+    <div class="more-wrap"><button class="res-more" id="res-more" style="display:none" type="button">المزيد</button></div>
+  </section>
+
+
+  <section class="surface browse-surface">
     <div class="families-section">
       <div class="section-header">
         <div class="section-title">
@@ -136,15 +142,15 @@
     </div>
   </section>
 
-  <section class="surface">
+  <section class="surface feed-surface">
     <div class="workspace-grid">
       <main>
         <div class="feed-header">
           <div class="feed-title-group">
             <h2 style="font-size:16px; font-weight:700;">أحدث ما في الفهرس</h2>
-            <span class="daily-badge"><span class="pulse-dot"></span> أضيف اليوم <span class="num">51,629</span> سجل</span>
+            <span class="daily-badge"><span class="pulse-dot"></span> أضيف اليوم <span class="num">14,003</span> سجل</span>
           </div>
-          <div class="results-meta">آخر تحديث 2026-12-15</div>
+          <div class="results-meta">آخر تحديث 2026-12-16</div>
         </div>
         <div class="records-list">
           
@@ -253,7 +259,7 @@
             <div class="record-badges">
               <span class="badge-family" style="background:var(--fam-books-bg); color:var(--fam-books);">كتاب</span>
               <span class="badge-disc">المكتبة الوقفية</span>
-              <span class="badge-new">جديد اليوم</span>
+              
             </div>
             <span class="record-date">2026-12-15</span>
           </div>
@@ -278,7 +284,7 @@
             <div class="record-badges">
               <span class="badge-family" style="background:var(--fam-books-bg); color:var(--fam-books);">كتاب</span>
               <span class="badge-disc">المكتبة الوقفية</span>
-              
+              <span class="badge-new">جديد اليوم</span>
             </div>
             <span class="record-date">2026-12-16</span>
           </div>
@@ -378,7 +384,7 @@
             <div class="record-badges">
               <span class="badge-family" style="background:var(--fam-journals-bg); color:var(--fam-journals);">مجلة علمية</span>
               <span class="badge-disc">دورية كاملة</span>
-              <span class="badge-new">جديد اليوم</span>
+              
             </div>
             <span class="record-date">2026-12-15</span>
           </div>
@@ -459,19 +465,6 @@
     </div>
   </section>
 
-  <section id="results" hidden aria-live="polite">
-    <div class="results-head">
-      <div><h2 id="res-title">أحدث ما في الفهرست</h2><p id="res-sub">سجلات حقيقية من المستودعات الجامعية، الأحدث أولًا.</p></div>
-      <a class="cta-link" href="isced.html">تصفح كل التخصصات ←</a>
-    </div>
-    <div class="fam-row" id="families" hidden></div>
-    <div class="filters" id="filters" hidden></div>
-    <div class="loading-bar" id="loadbar"><i></i></div>
-    <div class="result-top"><span id="res-count"></span><span class="res-time" id="res-time"></span></div>
-    <ol class="cards" id="res-list"></ol>
-    <div class="more-wrap"><button class="res-more" id="res-more" style="display:none" type="button">المزيد</button></div>
-  </section>
-
   <noscript><div class="surface" style="padding:16px;"><p><strong>البحث محتاج جافاسكربت مفعّل.</strong> تقدر توصل للسجلات من <a href="isced.html">صفحة التخصصات</a> أو <a href="universities.html">صفحة الجامعات</a>.</p></div></noscript>
 
   <footer class="site-footer">
@@ -484,6 +477,6 @@
   </footer>
 
 </div>
-<script src="assets/js/page.js?v=a45bca9de8" defer></script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "610dcd6d4e8945fea90446efaf796e2f"}'></script><!-- End Cloudflare Web Analytics --></body>
+<script src="assets/js/page.js?v=ab17e83bac" defer></script>
+</body>
 </html>

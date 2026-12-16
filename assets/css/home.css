@@ -897,3 +897,6 @@ mark, .hl { background: var(--accent-lime-highlight); color: var(--accent-lime-t
   .cards .record { padding: 11px; }
   .site-footer { flex-direction: column; align-items: flex-start; }
 }
+
+/* أثناء البحث: النتائج تظهر تحت صندوق البحث مباشرة، وأقسام التصفح تختفي */
+body.searching .browse-surface, body.searching .feed-surface { display: none; }
