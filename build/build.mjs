@@ -356,10 +356,14 @@ function heroBlock(action, ph, iid) {
 }
 
 // الرئيسية: تُولَّد من build/home.mjs (قالب المولى، نسخة إنتاج) بنفس أرقام البناء.
-const home = renderHome({
+const homeRaw = renderHome({
   ROOT, BASE, SLOGAN, BUILD_DATE, OG_IMAGE, jsonld: homeJson,
   thesesCount: RECS.length, latestTheses: latest,
 });
+// حماية: الرئيسية عندها هيدرها الخاص (app-nav). لو أي غلاف قديم حطّ هيدر الموقع (topbar) فوقها، نشيله
+// عشان ما يطلعش هيدرين. حصل مرة بعد دمج، والموقع حيّ فالأحسن نمنعه من المصدر.
+const home = homeRaw.replace(/(<body>\s*)<header class="topbar">[\s\S]*?<\/header>\s*/, '$1');
+if (home !== homeRaw) console.log('home: removed a duplicate site header injected before the app header');
 write('index.html', home);
 
 /* ---------- record shards + redirect stubs + single thesis page ---------- */
