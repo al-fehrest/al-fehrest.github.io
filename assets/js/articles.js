@@ -293,6 +293,8 @@ document.addEventListener('submit', e => {
   if (!el) return;
   el.addEventListener('change', () => {
     state.page = PAGE;
+    // نفس مسار زرار «ابحث» بالظبط (بحث حرفي strict) عشان الفلتر يغيّر الفلتر بس مش معنى الكلمة
+    state.strict = true;
     qEl.value.trim() ? search(qEl.value) : latest();
   });
 });
