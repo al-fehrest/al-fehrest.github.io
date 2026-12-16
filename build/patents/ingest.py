@@ -8,7 +8,8 @@ MASTER = os.path.join(BK, 'records.jsonl.gz')
 META = os.path.join(BK, 'meta')
 IX = os.path.join(BK, 'ix')
 FIELDS = ['id', 'title', 'inventors', 'assignee', 'pubdate', 'priority', 'filing',
-          'language', 'abstract', 'ipc', 'url', 'pdf', 'source', 'country']
+          'language', 'abstract', 'ipc', 'url', 'pdf', 'source', 'country',
+          'doc_url', 'doc_pages']
 
 DIACRITICS = re.compile('[\u064b-\u0652\u0670\u0640\u06d6-\u06ed\u08f0-\u08ff]')
 MAP = {'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ٲ': 'ا', 'ٳ': 'ا', 'ۀ': 'ه', 'ة': 'ه',
@@ -60,6 +61,11 @@ def main(paths):
                 continue
             if row[0] not in rows:
                 added += 1
+            else:
+                # حقول الوثيقة (14، 15) بتيجي من build/patents/docs-apply.py — متتمسحش
+                prev = rows[row[0]]
+                if len(prev) > 14:
+                    row = row + list(prev[14:16])
             rows[row[0]] = row
     os.makedirs(META, exist_ok=True)
     os.makedirs(IX, exist_ok=True)

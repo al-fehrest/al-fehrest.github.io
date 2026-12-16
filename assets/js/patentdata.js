@@ -1,6 +1,6 @@
 import { loadJSON } from './gz.js';
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const FIELDS = ['id', 'title', 'inventors', 'assignee', 'pubdate', 'priority', 'filing', 'language', 'abstract', 'ipc', 'url', 'pdf', 'source', 'country'];
+const FIELDS = ['id', 'title', 'inventors', 'assignee', 'pubdate', 'priority', 'filing', 'language', 'abstract', 'ipc', 'url', 'pdf', 'source', 'country', 'doc_url', 'doc_pages'];
 const toObj = a => { const o = {}; FIELDS.forEach((f, i) => { o[f] = a[i] === undefined ? '' : a[i]; }); return o; };
 let idmap = null;
 window.__patentById = async id => {

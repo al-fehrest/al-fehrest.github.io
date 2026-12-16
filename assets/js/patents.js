@@ -22,7 +22,7 @@ function decodeEnt(v) {
 }
 const esc = s => decodeEnt(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = n => Number(n || 0).toLocaleString('en-US');
-const FIELDS = ['id', 'title', 'inventors', 'assignee', 'pubdate', 'priority', 'filing', 'language', 'abstract', 'ipc', 'url', 'pdf', 'source', 'country'];
+const FIELDS = ['id', 'title', 'inventors', 'assignee', 'pubdate', 'priority', 'filing', 'language', 'abstract', 'ipc', 'url', 'pdf', 'source', 'country', 'doc_url', 'doc_pages'];
 const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, facet: null, q: '' };
 const toObj = a => { const o = {}; FIELDS.forEach((f, i) => { o[f] = a[i] === undefined ? '' : a[i]; }); return o; };
 
@@ -41,11 +41,14 @@ function card(b) {
   const pdfBtn = esp
     ? '<a class="ab-pdf" href="' + esc(esp) + '" target="_blank" rel="noopener">الوثيقة على Espacenet</a>'
     : '';
+  const docBtn = b.doc_url
+    ? '<a class="ab-pdf" href="' + esc(b.doc_url) + '" target="_blank" rel="noopener">الوثيقة من المصدر</a>'
+    : '';
   const src = b.url ? '<a class="ab-badge mint" href="' + esc(b.url) + '" target="_blank" rel="noopener">صفحة البراءة</a>' : '';
   return '<article class="art-card"><h3><a href="patent.html?id=' + encodeURIComponent(b.id) + '"><bdi>' + esc(b.title || b.id) + '</bdi></a></h3>'
     + (b.inventors ? '<p class="ab-auth"><bdi>' + esc(b.inventors) + '</bdi></p>' : '')
     + '<p class="ab-meta">' + meta.join(' · ') + '</p>'
-    + '<div class="ab-badges">' + pdfBtn + srcChip(b.source) + src + (b.id ? '<span class="ab-badge">' + esc(b.id) + '</span>' : '') + '</div></article>';
+    + '<div class="ab-badges">' + pdfBtn + docBtn + srcChip(b.source) + src + (b.id ? '<span class="ab-badge">' + esc(b.id) + '</span>' : '') + '</div></article>';
 }
 
 function render() {
