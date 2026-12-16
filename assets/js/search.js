@@ -186,9 +186,17 @@ async function runSearch(q) {
   if (!cand.size) {
     // الرئيسية: مطابقة تامة ١٠٠٪ — مفيش بادئة ولا «أي كلمة» ولا أي توسيع
     if (document.body.classList.contains('home')) {
+      // صفر في الرسائل مش صفر في الفهرست: السرد الموحّد لازم يفضل يدوّر في باقي العائلات
       window.__thesList = { q: state.q.trim(), total: 0, rows: [] };
+      window.__thesCounts = { q: state.q, total: 0, ma: 0, phd: 0 };
       document.dispatchEvent(new CustomEvent('thes-list'));
-      renderHomeZero();
+      document.dispatchEvent(new CustomEvent('thes-counts'));
+      const rc0 = $('#res-count');
+      if (rc0) rc0.innerHTML = '0 نتيجة في الرسائل العلمية لـ <span class="q">«' + esc(state.q.trim()) + '»</span>';
+      const rt0 = $('#res-time'); if (rt0) rt0.textContent = '';
+      const rl0 = $('#res-list'); if (rl0) rl0.innerHTML = '';
+      try { await renderTypeBar(state.q, 'all'); } catch (e) {}
+      if (window.FHLOAD) window.FHLOAD.end(); else { const lb0 = $('#loadbar'); if (lb0) lb0.classList.remove('on'); }
       return;
     }
     // سلم التوسيع: كلمة كاملة → بادئة كلمة → أي كلمة
