@@ -91,9 +91,24 @@ def main():
                 n += len(json.load(f))
         return n
 
-    with_abs = count_abs() if not a.dry else sum(
-        len(json.load(gzip.open(os.path.join(ABS, fn), 'rt', encoding='utf-8'))) for fn in os.listdir(ABS) if fn.endswith('.json.gz')
-    ) + updated
+    # عدد المقالات اللي عندها ملخص فعلي = ملخصات مخزنة في الشظايا + ملخصات مدمجة جوّه
+    # السجل نفسه (دفعات ASJP بتحمل الملخص في العنصر 14، مش في data/art/abs).
+    shard_dois = set()
+    for fn in os.listdir(ABS):
+        if not fn.endswith('.json.gz'):
+            continue
+        with gzip.open(os.path.join(ABS, fn), 'rt', encoding='utf-8') as f:
+            shard_dois.update(json.load(f).keys())
+    inline = 0
+    with gzip.open(MASTER, 'rt', encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            r = json.loads(line)
+            if len(r) > 14 and str(r[14] or '').strip() and r[0] not in shard_dois:
+                inline += 1
+    with_abs = len(shard_dois) + inline
 
     mf_path = os.path.join(ART, 'manifest.json')
     with open(mf_path, encoding='utf-8') as f:
