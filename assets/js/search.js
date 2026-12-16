@@ -292,6 +292,12 @@ function renderFilters() {
   const yearSel = yearEntries.length > 1 ? '<select class="fselect" id="f-year" aria-label="السنة"><option value="">كل السنوات</option>' +
     yearEntries.map(y => '<option value="' + y + '"' + (state.year === String(y) ? ' selected' : '') + '>' + y + '</option>').join('') + '</select>' : '';
   el.innerHTML = langChips + topSel + uniSel + yearSel + degSel + sortSel;
+  // شريط الفلاتر يظهر طول ما فيه نتائج — مش مخفي ورا «البحث المخصص»
+  if (el.innerHTML.trim()) {
+    document.body.classList.remove('cs-closed');
+    const csBtn = document.querySelector('.cs-link');
+    if (csBtn) csBtn.setAttribute('aria-expanded', 'true');
+  }
 }
 
 function pagerHTML(cur, total) {
