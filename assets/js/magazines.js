@@ -56,12 +56,33 @@ function apply(q) {
   });
 }
 
+const rcEl = document.getElementById('rescount');
+const TOTAL = rows.length;
+const nf = function (n) { return n.toLocaleString('en-US'); };
+const DEFAULT_COUNT = TOTAL.toLocaleString('en-US') + ' مجلة — أعرض 20 عشوائيًا، وابحث بالاسم لإظهار الباقي.';
+
+function refresh(q) {
+  apply(q);
+  const toks = [...new Set(tokenize(q))].filter(Boolean);
+  const shown = rows.filter(function (r) { return r.style.display !== 'none'; }).length;
+  if (rcEl) {
+    rcEl.innerHTML = toks.length
+      ? (shown ? 'عدد المجلات المطابقة: <b>' + nf(shown) + '</b> من ' + nf(TOTAL) + ' مجلة'
+               : 'لا توجد مجلات مطابقة لكلمة «' + escHtml(String(q).trim()) + '» — جرّب كلمة أقل.')
+      : DEFAULT_COUNT;
+  }
+  const ml = document.getElementById('ml');
+  if (ml) ml.classList.toggle('mag-empty', !!(toks.length && !shown));
+}
+
 if (rows.length) {
   resample();
   apply('');
   const mq = document.getElementById('mq');
   if (mq) {
+    mq.addEventListener('input', function () { refresh(mq.value); });
+    mq.addEventListener('search', function () { refresh(mq.value); });
     const q = new URLSearchParams(location.search).get('q');
-    if (q) { mq.value = q; apply(q); }
+    if (q) { mq.value = q; refresh(q); }
   }
 }
