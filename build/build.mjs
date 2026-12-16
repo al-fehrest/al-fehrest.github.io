@@ -90,7 +90,13 @@ const MAG_TOTAL = (() => {
     fs.writeFileSync(p, JSON.stringify(out));
     console.log('journals recounted: ' + fixed + ' counts fixed, ' + out.length + ' journals');
     return out.length;
-  } catch (e) { console.log('journals recount failed: ' + e.message); return 0; }
+  } catch (e) {
+    // لو ملفات data/art/meta مش موجودة في نسخة الشغل، منسيبش الرقم صفر — عدد المجلات من journals.json نفسه
+    let n = 0;
+    try { n = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/art/journals.json'), 'utf8')).length; } catch {}
+    console.log('journals recount skipped (' + e.message + ') — using journals.json length: ' + n);
+    return n;
+  }
 })();
 const HERO_STATS = [
   ['الكتب', BOOKS_TOTAL, 'books.html'],
@@ -626,8 +632,11 @@ function rechromeStatic(file, current, rel = '') {
   const fp = path.join(ROOT, file);
   let h = fs.readFileSync(fp, 'utf8');
   const before = h;
-  h = h.replace(/<header class="topbar">[\s\S]*?<\/header>/, header(rel, current));
-  h = h.replace(/<footer class="footer">[\s\S]*?<\/footer>/, footerChrome(rel, current));
+  h = h.replace(/<nav class="bbar"[\s\S]*?<\/nav>\s*/g, '');
+  h = h.replace(/<footer class="(?:footer|ft)">[\s\S]*?<\/footer>\s*/g, '');
+  // كل حاجة قبل <main> هي الهيدر، وكل حاجة بين </main> وأول <script> هي الفوتر — فبنعيد تركيبهم من المصدر
+  h = h.replace(/(<body[^>]*>)[\s\S]*?(<main[\s>])/, (m, bodyTag, mainTag) => bodyTag + '\n' + header(rel, current) + '\n' + mainTag);
+  h = h.replace(/(<\/main>)[\s\S]*?(<script|<\/body>)/, (m, closeMain, next) => closeMain + '\n' + footerChrome(rel, current) + '\n' + next);
   h = h.replace(/<link[^>]*fonts\.googleapis\.com[^>]*>/g, '');
   if (h !== before) fs.writeFileSync(fp, h);
   return h !== before;
