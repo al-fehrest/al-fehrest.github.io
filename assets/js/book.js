@@ -26,6 +26,13 @@ async function main() {
   $('crumb').textContent = book.title.slice(0, 40);
   $('title').innerHTML = '<bdi>' + esc(cleanTitle(book.title)) + '</bdi>';
   $('who').innerHTML = book.author ? '<bdi>' + esc(book.author) + '</bdi>' : '';
+  if (window.FHREC) window.FHREC.badges(document.getElementById('badges'), [
+    { t: 'topic', v: book.subject },
+    { t: 'year', v: (String(cleanDate(book.date)).match(/(1[0-9]{3}|20[0-9]{2})/) || [])[1] },
+    { t: 'lang', v: book.language }
+  ]);
+  var rid = document.getElementById('rid'); if (rid) rid.textContent = String(book.id || '');
+  var srcEl = document.getElementById('src'); if (srcEl && book.provider) srcEl.innerHTML = 'مصدر الملف: <b>' + esc(book.provider) + '</b>';
   $('rows').innerHTML = [
     row('المؤلف', book.author),
     row('الناشر', cleanPublisher(book.publisher)),

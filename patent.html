@@ -8,7 +8,7 @@
 <meta http-equiv="Expires" content="0">
 <title>بيانات البراءة · الفهرست</title>
 <meta name="description" content="بيانات براءة اختراع مصرية: العنوان والمخترعون والجهة المالكة وتواريخ النشر والإيداع، مع رابط البراءة عند المصدر وتحميل ملف بياناتها.">
-<link rel="stylesheet" href="assets/css/site.css?v=d973513445">
+<link rel="stylesheet" href="assets/css/site.css?v=623389af0a">
 
 </head>
 <body>
@@ -23,12 +23,20 @@
 </div></header>
 <main>
 <section class="wrap bk">
-  <p class="crumbs"><a href="index.html">الفهرست</a> / <a href="patents.html">البراءات</a> / <span id="crumb">بيانات البراءة</span></p>
-  <h1 id="title">…</h1>
-  <p class="who" id="who"></p>
-  <div class="bk-card"><dl class="bk-rows" id="rows"></dl><div class="bk-badges" id="dl"></div>
+  <nav class="crumbs"><a href="index.html">الرئيسية</a><span class="sep">/</span><a href="patents.html">براءات الاختراع</a><span class="sep">/</span><strong id="crumb">بيانات البراءة</strong></nav>
+  <article class="rec-head">
+    <span class="rec-type" id="rtype">سجل براءة · معرّف السجل: <span id="rid"></span></span>
+    <h1 class="rec-title" id="title">…</h1>
+    <p class="rec-sub" id="who"></p>
+    <div class="badges" id="badges"></div>
+    <div class="rec-actions" id="dl"></div>
+    <span class="rec-src" id="src"></span>
+  </article>
+  <div class="rec-grid">
+    <section class="panel"><h3>بيانات البراءة</h3><div class="bk-rows" id="rows"></div></section>
+    <section class="panel"><h3>رابط المصدر</h3><div class="note-box info">الوثيقة الكاملة على مسؤولية مكتب البراءات الأصلي، والفهرست لا يستضيف الملفات.</div><div class="rel-list" id="links"></div></section>
   </div>
-  <div class="bk-abs" id="abswrap" hidden><h2>الملخص</h2><p id="abs"></p></div>
+  <section class="panel" id="abswrap" hidden><h3>الملخص</h3><p id="abs" class="rec-abs"></p></section>
 </section>
 </main>
 <footer class="ft"><div class="fti">
@@ -85,6 +93,9 @@ else {
   $('crumb').textContent = rec.id;
   $('title').innerHTML = '<bdi>' + esc(rec.title || rec.id) + '</bdi>';
   $('who').innerHTML = rec.inventors ? '<bdi>' + esc(rec.inventors) + '</bdi>' : '';
+  if (window.FHREC) window.FHREC.badges(document.getElementById('badges'), [{ t: 'year', v: rec.year }, { t: 'lang', v: rec.language }, { t: 'topic', v: rec.owner }]);
+  var rid = document.getElementById('rid'); if (rid) rid.textContent = String(rec.id || '');
+  var srcEl = document.getElementById('src'); if (srcEl && rec.provider) srcEl.innerHTML = 'مصدر الملف: <b>' + String(rec.provider) + '</b>';
   $('rows').innerHTML = [row('رقم النشر', rec.id), row('المخترعون', rec.inventors), row('الجهة المالكة', rec.assignee),
     row('تاريخ النشر', rec.pubdate), row('تاريخ الأسبقية', rec.priority), row('تاريخ الإيداع', rec.filing),
     row('اللغة', rec.language), row('التصنيف الدولي', rec.ipc),
@@ -99,5 +110,6 @@ else {
 }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "610dcd6d4e8945fea90446efaf796e2f"}'></script><!-- End Cloudflare Web Analytics --><script src="assets/js/dlbtn.js"></script>
+<script src="assets/js/reccard.js"></script>
 </body>
 </html>
