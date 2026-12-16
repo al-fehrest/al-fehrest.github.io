@@ -35,7 +35,7 @@ function value(t) {
 const lines = [':root{'];
 for (const sec of data.sections) {
   lines.push('  /* ' + sec.title + ' */');
-  for (const t of sec.tokens) lines.push('  ' + t.k + ':' + value(t) + ';');
+  for (const t of sec.tokens) { if (!t.k.startsWith('--')) continue; lines.push('  ' + t.k + ':' + value(t) + ';'); }
 }
 lines.push('  /* ثوابت */');
 for (const [k, v] of Object.entries(CONSTS)) lines.push('  ' + k + ':' + v + ';');
@@ -43,5 +43,5 @@ lines.push('  --search-max:var(--search-w);');
 lines.push('}');
 
 fs.writeFileSync(outFile, lines.join('\n') + '\n');
-const count = data.sections.reduce((n, s) => n + s.tokens.length, 0);
+const count = data.sections.reduce((n, s) => n + s.tokens.filter(t => t.k.startsWith('--')).length, 0);
 console.log('theme.css: ' + count + ' توكن في ' + data.sections.length + ' أقسام');
