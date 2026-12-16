@@ -834,3 +834,9 @@ body.home.searching .hero{padding-bottom:16px}
   .badges .b{white-space:normal;max-width:100%;overflow-wrap:anywhere;word-break:break-word;line-height:1.5}
   .rec-head{max-width:100%;overflow:hidden}
 }
+
+/* الرئيسية (ديسكتوب): الكتلة الخضراء وخانة البحث جوه نفس عرض المحتوى ومتوسطة — الموبايل زي ما هو */
+@media(min-width:721px){
+  .hero.hero-home .aside{max-width:1180px;margin-inline:auto}
+  .hero.hero-home .search{max-width:640px;width:100%;margin-inline:auto}
+}

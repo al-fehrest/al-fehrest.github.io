@@ -23,7 +23,7 @@ const topicOfMask = m => ((m >> 10) & 15) - 1;
 const yearOfMask = m => ((m >> 14) & 127) + 1970;
 const uniOfMask = m => (m >> 21) & 255;
 
-const state = { q: '', lang: '', deg: '', topic: '', uni: '', year: '', sort: 'rel', page: 1, per: 20, rows: [], cand: [], masks: new Map(), mode: 'all',
+const state = { q: '', lang: '', deg: '', topic: '', uni: '', year: '', sort: 'rel', page: 1, per: 20, rows: [], cand: [], masks: new Map(), mode: 'all', relax: '',
   manifest: null, split: [], seq: 0, toks: [], t0: 0, docMap: {}, docShards: 512 };
 
 function wordsHighlight(text, toks) {
@@ -126,7 +126,7 @@ async function runSearch(q) {
       if ((!b[v] || p.last) && vi === 0) {
         let extra = 0;
         for (const tk in b) {
-          if (!state.strict && tk !== v && tk.startsWith(v) && extra < 80) { list.push([tk, b[tk]]); extra++; }
+          if (state.relax === 'prefix' && tk !== v && tk.startsWith(v) && extra < 80) { list.push([tk, b[tk]]); extra++; }
         }
       }
       for (const [tk, post] of list) {
@@ -164,6 +164,9 @@ async function runSearch(q) {
     });
   }
   if (!cand.size) {
+    // سلم التوسيع: كلمة كاملة → بادئة كلمة → أي كلمة
+    if (state.relax === '') { state.relax = 'prefix'; return runSearch(q); }
+    if (state.relax === 'prefix' && perToken.length > 1) { state.relax = 'any'; state.mode = 'any'; return runSearch(q); }
     if (perToken.length > 1 && state.mode !== 'any') renderNoAll(); else renderEmpty();
     return;
   }
@@ -191,7 +194,8 @@ async function applyPhraseBoost() {
     const t = norm(doc[0] || ''), a = norm(doc[6] || '');
     c.boost = t.includes(qn) ? 2 : (a.includes(qn) ? 1 : 0);
   }
-  state.cand.sort((x, y) => (y.boost || 0) - (x.boost || 0) || y.score - x.score);
+  const titleHit = c => (c.m & 1) ? 1 : 0;   // مطابقة العنوان تسبق دائمًا
+  state.cand.sort((x, y) => titleHit(y) - titleHit(x) || (y.boost || 0) - (x.boost || 0) || y.score - x.score);
 }
 
 function renderNoAll() {
@@ -292,6 +296,7 @@ async function renderResults() {
   $('#res-count').innerHTML = rows.length
     ? '<b>' + rows.length.toLocaleString('en-US') + '</b> نتيجة لـ <span class="q">«' + esc(state.q.trim()) + '»</span>'
       + (rows.length > slice.length ? ' — المعروض ' + slice.length.toLocaleString('en-US') : '')
+      + (state.relax === 'prefix' ? ' — نتائج موسّعة (مطابقة بادئة)' : (state.relax === 'any' ? ' — نتائج موسّعة (أي كلمة)' : ''))
     : 'لا نتائج لـ <span class="q">«' + esc(state.q.trim()) + '»</span>';
   $('#res-time').textContent = (ms / 1000).toFixed(2) + ' ث';
   renderGroups(state.q);
@@ -379,7 +384,7 @@ function boot() {
   const kick = (delay, strict) => {
     clearTimeout(timer);
     timer = setTimeout(async () => {
-      state.strict = !!strict;
+      state.strict = !!strict; state.relax = '';
       box.classList.toggle('has-value', !!input.value);
       state.mode = 'all';
       const rt = $('#res-title'), rs = $('#res-sub');
