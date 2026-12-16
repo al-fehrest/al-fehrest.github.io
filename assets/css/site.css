@@ -778,3 +778,7 @@ body.searching #fam-cards,body.searching .famcards,body.searching #xfam-cross,bo
   .hero .hi-stack h1{font-size:12px}
   .hero .hdesc{font-size:10.85px;margin:6px 0 0}
 }
+
+/* الرئيسية: السلوجان مخفي مؤقتًا، والكتلة الخضراء ملزوقة في الهيدر من تحت */
+.hero-home{padding-top:0}
+.hero-home .slogan-slot{display:none}

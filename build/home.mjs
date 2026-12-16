@@ -157,9 +157,10 @@ export function renderHome(ctx) {
   <div class="hact"><a class="btn bg bsm" href="isced.html">التخصصات</a><a class="btn bp bsm" href="theses.html">بحث</a></div>
 </div></header>
 
-<section class="hero">
+<section class="hero hero-home">
   <div class="hi hi-stack">
-    <div>
+    <!-- السلوجان مخفي مؤقتًا بقرار المولى (هيحدد مكانه). للرجوع: اشيل سطر .hero-home .slogan-slot{display:none} من site.css -->
+    <div class="slogan-slot">
       <h1>بوابتك الرقمية إلى كنوز المعرفة العربية</h1>
     </div>
 
