@@ -30,14 +30,14 @@ async function splitFor(url) {
 }
 
 // اتحاد postings لكل بدائل التوكن (ال، وال، بال… + اللواحق)، كل بديل من شظيته
-async function postingsUnion(f, split, tok) {
+async function postingsUnion(f, split, tok, relax) {
   const set = new Set();
   for (const v of variants(tok)) {
     const k = keyFor(v, split);
     const d = await loadJSON(f.base + shardFile(k) + '.json');
     if (!d) continue;
     let post = d[v];
-    if (!post) {
+    if (!post && relax) {
       const parts = [];
       for (const kk in d) if (kk.startsWith(v)) parts.push(d[kk]);
       if (parts.length) post = [].concat(...parts);
@@ -49,11 +49,11 @@ async function postingsUnion(f, split, tok) {
   return set;
 }
 
-async function refsFam(f, toks) {
+async function refsFam(f, toks, relax) {
   const split = await splitFor(f.splitUrl);
   const sets = [];
   for (const t of toks) {
-    const st = await postingsUnion(f, split, t);
+    const st = await postingsUnion(f, split, t, relax);
     if (!st.size) return [];
     sets.push(st);
   }
@@ -66,13 +66,25 @@ async function refsFam(f, toks) {
   return [...res];
 }
 
+// سلم المطابقة نفسه اللي في الصفحات: كلمة كاملة → بادئة كلمة → أي كلمة
+async function refsLadder(f, toks) {
+  let refs = await refsFam(f, toks, false);
+  if (!refs.length) refs = await refsFam(f, toks, true);
+  if (!refs.length && toks.length > 1) {
+    const all = new Set();
+    for (const t of toks) { for (const r of await refsFam(f, [t], true)) all.add(r); }
+    refs = [...all];
+  }
+  return refs;
+}
+
 async function countFam(f, toks) {
-  return (await refsFam(f, toks)).length;
+  return (await refsLadder(f, toks)).length;
 }
 
 // كتب: نجمّع النسخ في أعمال بفهرس جاهز وقت البناء (data/books/work/<shard>.json)
 async function booksCounts(f, toks, q) {
-  let refs = await refsFam(f, toks);
+  let refs = await refsLadder(f, toks);
   if (!refs.length && q) {
     try {
       await loadFacets();

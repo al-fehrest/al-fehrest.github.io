@@ -15,7 +15,7 @@ function shuffled(a, n) {
   return c.slice(0, n);
 }
 
-const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, cand: [], t0: 0, facet: null, q: '', hlToks: [] };
+const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, cand: [], t0: 0, facet: null, q: '', hlToks: [], relax: '' };
 const $ = s => document.querySelector(s);
 function decodeEnt(v) {
   let t = String(v == null ? '' : v);
@@ -93,6 +93,7 @@ function render() {
     : 'عدد المقالات المطابقة: ' + nMatch.toLocaleString('en-US') + ' من ' + total.toLocaleString('en-US') + ' مقالة') + fac;
   const moreRefs = state.mode === 'latest' && state.refs && rows.length < state.refs.length;
   moreEl.style.display = (moreRefs || rows.length > shown) ? 'block' : 'none';
+  if (state.relax) { const rc = document.getElementById('rescount') || document.querySelector('.rescount'); if (rc) rc.innerHTML += state.relax === 'prefix' ? ' — نتائج موسّعة (مطابقة بادئة)' : ' — نتائج موسّعة (أي كلمة)'; }
 }
 
 async function ensureShards(keys) {
@@ -101,6 +102,18 @@ async function ensureShards(keys) {
   const loaded = await Promise.all(need.map(k => loadJSON(BASE + 'ix/' + shardFile(k) + '.json')));
   need.forEach((k, i) => { out[k] = loaded[i]; });
   return out;
+}
+
+function titleFirstRows(rows, q) {
+  const toks = tokenize(q || '');
+  if (!toks.length) return rows;
+  const hit = r => {
+    const ws = tokenize(r.title || '');
+    return toks.every(t => { const vs = variants(t); return ws.some(w => w === t || vs.includes(w) || variants(w).includes(t)); });
+  };
+  const a = [], b = [];
+  for (const r of rows) (hit(r) ? a : b).push(r);
+  return a.concat(b);
 }
 
 async function search(q, expanded) {
@@ -129,7 +142,7 @@ async function search(q, expanded) {
       if (!b) continue;
       const list = [];
       if (b[v]) list.push([v, b[v]]);
-      else if (!state.strict) for (const tk in b) if (tk.startsWith(v)) list.push([tk, b[tk]]);
+      else if (state.relax === 'prefix') for (const tk in b) if (tk.startsWith(v)) list.push([tk, b[tk]]);
       for (const [tk, post] of list) {
         if (seen.has(tk)) continue;
         seen.add(tk);
@@ -152,8 +165,15 @@ async function search(q, expanded) {
   }
   const jv = jsEl.value, yv = yrEl.value;
   let arr = [...cand.values()];
-  const withAll = arr.filter(c => c.hit === plan.length);
-  if (withAll.length) arr = withAll;
+  if (state.relax !== 'any') {
+    const withAll = arr.filter(c => c.hit === plan.length);
+    if (withAll.length) arr = withAll;
+  }
+  // سلم التوسيع: كلمة كاملة → بادئة كلمة → أي كلمة
+  if (!arr.length && !expanded) {
+    if (state.relax === '') { state.relax = 'prefix'; return search(q, expanded); }
+    if (state.relax === 'prefix' && plan.length > 1) { state.relax = 'any'; return search(q, expanded); }
+  }
   arr.sort((a, b) => b.score - a.score || b.hit - a.hit);
   state.matchTotal = arr.length;
   // مع وجود فلتر بنحمّل كل المطابقات (بحد أقصى آمن) عشان الفلتر يشتغل على الكل مش على شرايحة
@@ -168,6 +188,7 @@ async function search(q, expanded) {
   if (s === 'new') rows.sort((a, b) => (b.year || 0) - (a.year || 0));
   if (s === 'old') rows.sort((a, b) => (a.year || 0) - (b.year || 0));
   if (s === 'az') rows.sort((a, b) => String(a.title).localeCompare(String(b.title), 'ar'));
+  rows = titleFirstRows(rows, q);
   // مسار detect بتاع «لا توجد نتائج حرفية» مالوش لازمة لما يكون فيه فلتر نشط
   if (!rows.length && !expanded && !filtering) {
     await loadFacets();
@@ -286,11 +307,11 @@ async function filterByTopic(rows) {
 }
 
 let timer = null;
-const debounce = () => { state.strict = false; clearTimeout(timer); timer = setTimeout(() => { state.page = PAGE; qEl.value.trim() ? search(qEl.value) : latest(); }, 220); };
+const debounce = () => { state.strict = false; state.relax = ''; clearTimeout(timer); timer = setTimeout(() => { state.page = PAGE; qEl.value.trim() ? search(qEl.value) : latest(); }, 220); };
 document.addEventListener('submit', e => {
   if (!qEl || !e.target.contains(qEl)) return;
   e.preventDefault();
-  state.strict = true; state.page = PAGE;
+  state.strict = true; state.relax = ''; state.page = PAGE;
   qEl.value.trim() ? search(qEl.value) : latest();
 });
 // تغيير أي فلتر يعيد النتائج فورًا
@@ -300,7 +321,7 @@ document.addEventListener('submit', e => {
   el.addEventListener('change', () => {
     state.page = PAGE;
     // نفس مسار زرار «ابحث» بالظبط (بحث حرفي strict) عشان الفلتر يغيّر الفلتر بس مش معنى الكلمة
-    state.strict = true;
+    state.strict = true; state.relax = '';
     qEl.value.trim() ? search(qEl.value) : latest();
   });
 });

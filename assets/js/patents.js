@@ -23,7 +23,7 @@ function decodeEnt(v) {
 const esc = s => decodeEnt(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = n => Number(n || 0).toLocaleString('en-US');
 const FIELDS = ['id', 'title', 'inventors', 'assignee', 'pubdate', 'priority', 'filing', 'language', 'abstract', 'ipc', 'url', 'pdf', 'source', 'country', 'doc_url', 'doc_pages'];
-const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, facet: null, q: '' };
+const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, facet: null, q: '', relax: '' };
 const toObj = a => { const o = {}; FIELDS.forEach((f, i) => { o[f] = a[i] === undefined ? '' : a[i]; }); return o; };
 
 const espacenetOf = id => {
@@ -64,6 +64,7 @@ function render() {
     ? 'أحدث ' + rows.length + ' براءة من إجمالي ' + nf(total) + ' براءة'
     : 'عدد البراءات المطابقة: ' + nf(rows.length) + ' من ' + nf(total)) + fac;
   $('more').style.display = rows.length > shown ? 'block' : 'none';
+  if (state.relax) { const rc = document.getElementById('rescount') || document.querySelector('.rescount'); if (rc) rc.innerHTML += state.relax === 'prefix' ? ' — نتائج موسّعة (مطابقة بادئة)' : ' — نتائج موسّعة (أي كلمة)'; }
 }
 
 async function records(refs) {
@@ -94,7 +95,19 @@ async function latest() {
   if (pv) rows = rows.filter(r => r.assignee === pv);
   if (lv) rows = rows.filter(r => r.language === lv);
   sortRows(rows);
-  state.rows = rows; state.page = PAGE; render();
+  state.rows = titleFirstRows(rows, q); state.page = PAGE; render();
+}
+
+function titleFirstRows(rows, q) {
+  const toks = tokenize(q || '');
+  if (!toks.length) return rows;
+  const hit = r => {
+    const ws = tokenize(r.title || '');
+    return toks.every(t => { const vs = variants(t); return ws.some(w => w === t || vs.includes(w) || variants(w).includes(t)); });
+  };
+  const a = [], b = [];
+  for (const r of rows) (hit(r) ? a : b).push(r);
+  return a.concat(b);
 }
 
 async function search(q) {
@@ -116,16 +129,26 @@ async function search(q) {
       const b = byKey.get(keyFor(v, state.split));
       if (!b) continue;
       if (b[v]) { for (const p of b[v]) set.add(p[0] + ':' + p[1]); continue; }
-      for (const tk in b) if (tk.startsWith(v)) for (const p of b[tk]) set.add(p[0] + ':' + p[1]);
+      for (const tk in b) if (state.relax === 'prefix' && tk.startsWith(v)) for (const p of b[tk]) set.add(p[0] + ':' + p[1]);
     }
     return set;
   }).sort((a, b) => a.size - b.size);
   let cur = sets[0] || new Set();
-  for (let i = 1; i < sets.length; i++) {
-    const next = new Set();
-    for (const d of cur) if (sets[i].has(d)) next.add(d);
-    cur = next;
-    if (!cur.size) break;
+  if (state.relax === 'any') {
+    cur = new Set();
+    for (const st of sets) for (const d of st) cur.add(d);
+  } else {
+    for (let i = 1; i < sets.length; i++) {
+      const next = new Set();
+      for (const d of cur) if (sets[i].has(d)) next.add(d);
+      cur = next;
+      if (!cur.size) break;
+    }
+  }
+  // سلم التوسيع: كلمة كاملة → بادئة كلمة → أي كلمة
+  if (!cur.size) {
+    if (state.relax === '') { state.relax = 'prefix'; return search(q); }
+    if (state.relax === 'prefix' && toks.length > 1) { state.relax = 'any'; return search(q); }
   }
   // لو فيه فلتر نشط: الفلترة على مستوى الـrefs قبل التحميل، وسقف أعلى للتحميل
   const filtering = !!($('provider').value || $('lang').value);
@@ -137,7 +160,7 @@ async function search(q) {
   if (pv) rows = rows.filter(r => r.assignee === pv);
   if (lv) rows = rows.filter(r => r.language === lv);
   sortRows(rows);
-  state.rows = rows; state.page = PAGE; render();
+  state.rows = titleFirstRows(rows, q); state.page = PAGE; render();
 }
 
 async function init() {
@@ -168,6 +191,7 @@ const pform = document.getElementById('search-form') || document.getElementById(
 if (pform) pform.addEventListener('submit', e => {
   e.preventDefault();
   state.page = PAGE;
+  state.relax = '';
   const qv = $('q').value.trim();
   qv ? search(qv) : latest();
 });
@@ -177,6 +201,7 @@ if (pform) pform.addEventListener('submit', e => {
   if (!el) return;
   el.addEventListener('change', () => {
     state.page = PAGE;
+    state.relax = '';
     const qv = $('q').value.trim();
     qv ? search(qv) : latest();
   });
