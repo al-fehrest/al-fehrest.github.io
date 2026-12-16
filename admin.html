@@ -475,6 +475,7 @@ function pickFromFrame(el) {
     doc.querySelectorAll('.fh-pick').forEach(x => x.classList.remove('fh-pick'));
     target.classList.add('fh-pick');
     if (doc.defaultView && doc.defaultView.__fhPlaceBar) doc.defaultView.__fhPlaceBar(target);
+    if (doc.defaultView && doc.defaultView.__fhPlaceHandles) doc.defaultView.__fhPlaceHandles(target);
   } catch (e) {}
 }
 
@@ -530,6 +531,11 @@ function wirePicker() {
     doc.addEventListener('click', ev => {
       const t = ev.target;
       if (t && t.closest && t.closest('#fh-bar')) return;   // أزرار الشريط ليها معالجها
+      if (t === doc.body || t === doc.documentElement) {
+        if (doc.defaultView.__fhPlaceHandles) doc.defaultView.__fhPlaceHandles(null);
+        const b0 = doc.getElementById('fh-bar'); if (b0) b0.style.display = 'none';
+        return;
+      }
       ev.preventDefault(); ev.stopPropagation();
       pickFromFrame(t);
     }, true);
@@ -563,6 +569,96 @@ function wirePicker() {
       bar.appendChild(btn);
     }
     doc.body.appendChild(bar);
+
+    // ── مقابض التحجيم (٨ مقابض) ──
+    const HL = doc.createElement('div');
+    HL.id = 'fh-handles';
+    HL.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:2147483644;display:none';
+    const DIRS = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
+    const handleEls = {};
+    for (const d of DIRS) {
+      const h = doc.createElement('div');
+      const pos = {
+        nw: 'left:-6px;top:-6px;cursor:nwse-resize', n: 'left:50%;top:-6px;margin-left:-5px;cursor:ns-resize',
+        ne: 'right:-6px;top:-6px;cursor:nesw-resize', e: 'right:-6px;top:50%;margin-top:-5px;cursor:ew-resize',
+        se: 'right:-6px;bottom:-6px;cursor:nwse-resize', s: 'left:50%;bottom:-6px;margin-left:-5px;cursor:ns-resize',
+        sw: 'left:-6px;bottom:-6px;cursor:nesw-resize', w: 'left:-6px;top:50%;margin-top:-5px;cursor:ew-resize'
+      }[d];
+      h.style.cssText = 'position:absolute;width:10px;height:10px;background:#1B5E49;border:1px solid #fff;border-radius:2px;pointer-events:auto;touch-action:none;' + pos;
+      h.dataset.dir = d;
+      h.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); startResize(ev, d); }, true);
+      HL.appendChild(h);
+      handleEls[d] = h;
+    }
+    doc.body.appendChild(HL);
+    const box = doc.createElement('div');
+    box.id = 'fh-box';
+    box.style.cssText = 'position:fixed;border:1px dashed #1B5E49;pointer-events:none;z-index:2147483643;display:none';
+    doc.body.appendChild(box);
+    const tip2 = doc.createElement('div');
+    tip2.id = 'fh-size';
+    tip2.style.cssText = 'position:fixed;z-index:2147483647;background:#14261F;color:#F5E8C8;font:11px/1.4 Tahoma,sans-serif;padding:2px 7px;border-radius:5px;pointer-events:none;display:none;direction:ltr';
+    doc.body.appendChild(tip2);
+
+    function placeHandles(el) {
+      if (!el) { HL.style.display = 'none'; box.style.display = 'none'; return; }
+      const r = el.getBoundingClientRect();
+      HL.style.display = 'block';
+      box.style.display = 'block';
+      box.style.left = r.left + 'px'; box.style.top = r.top + 'px';
+      box.style.width = r.width + 'px'; box.style.height = r.height + 'px';
+      for (const d of DIRS) {
+        const h = handleEls[d];
+        const L = { nw: r.left, n: r.left + r.width / 2, ne: r.right, e: r.right, se: r.right, s: r.left + r.width / 2, sw: r.left, w: r.left }[d];
+        const T = { nw: r.top, n: r.top, ne: r.top, e: r.top + r.height / 2, se: r.bottom, s: r.bottom, sw: r.bottom, w: r.top + r.height / 2 }[d];
+        h.style.left = (L - 5) + 'px';
+        h.style.top = (T - 5) + 'px';
+        h.style.right = 'auto'; h.style.bottom = 'auto'; h.style.margin = '0';
+      }
+    }
+    doc.defaultView.__fhPlaceHandles = placeHandles;
+
+    let rz = null;
+    function startResize(ev, dir) {
+      const el = state.pickedEl;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      rz = { el, dir, x0: ev.clientX, y0: ev.clientY, w0: r.width, h0: r.height, ratio: r.width / Math.max(1, r.height) };
+      const move = e => {
+        const dx = e.clientX - rz.x0, dy = e.clientY - rz.y0;
+        let w = rz.w0, h = rz.h0;
+        if (dir.includes('e')) w = rz.w0 + dx;
+        if (dir.includes('w')) w = rz.w0 - dx;
+        if (dir.includes('s')) h = rz.h0 + dy;
+        if (dir.includes('n')) h = rz.h0 - dy;
+        if (e.shiftKey) { if (dir.includes('e') || dir.includes('w')) h = w / rz.ratio; else w = h * rz.ratio; }
+        w = Math.max(40, Math.round(w)); h = Math.max(20, Math.round(h));
+        rz.el.style.width = w + 'px';
+        rz.el.style.height = h + 'px';
+        rz.el.style.boxSizing = 'border-box';
+        tip2.style.display = 'block';
+        tip2.textContent = w + ' × ' + h;
+        tip2.style.left = (e.clientX + 14) + 'px';
+        tip2.style.top = (e.clientY + 14) + 'px';
+        placeHandles(rz.el);
+      };
+      const up = () => {
+        doc.removeEventListener('pointermove', move, true);
+        doc.removeEventListener('pointerup', up, true);
+        tip2.style.display = 'none';
+        if (rz) {
+          const id = elId(rz.el);
+          state.rules[id] = state.rules[id] || {};
+          state.rules[id].width = rz.el.style.width;
+          state.rules[id].height = rz.el.style.height;
+          markDirty();
+          placeHandles(rz.el);
+        }
+        rz = null;
+      };
+      doc.addEventListener('pointermove', move, true);
+      doc.addEventListener('pointerup', up, true);
+    }
 
     function elId(el) {
       return el.getAttribute('data-el') || ('sel:' + cssPath(el));
