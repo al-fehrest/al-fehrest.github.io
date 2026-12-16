@@ -741,7 +741,7 @@ export async function loadMergedHome(q, rows) {
   await Promise.all(GROUPS.map(async f => {
     try {
       const refs = await refsArr(f.base, toks);
-      const recs = await titlesFor(f, refs, 80);
+      const recs = await titlesFor(f, refs, 24);
       const res = await enrich(f.key, recs, toks, 24);
       ML.items[f.key] = res.items;
       ML.rows[f.key] = res.count;
