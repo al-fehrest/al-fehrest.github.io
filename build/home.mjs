@@ -160,6 +160,7 @@ export function renderHome(ctx) {
 
 <header class="hdr"><div class="hin">
   <a class="brand" href="index.html"><span class="mark">${MARK}</span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
+  <span class="brand-slogan">بوابتك الرقمية إلى كنوز المعرفة العربية</span>
   <nav class="nav" aria-label="التنقل الرئيسي">${navLinks}</nav>
   <div class="hact"><a class="btn bg bsm" href="isced.html">التخصصات</a><a class="btn bp bsm" href="theses.html">بحث</a></div>
 </div></header>
@@ -167,8 +168,7 @@ export function renderHome(ctx) {
 <section class="hero">
   <div class="hi hi-stack">
     <div>
-      <h1>بوابتك الرقمية إلى كنوز المعرفة العربية</h1>
-      <p class="hdesc">ابحث في ${num(total)} سجل علمي عربي… ووصول مباشر للمصدر</p>
+
     </div>
 
 
@@ -187,6 +187,8 @@ export function renderHome(ctx) {
       </div>
       <div class="af"><span>خمس عائلات · ${num(unisCount)} جامعة · 11 مجالًا</span><a href="isced.html">تصفح حسب التخصص</a></div>
     </aside>
+
+    <p class="hdesc">ابحث في ${num(total)} سجل علمي عربي… ووصول مباشر للمصدر</p>
 
     <form class="search" id="search-form" role="search" action="theses.html" method="get">
         <div class="sf">${ICON_SEARCH}<input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة…" autocomplete="off" spellcheck="false" aria-label="ابحث في الفهرست"></div>
