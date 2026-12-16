@@ -60,6 +60,15 @@ def shard_file(key):
     return '_'.join(format(ord(c), 'x') for c in key)
 
 
+def write_shard(path, obj):
+    """كتابة الشظية مضغوطة (gzip) بصيغة ثابتة — الصفحة بتجيب .json.gz مباشرة."""
+    import gzip as _gz
+    data = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    with open(path, 'wb') as raw:
+        with _gz.GzipFile(fileobj=raw, mode='wb', compresslevel=9, mtime=0) as gz:
+            gz.write(data)
+
+
 def main():
     os.makedirs(IX, exist_ok=True)
     for n in os.listdir(IX):
@@ -102,18 +111,17 @@ def main():
             key, tok, s, i, m = line.rstrip('\n').split('\t')
             if key != cur_key:
                 if cur_key is not None:
-                    json.dump(cur, open(os.path.join(IX, shard_file(cur_key) + '.json'), 'w', encoding='utf-8'),
-                              ensure_ascii=False, separators=(',', ':'))
+                    write_shard(os.path.join(IX, shard_file(cur_key) + '.json.gz'), cur)
                     files += 1
                 cur_key, cur = key, {}
             cur.setdefault(tok, []).append([s, int(i), int(m)])
             postings += 1
     if cur_key is not None:
-        json.dump(cur, open(os.path.join(IX, shard_file(cur_key) + '.json'), 'w', encoding='utf-8'),
-                  ensure_ascii=False, separators=(',', ':'))
+        write_shard(os.path.join(IX, shard_file(cur_key) + '.json.gz'), cur)
         files += 1
     os.remove(tmp)
-    mf = {'count': nrec, 'files': files, 'postings': postings, 'split': [], 'updated': '2026-12-14'}
+    import datetime
+    mf = {'count': nrec, 'files': files, 'postings': postings, 'split': [], 'updated': datetime.date.today().isoformat()}
     json.dump(mf, open(os.path.join(IX, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(json.dumps(mf, ensure_ascii=False))
 
