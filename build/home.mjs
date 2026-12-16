@@ -165,15 +165,13 @@ export function renderHome(ctx) {
 </div></header>
 
 <section class="hero">
-  <div class="hi">
+  <div class="hi hi-stack">
     <div>
       <h1>بوابتك الرقمية إلى كنوز المعرفة العربية</h1>
       <p class="hdesc">ابحث في ${num(total)} سجل علمي عربي… ووصول مباشر للمصدر</p>
+    </div>
 
-      <form class="search" id="search-form" role="search" action="theses.html" method="get">
-        <div class="sf">${ICON_SEARCH}<input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة…" autocomplete="off" spellcheck="false" aria-label="ابحث في الفهرست"></div>
-        <button class="sbtn" type="submit">ابحث الآن ${ICON_ARROW}</button>
-      </form>
+
 
     </div>
 
@@ -189,8 +187,25 @@ export function renderHome(ctx) {
       </div>
       <div class="af"><span>خمس عائلات · ${num(unisCount)} جامعة · 11 مجالًا</span><a href="isced.html">تصفح حسب التخصص</a></div>
     </aside>
+
+    <form class="search" id="search-form" role="search" action="theses.html" method="get">
+        <div class="sf">${ICON_SEARCH}<input id="q" name="q" type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة…" autocomplete="off" spellcheck="false" aria-label="ابحث في الفهرست"></div>
+        <button class="sbtn" type="submit">ابحث الآن ${ICON_ARROW}</button>
+      </form>
   </div>
 </section>
+
+<div class="wrap" id="search-results-wrap">
+  <section class="sec results-section" id="results" hidden>
+    <div class="sh"><div><span class="sk" id="res-sub"></span><div class="st" id="res-title"></div></div></div>
+    <div class="result-top"><span class="res-count" id="res-count"></span><span class="res-time" id="res-time"></span></div>
+    <div class="filters" id="filters"></div>
+    <div class="ld-bar" id="loadbar"><i></i></div>
+    <div class="cards" id="res-list"></div>
+    <div class="more-wrap"><button class="res-more" id="res-more" type="button" style="display:none">المزيد</button></div>
+    <nav class="pager" id="res-pager"></nav>
+  </section>
+</div>
 
 <div class="stats-strip"><div class="stats-in">
   <div class="st-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/></svg></span><span><b>بدون تسجيل</b> ولا إعلانات</span></div>
@@ -202,18 +217,9 @@ export function renderHome(ctx) {
 
 <main class="wrap">
 
-    <section class="sec results-section" id="results" hidden>
-    <div class="sh"><div><span class="sk" id="res-sub"></span><div class="st" id="res-title"></div></div></div>
-    <div class="result-top"><span class="res-count" id="res-count"></span><span class="res-time" id="res-time"></span></div>
-    <div class="filters" id="filters"></div>
-    <div class="ld-bar" id="loadbar"><i></i></div>
-    <div class="cards" id="res-list"></div>
-    <div class="more-wrap"><button class="res-more" id="res-more" type="button" style="display:none">المزيد</button></div>
-    <nav class="pager" id="res-pager"></nav>
-  </section>
-  <div id="xgroups"></div>
+    <div id="xgroups"></div>
 
-  <section class="sec">
+  <section class="sec" id="fam-sec">
     <div class="sh"><div><span class="sk">خمس عائلات محتوى</span><div class="st">تصفح حسب نوع المصدر</div></div>
       <a class="va" href="theses.html">كل السجلات (${num(total)}) ←</a></div>
     <div class="fam-grid">
@@ -226,7 +232,7 @@ export function renderHome(ctx) {
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="isced-sec">
     <div class="sh"><div><span class="sk">التصنيف الأكاديمي ISCED-F 2013</span><div class="st">11 مجالًا عامًا</div></div>
       <a class="va" href="isced.html">جدول التصنيف الكامل ←</a></div>
     <div class="cg">
@@ -235,7 +241,7 @@ export function renderHome(ctx) {
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="feed-sec">
     <div class="sh"><div><span class="sk">مضاف حديثًا</span><div class="st">أحدث السجلات في العائلات الخمس</div></div>
       <a class="va" href="theses.html?sort=new">عرض الكل</a></div>
 ${items.map(feedCard).join('\n')}

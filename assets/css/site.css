@@ -749,3 +749,31 @@ ol.cards,ul.cards{list-style:none;padding:0;margin:0;display:flex;flex-direction
   .tbl-wrap th:first-child,.tbl-wrap td:first-child{width:56px}
   .tbl-wrap th:last-child,.tbl-wrap td:last-child{width:48px}
 }
+
+/* البحث على الرئيسية: النتايج تحت خانة البحث فورًا، وباقي الصفحة يتخفى وقت البحث */
+#search-results-wrap{padding:18px 26px 0}
+body.searching .stats-strip,body.searching #fam-sec,body.searching #isced-sec,body.searching #feed-sec,body.searching .hero .aside{display:none!important}
+@media(max-width:720px){#search-results-wrap{padding:14px 14px 0}}
+@media(max-width:720px){
+  .tbl-wrap th:first-child,.tbl-wrap td:first-child{width:38%}
+  .tbl-wrap td.num,.tbl-wrap th.num{white-space:normal!important;overflow-wrap:anywhere}
+}
+@media(max-width:400px){
+  .tbl-wrap table{font-size:9px}
+  .tbl-wrap th:first-child,.tbl-wrap td:first-child{width:42%}
+}
+
+/* الرئيسية: السلوجان ← الكتلة الخضراء ← خانة البحث ← النتايج */
+.hero .hi-stack{grid-template-columns:1fr;gap:20px}
+.hero .hi-stack h1{font-size:34px;line-height:1.32}
+.hero .hi-stack .hdesc{margin-bottom:0}
+.hero .hi-stack .aside{max-width:none}
+.hero .hi-stack .sg{grid-template-columns:repeat(3,1fr)}
+.hero .hi-stack .search{max-width:100%}
+@media(max-width:720px){
+  .hero .hi-stack h1{font-size:24px;line-height:1.35}
+  .hero .hi-stack{gap:16px}
+  .hero .hi-stack .sg{grid-template-columns:1fr 1fr}
+}
+/* وقت البحث: مفيش كروت عائلات فوق النتايج */
+body.searching #fam-cards,body.searching .famcards,body.searching #xfam-cross,body.searching #xfam-hint{display:none!important}
