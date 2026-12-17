@@ -1,0 +1,6 @@
+data/theses.json
+data/master/
+
+# ملفات بناء ضخمة (>100MB) — موجودة على الديسك، مش في التتبّع
+data/theses.json.gz
+data/master/theses.json.gz
