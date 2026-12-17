@@ -21,7 +21,8 @@ def filter_books():
             if not line:
                 continue
             r = json.loads(line)
-            if (len(r) > 10 and (r[10] or r[11])):
+            shamela = str(r[0]).startswith('shamela-')
+            if (len(r) > 10 and (r[10] or r[11])) or shamela:
                 recs[r[0]] = r
     tmp = os.path.join(BK, 'books.jsonl.gz.tmp')
     with gzip.open(tmp, 'wt', encoding='utf-8') as f:
