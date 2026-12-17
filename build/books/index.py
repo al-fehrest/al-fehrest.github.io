@@ -143,7 +143,32 @@ def main():
         files += 1
     os.remove(tmp)
     import datetime
-    mf = {'count': nrec, 'files': files, 'postings': postings, 'split': [], 'updated': datetime.date.today().isoformat()}
+    # تقسيم الشظايا الكبيرة (ال، وا…) على ٣ حروف — نفس اللي بيعمله build.mjs لفهرس الرسائل
+    LIMIT = 220 * 1024
+    split = []
+    files = 0
+    for n in sorted(os.listdir(IX)):
+        if not n.endswith('.json.gz') or n.startswith('manifest'):
+            continue
+        key = ''.join(chr(int(x, 16)) for x in n[:-8].split('_'))
+        if len(key) != 2:
+            files += 1
+            continue
+        with gzip.open(os.path.join(IX, n)) as fh:
+            obj = json.load(fh)
+        raw = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).encode()
+        if len(raw) <= LIMIT:
+            files += 1
+            continue
+        groups = {}
+        for tok, post in obj.items():
+            groups.setdefault(tok[:3], {})[tok] = post
+        for k3, b3 in groups.items():
+            write_shard(os.path.join(IX, shard_file(k3) + '.json.gz'), b3)
+            files += 1
+        os.remove(os.path.join(IX, n))
+        split.append([key, 3])
+    mf = {'count': nrec, 'files': files, 'postings': postings, 'split': sorted(split, key=lambda x: -len(x[0])), 'updated': datetime.date.today().isoformat()}
     json.dump(mf, open(os.path.join(IX, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(json.dumps(mf, ensure_ascii=False))
 
