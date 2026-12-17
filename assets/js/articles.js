@@ -1,10 +1,10 @@
 // Articles listing + search over the sharded index.
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=cabd67e32d';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=c77add588b';
 import { loadJSON } from './gz.js';
 import { manifest, records, abstractOf } from './artdata.js';
 import { loadFacets, detect } from './facets.js';
-import { showZeroHint, clearHint, renderTypeBar } from './xfam.js?v=cabd67e32d';
-import { articleCard } from './rcard.js?v=cabd67e32d';
+import { showZeroHint, clearHint, renderTypeBar } from './xfam.js?v=c77add588b';
+import { articleCard } from './rcard.js?v=c77add588b';
 import { setJsonLd } from './jsonld.js';
 import { srcChip, pdfSourceLabel } from './srcbox.js';
 
@@ -106,7 +106,6 @@ function render() {
     : 'عدد المقالات المطابقة: ' + nMatch.toLocaleString('en-US') + ' من ' + total.toLocaleString('en-US') + ' مقالة') + fac;
   const moreRefs = state.mode === 'latest' && state.refs && rows.length < state.refs.length;
   moreEl.style.display = (moreRefs || rows.length > shown) ? 'block' : 'none';
-  if (state.relax) { const rc = document.getElementById('rescount') || document.querySelector('.rescount'); if (rc) rc.innerHTML += state.relax === 'prefix' ? ' — نتائج موسّعة (مطابقة بادئة)' : ' — نتائج موسّعة (أي كلمة)'; }
 }
 
 async function ensureShards(keys) {
@@ -155,7 +154,6 @@ async function search(q, expanded) {
       if (!b) continue;
       const list = [];
       if (b[v]) list.push([v, b[v]]);
-      else if (state.relax === 'prefix') for (const tk in b) if (tk.startsWith(v)) list.push([tk, b[tk]]);
       for (const [tk, post] of list) {
         if (seen.has(tk)) continue;
         seen.add(tk);
@@ -178,15 +176,8 @@ async function search(q, expanded) {
   }
   const jv = jsEl.value, yv = yrEl.value;
   let arr = [...cand.values()];
-  if (state.relax !== 'any') {
-    const withAll = arr.filter(c => c.hit === plan.length);
-    if (withAll.length) arr = withAll;
-  }
-  // سلم التوسيع: كلمة كاملة → بادئة كلمة → أي كلمة
-  if (!arr.length && !expanded) {
-    if (state.relax === '') { state.relax = 'prefix'; return search(q, expanded); }
-    if (state.relax === 'prefix' && plan.length > 1) { state.relax = 'any'; return search(q, expanded); }
-  }
+  // مطابقة تامة: كل كلمات البحث لازم تكون في المقالة — مفيش بادئة ولا «أي كلمة»
+  arr = arr.filter(c => c.hit === plan.length);
   arr.sort((a, b) => b.score - a.score || b.hit - a.hit);
   state.matchTotal = arr.length;
   // مع وجود فلتر بنحمّل كل المطابقات (بحد أقصى آمن) عشان الفلتر يشتغل على الكل مش على شرايحة

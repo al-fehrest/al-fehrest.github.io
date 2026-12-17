@@ -1,7 +1,7 @@
-import { tokenize, variants, shardFile, norm, keyFor } from './text.js?v=cabd67e32d';
+import { tokenize, variants, shardFile, norm, keyFor } from './text.js?v=c77add588b';
 import { loadJSON } from './gz.js';
-import { showZeroHint, clearHint, renderGroups, renderFamCards, renderTypeBar } from './xfam.js?v=cabd67e32d';
-import { thesisCard } from './rcard.js?v=cabd67e32d';
+import { showZeroHint, clearHint, renderGroups, renderFamCards, renderTypeBar } from './xfam.js?v=c77add588b';
+import { thesisCard } from './rcard.js?v=c77add588b';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -342,7 +342,7 @@ async function renderResults() {
   $('#res-count').innerHTML = rows.length
     ? '<b>' + rows.length.toLocaleString('en-US') + '</b> نتيجة لـ <span class="q">«' + esc(state.q.trim()) + '»</span>'
       + (rows.length > slice.length ? ' — المعروض ' + slice.length.toLocaleString('en-US') : '')
-      + (state.relax === 'prefix' ? ' — نتائج موسّعة (مطابقة بادئة)' : (state.relax === 'any' ? ' — نتائج موسّعة (أي كلمة)' : ''))
+      + ''
     : 'لا نتائج لـ <span class="q">«' + esc(state.q.trim()) + '»</span>';
   $('#res-time').textContent = (ms / 1000).toFixed(2) + ' ث';
   renderGroups(state.q);

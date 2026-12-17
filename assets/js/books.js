@@ -1,11 +1,11 @@
 // Books listing + search over the sharded book index (ACO).
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=cabd67e32d';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=c77add588b';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
-import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=cabd67e32d';
+import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=c77add588b';
 import { srcChip } from './srcbox.js';
-import { bookCard } from './rcard.js?v=cabd67e32d';
-import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=cabd67e32d';
+import { bookCard } from './rcard.js?v=c77add588b';
+import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=c77add588b';
 
 const BASE = 'data/books/';
 let PAGE = 30;
@@ -185,7 +185,6 @@ function render() {
     rcOld.replaceWith(rcNew);
   }
   $('more').style.display = rows.length > shown ? 'block' : 'none';
-  if (state.relax) { const rc = document.getElementById('rescount') || document.querySelector('.rescount'); if (rc) rc.innerHTML += state.relax === 'prefix' ? ' — نتائج موسّعة (مطابقة بادئة)' : ' — نتائج موسّعة (أي كلمة)'; }
 }
 
 function titleFirstRows(rows, q) {
@@ -221,26 +220,16 @@ async function search(q, expanded) {
       const b = byKey.get(keyFor(v, state.split));
       if (!b) continue;
       if (b[v]) { for (const p of b[v]) set.add(p[0] + ':' + p[1]); continue; }
-      for (const tk in b) if (state.relax === 'prefix' && tk.startsWith(v)) for (const p of b[tk]) set.add(p[0] + ':' + p[1]);
     }
     return set;
   }).sort((a, b) => a.size - b.size);
+  // مطابقة تامة: كل كلمات البحث لازم تكون في السجل — مفيش بادئة ولا «أي كلمة»
   let cur = sets[0] || new Set();
-  if (state.relax === 'any') {
-    cur = new Set();
-    for (const st of sets) for (const d of st) cur.add(d);
-  } else {
-    for (let i = 1; i < sets.length; i++) {
-      const next = new Set();
-      for (const d of cur) if (sets[i].has(d)) next.add(d);
-      cur = next;
-      if (!cur.size) break;
-    }
-  }
-  // سلم التوسيع: كلمة كاملة → بادئة كلمة → أي كلمة
-  if (!cur.size && !expanded) {
-    if (state.relax === '') { state.relax = 'prefix'; return search(q, expanded); }
-    if (state.relax === 'prefix' && toks.length > 1) { state.relax = 'any'; return search(q, expanded); }
+  for (let i = 1; i < sets.length; i++) {
+    const next = new Set();
+    for (const d of cur) if (sets[i].has(d)) next.add(d);
+    cur = next;
+    if (!cur.size) break;
   }
   state.matchTotal = cur.size;
   const allRefStrings = [...cur];
@@ -431,7 +420,7 @@ document.addEventListener('click', async e => {
   if (!btn) return;
   const rec = await window.__bookById(btn.getAttribute('data-bk'));
   if (!rec) return;
-  const { downloadRecordPdf } = await import('./pdfimg.js?v=cabd67e32d');
+  const { downloadRecordPdf } = await import('./pdfimg.js?v=c77add588b');
   await downloadRecordPdf(rec, '');
 });
 init();

@@ -1,7 +1,7 @@
 // عدّ نتائج كلمة بحث في العائلات التانية — بيشتغل وقت الصفر بس.
-import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js?v=cabd67e32d';
+import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js?v=c77add588b';
 import { loadJSON } from './gz.js';
-import { thesisCard, bookCard, articleCard, patentCard, abstractNote, highlight } from './rcard.js?v=cabd67e32d';
+import { thesisCard, bookCard, articleCard, patentCard, abstractNote, highlight } from './rcard.js?v=c77add588b';
 import { abstractOf } from './artdata.js';
 
 const FAM = [
