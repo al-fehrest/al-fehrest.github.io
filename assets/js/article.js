@@ -38,11 +38,13 @@ const saneVal = (k, v) => {
 function facts(a) {
   const rows = [
     ['المجلة', a.journal], ['ISSN', a.issn], ['المجلد', a.volume], ['العدد', a.issue],
-    ['الصفحات', a.pages], ['السنة', a.year], ['النوع', a.type], ['الاستشهادات', a.citations], [/^asjp-/.test(String(a.doi)) ? 'معرّف ASJP' : 'DOI', a.doi]
+    ['الصفحات', a.pages], ['السنة', a.year], ['النوع', a.type], ['الاستشهادات', a.citations], [/^asjp-/.test(String(a.doi)) ? 'معرّف ASJP' : (/^(imamu|uot)-/.test(String(a.doi)) ? 'المعرّف' : 'DOI'), a.doi]
   ].filter(r => saneVal(r[0], r[1]));
   return rows.map(([k, v]) => {
-    if (k === 'DOI') {
-      const href = a.landing || (/^asjp-/.test(String(a.doi)) ? '' : 'https://doi.org/' + a.doi);
+    if (k === 'DOI' || k === 'المعرّف') {
+      const noDoi = /^(asjp|imamu|uot)-/.test(String(a.doi));
+      const href = a.landing || (noDoi ? '' : 'https://doi.org/' + a.doi);
+      if (!href) return '<dt>' + k + '</dt><dd dir="ltr" style="display:inline-block">' + esc(v) + '</dd>';
       return '<dt>' + k + '</dt><dd><a href="' + esc(href) + '" target="_blank" rel="noopener" style="direction:ltr;display:inline-block">' + esc(v) + '</a></dd>';
     }
     return '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>';
