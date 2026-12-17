@@ -15,7 +15,7 @@ import argparse, gzip, json, os, re, hashlib, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BK = os.path.join(ROOT, 'data', 'books')
-MASTER = os.path.join(BK, 'books.jsonl.gz')
+MASTER = os.path.join(ROOT, 'data', 'master', 'books', 'books.jsonl.gz')
 WS = re.compile(r'\s+')
 
 

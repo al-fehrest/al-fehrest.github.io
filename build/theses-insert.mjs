@@ -13,7 +13,7 @@ import path from 'node:path';
 import { pipeline } from 'node:stream/promises';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const THESES = path.join(ROOT, 'data', 'theses.json.gz');
+const THESES = path.join(ROOT, 'data', 'master', 'theses.json.gz');
 const src = process.argv[2];
 if (!src) { console.error('usage: theses-insert.mjs records.json'); process.exit(2); }
 

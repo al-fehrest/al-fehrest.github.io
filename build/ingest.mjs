@@ -20,7 +20,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const DATA = path.join(ROOT, 'data', 'theses.json.gz');
+const DATA = path.join(ROOT, 'data', 'master', 'theses.json.gz');
 const STATE = path.join(ROOT, 'data', 'ingest-state.json');
 const REMOVED = path.join(ROOT, 'data', 'removed-no-pdf.json');
 const REPO = 'https://github.com/osamafwz/alfihrist.git';
