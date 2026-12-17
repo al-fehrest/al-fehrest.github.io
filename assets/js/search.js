@@ -1,7 +1,7 @@
-import { tokenize, variants, shardFile, norm, keyFor } from './text.js?v=327f0fe1e3';
+import { tokenize, variants, shardFile, norm, keyFor } from './text.js?v=cfaf1cf6bf';
 import { loadJSON } from './gz.js';
-import { showZeroHint, clearHint, renderGroups, renderFamCards, renderTypeBar } from './xfam.js?v=327f0fe1e3';
-import { thesisCard } from './rcard.js?v=327f0fe1e3';
+import { showZeroHint, clearHint, renderGroups, renderFamCards, renderTypeBar } from './xfam.js?v=cfaf1cf6bf';
+import { thesisCard } from './rcard.js?v=cfaf1cf6bf';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -145,12 +145,6 @@ async function runSearch(q) {
       if (!b) return;
       const list = [];
       if (b[v]) list.push([v, b[v]]);
-      if ((!b[v] || p.last) && vi === 0) {
-        let extra = 0;
-        for (const tk in b) {
-          if (state.relax === 'prefix' && tk !== v && tk.startsWith(v) && extra < 80) { list.push([tk, b[tk]]); extra++; }
-        }
-      }
       for (const [tk, post] of list) {
         if (seenTok.has(tk)) continue;
         seenTok.add(tk);
@@ -201,10 +195,8 @@ async function runSearch(q) {
       if (window.FHLOAD) window.FHLOAD.end(); else { const lb0 = $('#loadbar'); if (lb0) lb0.classList.remove('on'); }
       return;
     }
-    // سلم التوسيع: كلمة كاملة → بادئة كلمة → أي كلمة
-    if (state.relax === '') { state.relax = 'prefix'; return runSearch(q); }
-    if (state.relax === 'prefix' && perToken.length > 1) { state.relax = 'any'; state.mode = 'any'; return runSearch(q); }
-    if (perToken.length > 1 && state.mode !== 'any') renderNoAll(); else renderEmpty();
+    // مطابقة تامة: كل الكلمات بس — مفيش بادئة ولا «أي كلمة»
+    renderEmpty();
     return;
   }
   state.masks = masks;
@@ -243,14 +235,12 @@ function renderNoAll() {
   const rsBox2 = document.getElementById('results');
   if (rsBox2) { rsBox2.hidden = false; setTimeout(function(){ if (rsBox2.hidden) rsBox2.hidden = false; }, 500); }
   const words = state.q.trim();
-  $('#res-list').innerHTML = '<li class="res-empty"><strong>لا توجد نتائج مطابقة لكل الكلمات</strong>' +
+  $('#res-list').innerHTML = '<li class="res-empty"><strong>لا توجد نتائج مطابقة</strong>' +
     '<span>لا توجد رسالة تحتوي كل كلمات «' + esc(words) + '» معًا.</span>' +
-    '<div><button class="res-more" id="try-any" type="button">جرّب البحث المتساهل</button></div></li>';
+    '<div><a class="es-btn primary" href="theses.html">إزالة الفلتر وعرض الكل</a></div></li>';
   $('#res-count').innerHTML = '0 نتيجة بكل الكلمات لـ <span class="q">«' + esc(words) + '»</span>';
   $('#res-time').textContent = '';
   $('#filters').innerHTML = '';
-  const b = $('#try-any');
-  if (b) b.addEventListener('click', () => { state.mode = 'any'; runSearch(state.q).then(syncURL); });
 }
 
 function buildFacets() {
@@ -397,11 +387,9 @@ function renderEmpty() {
   if (rsBox) { rsBox.hidden = false; setTimeout(function(){ if (rsBox.hidden) rsBox.hidden = false; }, 500); }
   const onHome = /(^\/|index\.html)$/.test(location.pathname);
   showZeroHint(state.q, onHome ? null : 'theses');
-  $('#res-list').innerHTML = '<li class="res-empty"><strong>لا توجد نتائج للكلمة: «' + esc(state.q) + '»</strong><br>'
-    + 'لا توجد رسالة تحتوي هذه الكلمة ولا جذرها. جرّب كلمة أخرى، أو شوف <a href="topics.html">التخصصات</a>.'
-    + '<div><button class="res-more" id="try-loose" type="button">جرّب البحث المتساهل</button></div></li>';
-  const lb = $('#try-loose');
-  if (lb) lb.addEventListener('click', () => { state.mode = 'any'; runSearch(state.q).then(syncURL); });
+  $('#res-list').innerHTML = '<li class="res-empty"><strong>لا توجد نتائج مطابقة</strong>'
+    + '<span>لا يوجد سجل يحتوي «' + esc(state.q) + '» في الرسائل العلمية.</span>'
+    + '<div><a class="es-btn primary" href="theses.html">إزالة الفلتر وعرض الكل</a></div></li>';
   $('#res-count').innerHTML = '0 نتيجة لـ <span class="q">«' + esc(state.q) + '»</span>';
   $('#res-time').textContent = '';
   $('#filters').innerHTML = '';
