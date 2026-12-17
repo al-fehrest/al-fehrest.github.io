@@ -50,32 +50,35 @@
   <section class="panel">
     <h3>طلب بحث</h3>
     <p style="font-size:13.5px;line-height:1.9;color:var(--soft);margin:0 0 16px">اكتب بياناتك وطلبك بالتفصيل، وهيتم الرد على نفس البريد أو الرقم اللي هتكتبه.</p>
-    <form id="req-form" novalidate>
+    <form action="https://formsubmit.co/osamafawzy457@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="طلب بحث جديد — الفهرست">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://osamafwz.github.io/alfihrist/thanks.html">
       <div style="display:grid;gap:14px">
         <label style="display:block">
           <span style="display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:6px">الاسم</span>
-          <input id="f-name" type="text" autocomplete="name" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0">
+          <input name="name" type="text" autocomplete="name" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0">
         </label>
         <label style="display:block">
           <span style="display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:6px">البريد الإلكتروني</span>
-          <input id="f-email" type="email" dir="ltr" autocomplete="email" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0;text-align:left">
+          <input name="email" type="email" dir="ltr" autocomplete="email" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0;text-align:left">
         </label>
         <label style="display:block">
           <span style="display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:6px">رقم الموبايل</span>
-          <input id="f-phone" type="tel" dir="ltr" autocomplete="tel" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0;text-align:left">
+          <input name="phone" type="tel" dir="ltr" autocomplete="tel" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0;text-align:left">
         </label>
         <label style="display:block">
           <span style="display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:6px">موضوع البحث</span>
-          <input id="f-topic" type="text" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0">
+          <input name="topic" type="text" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0">
         </label>
         <label style="display:block">
           <span style="display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:6px">تفاصيل الطلب</span>
-          <textarea id="f-details" rows="6" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;line-height:1.8;color:var(--ink);outline:0;resize:vertical"></textarea>
+          <textarea name="details" rows="6" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0;line-height:1.8;resize:vertical"></textarea>
         </label>
         <div>
-          <button id="req-send" class="btn bp" type="submit" style="width:100%;justify-content:center">ابعت الطلب</button>
+          <button class="btn bp" type="submit" style="width:100%;justify-content:center">ابعت الطلب</button>
         </div>
-        <div id="req-msg" role="status" aria-live="polite" style="display:none;font-size:13.5px;line-height:1.9;border-radius:10px;padding:12px 14px"></div>
       </div>
     </form>
   </section>
