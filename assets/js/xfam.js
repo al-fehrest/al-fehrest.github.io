@@ -1,7 +1,7 @@
 // عدّ نتائج كلمة بحث في العائلات التانية — بيشتغل وقت الصفر بس.
-import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js?v=c77add588b';
+import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js?v=327f0fe1e3';
 import { loadJSON } from './gz.js';
-import { thesisCard, bookCard, articleCard, patentCard, abstractNote, highlight } from './rcard.js?v=c77add588b';
+import { thesisCard, bookCard, articleCard, patentCard, abstractNote, highlight } from './rcard.js?v=327f0fe1e3';
 import { abstractOf } from './artdata.js';
 
 const FAM = [
@@ -72,14 +72,8 @@ async function refsFam(f, toks, relax) {
 
 // سلم المطابقة نفسه اللي في الصفحات: كلمة كاملة → بادئة كلمة → أي كلمة
 async function refsLadder(f, toks) {
-  let refs = await refsFam(f, toks, false);
-  if (!refs.length) refs = await refsFam(f, toks, true);
-  if (!refs.length && toks.length > 1) {
-    const all = new Set();
-    for (const t of toks) { for (const r of await refsFam(f, [t], true)) all.add(r); }
-    refs = [...all];
-  }
-  return refs;
+  // مطابقة تامة: كل كلمات البحث بس — مفيش بادئة ولا «أي كلمة» ولا توسيع
+  return refsFam(f, toks, false);
 }
 
 async function countFam(f, toks) {
@@ -222,18 +216,6 @@ async function enrichTheses(rows, toks, limit) {
 // كتب: نجمّع النسخ في أعمال بفهرس جاهز وقت البناء (data/books/work/<shard>.json)
 async function booksCounts(f, toks, q) {
   let refs = await refsLadder(f, toks);
-  if (!refs.length && q) {
-    try {
-      await loadFacets();
-      const fc = detect(q);
-      if (fc) {
-        for (const t of (fc.terms || []).slice(0, 8)) {
-          refs = await refsFam(f, tokenize(t));
-          if (refs.length) break;
-        }
-      }
-    } catch (e) {}
-  }
   if (!refs.length) return { n: 0, copies: 0 };
   // عدّ الأعمال من أرقام الأعمال اللي جوه الـpostings نفسها — من غير أي طلب زيادة
   const works = new Set();

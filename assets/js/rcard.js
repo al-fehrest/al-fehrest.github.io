@@ -1,4 +1,4 @@
-import { norm, variants } from './text.js?v=c77add588b';
+import { norm, variants } from './text.js?v=327f0fe1e3';
 
 // كارت السجل الموحّد: نفس مكوّن كارت صفحة الرسائل (article.card) في كل نتائج البحث وكل الأقسام.
 // أي حقل فاضي ما يظهرش: لا سطر فاضي ولا شارة فاضية.

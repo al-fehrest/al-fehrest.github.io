@@ -1,7 +1,7 @@
 // توسيع البحث: التخصص والجامعة يفهموا في كل العائلات.
 // بيقرا data/facets.json (مبني من build/facets.py) ويحوّل كلمة زي «الجغرافيا»
 // أو اسم زي «جامعة اليرموك» لمجموعة كلمات مكافئة (عربي + إنجليزي) تدور بيها.
-import { norm, tokenize } from './text.js?v=c77add588b';
+import { norm, tokenize } from './text.js?v=327f0fe1e3';
 
 let FAC = null, loading = null;
 
