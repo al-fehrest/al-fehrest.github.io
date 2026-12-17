@@ -1,6 +1,6 @@
 // فلترة قائمة المجلات: كل الصفوف موجودة في الصفحة، والبحث يخفي غير المطابق.
 // نفس قاعدة العدّ اللي في كارت «المجلات» (tokenize + variants + norm من text.js).
-import { tokenize, variants, norm } from './text.js?v=cfaf1cf6bf';
+import { tokenize, variants, norm } from './text.js?v=9bdbb1e30e';
 
 const rows = [].slice.call(document.querySelectorAll('.mag-row'));
 // نفس كارت السجل: شارة النوع فوق، الاسم عنوان، وعدد المقالات سطر بيانات، وزر عرض المقالات.

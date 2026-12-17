@@ -1,7 +1,7 @@
-import { tokenize, variants, shardFile, norm, keyFor } from './text.js?v=cfaf1cf6bf';
+import { tokenize, variants, shardFile, norm, keyFor } from './text.js?v=9bdbb1e30e';
 import { loadJSON } from './gz.js';
-import { showZeroHint, clearHint, renderGroups, renderFamCards, renderTypeBar } from './xfam.js?v=cfaf1cf6bf';
-import { thesisCard } from './rcard.js?v=cfaf1cf6bf';
+import { showZeroHint, clearHint, renderGroups, renderFamCards, renderTypeBar } from './xfam.js?v=9bdbb1e30e';
+import { thesisCard } from './rcard.js?v=9bdbb1e30e';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -25,7 +25,7 @@ const yearOfMask = m => ((m >> 14) & 127) + 1970;
 const uniOfMask = m => (m >> 21) & 255;
 
 const state = { q: '', lang: '', deg: '', topic: '', uni: '', year: '', sort: 'rel', page: 1, per: (window.SITE && window.SITE.limits && +window.SITE.limits.cards_per_page) || 20, rows: [], cand: [], masks: new Map(), mode: 'all', relax: '',
-  manifest: null, split: [], seq: 0, toks: [], t0: 0, docMap: {}, docShards: 512 };
+  manifest: null, split: [], seq: 0, toks: [], t0: 0, docMap: {}, docShards: 512, cards: false, cardsPer: 64 };
 
 function wordsHighlight(text, toks) {
   if (!text) return '';
@@ -53,8 +53,26 @@ function snippet(abstract, toks, width = 44) {
   return wordsHighlight(out, toks);
 }
 const docShardOf = id => Number(id) % state.docShards;
+// فهرس الكروت المضغوط (لو منشور): شظية لكل 64 سجل بالمعرّف — ~9 كيلو بدل 43
+const cardShardOf = id => Math.floor(Number(id) / (state.cardsPer || 64));
 
 async function ensureDocs(ids) {
+  if (state.cards) {
+    const need = new Set(ids.map(cardShardOf).filter(n => !state.docMap['c' + n]));
+    await Promise.all([...need].map(async n => {
+      const j = await loadJSON('search/cards/' + n + '.json');
+      state.docMap['c' + n] = true;
+      if (j) Object.assign(state.docMap, j);
+    }));
+    // لو شظية كروت ناقصة، نرجع للمسار القديم للسجلات اللي لسه مش موجودة
+    const miss = ids.filter(id => !state.docMap[id] && !state.docMap[String(id)]);
+    if (miss.length) await legacyDocs(miss);
+    return;
+  }
+  await legacyDocs(ids);
+}
+
+async function legacyDocs(ids) {
   const need = new Set(ids.map(docShardOf).filter(n => !state.docMap['s' + n]));
   await Promise.all([...need].map(async n => {
     const j = await loadJSON('search/docs/' + n + '.json');
@@ -489,6 +507,8 @@ function boot() {
     if (!m) return;
     state.split = m.split || [];
     state.docShards = m.docShards || 512;
+    state.cards = !!(m.cards && m.cards.shards);
+    state.cardsPer = (m.cards && m.cards.per) || 64;
     const q0 = params.get('q') || '';
     if (q0) {
       state.lang = params.get('lang') || '';
