@@ -600,7 +600,7 @@ def main():
                 t_cnt[code] += 1; t_by[(code, fld)] += 1
             else:
                 t_cnt[''] += 1
-            lists[code or 'unc'].append(['t', rid, d[0] or '', d[5] or ''])
+            lists[code or 'unc'].append(['t', rid, d[0] or '', d[5] or '', (d[2] or '') if len(d) > 2 else '', (d[6] or '') if len(d) > 6 else '', (d[7] or '') if len(d) > 7 else '', (d[15] or '') if len(d) > 15 else ''])
             if len(t_samples) < 40 and code and rid.endswith(('1', '5')):
                 t_samples.append({'type': 'thesis', 'id': rid, 'title': d[0][:70], 'code': code, 'field': fld, 'keyword': kw})
     out['counts']['theses'] = {'total': sum(t_cnt.values()), 'classified': sum(v for k, v in t_cnt.items() if k), 'by_code': dict(t_cnt)}
@@ -615,7 +615,7 @@ def main():
             kw = fld
             PROV['b' + r[0]] = (code or '', fld)
             b_cnt[code or ''] += 1
-            lists[code or 'unc'].append(['b', r[0], r[1] or '', r[5] or ''])
+            lists[code or 'unc'].append(['b', r[0], r[1] or '', ((r[12] if len(r) > 12 else '') or (r[3] if len(r) > 3 else '') or ''), (r[2] if len(r) > 2 else '') or '', r[5] if len(r) > 5 else '', (r[3] if len(r) > 3 else '') or '', (r[10] if len(r) > 10 else '') or ''])
             if len(b_samples) < 40 and code and len(b_samples) % 9 == 0:
                 b_samples.append({'type': 'book', 'id': r[0], 'title': (r[1] or '')[:70], 'code': code, 'field': fld, 'keyword': kw})
     out['counts']['books'] = {'total': sum(b_cnt.values()), 'classified': sum(v for k, v in b_cnt.items() if k), 'by_code': dict(b_cnt)}
@@ -636,7 +636,7 @@ def main():
             if code and fld == 'title' and len([x for x in a_samples if x.get('field') == 'title']) < 20:
                 a_samples.append({'type': 'article', 'id': r[0], 'title': (r[1] or '')[:90], 'code': code, 'field': fld, 'keyword': kw})
             a_cnt[code or ''] += 1
-            lists[code or 'unc'].append(['a', r[0], r[1] or '', r[3] or ''])
+            lists[code or 'unc'].append(['a', r[0], r[1] or '', r[3] or '', (r[2] if len(r) > 2 else '') or '', (r[8] if len(r) > 8 else '') or '', (r[7] if len(r) > 7 else '') or '', (r[10] if len(r) > 10 else '') or ''])
             if len(a_samples) < 40 and code and len(a_samples) % 11 == 0:
                 a_samples.append({'type': 'article', 'id': r[0], 'title': (r[1] or '')[:70], 'code': code, 'field': fld, 'keyword': kw})
     out['counts']['articles'] = {'total': sum(a_cnt.values()), 'classified': sum(v for k, v in b_cnt.items() if k) and sum(v for k, v in a_cnt.items() if k), 'by_code': dict(a_cnt)}
