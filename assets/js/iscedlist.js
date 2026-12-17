@@ -1,5 +1,6 @@
 // قائمة سجلات مجال ISCED واحد: تحميل + عرض 40 في المرة.
 import { loadJSON } from './gz.js';
+import { recordCard } from './rcard.js';
 const holder = document.querySelector('[data-code]');
 const code = new URLSearchParams(location.search).get('code') || (holder && holder.getAttribute('data-code')) || '';
 const listEl = document.getElementById('isced-list');
@@ -33,11 +34,25 @@ function chips() {
   listEl.parentNode.insertBefore(bar, listEl);
   bar.addEventListener('click', e => { const b = e.target.closest('.isced-chip'); if (b) setKind(b.getAttribute('data-k')); });
 }
+function card(r) {
+  const path = r[0] === 't' ? '../thesis.html?id=' + encodeURIComponent(r[1])
+    : r[0] === 'b' ? '../book.html?id=' + encodeURIComponent(r[1])
+    : '../article.html?doi=' + encodeURIComponent(r[1]);
+  const extra = r[7] ? '<a class="mb" href="' + esc(r[7]) + '" target="_blank" rel="noopener">تحميل</a>' : '';
+  return recordCard({
+    href: path,
+    title: r[2],
+    badges: [[typeLabel(r), 'b-type'], [r[5] || '', 'b-year']],
+    meta: [{ t: r[4] || '', a: 1 }, { t: r[6] || '' }],
+    source: r[3] || '',
+    extra: extra,
+    btn: 'افتح السجل'
+  });
+}
 function render() {
   const next = rows.slice(shown, shown + PAGE);
   listEl.insertAdjacentHTML('beforeend', next.map(r =>
-    '<li class="isced-row"><a href="' + href(r) + '" dir="auto"><bdi>' + esc(r[2]) + '</bdi></a>'
-    + '<span class="isced-meta"><span class="tag">' + typeLabel(r) + '</span>' + (r[3] ? '<span>' + esc(r[3]) + '</span>' : '') + '</span></li>'
+    '<li class="isced-row" style="min-height:0;padding:0;border:0;display:block;background:none">' + card(r) + '</li>'
   ).join(''));
   shown += next.length;
   if (cntEl) cntEl.textContent = nf(shown) + ' من ' + nf(rows.length);
