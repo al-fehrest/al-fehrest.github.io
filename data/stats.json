@@ -1,11 +1,11 @@
 {
- "total": 229947,
+ "total": 239095,
  "languages": {
-  "ar": 89334,
-  "en": 88836,
-  "other": 51777
+  "ar": 93470,
+  "en": 89182,
+  "other": 56443
  },
- "universities": 284,
+ "universities": 287,
  "topics": 15,
  "updated": "2026-12-17"
 }
