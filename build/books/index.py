@@ -76,6 +76,19 @@ def main():
     import hashlib
     tmp = os.path.join(IX, '_postings.tsv')
     per, nrec = {}, 0
+    # خرائط الأعمال: shard -> [work id لكل سجل] — بنحطها جوه الـposting عشان عدّ الأعمال
+    # يبقى من غير أي طلب زيادة وقت البحث (كان بيعمل 185 طلب صغير للكلمة الشائعة).
+    WORK = {}
+    wdir = os.path.join(BK, 'work')
+    if os.path.isdir(wdir):
+        for n in os.listdir(wdir):
+            if not n.endswith('.json'):
+                continue
+            try:
+                with open(os.path.join(wdir, n), encoding='utf-8') as fh:
+                    WORK[n[:-5]] = json.load(fh)
+            except Exception:
+                pass
     with gzip.open(MASTER, 'rt', encoding='utf-8') as f, open(tmp, 'w', encoding='utf-8') as out:
         for line in f:
             line = line.strip()
@@ -97,9 +110,16 @@ def main():
             for t in tokens(r[8]):
                 for v in variants(t):
                     seen.setdefault(v, 2)
+            wmap = WORK.get(s)
+            wid = -1
+            if isinstance(wmap, list) and i < len(wmap) and wmap[i] is not None:
+                try:
+                    wid = int(wmap[i])
+                except Exception:
+                    wid = -1
             for tok, w in seen.items():
                 key = tok if len(tok) <= 2 else tok[:2]
-                out.write(f'{key}\t{tok}\t{s}\t{i}\t{w | (has_pdf << 4)}\n')
+                out.write(f'{key}\t{tok}\t{s}\t{i}\t{w | (has_pdf << 4)}\t{wid}\n')
     res = subprocess.run(['sort', '-S', '128M', '-T', '/tmp', '-k1,1', '-k2,2', '-o', tmp, tmp],
                          capture_output=True, text=True)
     if res.returncode != 0:
@@ -108,20 +128,47 @@ def main():
     cur_key, cur, files, postings = None, {}, 0, 0
     with open(tmp, encoding='utf-8') as f:
         for line in f:
-            key, tok, s, i, m = line.rstrip('\n').split('\t')
+            parts = line.rstrip('\n').split('\t')
+            key, tok, s, i, m = parts[0], parts[1], parts[2], parts[3], parts[4]
+            wid = int(parts[5]) if len(parts) > 5 else -1
             if key != cur_key:
                 if cur_key is not None:
                     write_shard(os.path.join(IX, shard_file(cur_key) + '.json.gz'), cur)
                     files += 1
                 cur_key, cur = key, {}
-            cur.setdefault(tok, []).append([s, int(i), int(m)])
+            cur.setdefault(tok, []).append([s, int(i), int(m), wid])
             postings += 1
     if cur_key is not None:
         write_shard(os.path.join(IX, shard_file(cur_key) + '.json.gz'), cur)
         files += 1
     os.remove(tmp)
     import datetime
-    mf = {'count': nrec, 'files': files, 'postings': postings, 'split': [], 'updated': datetime.date.today().isoformat()}
+    # تقسيم الشظايا الكبيرة (ال، وا…) على ٣ حروف — نفس اللي بيعمله build.mjs لفهرس الرسائل
+    LIMIT = 220 * 1024
+    split = []
+    files = 0
+    for n in sorted(os.listdir(IX)):
+        if not n.endswith('.json.gz') or n.startswith('manifest'):
+            continue
+        key = ''.join(chr(int(x, 16)) for x in n[:-8].split('_'))
+        if len(key) != 2:
+            files += 1
+            continue
+        with gzip.open(os.path.join(IX, n)) as fh:
+            obj = json.load(fh)
+        raw = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).encode()
+        if len(raw) <= LIMIT:
+            files += 1
+            continue
+        groups = {}
+        for tok, post in obj.items():
+            groups.setdefault(tok[:3], {})[tok] = post
+        for k3, b3 in groups.items():
+            write_shard(os.path.join(IX, shard_file(k3) + '.json.gz'), b3)
+            files += 1
+        os.remove(os.path.join(IX, n))
+        split.append([key, 3])
+    mf = {'count': nrec, 'files': files, 'postings': postings, 'split': sorted(split, key=lambda x: -len(x[0])), 'updated': datetime.date.today().isoformat()}
     json.dump(mf, open(os.path.join(IX, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(json.dumps(mf, ensure_ascii=False))
 
