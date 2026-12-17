@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { norm, indexTokens, shardKey, shardFile } from '../assets/js/text.js';
 import { renderHome } from './home.mjs';
 import { writeListPages } from './lists.mjs';
+import { loadTheses } from './theses-stream.mjs';
 
 // تصنيف ISCED-F 2013 يُحدَّث من السجلات قبل بناء الصفحات (بدون أي تخمين: الحقول الصريحة فقط).
 try {
@@ -64,7 +65,9 @@ const ASSET_V = (() => {
   return h.digest('hex').slice(0, 10);
 })();
 
-const data = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'data/theses.json.gz'))).toString('utf8'));
+// الماستر بقى كبير: بنقراه streaming سجل ورا سجل بدل ما نحمّله كله في الرام
+// (كان JSON.parse للملف كامل بيخلّي البناء يموت OOM على سيرفر ٢ جيجا)
+const data = await loadTheses(path.join(ROOT, 'data/theses.json.gz'));
 const topicDefs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics.json'), 'utf8')).topics;
 const RECS = data.records;
 const ART_TOTAL = (() => {
