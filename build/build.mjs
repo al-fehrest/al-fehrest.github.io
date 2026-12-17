@@ -778,99 +778,66 @@ const notFound = head({
 ` + footer('');
 write('404.html', notFound);
 
-/* ---------- search index ---------- */
-const idxDir = path.join(ROOT, 'search/idx');
-const docsDir = path.join(ROOT, 'search/docs');
-fs.rmSync(path.join(ROOT, 'search'), { recursive: true, force: true });
-fs.mkdirSync(idxDir, { recursive: true });
-fs.mkdirSync(docsDir, { recursive: true });
-const MASK = { title: 1, author: 2, supervisor: 4, subjects: 8, college: 16, abstract: 32, year: 64 };
-const pre = new Map();
-const addField = (text, field, docId) => {
-  for (const tok of indexTokens(text)) {
-    const k = shardKey(tok);
-    let b = pre.get(k);
-    if (!b) { b = {}; pre.set(k, b); }
-    if (!b[tok]) b[tok] = {};
-    b[tok][docId] = (b[tok][docId] || 0) | MASK[field];
-  }
-};
-const DOC_SHARDS = 512;
-const docShards = Array.from({ length: DOC_SHARDS }, () => ({}));
-const topicIdx = new Map(topics.map((t, n) => [t.slug, n]));
-// mask layout: 0-6 fields · 7 lang=en · 8 deg=ma · 9 deg=phd · 10-13 topic · 14-20 year · 21-28 university id
-const docBits = RECS.map(r => {
-  let m = (r.language === 'en' ? 128 : 0) | (r.degree === 'ma' ? 256 : r.degree === 'phd' ? 512 : 0);
-  m |= ((topicIdx.get(r.topic) ?? 14) + 1) << 10;
-  m |= (((r.year || 1970) - 1970) & 127) << 14;
-  m |= (UNI_ID.get(canonUni(r.university)) || 0) << 21;
-  return m;
-});
-for (const r of RECS) {
-  addField(r.title + ' ' + (r.titleEn || ''), 'title', r.i);
-  addField(r.author, 'author', r.i);
-  addField(r.supervisors.join(' '), 'supervisor', r.i);
-  addField(r.subjects.join(' '), 'subjects', r.i);
-  addField([r.college, r.university].join(' '), 'college', r.i);
-  addField(r.year, 'year', r.i);
-  docShards[r.i % DOC_SHARDS][r.i] = [r.title, r.author, r.collegeAr || '', r.year, r.degLabel, r.language, canonUni(r.university), r.url, r.subjects.slice(0, 6).join(' · '), r.topicLinks[0] ? r.topicLinks[0].name : 'مواضيع أخرى', r.langLabel];
-}
-const LIMIT = 220 * 1024;
-const keyOf = new Map();
-const sizeOf = (b) => Buffer.byteLength(JSON.stringify(b));
-for (const [k, b] of pre) for (const tok in b) keyOf.set(tok, k);
-const split = [];
-for (let depth = 2; depth < 6; depth++) {
-  const groups2 = new Map();
-  for (const [tok, k] of keyOf) {
-    if (k.length !== depth) continue;
-    if (!groups2.has(k)) groups2.set(k, {});
-    groups2.get(k)[tok] = pre.get(tok.slice(0, 2))[tok];
-  }
-  let changed = false;
-  for (const [k, b] of groups2) {
-    if (sizeOf(b) <= LIMIT) continue;
-    const deeper = depth + 1;
-    split.push([k, deeper]);
-    for (const tok in b) keyOf.set(tok, tok.length <= deeper ? tok : tok.slice(0, deeper));
-    changed = true;
-  }
-  if (!changed) break;
-}
-const buckets = new Map();
-for (const [k2, b] of pre) for (const tok in b) {
-  const k = keyOf.get(tok) || k2;
-  if (!buckets.has(k)) buckets.set(k, {});
-  buckets.get(k)[tok] = b[tok];
-}
-pre.clear();
-split.sort((a, b) => b[0].length - a[0].length);
-for (const b of buckets.values()) for (const tok in b) {
-  const post = b[tok];
-  for (const d in post) post[d] |= docBits[d];
-}
-let idxBytes = 0, maxShard = 0, maxKey = '';
-for (const [k, b] of buckets) {
-  const json = JSON.stringify(b);
-  const n = Buffer.byteLength(json);
-  idxBytes += n;
-  if (n > maxShard) { maxShard = n; maxKey = k; }
-  fs.writeFileSync(path.join(idxDir, `${shardFile(k)}.json`), json);
-}
-let docBytes = 0;
-docShards.forEach((s, n) => {
-  const json = JSON.stringify(s);
-  docBytes += Buffer.byteLength(json);
-  fs.writeFileSync(path.join(docsDir, `${n}.json`), json);
-});
+/* ---------- search index (staging → تحقق → promote) ---------- */
+const PAGES_ONLY = process.argv.includes('--pages-only');
+let sd = null;
+if (!PAGES_ONLY) {
+// الفهرس بيتولد في مجلد staging بالكامل، ومايتلمسش المنشور غير بعد ما يتحقق.
+const SEARCH = path.join(ROOT, 'search');
+const STAGE_ROOT = path.join(ROOT, 'search.staging');
+const STAGE = path.join(STAGE_ROOT, 'search');   // عشان cards-index.py يلاقي docs وmanifest في نفس الشكل
+fs.rmSync(STAGE_ROOT, { recursive: true, force: true });   // الـstaging بس — المنشور زي ما هو
+
+const sdOut = execFileSync(process.execPath, [path.join(ROOT, 'build/search-index.mjs'), '--out', 'search.staging/search'],
+  { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 64 * 1024 * 1024 });
+const sdLine = String(sdOut).split('\n').find(l => l.startsWith('##SEARCH-INDEX## '));
+if (!sdLine) { console.error('فشل بناء فهرس البحث — مفيش ملخص من search-index.mjs'); process.exit(1); }
+const sd = JSON.parse(sdLine.slice('##SEARCH-INDEX## '.length));
+
 const manifest = {
-  count: RECS.length, built: BUILD_DATE, docShards: DOC_SHARDS, keys: [...buckets.keys()], split,
+  count: sd.records, built: BUILD_DATE, docShards: 512, keys: sd.keys, split: sd.split,
   topics: topics.map(t => ({ name: t.name, slug: t.slug, count: t.count })),
   unis: UNIS.map(([name, count]) => [name, count, encodeURI(UNI_META.get(name).url)]),
   years: YEARS,
-  stats: { tokens: [...buckets.values()].reduce((a, b) => a + Object.keys(b).length, 0), indexBytes: idxBytes, docBytes, maxShard, maxKey },
+  stats: { tokens: sd.tokens, indexBytes: sd.indexBytes, docBytes: sd.docBytes, maxShard: sd.maxShard, maxKey: sd.maxKey },
 };
-fs.writeFileSync(path.join(ROOT, 'search/manifest.json'), JSON.stringify(manifest));
+fs.writeFileSync(path.join(STAGE, 'manifest.json'), JSON.stringify(manifest));
+
+// الكروت من وثائق الـstaging (cards-index.py بياخد جذره من مكانه، فبنشغّله من نسخة جوه الـstaging)
+fs.mkdirSync(path.join(STAGE_ROOT, 'build'), { recursive: true });
+fs.copyFileSync(path.join(ROOT, 'build/cards-index.py'), path.join(STAGE_ROOT, 'build/cards-index.py'));
+execFileSync('python3', [path.join(STAGE_ROOT, 'build/cards-index.py')], { stdio: 'inherit' });
+
+// تحقق نهائي قبل أي مسح
+execFileSync(process.execPath, [path.join(ROOT, 'build/search-index.mjs'), '--verify', '--out', 'search.staging/search'], { stdio: 'inherit' });
+
+// promote: نقل للجديد مكان القديم، ولو أي نقلة فشلت بنرجّع القديم ونقف
+const moves = ['idx', 'docs', 'cards', 'manifest.json'];
+const done = [];
+try {
+  for (const name of moves) {
+    const src = path.join(STAGE, name), dst = path.join(SEARCH, name), bak = path.join(STAGE, '.old-' + name);
+    if (!fs.existsSync(src)) throw new Error('ناقص في staging: ' + name);
+    if (fs.existsSync(dst)) fs.renameSync(dst, bak);
+    fs.renameSync(src, dst);
+    done.push([dst, bak]);
+  }
+} catch (e) {
+  for (const [dst, bak] of done.reverse()) {
+    try { fs.rmSync(dst, { recursive: true, force: true }); if (fs.existsSync(bak)) fs.renameSync(bak, dst); } catch {}
+  }
+  console.error('فشل الـpromote — النسخة القديمة رجعت مكانها: ' + e.message);
+  process.exit(1);
+}
+fs.rmSync(STAGE_ROOT, { recursive: true, force: true });
+console.log('search: ' + sd.records + ' سجل · ' + sd.keys.length + ' شظية فهرس · ' + sd.docFiles + ' شظية وثائق');
+} else {
+  console.log('--pages-only: الصفحات والعدّادات خلصت. الفهرس بيتعمل بأوامر منفصلة:');
+  console.log('  node build/search-index.mjs --out search.staging/search --manifest');
+  console.log('  mkdir -p search.staging/build && cp build/cards-index.py search.staging/build/ && python3 search.staging/build/cards-index.py');
+  console.log('  node build/search-index.mjs --verify --out search.staging/search');
+  console.log('  node build/search-index.mjs --promote --from search.staging/search');
+}
 
 /* ---------- صفحات تصنيف ISCED-F 2013 ---------- */
 try {
@@ -994,9 +961,11 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSite
 
 console.log(JSON.stringify({
   records: RECS.length, theses: thesisCount, topics: topics.length, topicPages, uniPages, universities: UNIS.length,
-  idxFiles: buckets.size, splits: split.length, idxMB: +(idxBytes / 1048576).toFixed(1), maxShardKB: +(maxShard / 1024).toFixed(0), maxKey,
-  docMB: +(docBytes / 1048576).toFixed(1),
-  tokens: manifest.stats.tokens,
+  ...(sd ? {
+    idxFiles: sd.keys.length, splits: sd.split.length, idxMB: +(sd.indexBytes / 1048576).toFixed(1),
+    maxShardKB: +(sd.maxShard / 1024).toFixed(0), maxKey: sd.maxKey,
+    docMB: +(sd.docBytes / 1048576).toFixed(1), tokens: sd.tokens,
+  } : {}),
 }, null, 1));
 
 // single source of truth for public counts
