@@ -64,16 +64,28 @@ def main():
     for p in a.batch:
         rows = json.load(open(p, encoding='utf-8'))
         added = dup = 0
+        rejected_incomplete = 0
+        rejected_sample = []
         for b in rows:
             i = clean(b.get('id'))
             if not i:
+                continue
+            # بوابة: سجل عنده رابط ملف وعدد صفحاته صفر أو ناقص = ملف مقتطع، يترفض من الأول
+            pg = str(b.get('pages', '')).strip()
+            if 'pages' in b and (pg == '' or (pg.isdigit() and int(pg) == 0)) \
+                    and (str(b.get('pdf_lo') or '').strip() or str(b.get('pdf_hi') or '').strip()):
+                rejected_incomplete += 1
+                if len(rejected_sample) < 5:
+                    rejected_sample.append(i)
                 continue
             if i in recs:
                 dup += 1
                 continue
             recs[i] = rec(b)
             added += 1
-        print(f'{os.path.basename(p)}: rows={len(rows)} added={added} dup={dup}', flush=True)
+        print(f'{os.path.basename(p)}: rows={len(rows)} added={added} dup={dup} '
+              f'rejected_incomplete={rejected_incomplete}'
+              + (f' sample={rejected_sample}' if rejected_sample else ''), flush=True)
 
     # استبدال حالة التحقق للسجلات الموجودة (الملف التراكمي بيفوز على القديم)
     upd = 0
