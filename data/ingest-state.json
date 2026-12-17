@@ -3401,24 +3401,38 @@
    "invalid": 0,
    "rejectedNotPdf": 0,
    "totalAfter": 195160
+  },
+  {
+   "at": "2026-12-17T02:01:10.931Z",
+   "file": "tlemcen_batch39-be3b0cfd.json",
+   "source": "tlemcen",
+   "university": "جامعة تلمسان",
+   "country": "الجزائر",
+   "received": 445,
+   "prepared": 421,
+   "added": 421,
+   "duplicates": 24,
+   "invalid": 0,
+   "rejectedNotPdf": 0,
+   "totalAfter": 195581
   }
  ],
  "lastSource": "tlemcen",
  "lastBatch": {
-  "at": "2026-12-17T01:56:21.705Z",
-  "file": "tlemcen_batch38-afcb6a44.json",
+  "at": "2026-12-17T02:01:10.931Z",
+  "file": "tlemcen_batch39-be3b0cfd.json",
   "source": "tlemcen",
   "university": "جامعة تلمسان",
   "country": "الجزائر",
-  "received": 438,
-  "prepared": 413,
-  "added": 413,
-  "duplicates": 25,
+  "received": 445,
+  "prepared": 421,
+  "added": 421,
+  "duplicates": 24,
   "invalid": 0,
   "rejectedNotPdf": 0,
-  "totalAfter": 195160
+  "totalAfter": 195581
  },
- "updated": "2026-12-17T01:56:21.705Z",
- "totalRecords": 195160,
+ "updated": "2026-12-17T02:01:10.931Z",
+ "totalRecords": 195581,
  "note": "totalRecords reflects the built index (dedupe passes remove records after ingest)"
 }
