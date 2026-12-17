@@ -41,6 +41,15 @@ function syncThesesNumbers(s) {
 
 // admin.html وprint.html ملك المثبّت — ممنوع نلمسهم
 const SKIP = new Set(['admin.html', 'print.html']);
+// print.html مش بيتولّد من build.mjs: نزامن رقم «النسخة الحالية» بس من العدّاد، من غير ما نلمس الهيدر
+try {
+  const pp = path.join(ROOT, 'print.html');
+  let ps = fs.readFileSync(pp, 'utf8');
+  const pb = ps;
+  ps = ps.replace(/(<h3>النسخة الحالية<\/h3><p>)[\d,]+( سجل في )/, '$1' + COUNT + '$2');
+  if (ps !== pb) { fs.writeFileSync(pp, ps); console.log('print.html total synced ' + COUNT); }
+} catch (e) { console.error('print.html sync failed', e.message); }
+
 const files = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !SKIP.has(f));
 let changed = 0;
 for (const f of files) {
