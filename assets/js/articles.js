@@ -62,11 +62,12 @@ function emptyMsg(why) {
 
 function card(a) {
   const toks = state.hlToks || [];
-  const src = a.landing || (a.doi ? 'https://doi.org/' + a.doi : '');
+  const internalId = /^(asjp|imamu|uot)-/.test(String(a.doi || ''));
+  const src = a.landing || (a.doi && !internalId ? 'https://doi.org/' + a.doi : '');
   const btn = a.pdf
     ? '<a class="mb" href="' + esc(a.pdf) + '" target="_blank" rel="noopener">تحميل ملف PDF</a>'
     : (src ? '<a class="mb" href="' + esc(src) + '" target="_blank" rel="noopener">صفحة المصدر</a>' : '');
-  const doiBtn = (a.doi && !/^asjp-/.test(String(a.doi)))
+  const doiBtn = (a.doi && !internalId)
     ? '<a class="mb" href="' + esc(src) + '" target="_blank" rel="noopener">DOI</a>' : '';
   return articleCard([a.doi, a.title, a.authors || '', a.journal || '', a.issn || '', a.volume || '',
     a.issue || '', a.pages || '', a.year || '', a.lang || '', a.pdf || '', a.landing || ''], {
