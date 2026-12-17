@@ -153,6 +153,47 @@ def main():
     except Exception as e:
         print('ledger skip:', e)
 
+    # خطوة إلزامية: إعادة بناء خريطة المعرّفات (id -> shard:index) بعد كتابة الشرائح.
+    # صفحة الكتاب بتدوّر على السجل من الخريطة دي؛ لو الخريطة قديمة بتفتح كتاب تاني.
+    rebuild_idmap(recs, shards)
+
+
+def rebuild_idmap(recs, shards):
+    """يكتب data/books/idmap.json من الشرائح ويكسر loudly لو مش مطابقة."""
+    import glob as _glob
+    md = os.path.join(BK, 'meta')
+    m = {}
+    for f in sorted(_glob.glob(os.path.join(md, '*.json*'))):
+        sh = os.path.basename(f).split('.')[0]
+        raw = open(f, 'rb').read()
+        if raw[:2] == b'\x1f\x8b':
+            raw = gzip.decompress(raw)
+        for i, r in enumerate(json.loads(raw)):
+            if r and r[0]:
+                m[str(r[0])] = sh + ':' + str(i)
+    # تحقّق: كل معرّف في المخزن له مدخل، وكل مدخل بيشاور على نفس المعرّف
+    missing = [k for k in recs if k not in m]
+    wrong = []
+    cache = {}
+    for k, ref in m.items():
+        sh, idx = ref.split(':')
+        if sh not in cache:
+            raw = open(os.path.join(md, sh + '.json'), 'rb').read() if os.path.exists(os.path.join(md, sh + '.json')) else gzip.decompress(open(os.path.join(md, sh + '.json.gz'), 'rb').read())
+            cache[sh] = json.loads(raw)
+        rows = cache[sh]
+        if not (0 <= int(idx) < len(rows)) or str(rows[int(idx)][0]) != k:
+            wrong.append(k)
+            if len(wrong) > 5:
+                break
+    if missing or wrong:
+        raise SystemExit('IDMAP MISMATCH: missing=%d wrong=%d (مثال: %s)' % (len(missing), len(wrong), (missing[:3] + wrong[:3])))
+    gz = os.path.join(BK, 'idmap.json.gz')
+    if os.path.exists(gz):
+        os.remove(gz)
+    with open(os.path.join(BK, 'idmap.json'), 'w', encoding='utf-8') as fh:
+        fh.write(json.dumps(m, separators=(',', ':')))
+    print('books idmap rebuilt: %d ids (verified)' % len(m), flush=True)
+
 
 if __name__ == '__main__':
     main()
