@@ -39,7 +39,7 @@
   <div class="ftop">
     <div class="fbrand">
       <a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg></span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
-      <p>فهرس 574,951 سجل من مستودعات مفتوحة، بحث عربي في العنوان والمؤلف والجهة.</p>
+      <p>فهرس 576,608 سجل من مستودعات مفتوحة، بحث عربي في العنوان والمؤلف والجهة.</p>
     </div>
     <div class="fcol"><h4>المحتوى</h4><ul>
       <li><a href="theses.html">الرسائل العلمية</a></li>
@@ -98,6 +98,7 @@ else {
     rec.url ? '<div class="bk-row"><dt>المصدر</dt><dd><a href="' + esc(rec.url) + '" target="_blank" rel="noopener" dir="ltr">Google Patents</a></dd></div>' : ''
     ].join('');
   const b = [];
+  b.push('<a class="btn bp" href="print.html?patent=' + encodeURIComponent(rec.id || id) + '" target="_blank" rel="noopener">حمّل PDF <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path></svg></a>');
   if (rec.doc_url) b.push('<a class="btn bp" href="' + esc(rec.doc_url) + '" target="_blank" rel="noopener">الوثيقة من المصدر</a>');
   if (rec.doc_url && rec.doc_pages) b.push('<span class="src-chip"><b>' + esc(rec.doc_pages) + '</b> صفحة</span>');
   if (rec.url) b.push('<a class="btn bg" href="' + esc(rec.url) + '" target="_blank" rel="noopener">صفحة البراءة على Google Patents</a>');

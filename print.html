@@ -29,6 +29,10 @@
   .pr-doc .v span:first-child{text-align:right}
   .pr-doc .v span:last-child{text-align:left}
   .pr-doc .srcmark{font-size:8.5pt;color:#9a8c74;direction:rtl;unicode-bidi:isolate;margin:0 0 2mm;padding-bottom:1mm;border-bottom:.2mm solid #e6dcc6;page-break-after:avoid}
+  .pr-doc .kv{display:grid;grid-template-columns:40mm 1fr;gap:1.4mm 5mm;margin:0 0 6mm}
+  .pr-doc .kv dt{color:#6b5326;font-weight:600;margin:0}
+  .pr-doc .kv dd{margin:0}
+  .pr-doc .abs-h{font-size:13pt;color:#6b5326;margin:6mm 0 2mm}
   .pr-doc .cut{margin-top:8mm;padding-top:3mm;border-top:1px solid #d9cfb8;font-size:10pt;color:#8a7a5e;text-align:center}
   @page{size:A5;margin:14mm 12mm}
   @media print{
@@ -362,7 +366,9 @@
   var $ = function(id){ return document.getElementById(id); };
   var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   var ar = function(s){ return String(s).replace(/[0-9]/g, function(d){ return AR[+d]; }); };
-  var sid = (new URLSearchParams(location.search).get('id') || '').replace(/[^0-9]/g, '');
+  var qs = new URLSearchParams(location.search);
+  var pat = (qs.get('patent') || '').replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+  var sid = (qs.get('id') || '').replace(/[^0-9]/g, '');
   var st = $('st'), go = $('go');
 
   function say(m, err){ st.textContent = m; st.className = 'pr-status' + (err ? ' err' : ''); }
@@ -411,7 +417,80 @@
     }
   }
 
+  function kvRow(dl, label, val){
+    if (!val) return;
+    var dt = document.createElement('dt'); dt.textContent = label;
+    var dd = document.createElement('dd'); dd.textContent = val;
+    dl.appendChild(dt); dl.appendChild(dd);
+  }
+
+  function buildPatentDoc(meta){
+    var root = $('doc');
+    root.innerHTML = '';
+    var cover = document.createElement('div');
+    cover.className = 'cover';
+    var src = document.createElement('div'); src.className = 'src'; src.textContent = 'براءة اختراع';
+    cover.appendChild(src);
+    var h = document.createElement('h2'); h.textContent = meta.title || meta.patentId || '';
+    cover.appendChild(h);
+    if (meta.inventors) {
+      var au = document.createElement('div'); au.className = 'au'; au.textContent = meta.inventors;
+      cover.appendChild(au);
+    }
+    var foot = document.createElement('div'); foot.className = 'foot'; foot.textContent = 'المصدر: patentscope';
+    cover.appendChild(foot);
+    root.appendChild(cover);
+
+    var dl = document.createElement('dl');
+    dl.className = 'kv';
+    kvRow(dl, 'رقم البراءة', meta.patentId);
+    kvRow(dl, 'العنوان', meta.title);
+    kvRow(dl, 'المخترع', meta.inventors);
+    kvRow(dl, 'المالك', meta.owner);
+    kvRow(dl, 'تاريخ الإيداع', meta.filed);
+    kvRow(dl, 'تاريخ النشر', meta.published);
+    kvRow(dl, 'الدولة', meta.country);
+    kvRow(dl, 'التصنيف الدولي', meta.ipc);
+    root.appendChild(dl);
+
+    if (meta.abstract) {
+      var ah = document.createElement('h3'); ah.className = 'abs-h'; ah.textContent = 'المستخلص';
+      root.appendChild(ah);
+      var p = document.createElement('p'); p.textContent = meta.abstract; root.appendChild(p);
+    }
+
+    var cut = document.createElement('div'); cut.className = 'cut'; cut.textContent = 'المصدر: patentscope';
+    root.appendChild(cut);
+  }
+
+  async function runPatent(){
+    document.title = 'تحميل PDF · الفهرست';
+    var t0 = performance.now();
+    try {
+      say('بنجيب بيانات البراءة…');
+      var mr = await fetch(API + '/api/patent/' + encodeURIComponent(pat));
+      var meta = await mr.json();
+      if (!mr.ok) { say('البراءة مش موجودة في الفهرس.', true); return; }
+      $('ttl').textContent = meta.title || meta.patentId || pat;
+      $('au').textContent = meta.inventors || '';
+      say('بيبني صفحة الطباعة…');
+      if (document.fonts && document.fonts.load) {
+        try { await document.fonts.load('12.5pt AmiriP'); } catch (e) {}
+        await document.fonts.ready;
+      }
+      buildPatentDoc(meta);
+      var ms = Math.round(performance.now() - t0);
+      window.__loadMs = ms;
+      go.disabled = false;
+      say('جاهز: صفحة بيانات البراءة في ' + ar((ms / 1000).toFixed(1)) + ' ثانية. دوس «حمّل PDF» واختار «حفظ كـ PDF».');
+    } catch (e) {
+      say('لا توجد استجابة الآن — حاول مرة أخرى بعد دقيقة.', true);
+      console.error(e);
+    }
+  }
+
   async function run(){
+    if (pat) { await runPatent(); return; }
     if (!sid) { say('لم يُحدَّد كتاب في الرابط.', true); return; }
     document.title = 'تحميل PDF · الفهرست';
     var t0 = performance.now();
