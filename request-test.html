@@ -50,32 +50,31 @@
   <section class="panel">
     <h3>طلب بحث</h3>
     <p style="font-size:13.5px;line-height:1.9;color:var(--soft);margin:0 0 16px">اكتب بياناتك وطلبك بالتفصيل، وهيتم الرد على نفس البريد أو الرقم اللي هتكتبه.</p>
-    <form action="https://formspree.io/f/mrpklvky" method="POST">
-      <input type="hidden" name="_subject" value="طلب بحث جديد — الفهرست">
-      <input type="hidden" name="_next" value="https://osamafwz.github.io/alfihrist/thanks.html">
+    <form id="req-form" novalidate>
       <div style="display:grid;gap:14px">
         <label style="display:block">
           <span style="display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:6px">الاسم</span>
-          <input name="name" type="text" autocomplete="name" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0">
+          <input id="f-name" name="name" type="text" autocomplete="name" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0">
         </label>
         <label style="display:block">
           <span style="display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:6px">البريد الإلكتروني</span>
-          <input name="email" type="email" dir="ltr" autocomplete="email" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0;text-align:left">
+          <input id="f-email" name="email" type="email" dir="ltr" autocomplete="email" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0;text-align:left">
         </label>
         <label style="display:block">
           <span style="display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:6px">رقم الموبايل</span>
-          <input name="phone" type="tel" dir="ltr" autocomplete="tel" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0;text-align:left">
+          <input id="f-phone" name="phone" type="tel" dir="ltr" autocomplete="tel" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0;text-align:left">
         </label>
         <label style="display:block">
           <span style="display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:6px">موضوع البحث</span>
-          <input name="topic" type="text" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0">
+          <input id="f-topic" name="topic" type="text" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0">
         </label>
         <label style="display:block">
           <span style="display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:6px">تفاصيل الطلب</span>
-          <textarea name="details" rows="6" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0;line-height:1.8;resize:vertical"></textarea>
+          <textarea id="f-details" name="details" rows="6" required style="width:100%;box-sizing:border-box;border:1px solid var(--lnd);background:var(--w);border-radius:10px;padding:11px 12px;font-size:14px;color:var(--ink);outline:0;line-height:1.8;resize:vertical"></textarea>
         </label>
+        <div id="req-msg" role="status" style="display:none;font-size:13.5px;line-height:1.8;border-radius:10px;padding:10px 12px"></div>
         <div>
-          <button class="btn bp" type="submit" style="width:100%;justify-content:center">ابعت الطلب</button>
+          <button id="req-send" class="btn bp" type="submit" style="width:100%;justify-content:center">ابعت الطلب</button>
         </div>
       </div>
     </form>
@@ -87,31 +86,31 @@
   var form = document.getElementById('req-form');
   var msg = document.getElementById('req-msg');
   var btn = document.getElementById('req-send');
-  function show(text, ok){
+  function show(text){
     msg.style.display = 'block';
     msg.textContent = text;
-    msg.style.background = ok ? 'var(--ems)' : 'var(--brs)';
-    msg.style.color = ok ? 'var(--em)' : 'var(--br2)';
-    msg.style.border = '1px solid ' + (ok ? 'var(--em)' : '#E4CF9D');
+    msg.style.background = '#FBEFEF';
+    msg.style.color = '#9B2C2C';
+    msg.style.border = '1px solid #E7C4C4';
   }
   function val(id){ var e = document.getElementById(id); return (e && e.value || '').trim(); }
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     var body = {
       name: val('f-name'), email: val('f-email'), phone: val('f-phone'),
-      topic: val('f-topic'), details: val('f-details'),
-      page: 'request-test', at: new Date().toISOString()
+      topic: val('f-topic'), details: val('f-details')
     };
     if (!body.name || !body.email || !body.phone || !body.topic || !body.details) {
-      show('لازم تكمّل كل الخانات قبل الإرسال.', false); return;
+      show('لازم تكمّل كل الخانات قبل الإرسال.'); return;
     }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)) {
-      show('البريد الإلكتروني مش مكتوب صح.', false); return;
+      show('البريد الإلكتروني مش مكتوب صح.'); return;
     }
+    msg.style.display = 'none';
     btn.disabled = true;
     var old = btn.textContent; btn.textContent = 'بيتبعت…';
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
-    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 15000);
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 20000);
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -119,14 +118,12 @@
       signal: ctrl ? ctrl.signal : undefined
     }).then(function(r){
       clearTimeout(timer);
-      if (!r.ok) throw new Error('status ' + r.status);
-      return r.json().catch(function(){ return {}; });
-    }).then(function(){
-      form.style.display = 'none';
-      show('تم إرسال طلبك بنجاح. هنرد عليك على البريد أو الرقم اللي كتبته في أقرب وقت.', true);
+      if (r.status === 201 || r.ok) { window.location.href = 'thanks.html'; return; }
+      if (r.status === 429) { show('بعته طلب قبل شوية، استنى دقيقة وجرّب تاني.'); return; }
+      show('حصلت مشكلة، جرّب تاني.');
     }).catch(function(){
       clearTimeout(timer);
-      show('الخدمة لسه بتتظبط. جرّب تبعته تاني بعد شوية.', false);
+      show('حصلت مشكلة، جرّب تاني.');
     }).then(function(){
       btn.disabled = false; btn.textContent = old;
     });
