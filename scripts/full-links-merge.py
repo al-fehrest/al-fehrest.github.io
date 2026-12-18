@@ -324,6 +324,13 @@ def main():
                     obj['url'] = r['url']
                 if r.get('pages') and not (obj.get('pages') or '').strip():
                     obj['pages'] = r['pages']
+                # تصنيف الملف (full / preview_15_pages / abstract) لازم ينتقل للموجود كمان
+                if r.get('file_type'):
+                    obj['file_type'] = r['file_type']
+                if r.get('file_type_ar'):
+                    obj['file_type_ar'] = r['file_type_ar']
+                if r.get('abstract') and not (obj.get('abstract') or '').strip():
+                    obj['abstract'] = r['abstract']
                 if not obj.get('year') and r.get('year'):
                     obj['year'] = r['year']
                 if not (obj.get('degree') or '').strip() and r.get('degree'):
