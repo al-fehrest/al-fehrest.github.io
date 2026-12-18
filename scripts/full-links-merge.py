@@ -275,6 +275,30 @@ def load_new():
                 'source': 'auc-full', 'topic': topic_of(r.get('collection') or ''),
                 'pages': (r.get('pages') or '').strip(), 'file_type': 'full',
             })
+    # 1ط) AUC — سجلات صور (مش PDF كامل، الزائر يفتح من المصدر)
+    import glob as _g6
+    for ipath in sorted(_g6.glob('/downloads/auc_image_pages*.csv')):
+        try:
+            irows = list(csv.DictReader(open(ipath, encoding='utf-8-sig')))
+        except Exception:
+            continue
+        for i, r in enumerate(irows):
+            title = (r.get('title') or '').strip()
+            src_url = (r.get('item_url') or r.get('url') or r.get('record_url') or '').strip()
+            if not title or not src_url.startswith('http'):
+                continue
+            yr = (r.get('date') or '')[:4]
+            recs.append({
+                'id': 'aucimg-' + _os.path.basename(ipath).split('-')[-1].split('.')[0] + '-' + str(i + 1),
+                'title': title, 'title_en': title, 'author': '', 'supervisors': [],
+                'year': int(yr) if yr.isdigit() else None, 'degree': '',
+                'language': 'ar' if AR.search(title) else 'en',
+                'university': 'الجامعة الأمريكية بالقاهرة', 'country': 'مصر',
+                'college': (r.get('collection') or '').strip(), 'subjects': [],
+                'url': src_url, 'download': src_url, 'format': 'text/html', 'size_kb': 0,
+                'source': 'auc-images', 'topic': topic_of(r.get('collection') or ''),
+                'pages': (r.get('pages') or '').strip(), 'file_type': 'image_pages',
+            })
     # 1هـ) ماسترز الرسائل المحصودة (asu / مصر / AUB / النجاح / تلمسان) مع file_type
     import glob as _g2
     for mpath in sorted(_g2.glob('/downloads/asu_master*.json') + _g2.glob('/downloads/all_theses_master*.json')
