@@ -59,6 +59,9 @@ def main(src='data/master/theses.json.gz', dst='data/theses.json.gz'):
             if ft:
                 obj['file_type_ar'] = obj.get('file_type_ar') or (
                     'ملف كامل' if ft == 'full' else 'معاينة ١٥ صفحة' if ft == 'preview_15_pages' else 'ملخص')
+            if obj.get('dead_source'):
+                dropped += 1
+                continue
             typ = route(obj)
             if typ != 'thesis':
                 rid = obj['id']
