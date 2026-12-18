@@ -33,6 +33,8 @@ def topic_of(college):
             return k
     return 'other'
 
+from record_types import classify
+
 def load_new():
     recs = []
     # 1) CSV اللينكات الكاملة
@@ -273,6 +275,7 @@ def load_new():
                 'college': (r.get('collection') or '').strip(), 'subjects': [],
                 'url': pdf, 'download': pdf, 'format': 'application/pdf', 'size_kb': 0,
                 'source': 'auc-full', 'topic': topic_of(r.get('collection') or ''),
+                'record_type': classify(r.get('collection') or '', title), 'collection': (r.get('collection') or '').strip(),
                 'pages': (r.get('pages') or '').strip(), 'file_type': 'full',
             })
     # 1ط) AUC — سجلات صور (مش PDF كامل، الزائر يفتح من المصدر)
@@ -297,6 +300,7 @@ def load_new():
                 'college': (r.get('collection') or '').strip(), 'subjects': [],
                 'url': src_url, 'download': src_url, 'format': 'text/html', 'size_kb': 0,
                 'source': 'auc-images', 'topic': topic_of(r.get('collection') or ''),
+                'record_type': classify(r.get('collection') or '', title), 'collection': (r.get('collection') or '').strip(),
                 'pages': (r.get('pages') or '').strip(), 'file_type': 'image_pages',
             })
     # 1هـ) ماسترز الرسائل المحصودة (asu / مصر / AUB / النجاح / تلمسان) مع file_type

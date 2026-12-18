@@ -5,11 +5,13 @@
 الاستخدام: python3 scripts/theses-filter.py [master] [out]
 """
 import sys, gzip, json, re, os
+from record_types import route
 
 def main(src='data/master/theses.json.gz', dst='data/theses.json.gz'):
     dec=json.JSONDecoder()
     recs_tmp=dst+'.recs'
     kept=0; dropped=0
+    digital = {}
     with gzip.open(src,'rt',encoding='utf-8') as f, open(recs_tmp,'w',encoding='utf-8') as r:
         buf=''
         while '"records"' not in buf or '[' not in buf:
@@ -57,6 +59,14 @@ def main(src='data/master/theses.json.gz', dst='data/theses.json.gz'):
             if ft:
                 obj['file_type_ar'] = obj.get('file_type_ar') or (
                     'ملف كامل' if ft == 'full' else 'معاينة ١٥ صفحة' if ft == 'preview_15_pages' else 'ملخص')
+            typ = route(obj)
+            if typ != 'thesis':
+                rid = obj['id']
+                entry = {k: obj[k] for k in ('id','title','author','year','url','download','pages','source','file_type') if k in obj}
+                entry['collection'] = obj.get('collection') or obj.get('college') or ''
+                entry['record_type'] = typ
+                digital.setdefault(rid, entry)
+                continue
             if keep:
                 r.write(json.dumps(obj,ensure_ascii=False,separators=(',',':'))+'\n')
                 kept+=1
@@ -75,7 +85,12 @@ def main(src='data/master/theses.json.gz', dst='data/theses.json.gz'):
         w.write(']}')
     os.replace(tmp,dst)
     os.remove(recs_tmp)
-    print(json.dumps({'kept':kept,'dropped':dropped}))
+    if src == 'data/master/theses.json.gz' and dst == 'data/theses.json.gz':
+        manifest = 'data/digital-collections.json'
+        with open(manifest + '.stage', 'w', encoding='utf-8') as out:
+            json.dump(list(digital.values()), out, ensure_ascii=False, separators=(',', ':'))
+        os.replace(manifest + '.stage', manifest)
+    print(json.dumps({'kept':kept,'dropped':dropped,'digital_collections':len(digital)}))
 
 if __name__=='__main__':
     main(*sys.argv[1:])

@@ -8,6 +8,7 @@ import { norm, indexTokens, shardKey, shardFile } from '../assets/js/text.js';
 import { renderHome } from './home.mjs';
 import { writeListPages } from './lists.mjs';
 import { isUniversityName } from './university-name.mjs';
+import { writeDigitalCollections } from './digital-collections.mjs';
 import { loadTheses } from './theses-stream.mjs';
 
 // تصنيف ISCED-F 2013 يُحدَّث من السجلات قبل بناء الصفحات (بدون أي تخمين: الحقول الصريحة فقط).
@@ -71,6 +72,7 @@ const ASSET_V = (() => {
 const data = await loadTheses(path.join(ROOT, 'data/theses.json.gz'));
 const topicDefs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics.json'), 'utf8')).topics;
 const RECS = data.records;
+const DIGITAL = fs.existsSync(path.join(ROOT, 'data/digital-collections.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'data/digital-collections.json'), 'utf8')) : [];
 const ART_TOTAL = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/art/manifest.json'), 'utf8')).count || 0; } catch { return 0; }
 })();
@@ -128,7 +130,7 @@ const HERO_STATS = [
   ['المجلات العلمية', MAG_TOTAL, 'magazines.html'],
 ];
 
-const GRAND_TOTAL = () => RECS.length + ART_TOTAL + BOOKS_TOTAL + PATENTS_TOTAL + MAG_TOTAL;
+const GRAND_TOTAL = () => RECS.length + DIGITAL.length + ART_TOTAL + BOOKS_TOTAL + PATENTS_TOTAL + MAG_TOTAL;
 const PATENTS_TOTAL = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/patents/manifest.json'), 'utf8')).count || 0; } catch { return 0; }
 })();
@@ -290,7 +292,7 @@ ${extra}
 <body>`;
 }
 const MARK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg>';
-const GRAND = () => RECS.length + ART_TOTAL + BOOKS_TOTAL + PATENTS_TOTAL + MAG_TOTAL;
+const GRAND = () => RECS.length + DIGITAL.length + ART_TOTAL + BOOKS_TOTAL + PATENTS_TOTAL + MAG_TOTAL;
 const REPO_COUNT = (() => { try { const n = new Set(RECS.map(r => r.source || r.provider).filter(Boolean)).size; return n || 21; } catch (e) { return 21; } })();
 const YEAR_RANGE = (() => { const y = YEARS.filter(Boolean); return y.length ? `${Math.min(...y)}–${Math.max(...y)}` : ''; })();
 
@@ -434,7 +436,7 @@ function heroBlock(action, ph, iid) {
 // الرئيسية: تُولَّد من build/home.mjs (قالب المولى، نسخة إنتاج) بنفس أرقام البناء.
 const homeRaw = renderHome({
   ROOT, BASE, SLOGAN, BUILD_DATE, OG_IMAGE, jsonld: homeJson,
-  thesesCount: RECS.length, latestTheses: latest, ASSET_V,
+  thesesCount: RECS.length, digitalCount: DIGITAL.length, latestTheses: latest, ASSET_V,
   providers: [...new Set(RECS.map(r => r.source || r.provider).filter(Boolean))], yearRange: YEAR_RANGE,
 });
 // حماية: الرئيسية عندها هيدرها الخاص (app-nav). لو أي غلاف قديم حطّ هيدر الموقع (topbar) فوقها، نشيله
@@ -442,12 +444,11 @@ const homeRaw = renderHome({
 const home = homeRaw.replace(/(<body>\s*)<header class="topbar">[\s\S]*?<\/header>\s*/, '$1');
 if (home !== homeRaw) console.log('home: removed a duplicate site header injected before the app header');
 write('index.html', home);
+writeDigitalCollections(DIGITAL, { write, head, header, footer, esc, num, BASE });
 // صفحات القوايم الخمس (رسائل · كتب · مقالات · مجلات · براءات) — بتتولّد هنا بتصميم الفهرست الموحّد
 writeListPages({ ROOT, BASE, head, header, footer, num, esc, trim, RECS, canonUni, SOURCE_NAME, ASSET_V, GRAND, UNIS, LANG_COUNT, YEARS });
 
 /* ---------- record shards + redirect stubs + single thesis page ---------- */
-fs.rmSync(path.join(ROOT, 'thesis'), { recursive: true, force: true });
-fs.mkdirSync(path.join(ROOT, 'thesis'), { recursive: true });
 fs.rmSync(path.join(ROOT, 'data', 'rec'), { recursive: true, force: true });
 fs.mkdirSync(path.join(ROOT, 'data', 'rec'), { recursive: true });
 const SHARDS = 256;
@@ -457,9 +458,6 @@ let thesisCount = 0;
 for (const r of RECS) {
   const tl = r.topicLinks[0] || null;
   shardData[hashId(r.id)][r.id] = [r.title, r.titleEn || '', r.author || '', r.supervisors.join('، '), r.collegeAr || '', canonUni(r.university), r.year || '', r.degLabel || '', r.langLabel, r.language === 'en' ? 1 : 0, r.subjects.slice(0, 6).join(' · '), tl ? tl.slug : (r.topic || 'other'), tl ? tl.name : 'مواضيع أخرى', r.sourceName, r.urlHref || '', r.fileHref || '', r.handle || '', (UNI_META.get(canonUni(r.university)) || {}).url || '', r.source || ''];
-  const u = `../thesis.html?id=${encodeURIComponent(r.id)}`;
-  const stubTitle = esc(trim(r.title, 60));
-  fs.writeFileSync(path.join(ROOT, 'thesis', `${r.id}.html`), `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${stubTitle}</title><link rel="canonical" href="${r.urlCanon}"><meta http-equiv="refresh" content="0;url=${u}"></head><body><p><a href="${u}">${stubTitle}</a></p></body></html>`);
   thesisCount++;
 }
 for (let n = 0; n < SHARDS; n++) fs.writeFileSync(path.join(ROOT, 'data', 'rec', `${n}.json`), JSON.stringify(shardData[n]));
@@ -482,7 +480,15 @@ const TP_SCRIPT = `(function(){
   if(!id){ box.innerHTML='<div class="dead-note">الرابط ناقص. <a href="index.html">ارجع للبحث</a>.</div>'; return; }
   loadGz('data/rec/'+hashId(id)+'.json').then(function(sh){
     var d=sh[id];
-    if(!d){ box.innerHTML='<div class="dead-note">الرسالة مش موجودة في الفهرست. <a href="index.html">ابحث من جديد</a>.</div>'; return; }
+    if(!d){
+      var missing=function(){ box.innerHTML='<div class="dead-note">السجل مش موجود في الفهرست. <a href="index.html">ابحث من جديد</a>.</div>'; };
+      fetch('data/digital-collection-routes.json').then(function(r){return r.ok?r.json():{};}).then(function(m){
+        var route=Object.prototype.hasOwnProperty.call(m,id) && m[id];
+        if(typeof route==='string' && /^digital-collections\\/[a-z0-9-]+\\.html#/.test(route)) location.replace(route);
+        else missing();
+      }).catch(missing);
+      return;
+    }
     var title=d[0], titleEn=d[1], author=d[2], sup=d[3], college=d[4], uni=d[5], year=d[6], deg=d[7], lang=d[8], isEn=d[9], subs=d[10], tSlug=d[11], tName=d[12], srcName=d[13], src=d[14], dl=d[15], handle=d[16], uniUrl=d[17], srcKey=d[18]||'';
     var canon='https://osamafwz.github.io/alfihrist/thesis.html?id='+encodeURIComponent(id);
     var citation=(author||'')+(year?' ('+year+').':'.')+' '+title+(deg?' [رسالة '+deg+'، '+uni+'].':' [رسالة جامعية، '+uni+'].')+' '+canon;

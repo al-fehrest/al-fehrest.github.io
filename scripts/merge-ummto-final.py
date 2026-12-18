@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Apply a repository verification batch by exact item/download URLs."""
+import collections, gzip, hashlib, json, os, re, sys, tempfile
+from urllib.parse import urlsplit
+
+
+def records(file):
+    with gzip.open(file, 'rt', encoding='utf-8') as fh:
+        buf = fh.read(1 << 20)
+        start = buf.index('[', buf.index('"records"'))
+        meta = json.loads(buf[:start].rstrip().removesuffix(':').rsplit(',', 1)[0] + '}')['meta']
+        yield meta
+        pos = start + 1
+        dec = json.JSONDecoder()
+        while True:
+            while pos < len(buf) and buf[pos] in ' ,\r\n\t': pos += 1
+            if pos < len(buf) and buf[pos] == ']': return
+            try:
+                if pos == len(buf): raise ValueError
+                row, pos = dec.raw_decode(buf, pos)
+            except ValueError:
+                chunk = fh.read(1 << 20)
+                if not chunk: raise RuntimeError('truncated master')
+                buf, pos = buf[pos:] + chunk, 0
+            else:
+                yield row
+
+
+def key(u, host):
+    x = urlsplit(u or '')
+    if x.hostname == host and x.scheme in ('https', 'http'):
+        return x.path.rstrip('/') + (('?' + x.query) if x.query else '')
+    return ''
+
+
+def main(master, *parts):
+    options = {
+        'ummto': ('dspace.ummto.dz', 'جامعة مولود معمري تيزي وزو', {'full': 13334, 'preview': 5365, 'unverified': 10152}, 3),
+        'mostaganem': ('e-biblio.univ-mosta.dz', 'جامعة عبد الحميد بن باديس مستغانم', {'full': 3023, 'preview': 514, 'unverified': 2448}, 1),
+    }
+    aus = len(parts) == 1 and os.path.basename(parts[0]).startswith('aus_batch8-')
+    options['aus'] = ('repository.aus.edu', 'الجامعة الأمريكية في الشارقة', {'full': 101}, 1)
+    source_id = 'aus' if aus else 'mostaganem' if len(parts) == 1 else 'ummto'
+    host, default_university, expected, expected_parts = options[source_id]
+    assert len(parts) == expected_parts
+    def link(u):
+        if aus:
+            x = urlsplit(u or '')
+            if x.scheme in ('http','https') and x.hostname in ('hdl.handle.net','handle.net') and re.fullmatch(r'/11073/[^/]+/?', x.path):
+                return 'handle:' + x.path.rstrip('/')
+        return key(u, host)
+    def typ(r):
+        if aus: return 'thesis'
+        v = str(r.get('degree') or '').strip().casefold()
+        if v == 'thesis': return 'thesis'
+        if v == 'technical report': return 'document'
+        return 'other'
+    rows = [r for p in parts for r in json.load(open(p, encoding='utf-8'))]
+    if aus:
+        for r in rows:
+            assert r['pdf_verified'] is True and int(r['pdf_pages']) >= 10 and key(r['pdf'], host)
+            r.update(file_type='full', pages=int(r['pdf_pages']), advisor=[], subjects=[], dept=r.get('department') or r.get('college') or '')
+    by_url = {link(r['record_url']): r for r in rows}
+    by_pdf = {link(r['pdf']): r for r in rows}
+    assert collections.Counter(r['file_type'] for r in rows) == expected
+    assert len(by_url) == len(by_pdf) == len(rows) == sum(expected.values()) and '' not in by_url and '' not in by_pdf
+    source = records(master)
+    meta = next(source)
+    seen, existing_ids = set(), set()
+    updated = n = dups = 0
+    fd, spool = tempfile.mkstemp(prefix='ummto-records-', dir='/tmp', text=True)
+    with os.fdopen(fd, 'w', encoding='utf-8') as out:
+        def wr(row):
+            out.write(json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\n')
+        for row in source:
+            existing_ids.add(row['id']); n += 1
+            a, b = by_url.get(link(row.get('url'))), by_pdf.get(link(row.get('download')))
+            if a and b and a is not b: raise RuntimeError('item/download identity mismatch')
+            r = a or b
+            if r:
+                rid = link(r['record_url'])
+                dups += rid in seen
+                seen.add(rid); updated += 1
+                row['file_type'] = r['file_type']
+                row.pop('file_type_ar', None)
+                row['pages'] = r.get('pages')
+                row['download'] = r['pdf']
+                row['format'] = 'application/pdf'
+                row['source_record_type'] = str(r.get('degree') or '').strip()
+                if source_id == 'mostaganem':
+                    row['record_type'] = typ(r)
+                    row['collection'] = 'مستودع جامعة مستغانم'
+                    row['university'] = default_university
+            wr(row)
+        assert n == meta.get('count'), (n, meta.get('count'))
+        unmatched = [r for k, r in by_url.items() if k not in seen]
+        fresh = [r for r in unmatched if (r.get('title') or r.get('title_en') or '').strip()]
+        missing_title = len(unmatched) - len(fresh)
+        for r in fresh:
+            rid = source_id + '-' + hashlib.sha1(link(r['record_url']).encode()).hexdigest()[:20]
+            assert rid not in existing_ids
+            yr = str(r.get('year') or '').strip()
+            wr(dict(id=rid, title=(r.get('title') or r.get('title_en') or '').strip(), title_en=r.get('title_en') or '', author=r.get('author') or '', supervisors=r['advisor'], year=int(yr) if re.fullmatch(r'\d{4}', yr) else None, degree=('phd' if re.search(r'(phd|doctor)',str(r.get('degree') or ''),re.I) else 'ma') if aus else '', language=r.get('language') or '', university=default_university, country='الإمارات' if aus else 'الجزائر', college=r.get('dept') or '', subjects=r['subjects'], url=r['record_url'], download=r['pdf'], format='application/pdf', size_kb=0, source=source_id, topic='other', pages=r.get('pages'), file_type=r['file_type'], abstract=r.get('abstract') or '', source_record_type=str(r.get('degree') or '').strip(), **({'record_type':typ(r), 'collection':'مستودع جامعة مستغانم'} if source_id == 'mostaganem' else {})))
+    meta['count'] = n + len(fresh)
+    fd, stage = tempfile.mkstemp(prefix='theses.ummto-', suffix='.stage', dir=os.path.dirname(master))
+    os.close(fd)
+    with gzip.open(stage, 'wt', encoding='utf-8', compresslevel=5) as out, open(spool, encoding='utf-8') as src:
+        out.write('{"meta":' + json.dumps(meta, ensure_ascii=False) + ',"records":[')
+        for i, line in enumerate(src): out.write((',' if i else '') + line.rstrip('\n'))
+        assert i + 1 == meta['count']
+        out.write(']}')
+    with gzip.open(stage,'rt',encoding='utf-8') as check:
+        assert str(meta['count']) in check.read(150)
+    os.replace(stage, master)
+    os.unlink(spool)
+    print(json.dumps(dict(before=n, matched=len(seen), updated_records=updated, duplicate_matches=dups, added=len(fresh), missing_title=missing_title, after=meta['count'], incoming_types=expected, incoming_record_types=dict(collections.Counter(typ(r) for r in rows)))))
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:])

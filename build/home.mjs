@@ -16,6 +16,7 @@ export function renderHome(ctx) {
   const { ROOT, BASE, SLOGAN, BUILD_DATE } = ctx;
   const SHARE_HTML = fs.readFileSync(path.join(ROOT, 'build/partials/share.html'), 'utf8').trim();
   const thesesCount = ctx.thesesCount;
+  const digitalCount = ctx.digitalCount || 0;
   const latestTheses = ctx.latestTheses || [];
 
   const booksMf = readJSON(path.join(ROOT, 'data/books/manifest.json'), {});
@@ -31,7 +32,7 @@ export function renderHome(ctx) {
   const artCount = Number(artMf.count || 0);
   const patCount = Number(patMf.count || 0);
   const magCount = Array.isArray(journals) ? journals.length : 0;
-  const total = thesesCount + artCount + booksCount + patCount + magCount;
+  const total = thesesCount + artCount + booksCount + patCount + magCount + digitalCount;
   const unisCount = Number(stats.universities || 0);
   const addedToday = Object.values(ledger).filter(d => d === BUILD_DATE).length;
 
@@ -50,6 +51,8 @@ export function renderHome(ctx) {
     { id: 'patents', name: 'براءات الاختراع', count: patCount, href: 'patents.html', sub: `${num(Number(patMf.withCount || patCount || 0))} براءة`, cls: 'f-patents',
       ic: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>' },
   ];
+
+  if (digitalCount) FAM.push({ id:'digital', name:'مجموعات رقمية', count:digitalCount, href:'digital-collections.html', sub:'وثائق ومحاضر ومجموعات أرشيفية', cls:'f-books', ic:'<path d="M4 5h16v14H4zM8 9h8M8 13h5"/>' });
 
   const iscedBroad = (isced && isced.taxonomy && isced.taxonomy.broad) || {};
   const iscedCount = b => {
@@ -126,12 +129,12 @@ export function renderHome(ctx) {
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>${esc(SLOGAN)} · فهرس الرسائل الجامعية العربية</title>
-<meta name="description" content="${esc(`${SLOGAN}. فهرس ${num(total)} سجلًا عربيًا في 5 عائلات: ${num(thesesCount)} رسالة جامعية و${num(artCount)} مقالة علمية و${num(booksCount)} كتابًا و${num(patCount)} براءة اختراع و${num(magCount)} مجلة، مع رابط مباشر لملف كل سجل من مصدره.`)}">
+<meta name="description" content="${esc(`${SLOGAN}. فهرس ${num(total)} سجلًا في الفهرس: ${num(thesesCount)} رسالة جامعية و${num(artCount)} مقالة علمية و${num(booksCount)} كتابًا و${num(patCount)} براءة اختراع و${num(magCount)} مجلة، مع رابط مباشر لملف كل سجل من مصدره.`)}">
 <link rel="canonical" href="${esc(BASE + '/')}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="الفهرست">
 <meta property="og:title" content="${esc(SLOGAN)}">
-<meta property="og:description" content="${esc(`${SLOGAN}. ${num(total)} سجلًا عربيًا في 5 عائلات.`)}">
+<meta property="og:description" content="${esc(`${SLOGAN}. ${num(total)} سجلًا في الفهرس.`)}">
 <meta property="og:url" content="${esc(BASE + '/')}">
 <meta property="og:image" content="${esc(BASE + '/' + OG)}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -140,7 +143,7 @@ export function renderHome(ctx) {
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(SLOGAN)}">
-<meta name="twitter:description" content="${esc(`${SLOGAN}. ${num(total)} سجلًا عربيًا في 5 عائلات.`)}">
+<meta name="twitter:description" content="${esc(`${SLOGAN}. ${num(total)} سجلًا في الفهرس.`)}">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -178,7 +181,7 @@ export function renderHome(ctx) {
         <div class="sc" data-el="home.stat.articles" data-el-name="بلوك: مقالة علمية"><div class="n" data-el="home.stat.articles.n" data-el-name="رقم المقالات" data-data="1">${num(artCount)}</div><div class="l" data-el="home.stat.articles.l" data-el-name="ليبل المقالات">مقالة علمية</div></div>
         <div class="sc" data-el="home.stat.mags" data-el-name="بلوك: مجلة علمية"><div class="n" data-el="home.stat.mags.n" data-el-name="رقم المجلات" data-data="1">${num(magCount)}</div><div class="l" data-el="home.stat.mags.l" data-el-name="ليبل المجلات">مجلة علمية</div></div>
         <div class="sc" data-el="home.stat.patents" data-el-name="بلوك: براءة اختراع"><div class="n" data-el="home.stat.patents.n" data-el-name="رقم البراءات" data-data="1">${num(patCount)}</div><div class="l" data-el="home.stat.patents.l" data-el-name="ليبل البراءات">براءة اختراع</div></div>
-        <div class="sc sc-total"><div class="n">${num(total)}</div><div class="l">إجمالي السجلات</div></div>
+        <div class="sc sc-total"><div class="n">${num(total)}</div><div class="l">سجل في الفهرس</div></div>
       </div>
       <div class="af"><a href="isced.html" data-el="home.hero-foot-link" data-el-name="لينك تصفح حسب التخصص">تصفح حسب التخصص</a></div>
     </aside>
@@ -241,7 +244,7 @@ export function renderHome(ctx) {
   </section>
 
   <section class="sec" id="feed-sec">
-    <div class="sh"><div><span class="sk">مضاف حديثًا</span><div class="st">أحدث السجلات في العائلات الخمس</div></div>
+    <div class="sh"><div><span class="sk">مضاف حديثًا</span><div class="st">أحدث السجلات</div></div>
       <a class="va" href="theses.html?sort=new">عرض الكل</a></div>
 ${items.map(feedCard).join('\n')}
   </section>

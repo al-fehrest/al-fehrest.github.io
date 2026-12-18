@@ -586,11 +586,15 @@ def main():
     lists = defaultdict(list)  # code -> [[type,id,title,extra], ...]
     # ---------- الرسائل ----------
     t_cnt = Counter(); t_by = Counter(); t_samples = []
+    dp = os.path.join(ROOT, 'data', 'digital-collections.json')
+    digital_ids = {r['id'] for r in rd(dp)} if os.path.isfile(dp) else set()
     for f in sorted(glob.glob(os.path.join(ROOT, 'data/rec/*.json*'))):
         recs = rd(f[:-3] if f.endswith('.gz') else f)
         if not recs:
             continue
         for rid, d in recs.items():
+            if rid in digital_ids:
+                continue
             _dep = (d[4] or '')
             if _dep.strip() not in DEPT_MAP and _dep.strip() in _NAME_D:
                 code, fld = _NAME_D[_dep.strip()], 'src_name'
