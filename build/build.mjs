@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { norm, indexTokens, shardKey, shardFile } from '../assets/js/text.js';
 import { renderHome } from './home.mjs';
 import { writeListPages } from './lists.mjs';
+import { isUniversityName } from './university-name.mjs';
 import { loadTheses } from './theses-stream.mjs';
 
 // تصنيف ISCED-F 2013 يُحدَّث من السجلات قبل بناء الصفحات (بدون أي تخمين: الحقول الصريحة فقط).
@@ -171,6 +172,8 @@ for (const r of RECS) {
   r.sourceName = SOURCE_NAME[r.source] || 'مستودع جامعي';
 }
 const LANG_COUNT = { ar: RECS.filter(r => !r.language || r.language === 'ar').length, en: RECS.filter(r => r.language === 'en').length, other: RECS.filter(r => r.language && r.language !== 'ar' && r.language !== 'en').length };
+const correctedUniversityIds = new Set(['najah-17687','najah-17407']);
+for (const r of RECS) if (correctedUniversityIds.has(r.id)) r.university = '';
 const UNI_COUNT = new Map();
 const uniKey = s => String(s || 'غير محددة').replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/\s+/g, ' ').trim();
 const UNI_VARIANTS = new Map();
@@ -180,6 +183,7 @@ for (const [k, m] of UNI_VARIANTS) { const best = [...m.entries()].sort((a, b) =
 const canonUni = u => UNI_CANON.get(u || 'غير محددة') || (u || 'غير محددة');
 for (const r of RECS) { const u = canonUni(r.university); UNI_COUNT.set(u, (UNI_COUNT.get(u) || 0) + 1); }
 const UNIS = [...UNI_COUNT.entries()].sort((a, b) => b[1] - a[1]);
+const DIRECTORY_UNIS = UNIS.filter(([name]) => isUniversityName(name));
 const YEARS = [...new Set(RECS.map(r => r.year).filter(Boolean))].sort((a, b) => b - a);
 
 /* ---------- universities: slug + pages ---------- */
@@ -690,21 +694,21 @@ write('topics.html', `<!doctype html><html lang="ar" dir="rtl"><head><meta chars
 
 /* ---------- universities index ---------- */
 const universitiesHtml = head({
-  title: 'الجامعات', desc: `تصفح ${num(RECS.length)} رسالة جامعية حسب الجامعة: ${num(UNIS.length)} جامعة ومصدرًا في الفهرست.`,
+  title: 'الجامعات', desc: `تصفح ${num(RECS.length)} رسالة جامعية حسب الجامعة: ${num(DIRECTORY_UNIS.length)} جامعة في الفهرست.`,
   canonical: `${BASE}/universities.html`, rel: '',
 }) + header('', 'universities.html') + `
 <div class="phead"><div class="phead-in">
   <nav class="crumbs"><a href="index.html">الرئيسية</a><span class="sep">/</span><strong>الجامعات</strong></nav>
-  <h1>الجامعات والمصادر</h1>
-  <p>${num(UNIS.length)} جامعة ومصدرًا، ${num(RECS.length)} رسالة. كل جامعة لها صفحة بكل رسائلها في الفهرست.</p>
-  <div class="meta"><span><b>${num(UNIS.length)}</b> جامعة</span><span><b>${num(RECS.length)}</b> رسالة</span><span>مرتبة تنازليًا بعدد الرسائل</span></div>
+  <h1>الجامعات</h1>
+  <p>${num(DIRECTORY_UNIS.length)} جامعة بأسماء واضحة في الدليل. السجلات التي لا يظهر فيها اسم جامعة واضح تظل متاحة في البحث.</p>
+  <div class="meta"><span><b>${num(DIRECTORY_UNIS.length)}</b> جامعة</span><span><b>${num(DIRECTORY_UNIS.reduce((a,[,n])=>a+n,0))}</b> سجل مرتبط</span><span>مرتبة تنازليًا بعدد الرسائل</span></div>
 </div></div>
 <main class="wrap">
   <form class="search" action="universities.html" method="get" style="max-width:100%;margin-bottom:14px">
     <div class="sf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" name="q" type="search" placeholder="ابحث باسم الجامعة…" autocomplete="off"></div>
     <button class="sbtn" type="submit">ابحث</button>
   </form>
-  <div class="uni-grid">${UNIS.map(([u, n]) => { const m = UNI_META.get(u); return `<a class="uni-card" href="${encodeURI(m.url)}"><span class="uni-name">${esc(u)}</span><span class="uni-count">${num(n)}</span></a>`; }).join('')}</div>
+  <div class="uni-grid">${DIRECTORY_UNIS.map(([u, n]) => { const m = UNI_META.get(u); return `<a class="uni-card" href="${encodeURI(m.url)}"><span class="uni-name">${esc(u)}</span><span class="uni-count">${num(n)}</span></a>`; }).join('')}</div>
 </main>
 ` + footer('', 'universities.html');
 write('universities.html', universitiesHtml);
