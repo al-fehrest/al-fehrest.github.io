@@ -97,7 +97,8 @@ def load_new():
     # 2) JSON بنها وهندسة القاهرة
     for path, pref in (('/downloads/benha_fart_1-a3b28165.json', 'benha-fart'),
                        ('/downloads/eece_new_1-a149f1a6.json', 'eece'),
-                       ('/downloads/benha_staff_1-5ed5b112.json', 'benha-staff')):
+                       ('/downloads/benha_staff_1-5ed5b112.json', 'benha-staff'),
+                       ('/downloads/benha_staff_2-682f7118.json', 'benha-staff')):
         data = json.load(open(path, encoding='utf-8'))
         for i, d in enumerate(data):
             pdf = (d.get('pdf') or '').strip()
