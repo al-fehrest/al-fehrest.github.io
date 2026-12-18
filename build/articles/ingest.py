@@ -155,8 +155,17 @@ def add_csv(path, recs, stats):
             rows += 1
             doi = doi_key(r.get('doi'))
             if not doi:
-                stats['no_doi'] += 1
-                continue
+                # مفتاح بديل للمقالات بلا DOI: sha1(عنوان مطبَّع + مجلة + سنة)
+                t = clean(r.get('title') or '')
+                if not t:
+                    stats['no_doi'] += 1
+                    continue
+                import hashlib as _hl, re as _re
+                norm = _re.sub(r'[^\w\u0600-\u06ff]+', ' ', t.lower()).strip()
+                j = clean(r.get('journal') or '')
+                y = clean(r.get('year') or '')[:4]
+                doi = 'h:' + _hl.sha1((norm + '|' + j + '|' + y).encode('utf-8')).hexdigest()[:16]
+                stats['hash_key'] = stats.get('hash_key', 0) + 1
             if doi in recs:
                 dup += 1
                 fresh = clean_abs(r.get('abstract'))
