@@ -562,6 +562,8 @@ def load_map(name):
 
 DEPT_MAP = load_map('dept_map.json')
 JOUR_MAP = load_map('journal_map.json')
+# التصنيف المدمج من وكيل التصنيف (id → كود ISCED): له الأولوية على قواعد الكلية/القسم
+ISCED_MERGED = load_map('isced_merged.json') or {}
 SUBJ_MAP = load_map('subject_map.json')
 # قاعدة v2: قاموس الأسماء (اسم الوحدة مجال صريح + اتعدّى اختبار الاتساع)
 _NAME_D = load_map('name_dept.json') or {}
@@ -594,6 +596,8 @@ def main():
                 code, fld = _NAME_D[_dep.strip()], 'src_name'
             else:
                 code, fld = pick(DEPT_MAP, _dep, 'src_dept', (d[0] or d[1]))
+            if ISCED_MERGED.get(rid):
+                code, fld = ISCED_MERGED[rid], 'merged'
             kw = fld
             PROV['t' + rid] = (code or '', fld)
             if code:
