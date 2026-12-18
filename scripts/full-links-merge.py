@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""دمج دفعة «الرسائل الكاملة» (AUC + معهد التخطيط + شمعة + بنها آداب + هندسة القاهرة) في الماستر.
+
+- مطابقة أولى برابط صفحة السجل، وثانية بالعنوان المطبَّع + الجامعة.
+- الموجود: يتحدّث download/pages/url لو ناقصة.
+- الجديد: يُضاف بمخطّط الرسائل، مع source و pages و download.
+"""
+import sys, csv, gzip, json, os, re
+
+AR = re.compile(r'[\u0600-\u06FF]')
+MASTER = 'data/master/theses.json.gz'
+
+def norm(s):
+    s = str(s or '').strip()
+    s = re.sub(r'[\u064B-\u0652\u0670\u0640]', '', s)
+    s = s.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ى', 'ي').replace('ة', 'ه')
+    s = re.sub(r'[^\w\u0600-\u06FF]+', ' ', s)
+    return re.sub(r'\s+', ' ', s).strip().lower()
+
+def slug(s):
+    s = re.sub(r'[^a-z0-9]+', '-', str(s or '').lower())
+    return re.sub(r'-+', '-', s).strip('-')[:40]
+
+def topic_of(college):
+    s = norm(college)
+    rules = [('law', ['حقوق', 'قانون']), ('medicine', ['طب', 'صيدل', 'صحه', 'تمريض']),
+             ('engineering', ['هندس', 'معمار']), ('business', ['تجاره', 'اقتصاد', 'اداره']),
+             ('education', ['تربيه']), ('literature', ['اداب', 'لغه', 'ترجمه']),
+             ('science', ['علوم', 'رياضيات', 'فيزياء', 'كيمياء', 'احياء']),
+             ('computing', ['حاسبات', 'حاسوب', 'معلومات']), ('social', ['اعلام', 'اجتماع', 'سياسه'])]
+    for k, kws in rules:
+        if any(norm(x) in s for x in kws):
+            return k
+    return 'other'
+
+def load_new():
+    recs = []
+    # 1) CSV اللينكات الكاملة
+    p = '/downloads/full_thesis_links-81d154ab.csv'
+    import os as _os
+    for i, r in enumerate(csv.DictReader(open(p, encoding='utf-8-sig'))) if _os.path.exists(p) else []:
+        title = (r.get('العنوان') or '').strip()
+        pdf = (r.get('لينك الملف الكامل') or '').strip()
+        url = (r.get('صفحة السجل') or '').strip()
+        if not title or not pdf.startswith('http'):
+            continue
+        uni = (r.get('الجامعة') or '').strip()
+        src = (r.get('المصدر') or '').strip()
+        deg_raw = (r.get('نوع الدرجة') or '').strip()
+        deg = 'phd' if 'دكتور' in deg_raw else ('ma' if 'ماجستير' in deg_raw else '')
+        yr = (r.get('السنة') or '').strip()
+        pages = (r.get('عدد الصفحات') or '').strip()
+        m = re.search(r'/(?:retro_)?etds/(\d+)', url)
+        if m:
+            rid = 'auce-' + m.group(1)
+        elif 'shamaa' in url:
+            m2 = re.search(r'ID=(\d+)', url)
+            rid = 'shamaa-full-' + (m2.group(1) if m2 else str(i))
+        elif 'planning' in url or 'inp' in url.lower():
+            rid = 'plan-' + (url.rstrip('/').split('/')[-1] or str(i))
+        else:
+            rid = slug(src)[:12] + '-' + str(i)
+        recs.append({
+            'id': rid, 'title': title, 'title_en': '', 'author': (r.get('الباحث') or '').strip(),
+            'supervisors': [], 'year': int(yr) if yr.isdigit() else None, 'degree': deg,
+            'language': 'ar' if AR.search(title) else 'en', 'university': uni, 'country': 'مصر',
+            'college': (r.get('الكلية/الجهة') or '').strip(), 'subjects': [],
+            'url': url, 'download': pdf, 'format': 'application/pdf',
+            'size_kb': 0, 'source': ('auc-full' if m else ('shamaa-full' if 'shamaa' in url else 'plan-full')),
+            'topic': topic_of((r.get('الكلية/الجهة') or '')),
+            'pages': pages,
+        })
+    # 1ب) جامعة فاروس
+    pua = '/downloads/pua_theses_index-28d22fe1.csv'
+    if _os.path.exists(pua):
+        for i, r in enumerate(csv.DictReader(open(pua, encoding='utf-8-sig'))):
+            title = (r.get('العنوان') or '').strip() or (r.get('العنوان_بالعربي') or '').strip()
+            pdf = (r.get('pdf_url') or '').strip()
+            if not title or not pdf.startswith('http'):
+                continue
+            deg_raw = (r.get('الدرجة') or '').strip().lower()
+            deg = 'phd' if 'ph' in deg_raw else ('ma' if 'm' in deg_raw else '')
+            yr = (r.get('السنة') or '').strip()
+            recs.append({
+                'id': 'pua-' + str(i + 1), 'title': title,
+                'title_en': (r.get('العنوان') or '').strip() if AR.search((r.get('العنوان_بالعربي') or '')) else '',
+                'author': (r.get('المؤلف') or '').strip(), 'supervisors': [],
+                'year': int(yr) if yr.isdigit() else None, 'degree': deg,
+                'language': 'ar' if AR.search((r.get('العنوان_بالعربي') or '') + title) else 'en',
+                'university': (r.get('الجامعة') or 'جامعة فاروس بالإسكندرية').strip(), 'country': 'مصر',
+                'college': (r.get('الكلية') or '').strip() + (' - ' + (r.get('القسم') or '').strip() if r.get('القسم') else ''),
+                'subjects': [], 'url': (r.get('صفحة_المصدر') or '').strip(), 'download': pdf,
+                'format': 'application/pdf', 'size_kb': int(int(r.get('bytes') or 0) / 1024),
+                'source': 'pua', 'topic': topic_of((r.get('الكلية') or '') + ' ' + (r.get('القسم') or '')),
+                'pages': '',
+            })
+    # 2) JSON بنها وهندسة القاهرة
+    for path, pref in (('/downloads/benha_fart_1-a3b28165.json', 'benha-fart'),
+                       ('/downloads/eece_new_1-a149f1a6.json', 'eece'),
+                       ('/downloads/benha_staff_1-5ed5b112.json', 'benha-staff')):
+        data = json.load(open(path, encoding='utf-8'))
+        for i, d in enumerate(data):
+            pdf = (d.get('pdf') or '').strip()
+            title = (d.get('title') or '').strip()
+            if not title or not pdf.startswith('http'):
+                continue
+            pub = (d.get('publisher') or '').strip()
+            uni = pub.split('—')[0].strip() if '—' in pub else pub
+            recs.append({
+                'id': f'{pref}-{i+1}', 'title': title, 'title_en': d.get('title_en') or '',
+                'author': d.get('author') or '', 'supervisors': d.get('advisor') or [],
+                'year': int(d['year']) if str(d.get('year') or '').isdigit() else None,
+                'degree': ('phd' if 'ph' in str(d.get('degree') or '').lower() else
+                           ('ma' if d.get('degree') else '')),
+                'language': d.get('language') or ('ar' if AR.search(title) else 'en'),
+                'university': uni, 'country': 'مصر', 'college': d.get('dept') or '',
+                'subjects': d.get('subjects') or [], 'url': d.get('record_url') or '',
+                'download': pdf, 'format': 'application/pdf', 'size_kb': 0, 'source': pref,
+                'topic': topic_of(d.get('dept') or ''),
+                'pages': str(d.get('pages') or ''),
+            })
+    return recs
+
+def main():
+    new = load_new()
+    print('new records', len(new), flush=True)
+
+    # pass 1: فهارس الموجود
+    urls = {}
+    titles = {}
+    ids = set()
+    dec = json.JSONDecoder()
+    with gzip.open(MASTER, 'rt', encoding='utf-8') as f:
+        buf = f.read(1 << 22)
+        i = buf.index('[', buf.index('"records"'))
+        pos = i + 1
+        while True:
+            n = len(buf)
+            while pos < n and buf[pos] in ', \n\r\t':
+                pos += 1
+            if pos >= n or buf[pos] == ']':
+                c = f.read(1 << 22)
+                if not c:
+                    break
+                buf = buf[pos:] + c; pos = 0; continue
+            if buf[pos] != '{':
+                c = f.read(1 << 22)
+                if not c:
+                    break
+                buf = buf[pos:] + c; pos = 0; continue
+            try:
+                obj, end = dec.raw_decode(buf, pos)
+            except ValueError:
+                c = f.read(1 << 22)
+                if not c:
+                    break
+                buf = buf[pos:] + c; pos = 0; continue
+            pos = end
+            rid = obj.get('id') or ''
+            ids.add(rid)
+            u = norm(obj.get('url') or '')
+            if u:
+                urls.setdefault(u, rid)
+            t = norm(obj.get('title') or '')
+            if t:
+                titles.setdefault(t + '|' + norm(obj.get('university') or ''), rid)
+    print('existing ids', len(ids), 'urls', len(urls), flush=True)
+
+    matched = 0
+    fresh = []
+    for r in new:
+        u = norm(r.get('url') or '')
+        t = norm(r.get('title') or '') + '|' + norm(r.get('university') or '')
+        if u and u in urls:
+            r['_match'] = urls[u]; matched += 1
+        elif t in titles:
+            r['_match'] = titles[t]; matched += 1
+        elif r['id'] in ids:
+            r['_match'] = r['id']; matched += 1
+        else:
+            fresh.append(r)
+    print('matched', matched, 'fresh', len(fresh), flush=True)
+
+    # pass 2: كتابة الماستر المحدّث
+    tmp = MASTER + '.tmp'
+    jl = MASTER + '.jsonl'
+    upd = {r['_match']: r for r in new if r.get('_match')}
+    updated = 0
+    total = 0
+    with gzip.open(MASTER, 'rt', encoding='utf-8') as f, open(jl, 'w', encoding='utf-8') as w:
+        buf = f.read(1 << 22)
+        i = buf.index('[', buf.index('"records"'))
+        buf = buf[i + 1:]
+        pos = 0
+        first = True
+        while True:
+            n = len(buf)
+            while pos < n and buf[pos] in ', \n\r\t':
+                pos += 1
+            if pos >= n or buf[pos] == ']':
+                c = f.read(1 << 22)
+                if not c:
+                    break
+                buf = buf[pos:] + c; pos = 0; continue
+            if buf[pos] != '{':
+                c = f.read(1 << 22)
+                if not c:
+                    break
+                buf = buf[pos:] + c; pos = 0; continue
+            try:
+                obj, end = dec.raw_decode(buf, pos)
+            except ValueError:
+                c = f.read(1 << 22)
+                if not c:
+                    break
+                buf = buf[pos:] + c; pos = 0; continue
+            pos = end
+            rid = obj.get('id') or ''
+            if rid in upd:
+                r = upd[rid]
+                if not (obj.get('download') or '').strip():
+                    obj['download'] = r['download']
+                    obj['format'] = 'application/pdf'
+                if not (obj.get('url') or '').strip() and r.get('url'):
+                    obj['url'] = r['url']
+                if r.get('pages') and not (obj.get('pages') or '').strip():
+                    obj['pages'] = r['pages']
+                if not obj.get('year') and r.get('year'):
+                    obj['year'] = r['year']
+                if not (obj.get('degree') or '').strip() and r.get('degree'):
+                    obj['degree'] = r['degree']
+                updated += 1
+            total += 1
+            w.write(json.dumps(obj, ensure_ascii=False) + '\n')
+        for r in fresh:
+            r = {k: v for k, v in r.items() if not k.startswith('_')}
+            w.write(json.dumps(r, ensure_ascii=False) + '\n')
+            total += 1
+    import datetime
+    with open(jl, encoding='utf-8') as f, gzip.open(tmp, 'wt', encoding='utf-8', compresslevel=6) as w:
+        w.write('{"meta":{"generated":"%s","count":%d},"records":[' % (datetime.date.today().isoformat(), total))
+        first = True
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            w.write((', ' if not first else '') + line)
+            first = False
+        w.write(']}')
+    os.replace(tmp, MASTER)
+    os.remove(jl)
+    print('master records', total, 'updated', updated, 'added', len(fresh), flush=True)
+
+if __name__ == '__main__':
+    main()

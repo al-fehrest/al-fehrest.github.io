@@ -19,31 +19,45 @@ def main(src='data/master/theses.json.gz', dst='data/theses.json.gz'):
         i=buf.index('[', buf.index('"records"'))
         head=buf[:i+1]
         buf=buf[i+1:]
+        pos=0
         while True:
-            buf=buf.lstrip(', \n\r\t')
-            if not buf or buf[0]==']':
+            n=len(buf)
+            while pos<n and buf[pos] in ', \n\r\t': pos+=1
+            if pos>=n or buf[pos]==']':
                 c=f.read(1<<22)
                 if not c: break
-                buf+=c; continue
-            if buf[0]!='{':
+                buf=buf[pos:]+c; pos=0; continue
+            if buf[pos]!='{':
                 c=f.read(1<<22)
                 if not c: break
-                buf+=c; continue
+                buf=buf[pos:]+c; pos=0; continue
             try:
-                obj,end=dec.raw_decode(buf)
+                obj,end=dec.raw_decode(buf,pos)
             except ValueError:
                 c=f.read(1<<22)
                 if not c: raise SystemExit('truncated element')
-                buf+=c; continue
-            buf=buf[end:]
-            if (obj.get('download') or '').strip() or (obj.get('abstract') or '').strip():
+                buf=buf[pos:]+c; pos=0; continue
+            pos=end
+            keep = bool((obj.get('download') or '').strip() or (obj.get('abstract') or '').strip())
+            # سجلات توصيل للمصدر (بنك المعرفة/دار المنظومة): مفيش ملف عندنا ولا ملخص،
+            # بس رابط السجل هو المحتوى. بتتحفظ بعلامة link_only صريحة.
+            if not keep and obj.get('link_only') and (obj.get('url') or '').strip().startswith('http'):
+                keep = True
+            # بروتوكول المولى: «رسالة كاملة بملف التحميل» — سجلات بنك المعرفة بدون ملف
+            # تفضل في الماستر ومش تتنشر.
+            if obj.get('source') == 'mandumah' and not (obj.get('download') or '').strip():
+                keep = False
+            # البروتوكول العام: مفيش نشر لسجل رسالة بدون ملف كامل
+            if not (obj.get('download') or '').strip():
+                keep = False
+            if keep:
                 r.write(json.dumps(obj,ensure_ascii=False,separators=(',',':'))+'\n')
                 kept+=1
             else:
                 dropped+=1
     head=re.sub(r'"count":\d+', '"count":%d'%kept, head, count=1)
     tmp=dst+'.tmp'
-    with gzip.open(tmp,'wt',encoding='utf-8',compresslevel=9) as w, open(recs_tmp,'r',encoding='utf-8') as r:
+    with gzip.open(tmp,'wt',encoding='utf-8',compresslevel=6) as w, open(recs_tmp,'r',encoding='utf-8') as r:
         w.write(head)
         first=True
         for line in r:
