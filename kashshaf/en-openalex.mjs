@@ -30,6 +30,10 @@
  *    translation degrades to `title_ar/abstract_ar = null` and `translated:false`.
  * 3. Ranking is one function, shared with the Arabic index results, so the two
  *    sources interleave in a single order (see RANK_WEIGHTS / mergeRanked).
+ *    Weights agreed with the service owner: 0.60 semantic + 0.22 recency +
+ *    0.18 full text; an exact tie goes to the Arabic index record.
+ * 4. The same question asked again within 24h is served from the query cache
+ *    (memory, or `opts.cache` KV binding) so the metered budget survives.
  * ---------------------------------------------------------------------------
  */
 
@@ -61,6 +65,62 @@ export const DEFAULTS = {
   translateModel: '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
   translateProvider: 'auto',
 };
+
+/**
+ * Answer cache. OpenAlex meters anonymous traffic (about $0.10/day = ~100
+ * requests shared per IP), so the same question asked again within a day must
+ * not spend budget. The ranked pool is cached, not the sliced answer, so a
+ * later request with a bigger `limit` still gets served.
+ * `opts.cache` may be a KV-style binding ({get, put}) for a 24h cache that
+ * survives the isolate; otherwise it lives in memory.
+ */
+export const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+const CACHE_MAX_ENTRIES = 300;
+const queryCache = new Map();
+
+export function queryCacheKey(queryAr, filters = {}) {
+  const norm = String(queryAr || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const stableFilters = JSON.stringify(filters, Object.keys(filters).sort());
+  return `kashshaf:en:${norm}::${stableFilters}`;
+}
+
+async function cacheRead(key, opts) {
+  const ttlMs = opts.cacheTtlMs ?? CACHE_TTL_MS;
+  const external = opts.cache;
+  if (external && typeof external.get === 'function') {
+    try {
+      const raw = await external.get(key);
+      if (raw) {
+        const value = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        if (value && value.stored_at && Date.now() - value.stored_at <= ttlMs) return value;
+      }
+    } catch {
+      /* fall back to the in-memory cache */
+    }
+  }
+  const entry = queryCache.get(key);
+  if (!entry) return null;
+  if (Date.now() - entry.stored_at > ttlMs) { queryCache.delete(key); return null; }
+  return entry;
+}
+
+async function cacheWrite(key, value, opts) {
+  const ttlMs = opts.cacheTtlMs ?? CACHE_TTL_MS;
+  queryCache.set(key, value);
+  if (queryCache.size > CACHE_MAX_ENTRIES) {
+    const now = Date.now();
+    for (const [k, v] of queryCache) if (now - v.stored_at > ttlMs) queryCache.delete(k);
+    while (queryCache.size > CACHE_MAX_ENTRIES) queryCache.delete(queryCache.keys().next().value);
+  }
+  const external = opts.cache;
+  if (external && typeof external.put === 'function') {
+    try {
+      await external.put(key, JSON.stringify(value), { expirationTtl: Math.max(60, Math.floor(ttlMs / 1000)) });
+    } catch {
+      /* best effort: the in-memory cache still holds it */
+    }
+  }
+}
 
 const OPENALEX_SELECT = [
   'id', 'doi', 'title', 'publication_year', 'language', 'type',
@@ -642,6 +702,7 @@ export async function localizeRecords(records, opts = {}) {
       const job = tasks.shift();
       if (!job) break;
       const { record } = job;
+      if (record.translated && record.title_ar) continue;
       try {
         const texts = [];
         const kinds = [];
@@ -697,11 +758,31 @@ export async function searchEnglishWithMeta(queryAr, options = {}) {
   const opts = { ...DEFAULTS, ...options };
   const filters = { lang: 'en', ...(options.filters || {}) };
   const fetchImpl = opts.fetch || globalThis.fetch;
-  const meta = { expansion: null, requests: 0, budget: null, errors: [], query_ar: queryAr };
+  const meta = { expansion: null, requests: 0, budget: null, errors: [], query_ar: queryAr, cached: false };
 
   if (!fetchImpl) throw new Error('searchEnglish: no fetch available');
   if (!String(queryAr || '').trim()) {
     return { records: [], meta: { ...meta, errors: ['empty_query'] } };
+  }
+
+  // Cache first: a repeat of the same question inside 24h costs no OpenAlex budget.
+  const cacheKey = queryCacheKey(queryAr, filters);
+  const hit = await cacheRead(cacheKey, opts);
+  if (hit && Array.isArray(hit.records) && hit.records.length) {
+    const records = hit.records.map((r) => ({ ...r }));
+    meta.expansion = hit.expansion || null;
+    meta.cached = true;
+    meta.cache_age_ms = hit.stored_at ? Date.now() - hit.stored_at : null;
+    if (opts.translate !== false) {
+      const head = records.slice(0, opts.limit || DEFAULTS.limit);
+      const missing = head.filter((r) => !(r.translated && r.title_ar));
+      if (missing.length) {
+        const localized = await localizeRecords(missing, opts);
+        const byId = new Map(localized.map((r) => [r.id, r]));
+        for (let i = 0; i < records.length; i += 1) if (byId.has(records[i].id)) records[i] = byId.get(records[i].id);
+      }
+    }
+    return { records: records.slice(0, opts.limit || DEFAULTS.limit), meta };
   }
 
   const expansion = await expandQuery(queryAr, opts);
@@ -747,6 +828,10 @@ export async function searchEnglishWithMeta(queryAr, options = {}) {
     currentYear: new Date().getFullYear(),
   };
   let ranked = rankRecords(collected, ctx).slice(0, Math.max(opts.limit, opts.poolSize));
+
+  if (ranked.length) {
+    await cacheWrite(cacheKey, { records: ranked, expansion, stored_at: Date.now() }, opts);
+  }
 
   const shouldTranslate = opts.translate !== false;
   if (shouldTranslate && ranked.length) {
