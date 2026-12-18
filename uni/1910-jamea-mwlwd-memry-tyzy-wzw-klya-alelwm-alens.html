@@ -45,17 +45,17 @@
   <nav class="crumbs"><a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="../universities.html">الجامعات</a><span class="sep">/</span><strong>جامعة مولود معمري تيزي وزو كلية العلوم الإنسانية و الاجتماعية  قسم العلوم الانسانية  فرع علوم الإعلام و الاتصال مذكرة مكملة لنيل شهادة ماستر  أكاديمي تخصص اتصال تنظيمي</strong></nav>
   <h1>جامعة مولود معمري تيزي وزو كلية العلوم الإنسانية و الاجتماعية  قسم العلوم الانسانية  فرع علوم الإعلام و الاتصال مذكرة مكملة لنيل شهادة ماستر  أكاديمي تخصص اتصال تنظيمي</h1>
   <p>1 رسالة جامعية من جامعة مولود معمري تيزي وزو كلية العلوم الإنسانية و الاجتماعية  قسم العلوم الانسانية  فرع علوم الإعلام و الاتصال مذكرة مكملة لنيل شهادة ماستر  أكاديمي تخصص اتصال تنظيمي في الفهرست بين 2026–2026. كل سجل يربطك بملف الرسالة على مستودع الجامعة.</p>
-  <div class="meta"><span><b>1</b> رسالة</span><span>2026–2026</span></div>
+  <div class="meta"><span><b>1</b> رسالة</span><span>2026–2026</span><span>معروض 1</span></div>
 </div></div>
 <main class="wrap">
-  <div class="sec cards"><article class="card">
+  <div class="sec cards" id="uniCards"><article class="card">
   <div class="ctop">
     <h4 class="ct"><a href="../thesis.html?id=mx-7f202830-5183" dir="auto">اتجاهات الطلبة الجامعيين نحو المقاولاتية الإعلامية في الجزائر</a></h4>
     <div class="badges"><span class="b b-topic">مواضيع أخرى</span><span class="b b-deg">ماجستير</span><span class="b b-lang">لغة أخرى</span></div>
   </div>
   <div class="cm"><span class="a">فرحات وسام</span><span>جامعة مولود معمري تيزي وزو كلية العلوم الإنسانية و الاجتماعية  قسم العلوم الانسانية  فرع علوم الإعلام و الاتصال مذكرة مكملة لنيل شهادة ماستر  أكاديمي تخصص اتصال تنظيمي</span><span>2026</span></div>
-  <p class="cab">ملخص الدراسة بالعربية: هدفت هذه الدراسة الى البحث في&quot;اتجاهات الطلبة الجامعيين نحو المقاولاتية الإعلامية في الجزائر&quot;، وذلك من خلال دراسة ميدانية على عينة من طلبة تخصص الإعلام والاتصال بجامعة مولود معمري بتيزي وزو. وإذ تمحورت إشكالي…</p>
-  <div class="cf"><span class="cs">المصدر: <b>مستودع جامعي</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-7f202830-5183">افتح السجل</a></div></div>
+  <p class="cab">ملخص الدراسة بالعربية: هدفت هذه الدراسة الى البحث في&quot;اتجاهات الطلبة الجامعيين نحو المقاولاتية الإعلامية في الجزائر&quot;، وذل</p>
+  <div class="cf"><span class="cs">المصدر: <b>جامعة مولود معمري تيزي وزو كلية العلوم الإنسانية و الاجتماعية  قسم العلوم الانسانية  فرع علوم الإعلام و الاتصال مذكرة مكملة لنيل شهادة ماستر  أكاديمي تخصص اتصال تنظيمي</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-7f202830-5183">افتح السجل</a></div></div>
 </article></div>
   
   <p style="margin-top:26px"><a class="btn bg bsm" href="../universities.html">كل الجامعات</a></p>
@@ -100,4 +100,18 @@
 <script src="../assets/js/page.js?v=19fb1a22c4" defer></script>
 <script type="module" src="../assets/js/counts.js?v=19fb1a22c4"></script>
 </body>
-</html>
+</html><script>
+(function(){
+  var b=document.getElementById('uniMore'); if(!b) return;
+  b.addEventListener('click', function(){
+    var n=b.getAttribute('data-next'); b.disabled=true; b.textContent='جارٍ التحميل…';
+    fetch('../data/uni/'+b.getAttribute('data-base')+'-'+n+'.json').then(function(r){return r.ok?r.json():null;}).then(function(items){
+      if(!items){ b.textContent='لا مزيد'; return; }
+      var box=document.getElementById('uniCards');
+      items.forEach(function(h){ var w=document.createElement('div'); w.innerHTML=h; if(w.firstElementChild) box.appendChild(w.firstElementChild); });
+      if(items.length<20){ b.parentNode.removeChild(b); return; }
+      b.setAttribute('data-next', String(Number(n)+1)); b.disabled=false; b.textContent='المزيد';
+    }).catch(function(){ b.disabled=false; b.textContent='المزيد'; });
+  });
+})();
+</script>

@@ -45,25 +45,25 @@
   <nav class="crumbs"><a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="../universities.html">الجامعات</a><span class="sep">/</span><strong>université Mouloud Mammeri Faculté des sciences Humaines et sociales</strong></nav>
   <h1>université Mouloud Mammeri Faculté des sciences Humaines et sociales</h1>
   <p>2 رسالة جامعية من université Mouloud Mammeri Faculté des sciences Humaines et sociales في الفهرست بين 2024–2024. كل سجل يربطك بملف الرسالة على مستودع الجامعة.</p>
-  <div class="meta"><span><b>2</b> رسالة</span><span>2024–2024</span></div>
+  <div class="meta"><span><b>2</b> رسالة</span><span>2024–2024</span><span>معروض 2</span></div>
 </div></div>
 <main class="wrap">
-  <div class="sec cards"><article class="card">
+  <div class="sec cards" id="uniCards"><article class="card">
   <div class="ctop">
     <h4 class="ct"><a href="../thesis.html?id=mx-74c3a857-1260" dir="auto">L’industrie de l’os et de l’ivoire durant l’Antiquité romaine d’après les sources littéraires et matérielles</a></h4>
     <div class="badges"><span class="b b-topic">مواضيع أخرى</span><span class="b b-deg">ماجستير</span><span class="b b-lang">الفرنسية</span></div>
   </div>
   <div class="cm"><span class="a">BOUSSAHELA WALID</span><span>université Mouloud Mammeri Faculté des sciences Humaines et sociales</span><span>2024</span></div>
-  <p class="cab">Ce mémoire explore l&#39;industrie de l&#39;os et de l&#39;ivoire durant l&#39;Antiquité romaine, en se basant sur des sources littéraires et matérielles. Il examine l&#39;importance de ces matériaux dans les sociétés antiques, particulièrement duran…</p>
-  <div class="cf"><span class="cs">المصدر: <b>مستودع جامعي</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-74c3a857-1260">افتح السجل</a></div></div>
+  <p class="cab">Ce mémoire explore l&#39;industrie de l&#39;os et de l&#39;ivoire durant l&#39;Antiquité romaine, en se basant sur des sources littérair</p>
+  <div class="cf"><span class="cs">المصدر: <b>université Mouloud Mammeri Faculté des sciences Humaines et sociales</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-74c3a857-1260">افتح السجل</a></div></div>
 </article><article class="card">
   <div class="ctop">
     <h4 class="ct"><a href="../thesis.html?id=mx-7f202830-5472" dir="auto">La Situation linguistique en Numidie</a></h4>
     <div class="badges"><span class="b b-topic">مواضيع أخرى</span><span class="b b-deg">ماجستير</span><span class="b b-lang">الفرنسية</span></div>
   </div>
   <div class="cm"><span class="a">CHATEM Lounes</span><span>université Mouloud Mammeri Faculté des sciences Humaines et sociales</span><span>2024</span></div>
-  <p class="cab">Depuis l’Antiquité la Numidie a fasciné les historiens, les archéologues et les linguistes par sa richesse culturelle matérielle et immatérielle situé dans la région l’Afrique du Nord, la Numidie a été le foyer de divers peuples…</p>
-  <div class="cf"><span class="cs">المصدر: <b>مستودع جامعي</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-7f202830-5472">افتح السجل</a></div></div>
+  <p class="cab">Depuis l’Antiquité la Numidie a fasciné les historiens, les archéologues et les linguistes par sa richesse culturelle ma</p>
+  <div class="cf"><span class="cs">المصدر: <b>université Mouloud Mammeri Faculté des sciences Humaines et sociales</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-7f202830-5472">افتح السجل</a></div></div>
 </article></div>
   
   <p style="margin-top:26px"><a class="btn bg bsm" href="../universities.html">كل الجامعات</a></p>
@@ -108,4 +108,18 @@
 <script src="../assets/js/page.js?v=19fb1a22c4" defer></script>
 <script type="module" src="../assets/js/counts.js?v=19fb1a22c4"></script>
 </body>
-</html>
+</html><script>
+(function(){
+  var b=document.getElementById('uniMore'); if(!b) return;
+  b.addEventListener('click', function(){
+    var n=b.getAttribute('data-next'); b.disabled=true; b.textContent='جارٍ التحميل…';
+    fetch('../data/uni/'+b.getAttribute('data-base')+'-'+n+'.json').then(function(r){return r.ok?r.json():null;}).then(function(items){
+      if(!items){ b.textContent='لا مزيد'; return; }
+      var box=document.getElementById('uniCards');
+      items.forEach(function(h){ var w=document.createElement('div'); w.innerHTML=h; if(w.firstElementChild) box.appendChild(w.firstElementChild); });
+      if(items.length<20){ b.parentNode.removeChild(b); return; }
+      b.setAttribute('data-next', String(Number(n)+1)); b.disabled=false; b.textContent='المزيد';
+    }).catch(function(){ b.disabled=false; b.textContent='المزيد'; });
+  });
+})();
+</script>

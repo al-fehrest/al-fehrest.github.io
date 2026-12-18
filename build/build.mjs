@@ -615,43 +615,74 @@ for (const t of topics) {
 let uniPages = 0;
 const UNI_RECS = new Map();
 for (const r of RECS) { const u = canonUni(r.university); if (!UNI_RECS.has(u)) UNI_RECS.set(u, []); UNI_RECS.get(u).push(r); }
+
+// صفحة الجامعة بتحمّل أول دفعة خفيفة بس، والباقي ملفات JSON صغيرة بتتضاف بزر «المزيد».
+const UNI_BATCH = 20;
+const uniCard = r => {
+  const topic = r.topicLinks && r.topicLinks[0] ? r.topicLinks[0].name : '';
+  const src = SOURCE_NAME[r.provider] || r.university || '';
+  const abs = r.abstract ? String(r.abstract).replace(/\s+/g, ' ').slice(0, 120) : '';
+  return `<article class="card">
+  <div class="ctop">
+    <h4 class="ct"><a href="../thesis.html?id=${encodeURIComponent(r.id)}" dir="auto">${esc(trim(r.title, 170))}</a></h4>
+    <div class="badges">${topic ? `<span class="b b-topic">${esc(topic)}</span>` : ''}${r.degLabel ? `<span class="b b-deg">${esc(r.degLabel)}</span>` : ''}<span class="b b-lang">${esc(r.langLabel || '')}</span></div>
+  </div>
+  <div class="cm">${r.author ? `<span class="a">${esc(trim(r.author, 46))}</span>` : ''}<span>${esc(canonUni(r.university))}</span>${r.year ? `<span>${esc(r.year)}</span>` : ''}</div>
+  ${abs ? `<p class="cab">${esc(abs)}</p>` : ''}
+  <div class="cf"><span class="cs">المصدر: <b>${esc(src)}</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=${encodeURIComponent(r.id)}">افتح السجل</a></div></div>
+</article>`;
+};
+const uniDir = path.join(ROOT, 'data', 'uni');
+fs.mkdirSync(uniDir, { recursive: true });
+const MORE_SCRIPT = `<script>
+(function(){
+  var b=document.getElementById('uniMore'); if(!b) return;
+  b.addEventListener('click', function(){
+    var n=b.getAttribute('data-next'); b.disabled=true; b.textContent='جارٍ التحميل…';
+    fetch('../data/uni/'+b.getAttribute('data-base')+'-'+n+'.json').then(function(r){return r.ok?r.json():null;}).then(function(items){
+      if(!items){ b.textContent='لا مزيد'; return; }
+      var box=document.getElementById('uniCards');
+      items.forEach(function(h){ var w=document.createElement('div'); w.innerHTML=h; if(w.firstElementChild) box.appendChild(w.firstElementChild); });
+      if(items.length<${UNI_BATCH}){ b.parentNode.removeChild(b); return; }
+      b.setAttribute('data-next', String(Number(n)+1)); b.disabled=false; b.textContent='المزيد';
+    }).catch(function(){ b.disabled=false; b.textContent='المزيد'; });
+  });
+})();
+</script>`;
 for (const [name, meta] of UNI_META) {
   const rows = orderRecords(UNI_RECS.get(name) || []);
-  const pages = Math.ceil(rows.length / PER_PAGE);
   const base = meta.url.replace(/\.html$/, '');
   const fileBase = base.replace(/^uni\//, '');
-  const hrefOf = n => (n === 1 ? `${fileBase}.html` : `${fileBase}-${n}.html`);
-  const absHrefOf = n => (n === 1 ? `${base}.html` : `${base}-${n}.html`);
   const yrs = rows.map(r => Number(r.year)).filter(y => y > 1900).sort((a, b) => a - b);
   const span = yrs.length ? `${yrs[0]}–${yrs[yrs.length - 1]}` : '';
-  for (let p = 1; p <= pages; p++) {
-    const chunk = rows.slice((p - 1) * PER_PAGE, p * PER_PAGE);
-    const file = p === 1 ? meta.url : `${base}-${p}.html`;
-    const canon = `${BASE}/${encodeURI(file)}`;
-    const title = p === 1 ? name : `${name} · صفحة ${num(p)}`;
-    const html = head({
-      title,
-      desc: `${num(rows.length)} رسالة جامعية من ${name}${p > 1 ? ` (صفحة ${num(p)})` : ''} في الفهرست، مع رابط مباشر لكل ملف من مستودع الجامعة.`,
-      canonical: canon, rel: '../',
-      jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name, inLanguage: 'ar', url: canon, isPartOf: { '@type': 'WebSite', name: 'الفهرست', url: BASE + '/' } }),
-      extra: (p > 1 ? `<link rel="prev" href="${BASE}/${encodeURI(absHrefOf(p - 1))}">` : '') + (p < pages ? `<link rel="next" href="${BASE}/${encodeURI(absHrefOf(p + 1))}">` : ''),
-    }) + header('../', 'universities.html') + `
+  const batches = Math.max(0, Math.ceil((rows.length - UNI_BATCH) / UNI_BATCH));
+  for (let b = 1; b <= batches; b++) {
+    const items = rows.slice(UNI_BATCH + (b - 1) * UNI_BATCH, UNI_BATCH + b * UNI_BATCH).map(uniCard);
+    write(`data/uni/${fileBase}-${b + 1}.json`, JSON.stringify(items));
+  }
+  const first = rows.slice(0, UNI_BATCH);
+  const canon = `${BASE}/${encodeURI(meta.url)}`;
+  const html = head({
+    title: name,
+    desc: `${num(rows.length)} رسالة جامعية من ${name} في الفهرست، مع رابط مباشر لكل ملف من مستودع الجامعة.`,
+    canonical: canon, rel: '../',
+    jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name, inLanguage: 'ar', url: canon, isPartOf: { '@type': 'WebSite', name: 'الفهرست', url: BASE + '/' } }),
+  }) + header('../', 'universities.html') + `
 <div class="phead"><div class="phead-in">
   <nav class="crumbs"><a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="../universities.html">الجامعات</a><span class="sep">/</span><strong>${esc(name)}</strong></nav>
   <h1>${esc(name)}</h1>
   <p>${num(rows.length)} رسالة جامعية من ${esc(name)} في الفهرست${span ? ` بين ${esc(span)}` : ''}. كل سجل يربطك بملف الرسالة على مستودع الجامعة.</p>
-  <div class="meta"><span><b>${num(rows.length)}</b> رسالة</span>${span ? `<span>${esc(span)}</span>` : ''}${pages > 1 ? `<span>صفحة ${num(p)} من ${num(pages)}</span>` : ''}</div>
+  <div class="meta"><span><b>${num(rows.length)}</b> رسالة</span>${span ? `<span>${esc(span)}</span>` : ''}<span>معروض ${num(first.length)}</span></div>
 </div></div>
 <main class="wrap">
-  <div class="sec cards">${chunk.map(r => recordCard(r, '../')).join('')}</div>
-  ${pager(p, pages, hrefOf)}
+  <div class="sec cards" id="uniCards">${first.map(uniCard).join('')}</div>
+  ${batches ? `<div class="more-wrap"><button class="res-more" id="uniMore" type="button" data-base="${esc(fileBase)}" data-next="2">المزيد</button></div>` : ''}
   <p style="margin-top:26px"><a class="btn bg bsm" href="../universities.html">كل الجامعات</a></p>
 </main>
-` + footer('../', 'universities.html');
-    write(file, html);
-    uniPages++;
-    pageUrls.push([file, '0.6']);
-  }
+` + footer('../', 'universities.html') + MORE_SCRIPT;
+  write(meta.url, html);
+  uniPages++;
+  pageUrls.push([meta.url, '0.6']);
 }
 
 /* ---------- إعادة تلبيس صفحات السجلات المكتوبة بإيد (book/article/patent) ---------- */

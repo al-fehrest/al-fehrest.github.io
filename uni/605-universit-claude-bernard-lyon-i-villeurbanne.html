@@ -45,33 +45,33 @@
   <nav class="crumbs"><a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="../universities.html">الجامعات</a><span class="sep">/</span><strong>Université Claude Bernard - Lyon I, Villeurbanne</strong></nav>
   <h1>Université Claude Bernard - Lyon I, Villeurbanne</h1>
   <p>3 رسالة جامعية من Université Claude Bernard - Lyon I, Villeurbanne في الفهرست بين 1989–1991. كل سجل يربطك بملف الرسالة على مستودع الجامعة.</p>
-  <div class="meta"><span><b>3</b> رسالة</span><span>1989–1991</span></div>
+  <div class="meta"><span><b>3</b> رسالة</span><span>1989–1991</span><span>معروض 3</span></div>
 </div></div>
 <main class="wrap">
-  <div class="sec cards"><article class="card">
+  <div class="sec cards" id="uniCards"><article class="card">
   <div class="ctop">
     <h4 class="ct"><a href="../thesis.html?id=toubkal-83bd8668d406acb74e0c" dir="auto">Etude de la collision d&#39;ions Arq+ (q = 5 à 9) sur H₂ et He par spectroscopie optique</a></h4>
     <div class="badges"><span class="b b-topic">مواضيع أخرى</span><span class="b b-lang">الفرنسية</span></div>
   </div>
   <div class="cm"><span class="a">El Motassadeq, Ahmed</span><span>Université Claude Bernard - Lyon I, Villeurbanne</span><span>1991</span></div>
   
-  <div class="cf"><span class="cs">المصدر: <b>مستودع جامعي</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=toubkal-83bd8668d406acb74e0c">افتح السجل</a></div></div>
+  <div class="cf"><span class="cs">المصدر: <b>Université Claude Bernard - Lyon I, Villeurbanne</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=toubkal-83bd8668d406acb74e0c">افتح السجل</a></div></div>
 </article><article class="card">
   <div class="ctop">
     <h4 class="ct"><a href="../thesis.html?id=toubkal-57095876ee8c73733918" dir="auto">Nucléation et croissance de la glace dans l&#39;électrolyte LiCl, RH₂O, R &gt; 6 défini comme un millieu hétérogène composé de microdomaines d&#39;&quot;eau&quot; et de LiCl, 6H₂O</a></h4>
     <div class="badges"><span class="b b-topic">مواضيع أخرى</span><span class="b b-lang">الفرنسية</span></div>
   </div>
   <div class="cm"><span class="a">El Hachadi, Ahmed</span><span>Université Claude Bernard - Lyon I, Villeurbanne</span><span>1991</span></div>
-  <p class="cab">La thèse que je présente à l’Université Claude Bernard concerne les propriétés des solutions aqueuses d’électrolytes LiCl, RH₂O et leur aptitude à vitrifier. Nous avons tout d’abord synthétisé et discuté les propriétés des LiCl, R…</p>
-  <div class="cf"><span class="cs">المصدر: <b>مستودع جامعي</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=toubkal-57095876ee8c73733918">افتح السجل</a></div></div>
+  <p class="cab">La thèse que je présente à l’Université Claude Bernard concerne les propriétés des solutions aqueuses d’électrolytes LiC</p>
+  <div class="cf"><span class="cs">المصدر: <b>Université Claude Bernard - Lyon I, Villeurbanne</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=toubkal-57095876ee8c73733918">افتح السجل</a></div></div>
 </article><article class="card">
   <div class="ctop">
     <h4 class="ct"><a href="../thesis.html?id=toubkal-42ee265c3c8d55e67fd8" dir="auto">Moments nucléaire des isotopes de l’yttrium et relaxation de 89Ym</a></h4>
     <div class="badges"><span class="b b-topic">مواضيع أخرى</span><span class="b b-lang">الفرنسية</span></div>
   </div>
   <div class="cm"><span class="a">Fahad, Mohammed</span><span>Université Claude Bernard - Lyon I, Villeurbanne</span><span>1989</span></div>
-  <p class="cab">Ce travail porte sur l’étude des noyaux de l’yttrium à proximité des couches fermées (Z=40, N=40, 50), en utilisant l’orientation nucléaire à très basse température. L’yttrium s’oxyde facilement et présente une faible solubilité d…</p>
-  <div class="cf"><span class="cs">المصدر: <b>مستودع جامعي</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=toubkal-42ee265c3c8d55e67fd8">افتح السجل</a></div></div>
+  <p class="cab">Ce travail porte sur l’étude des noyaux de l’yttrium à proximité des couches fermées (Z=40, N=40, 50), en utilisant l’or</p>
+  <div class="cf"><span class="cs">المصدر: <b>Université Claude Bernard - Lyon I, Villeurbanne</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=toubkal-42ee265c3c8d55e67fd8">افتح السجل</a></div></div>
 </article></div>
   
   <p style="margin-top:26px"><a class="btn bg bsm" href="../universities.html">كل الجامعات</a></p>
@@ -116,4 +116,18 @@
 <script src="../assets/js/page.js?v=19fb1a22c4" defer></script>
 <script type="module" src="../assets/js/counts.js?v=19fb1a22c4"></script>
 </body>
-</html>
+</html><script>
+(function(){
+  var b=document.getElementById('uniMore'); if(!b) return;
+  b.addEventListener('click', function(){
+    var n=b.getAttribute('data-next'); b.disabled=true; b.textContent='جارٍ التحميل…';
+    fetch('../data/uni/'+b.getAttribute('data-base')+'-'+n+'.json').then(function(r){return r.ok?r.json():null;}).then(function(items){
+      if(!items){ b.textContent='لا مزيد'; return; }
+      var box=document.getElementById('uniCards');
+      items.forEach(function(h){ var w=document.createElement('div'); w.innerHTML=h; if(w.firstElementChild) box.appendChild(w.firstElementChild); });
+      if(items.length<20){ b.parentNode.removeChild(b); return; }
+      b.setAttribute('data-next', String(Number(n)+1)); b.disabled=false; b.textContent='المزيد';
+    }).catch(function(){ b.disabled=false; b.textContent='المزيد'; });
+  });
+})();
+</script>

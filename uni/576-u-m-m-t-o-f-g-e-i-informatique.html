@@ -45,33 +45,33 @@
   <nav class="crumbs"><a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="../universities.html">الجامعات</a><span class="sep">/</span><strong>U.M.M.T.O.-F.G.E.I.-INFORMATIQUE</strong></nav>
   <h1>U.M.M.T.O.-F.G.E.I.-INFORMATIQUE</h1>
   <p>3 رسالة جامعية من U.M.M.T.O.-F.G.E.I.-INFORMATIQUE في الفهرست بين 2025–2025. كل سجل يربطك بملف الرسالة على مستودع الجامعة.</p>
-  <div class="meta"><span><b>3</b> رسالة</span><span>2025–2025</span></div>
+  <div class="meta"><span><b>3</b> رسالة</span><span>2025–2025</span><span>معروض 3</span></div>
 </div></div>
 <main class="wrap">
-  <div class="sec cards"><article class="card">
+  <div class="sec cards" id="uniCards"><article class="card">
   <div class="ctop">
     <h4 class="ct"><a href="../thesis.html?id=mx-74c3a857-69" dir="auto">Combination of ontologies with NLP and machine learning techniques for a question-answering system: application to disciplinary e-tutoring</a></h4>
     <div class="badges"><span class="b b-topic">مواضيع أخرى</span><span class="b b-deg">ماجستير</span><span class="b b-lang">الإنجليزية</span></div>
   </div>
   <div class="cm"><span class="a">ABDOUNE Rosana</span><span>U.M.M.T.O.-F.G.E.I.-INFORMATIQUE</span><span>2025</span></div>
-  <p class="cab">The rapid advancements in digital technologies and the widespread adoption of the Internet have profoundly reshaped education and learning. Online learning (e-learning) has emerged as a key alternative to traditional education, br…</p>
-  <div class="cf"><span class="cs">المصدر: <b>مستودع جامعي</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-74c3a857-69">افتح السجل</a></div></div>
+  <p class="cab">The rapid advancements in digital technologies and the widespread adoption of the Internet have profoundly reshaped educ</p>
+  <div class="cf"><span class="cs">المصدر: <b>U.M.M.T.O.-F.G.E.I.-INFORMATIQUE</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-74c3a857-69">افتح السجل</a></div></div>
 </article><article class="card">
   <div class="ctop">
     <h4 class="ct"><a href="../thesis.html?id=mx-a5b06dd7-5476" dir="auto">Protocole de routage léger et efficace en énergie pour les réseaux IoT</a></h4>
     <div class="badges"><span class="b b-topic">مواضيع أخرى</span><span class="b b-deg">ماجستير</span><span class="b b-lang">الفرنسية</span></div>
   </div>
   <div class="cm"><span class="a">Mokrani Sabrina</span><span>U.M.M.T.O.-F.G.E.I.-INFORMATIQUE</span><span>2025</span></div>
-  <p class="cab">L’essor de l’Internet des objets a permis une croissance exponentielle du nombre de dispositifs interconnectés, ce qui a entraîné des défis en matière de connectivité, de consommation énergétique et de gestion du routage. Le proto…</p>
-  <div class="cf"><span class="cs">المصدر: <b>مستودع جامعي</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-a5b06dd7-5476">افتح السجل</a></div></div>
+  <p class="cab">L’essor de l’Internet des objets a permis une croissance exponentielle du nombre de dispositifs interconnectés, ce qui a</p>
+  <div class="cf"><span class="cs">المصدر: <b>U.M.M.T.O.-F.G.E.I.-INFORMATIQUE</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-a5b06dd7-5476">افتح السجل</a></div></div>
 </article><article class="card">
   <div class="ctop">
     <h4 class="ct"><a href="../thesis.html?id=mx-74c3a857-64" dir="auto">Semi-Supervised Plant Leaf Segmentation with Regional Image Ranking and Deep Learning</a></h4>
     <div class="badges"><span class="b b-topic">مواضيع أخرى</span><span class="b b-deg">ماجستير</span><span class="b b-lang">الإنجليزية</span></div>
   </div>
   <div class="cm"><span class="a">ADADA L’yasmine</span><span>U.M.M.T.O.-F.G.E.I.-INFORMATIQUE</span><span>2025</span></div>
-  <p class="cab">Accurate leaf segmentation is a critical task in plant biology and agriculture, enabling applications such as plant species recognition, disease detection, and health monitoring. However, segmenting leaves in natural environments…</p>
-  <div class="cf"><span class="cs">المصدر: <b>مستودع جامعي</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-74c3a857-64">افتح السجل</a></div></div>
+  <p class="cab">Accurate leaf segmentation is a critical task in plant biology and agriculture, enabling applications such as plant spec</p>
+  <div class="cf"><span class="cs">المصدر: <b>U.M.M.T.O.-F.G.E.I.-INFORMATIQUE</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-74c3a857-64">افتح السجل</a></div></div>
 </article></div>
   
   <p style="margin-top:26px"><a class="btn bg bsm" href="../universities.html">كل الجامعات</a></p>
@@ -116,4 +116,18 @@
 <script src="../assets/js/page.js?v=19fb1a22c4" defer></script>
 <script type="module" src="../assets/js/counts.js?v=19fb1a22c4"></script>
 </body>
-</html>
+</html><script>
+(function(){
+  var b=document.getElementById('uniMore'); if(!b) return;
+  b.addEventListener('click', function(){
+    var n=b.getAttribute('data-next'); b.disabled=true; b.textContent='جارٍ التحميل…';
+    fetch('../data/uni/'+b.getAttribute('data-base')+'-'+n+'.json').then(function(r){return r.ok?r.json():null;}).then(function(items){
+      if(!items){ b.textContent='لا مزيد'; return; }
+      var box=document.getElementById('uniCards');
+      items.forEach(function(h){ var w=document.createElement('div'); w.innerHTML=h; if(w.firstElementChild) box.appendChild(w.firstElementChild); });
+      if(items.length<20){ b.parentNode.removeChild(b); return; }
+      b.setAttribute('data-next', String(Number(n)+1)); b.disabled=false; b.textContent='المزيد';
+    }).catch(function(){ b.disabled=false; b.textContent='المزيد'; });
+  });
+})();
+</script>

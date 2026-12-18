@@ -45,33 +45,33 @@
   <nav class="crumbs"><a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="../universities.html">الجامعات</a><span class="sep">/</span><strong>UNIVERSITÉ FERHAT ABBAS  SÉTIF-1 FACULTÉ DES SCIENCES</strong></nav>
   <h1>UNIVERSITÉ FERHAT ABBAS  SÉTIF-1 FACULTÉ DES SCIENCES</h1>
   <p>3 رسالة جامعية من UNIVERSITÉ FERHAT ABBAS  SÉTIF-1 FACULTÉ DES SCIENCES في الفهرست بين 2023–2023. كل سجل يربطك بملف الرسالة على مستودع الجامعة.</p>
-  <div class="meta"><span><b>3</b> رسالة</span><span>2023–2023</span></div>
+  <div class="meta"><span><b>3</b> رسالة</span><span>2023–2023</span><span>معروض 3</span></div>
 </div></div>
 <main class="wrap">
-  <div class="sec cards"><article class="card">
+  <div class="sec cards" id="uniCards"><article class="card">
   <div class="ctop">
     <h4 class="ct"><a href="../thesis.html?id=mx-90bb4f66-466" dir="auto">Analyse variationnelle et asymptotique de différents problèmes aux limites avec frottement et à émoire dans des domaines minces</a></h4>
     <div class="badges"><span class="b b-topic">مواضيع أخرى</span><span class="b b-lang">الفرنسية</span></div>
   </div>
   <div class="cm"><span class="a">DERGUINE. Mustafa</span><span>UNIVERSITÉ FERHAT ABBAS  SÉTIF-1 FACULTÉ DES SCIENCES</span><span>2023</span></div>
-  <p class="cab">In this research thesis, we are interested in the study of the variational and asymptotic analysis of two boundary problems associated with viscoelastic bodies, with nonlinear friction conditions, of Tresca type and with short or…</p>
-  <div class="cf"><span class="cs">المصدر: <b>مستودع جامعة سطيف</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-90bb4f66-466">افتح السجل</a></div></div>
+  <p class="cab">In this research thesis, we are interested in the study of the variational and asymptotic analysis of two boundary probl</p>
+  <div class="cf"><span class="cs">المصدر: <b>UNIVERSITÉ FERHAT ABBAS  SÉTIF-1 FACULTÉ DES SCIENCES</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-90bb4f66-466">افتح السجل</a></div></div>
 </article><article class="card">
   <div class="ctop">
     <h4 class="ct"><a href="../thesis.html?id=mx-90bb4f66-268" dir="auto">Complementarity Problems And Interior- Point Methods</a></h4>
     <div class="badges"><span class="b b-topic">مواضيع أخرى</span><span class="b b-lang">الإنجليزية</span></div>
   </div>
   <div class="cm"><span class="a">GRIMES , Welid</span><span>UNIVERSITÉ FERHAT ABBAS  SÉTIF-1 FACULTÉ DES SCIENCES</span><span>2023</span></div>
-  <p class="cab">In this thesis, we have proposed some path-following interior-point algorithms for solving complementarity problems (linear and nonlinear), for this purpose, we have concentrated on the computing of classical and new Newton’s sear…</p>
-  <div class="cf"><span class="cs">المصدر: <b>مستودع جامعة سطيف</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-90bb4f66-268">افتح السجل</a></div></div>
+  <p class="cab">In this thesis, we have proposed some path-following interior-point algorithms for solving complementarity problems (lin</p>
+  <div class="cf"><span class="cs">المصدر: <b>UNIVERSITÉ FERHAT ABBAS  SÉTIF-1 FACULTÉ DES SCIENCES</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-90bb4f66-268">افتح السجل</a></div></div>
 </article><article class="card">
   <div class="ctop">
     <h4 class="ct"><a href="../thesis.html?id=mx-90bb4f66-3958" dir="auto">Élaboration sous vide et investigations de propriétés physiques de films minces ferromagnétiques de Permalloy</a></h4>
     <div class="badges"><span class="b b-topic">مواضيع أخرى</span><span class="b b-lang">الفرنسية</span></div>
   </div>
   <div class="cm"><span class="a">CHERRAD , Ounissa</span><span>UNIVERSITÉ FERHAT ABBAS  SÉTIF-1 FACULTÉ DES SCIENCES</span><span>2023</span></div>
-  <p class="cab">The thermally evaporated Permalloy Ni80Fe20 (Py) thin films on two different substrates, GaAs (100) and Si(100), with different thickness, are studied in this work. The effect of Py thickness on their physical properties is examin…</p>
-  <div class="cf"><span class="cs">المصدر: <b>مستودع جامعة سطيف</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-90bb4f66-3958">افتح السجل</a></div></div>
+  <p class="cab">The thermally evaporated Permalloy Ni80Fe20 (Py) thin films on two different substrates, GaAs (100) and Si(100), with di</p>
+  <div class="cf"><span class="cs">المصدر: <b>UNIVERSITÉ FERHAT ABBAS  SÉTIF-1 FACULTÉ DES SCIENCES</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=mx-90bb4f66-3958">افتح السجل</a></div></div>
 </article></div>
   
   <p style="margin-top:26px"><a class="btn bg bsm" href="../universities.html">كل الجامعات</a></p>
@@ -116,4 +116,18 @@
 <script src="../assets/js/page.js?v=19fb1a22c4" defer></script>
 <script type="module" src="../assets/js/counts.js?v=19fb1a22c4"></script>
 </body>
-</html>
+</html><script>
+(function(){
+  var b=document.getElementById('uniMore'); if(!b) return;
+  b.addEventListener('click', function(){
+    var n=b.getAttribute('data-next'); b.disabled=true; b.textContent='جارٍ التحميل…';
+    fetch('../data/uni/'+b.getAttribute('data-base')+'-'+n+'.json').then(function(r){return r.ok?r.json():null;}).then(function(items){
+      if(!items){ b.textContent='لا مزيد'; return; }
+      var box=document.getElementById('uniCards');
+      items.forEach(function(h){ var w=document.createElement('div'); w.innerHTML=h; if(w.firstElementChild) box.appendChild(w.firstElementChild); });
+      if(items.length<20){ b.parentNode.removeChild(b); return; }
+      b.setAttribute('data-next', String(Number(n)+1)); b.disabled=false; b.textContent='المزيد';
+    }).catch(function(){ b.disabled=false; b.textContent='المزيد'; });
+  });
+})();
+</script>

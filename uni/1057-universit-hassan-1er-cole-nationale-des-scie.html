@@ -45,17 +45,17 @@
   <nav class="crumbs"><a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="../universities.html">الجامعات</a><span class="sep">/</span><strong>Université Hassan 1er, École Nationale des Sciences Appliquées de Berrechid</strong></nav>
   <h1>Université Hassan 1er, École Nationale des Sciences Appliquées de Berrechid</h1>
   <p>1 رسالة جامعية من Université Hassan 1er, École Nationale des Sciences Appliquées de Berrechid في الفهرست بين 2022–2022. كل سجل يربطك بملف الرسالة على مستودع الجامعة.</p>
-  <div class="meta"><span><b>1</b> رسالة</span><span>2022–2022</span></div>
+  <div class="meta"><span><b>1</b> رسالة</span><span>2022–2022</span><span>معروض 1</span></div>
 </div></div>
 <main class="wrap">
-  <div class="sec cards"><article class="card">
+  <div class="sec cards" id="uniCards"><article class="card">
   <div class="ctop">
     <h4 class="ct"><a href="../thesis.html?id=toubkal-a75b374fb303db61" dir="auto">Nouvelles Stratégies de Commande Avancée pour l&#39;Emulation et l&#39;Optimisation de l&#39;Energie Solaire Photovoltaïque</a></h4>
     <div class="badges"><span class="b b-deg">دكتوراه</span><span class="b b-lang">الفرنسية</span></div>
   </div>
   <div class="cm"><span class="a">Mustapha ALAOUI</span><span>Université Hassan 1er, École Nationale des Sciences Appliquées de Berrechid</span><span>2022</span></div>
-  <p class="cab">Dans la perspective de minimiser les émissions de gaz à effet de serre et de contribuer fortement à l&#39;atténuation du changement climatique, de nombreux chercheurs et scientifiques se sont ingéniés à améliorer la recherche et le dé…</p>
-  <div class="cf"><span class="cs">المصدر: <b>مستودع جامعي</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=toubkal-a75b374fb303db61">افتح السجل</a></div></div>
+  <p class="cab">Dans la perspective de minimiser les émissions de gaz à effet de serre et de contribuer fortement à l&#39;atténuation du cha</p>
+  <div class="cf"><span class="cs">المصدر: <b>Université Hassan 1er, École Nationale des Sciences Appliquées de Berrechid</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=toubkal-a75b374fb303db61">افتح السجل</a></div></div>
 </article></div>
   
   <p style="margin-top:26px"><a class="btn bg bsm" href="../universities.html">كل الجامعات</a></p>
@@ -100,4 +100,18 @@
 <script src="../assets/js/page.js?v=19fb1a22c4" defer></script>
 <script type="module" src="../assets/js/counts.js?v=19fb1a22c4"></script>
 </body>
-</html>
+</html><script>
+(function(){
+  var b=document.getElementById('uniMore'); if(!b) return;
+  b.addEventListener('click', function(){
+    var n=b.getAttribute('data-next'); b.disabled=true; b.textContent='جارٍ التحميل…';
+    fetch('../data/uni/'+b.getAttribute('data-base')+'-'+n+'.json').then(function(r){return r.ok?r.json():null;}).then(function(items){
+      if(!items){ b.textContent='لا مزيد'; return; }
+      var box=document.getElementById('uniCards');
+      items.forEach(function(h){ var w=document.createElement('div'); w.innerHTML=h; if(w.firstElementChild) box.appendChild(w.firstElementChild); });
+      if(items.length<20){ b.parentNode.removeChild(b); return; }
+      b.setAttribute('data-next', String(Number(n)+1)); b.disabled=false; b.textContent='المزيد';
+    }).catch(function(){ b.disabled=false; b.textContent='المزيد'; });
+  });
+})();
+</script>
