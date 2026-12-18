@@ -192,6 +192,44 @@ def load_new():
                 'file_type': d.get('file_type') or '',
                 'abstract': d.get('abstract') or '',
             })
+    # 1هـ) ماسترز الرسائل المحصودة (asu / مصر / AUB / النجاح / تلمسان) مع file_type
+    import glob as _g2
+    for mpath in sorted(_g2.glob('/downloads/asu_master*.json') + _g2.glob('/downloads/all_theses_master*.json')
+                        + _g2.glob('/downloads/aub_master*.json') + _g2.glob('/downloads/najah_master*.json')
+                        + _g2.glob('/downloads/tlemcen_master*.json')):
+        try:
+            mdata = json.load(open(mpath, encoding='utf-8'))
+        except Exception:
+            continue
+        if isinstance(mdata, dict):
+            mdata = mdata.get('records') or []
+        if not isinstance(mdata, list):
+            continue
+        for i, d in enumerate(mdata):
+            if not isinstance(d, dict):
+                continue
+            title = (d.get('title') or '').strip()
+            pdf = (d.get('pdf') or d.get('pdf_url') or '').strip()
+            if not title or not pdf.startswith('http'):
+                continue
+            pub = (d.get('publisher') or '').strip()
+            yr = str(d.get('year') or '')
+            recs.append({
+                'id': 'mx-' + _os.path.basename(mpath).split('-')[-1].split('.')[0] + '-' + str(i + 1),
+                'title': title, 'title_en': d.get('title_en') or '',
+                'author': d.get('author') or '', 'supervisors': [],
+                'year': int(yr) if yr.isdigit() else None,
+                'degree': ('phd' if 'ph' in str(d.get('degree') or '').lower() else ('ma' if d.get('degree') else '')),
+                'language': d.get('language') or ('ar' if AR.search(title) else 'en'),
+                'university': pub, 'country': 'مصر', 'college': d.get('dept') or '',
+                'subjects': [], 'url': d.get('record_url') or '',
+                'download': pdf, 'format': 'application/pdf', 'size_kb': 0,
+                'source': d.get('source') or _os.path.basename(mpath).split('_')[0],
+                'topic': topic_of(d.get('dept') or ''),
+                'pages': str(d.get('pages') or ''),
+                'file_type': d.get('file_type') or '',
+                'abstract': d.get('abstract') or '',
+            })
     # 2) JSON بنها وهندسة القاهرة
     for path, pref in (('/downloads/benha_fart_1-a3b28165.json', 'benha-fart'),
                        ('/downloads/eece_new_1-a149f1a6.json', 'eece'),
