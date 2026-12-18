@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F3EA">
+<title>الكشاف · اسأل فهرس الرسائل الجامعية</title>
+<meta name="description" content="الكشاف: سؤال بلغة عادية عن الرسائل الجامعية والأبحاث، وإجابة عربية كل جملة فيها مسنودة بمقتطف حرفي من سجل موجود في الفهرس.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/plex-ar-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/kufi-ar.woff2" crossorigin>
+<link rel="stylesheet" href="assets/kashshaf.css?v=20261219d">
+</head>
+<body>
+
+<a class="skip" href="#q">تخطَّ إلى خانة السؤال</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./index.html" aria-label="الكشاف">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 4.3 4.3"/><path d="M8.2 10.5h4.6M10.5 8.2v4.6"/>
+        </svg>
+      </span>
+      <span class="brand-txt"><strong>الكشاف</strong><small>من الفهرست</small></span>
+    </a>
+
+    <nav class="top-nav" aria-label="التنقل">
+      <a href="https://osamafwz.github.io/alfihrist/">الفهرست</a>
+      <a href="https://osamafwz.github.io/alfihrist/theses.html">الرسائل</a>
+      <a href="https://osamafwz.github.io/alfihrist/about.html">عن الفهرست</a>
+    </nav>
+
+    <div class="top-act">
+      <span class="demo-flag" id="demoFlag" hidden title="النتائج من ملف نموذجي، لا من الفهرس بعد">وضع تجريبي</span>
+      <button class="btn ghost" id="openLibrary" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h5"/></svg>
+        <span>مكتبتي</span>
+        <b class="lib-count" id="libCount" hidden>0</b>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="ask" id="askZone" aria-labelledby="askTitle">
+    <div class="ask-in">
+      <div class="hero-badge">من الفهرست</div>
+      <h1 id="askTitle">الكشاف</h1>
+      <p class="lede">اسأل بالعربية، وخُذ إجابة كل جملة فيها موثّقة بسجل من الفهرس</p>
+
+      <form class="ask-form" id="askForm" role="search">
+        <div class="field" id="field">
+          <label class="sr" for="q">سؤالك</label>
+          <textarea id="q" name="q" rows="2" dir="auto" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="500" aria-describedby="qCount"
+            placeholder="اكتب سؤالك هنا"></textarea>
+          <button class="send" id="sendBtn" type="submit" aria-label="اسأل الكشاف">
+            <span class="sr">اسأل</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+          </button>
+        </div>
+
+        <div class="ask-tools">
+          <button class="chip filt" id="openFilters" type="button" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            <span>الفلاتر</span>
+            <b class="filt-count" id="filtCount" hidden>0</b>
+          </button>
+          <span class="ask-hint" id="askHint">Enter للسؤال · Shift+Enter لسطر جديد</span>
+          <span class="counter" id="qCount" hidden aria-live="off">0 / 500</span>
+        </div>
+
+        <div class="active-filters" id="activeFilters" hidden></div>
+
+        <div class="examples" id="examples">
+          <span>جرّب:</span>
+          <button type="button" data-example="أثر التعليم الإلكتروني على تحصيل طلبة الجامعات">أثر التعليم الإلكتروني على التحصيل</button>
+          <button type="button" data-example="التعليم عن بعد في الجامعات العربية">التعليم عن بعد في الجامعات</button>
+          <button type="button" data-example="التعلم الإلكتروني والتقييم الجامعي">التعلم الإلكتروني والتقييم</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="result" id="result" hidden aria-labelledby="threadTitle">
+    <div class="qbar">
+      <div class="qbar-in">
+        <div class="qbar-q">
+          <span class="qbar-label">محادثة</span>
+          <h2 id="threadTitle" dir="auto">سؤال جديد</h2>
+        </div>
+        <div class="qbar-act">
+          <button class="btn ghost sm" id="newAsk" type="button">سؤال جديد</button>
+          <button class="btn ghost sm" id="qFilters" type="button" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            <span>الفلاتر</span>
+          </button>
+          <button class="btn ghost sm" id="openExport" type="button" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span>تصدير</span>
+          </button>
+          <button class="btn solid sm" id="saveThread" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+            <span>احفظ</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="thread" id="thread" aria-live="polite"></div>
+
+    <form class="follow" id="followForm" autocomplete="off">
+      <div class="field">
+        <label class="sr" for="fq">كمّل السؤال</label>
+        <textarea id="fq" rows="1" dir="auto" enterkeyhint="send" spellcheck="false" maxlength="500" placeholder="كمّل السؤال في نفس المحادثة…"></textarea>
+        <button class="send" id="followSend" type="submit" aria-label="أرسل">
+          <span class="sr">أرسل</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+      </div>
+      <p class="follow-hint">السؤال الجديد يروح للمحرك مع آخر ٣ أسئلة وسياقها (<code>history</code>)، والمحادثة تتحفظ في المتصفح.<span class="counter" id="fqCount" hidden></span></p>
+    </form>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="aboutT">
+    <h2 id="aboutT">كيف يعمل الكشاف</h2>
+    <div class="about-grid">
+      <div><h4>بحث واحد، لغتان</h4><p>السؤال الواحد يتحوّل إلى بحث في فهرسنا العربي وفي المصادر الإنجليزية في الوقت نفسه، وتُدمج النتائج في ترتيب واحد.</p></div>
+      <div><h4>لا جملة بلا دليل</h4><p>كل جملة في الإجابة لها استشهاد بسجل موجود، والمقتطف المعروض هو نص السجل بالحرف، لا صياغة من عندنا.</p></div>
+      <div><h4>الملف من مصدره</h4><p>الفهرست لا يستضيف الملفات. كل سجل له رابط للمصدر الأصلي، والتحميل يتم من هناك.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>© الفهرست — الكشاف</span>
+    <span class="foot-sep" aria-hidden="true">·</span>
+    <span>بدون تسجيل · بدون إعلانات · بدون بيع بيانات</span>
+  </div>
+</footer>
+
+<!-- ===== فلاتر ===== -->
+<dialog class="sheet" id="filtersDlg" aria-labelledby="filtersT">
+  <form method="dialog" class="sheet-in">
+    <header class="sheet-head">
+      <h2 id="filtersT">الفلاتر</h2>
+      <button class="icon-btn" value="cancel" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet-body">
+      <fieldset class="f-group">
+        <legend>اللغة</legend>
+        <div class="seg" role="radiogroup" id="fLang">
+          <label><input type="radio" name="lang" value="all" checked><span>الكل</span></label>
+          <label><input type="radio" name="lang" value="ar"><span>عربي</span></label>
+          <label><input type="radio" name="lang" value="en"><span>إنجليزي</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="f-group">
+        <legend>سنة النشر</legend>
+        <div class="range">
+          <label>من <input type="text" id="fYearFrom" inputmode="numeric" autocomplete="off" placeholder="1990"></label>
+          <span aria-hidden="true">—</span>
+          <label>إلى <input type="text" id="fYearTo" inputmode="numeric" autocomplete="off" placeholder="2026"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="f-group">
+        <legend>الدرجة</legend>
+        <div class="checks" id="fDegree">
+          <label><input type="checkbox" value="ماجستير"><span>ماجستير</span></label>
+          <label><input type="checkbox" value="دكتوراه"><span>دكتوراه</span></label>
+          <label><input type="checkbox" value="أخرى"><span>أخرى</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="f-group">
+        <legend>الجامعة أو الجهة</legend>
+        <input class="text-in" type="text" id="fUni" list="uniList" autocomplete="off" placeholder="اكتب اسم جامعة…">
+        <datalist id="uniList"></datalist>
+      </fieldset>
+    </div>
+    <footer class="sheet-foot">
+      <button class="btn ghost" type="button" id="clearFilters">مسح الفلاتر</button>
+      <button class="btn solid" type="button" id="applyFilters">تطبيق</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- ===== السجل ===== -->
+<dialog class="drawer" id="sourceDlg" aria-labelledby="srcTitle">
+  <div class="drawer-in">
+    <header class="sheet-head">
+      <span class="src-badge" id="srcBadge">1</span>
+      <button class="icon-btn" id="closeSource" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body" id="srcBody"></div>
+    <footer class="drawer-foot" id="srcFoot"></footer>
+  </div>
+</dialog>
+
+<!-- ===== التصدير ===== -->
+<dialog class="modal" id="exportDlg" aria-labelledby="exportT">
+  <div class="modal-in">
+    <header class="sheet-head">
+      <h2 id="exportT">تصدير المراجع</h2>
+      <button class="icon-btn" id="closeExport" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <p class="modal-note" id="exportNote">سيُصدَّر كل المصادر الظاهرة (<b>0</b>) بالصيغة اللي تختارها.</p>
+    <div class="export-list">
+      <button type="button" data-format="apa"><b>APA 7</b><span>الأشهر في العلوم الاجتماعية والتربوية</span></button>
+      <button type="button" data-format="mla"><b>MLA 9</b><span>للأدب والعلوم الإنسانية</span></button>
+      <button type="button" data-format="chicago"><b>Chicago 17</b><span>نظام الحواشي والمراجع</span></button>
+      <button type="button" data-format="ris"><b>RIS</b><span>ملف بيقرأه Zotero و EndNote و Mendeley</span></button>
+      <button type="button" data-format="csv"><b>CSV</b><span>جدول يفتح في Excel و Google Sheets</span></button>
+      <button type="button" data-format="txt"><b>نص عادي</b><span>قائمة مرقّمة للنسخ السريع</span></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ===== المكتبة ===== -->
+<dialog class="drawer" id="libraryDlg" aria-labelledby="libT">
+  <div class="drawer-in">
+    <header class="sheet-head">
+      <h2 id="libT">مكتبتي</h2>
+      <button class="icon-btn" id="closeLibrary" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="lib-bar">
+      <button class="btn ghost sm" id="newCollection" type="button">مجموعة جديدة</button>
+      <span class="lib-note">محفوظة في هذا المتصفح فقط</span>
+    </div>
+    <div class="drawer-body" id="libBody"></div>
+  </div>
+</dialog>
+
+<!-- ===== حفظ ===== -->
+<dialog class="modal" id="saveDlg" aria-labelledby="saveT">
+  <form method="dialog" class="modal-in">
+    <header class="sheet-head">
+      <h2 id="saveT">احفظ في المكتبة</h2>
+      <button class="icon-btn" value="cancel" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <label class="fld">المجموعة
+      <select id="saveCollection"></select>
+    </label>
+    <label class="fld">عنوان للمحفوظ
+      <input type="text" id="saveTitle" class="text-in" maxlength="120">
+    </label>
+    <footer class="sheet-foot">
+      <button class="btn ghost" value="cancel">إلغاء</button>
+      <button class="btn solid" id="confirmSave" value="ok">احفظ</button>
+    </footer>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="assets/app.js?v=20261219d"></script>
+</body>
+</html>
