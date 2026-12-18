@@ -249,6 +249,32 @@ def load_new():
                 'pages': (r.get('عدد الصفحات') or '').strip(),
                 'file_type': 'full',
             })
+    # 1ح) AUC — ملفات PDF كاملة متحققة (بقية السجلات صور، مش PDF)
+    import glob as _g5
+    for apath in sorted(_g5.glob('/downloads/auc_full_pdfs*.csv')):
+        try:
+            arows = list(csv.DictReader(open(apath, encoding='utf-8-sig')))
+        except Exception:
+            continue
+        for i, r in enumerate(arows):
+            title = (r.get('title') or '').strip()
+            pdf = (r.get('url') or '').strip()
+            if not title or not pdf.startswith('http'):
+                continue
+            if (r.get('verdict') or '').strip() and (r.get('verdict') or '').strip().lower() not in ('pdf', 'full', 'ok'):
+                continue
+            yr = (r.get('date') or '')[:4]
+            recs.append({
+                'id': 'auc-' + _os.path.basename(apath).split('-')[-1].split('.')[0] + '-' + str(i + 1),
+                'title': title, 'title_en': title, 'author': '', 'supervisors': [],
+                'year': int(yr) if yr.isdigit() else None, 'degree': '',
+                'language': 'ar' if AR.search(title) else 'en',
+                'university': 'الجامعة الأمريكية بالقاهرة', 'country': 'مصر',
+                'college': (r.get('collection') or '').strip(), 'subjects': [],
+                'url': pdf, 'download': pdf, 'format': 'application/pdf', 'size_kb': 0,
+                'source': 'auc-full', 'topic': topic_of(r.get('collection') or ''),
+                'pages': (r.get('pages') or '').strip(), 'file_type': 'full',
+            })
     # 1هـ) ماسترز الرسائل المحصودة (asu / مصر / AUB / النجاح / تلمسان) مع file_type
     import glob as _g2
     for mpath in sorted(_g2.glob('/downloads/asu_master*.json') + _g2.glob('/downloads/all_theses_master*.json')
