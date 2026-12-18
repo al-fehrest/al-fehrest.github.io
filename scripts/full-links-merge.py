@@ -219,6 +219,36 @@ def load_new():
                 'topic': topic_of(r.get('القسم') or ''), 'pages': '',
                 'file_type': 'protected_viewer',
             })
+    # 1ز) رسائل أجنبية عن العالم العربي (PDF كامل متحقق)
+    import glob as _g4
+    for fpath in sorted(_g4.glob('/downloads/theses_verified_batch*.csv')):
+        try:
+            frows = list(csv.DictReader(open(fpath, encoding='utf-8-sig')))
+        except Exception:
+            continue
+        for i, r in enumerate(frows):
+            title = (r.get('العنوان') or '').strip()
+            pdf = (r.get('رابط PDF الكامل') or '').strip()
+            if not title or not pdf.startswith('http'):
+                continue
+            yr = (r.get('السنة') or '').strip()
+            deg_raw = (r.get('الدرجة') or '')
+            recs.append({
+                'id': 'for-' + _os.path.basename(fpath).split('-')[-1].split('.')[0] + '-' + str(i + 1),
+                'title': title, 'title_en': r.get('العنوان بالإنجليزية') or '',
+                'author': (r.get('المؤلف') or '').strip(), 'supervisors': [],
+                'year': int(yr) if yr.isdigit() else None,
+                'degree': ('phd' if 'دكتور' in deg_raw or 'ph' in deg_raw.lower() else ('ma' if deg_raw else '')),
+                'language': r.get('اللغة') or 'en',
+                'university': (r.get('الجامعة') or '').strip(),
+                'country': (r.get('بلد الجامعة') or '').strip(),
+                'college': (r.get('التخصص') or '').strip(), 'subjects': [],
+                'url': (r.get('صفحة السجل') or '').strip(), 'download': pdf,
+                'format': 'application/pdf', 'size_kb': 0, 'source': 'foreign',
+                'topic': topic_of(r.get('التخصص') or ''),
+                'pages': (r.get('عدد الصفحات') or '').strip(),
+                'file_type': 'full',
+            })
     # 1هـ) ماسترز الرسائل المحصودة (asu / مصر / AUB / النجاح / تلمسان) مع file_type
     import glob as _g2
     for mpath in sorted(_g2.glob('/downloads/asu_master*.json') + _g2.glob('/downloads/all_theses_master*.json')
