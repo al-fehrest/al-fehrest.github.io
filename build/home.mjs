@@ -90,12 +90,16 @@ export function renderHome(ctx) {
     author: '', source: '', year: '', abstract: '', date: led('journal:' + j[0]), tag: num(j[1]) + ' مقالة',
   });
 
-  latestTheses.slice(0, 4).forEach(addThesis);
-  (booksMf.latest || []).slice(0, 2).forEach(addBook);
-  (artMf.latest || []).slice(0, 2).forEach(addArticle);
-  (patMf.latest || []).slice(0, 1).forEach(addPatent);
+  const HOME_BATCH = 20;
+  latestTheses.slice(0, 14).forEach(addThesis);
+  (booksMf.latest || []).slice(0, 3).forEach(addBook);
+  (artMf.latest || []).slice(0, 3).forEach(addArticle);
+  (patMf.latest || []).slice(0, 2).forEach(addPatent);
   if (journals.length) addJournal(journals[0]);
-  if (latestTheses.length > 4) addThesis(latestTheses[4]);
+  latestTheses.slice(14, 40).forEach(addThesis);
+  (booksMf.latest || []).slice(3, 16).forEach(addBook);
+  (artMf.latest || []).slice(3, 16).forEach(addArticle);
+  (patMf.latest || []).slice(2, 6).forEach(addPatent);
 
   const feedCard = it => `    <article class="card">
       <div class="ctop">
@@ -106,6 +110,12 @@ export function renderHome(ctx) {
       ${it.abstract ? `<p class="cab">${esc(trim(it.abstract, 230))}</p>` : ''}
       <div class="cf"><span class="cs">المصدر: <b>${esc(trim(it.source || it.type, 60))}</b></span><div class="ca"><a class="mb dl" href="${esc(it.url)}">افتح السجل</a></div></div>
     </article>`;
+
+  const moreDir = path.join(ROOT, 'data', 'home');
+  fs.mkdirSync(moreDir, { recursive: true });
+  for (let b = 1; b * HOME_BATCH < items.length; b++) {
+    fs.writeFileSync(path.join(moreDir, 'more-' + (b + 1) + '.json'), JSON.stringify(items.slice(b * HOME_BATCH, (b + 1) * HOME_BATCH).map(feedCard)));
+  }
 
   const navLinks = (Array.isArray(nav) ? nav : []).map(([h, l]) =>
     `<a href="${esc(h)}"${h === 'index.html' ? ' class="on"' : ''}>${esc(l)}</a>`).join('');
@@ -243,7 +253,23 @@ export function renderHome(ctx) {
   <section class="sec" id="feed-sec">
     <div class="sh"><div><span class="sk">مضاف حديثًا</span><div class="st">أحدث السجلات</div></div>
       <a class="va" href="theses.html?sort=new">عرض الكل</a></div>
-${items.map(feedCard).join('\n')}
+${items.slice(0, HOME_BATCH).map(feedCard).join('\n')}
+  <div class="more-wrap" id="homeMoreWrap"><button class="res-more" id="homeMore" type="button" data-next="2">المزيد</button></div>
+  <script>
+  (function(){
+    var b=document.getElementById('homeMore'); if(!b) return;
+    b.addEventListener('click', function(){
+      var n=b.getAttribute('data-next'); b.disabled=true; b.textContent='جارٍ التحميل…';
+      fetch('data/home/more-'+n+'.json').then(function(r){return r.ok?r.json():null;}).then(function(items){
+        if(!items||!items.length){ b.textContent='لا مزيد'; b.parentNode.style.display='none'; return; }
+        var box=document.getElementById('feed-sec'), wrap=document.getElementById('homeMoreWrap');
+        items.forEach(function(h){ var w=document.createElement('div'); w.innerHTML=h; if(w.firstElementChild) box.insertBefore(w.firstElementChild, wrap); });
+        if(items.length<20){ b.textContent='لا مزيد'; b.parentNode.style.display='none'; return; }
+        b.setAttribute('data-next', String(Number(n)+1)); b.disabled=false; b.textContent='المزيد';
+      }).catch(function(){ b.disabled=false; b.textContent='المزيد'; });
+    });
+  })();
+  </script>
   </section>
 
   <div class="fb">

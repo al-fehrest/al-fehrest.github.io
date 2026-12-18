@@ -394,8 +394,8 @@ const arFirst = (a, b) => ((a.language === 'ar' ? 0 : 1) - (b.language === 'ar' 
 const latest = (() => {
   const pool = [...RECS].filter(r => r.year).sort((a, b) => arFirst(a, b) || b.year - a.year || a.i - b.i);
   const seenU = new Set(), seenT = new Set(), out = [];
-  for (const r of pool) { const u = canonUni(r.university), t = r.topic || 'other'; if (seenU.has(u) || seenT.has(t)) continue; seenU.add(u); seenT.add(t); out.push(r); if (out.length >= 10) break; }
-  for (const r of pool) { if (out.length >= 10) break; if (!out.includes(r)) out.push(r); }
+  for (const r of pool) { const u = canonUni(r.university), t = r.topic || 'other'; if (seenU.has(u) || seenT.has(t)) continue; seenU.add(u); seenT.add(t); out.push(r); if (out.length >= 40) break; }
+  for (const r of pool) { if (out.length >= 40) break; if (!out.includes(r)) out.push(r); }
   return out;
 })();
 const homeJson = JSON.stringify({

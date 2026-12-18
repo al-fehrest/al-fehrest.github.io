@@ -58,7 +58,14 @@ export function writeListPages(ctx) {
   };
 
   const arRecs = RECS.filter(r => !r.language || r.language === 'ar');
-  const defaults = [...arRecs].sort((a, b) => (b.year || 0) - (a.year || 0)).slice(0, 10).map(thesisCard).join('\n');
+  const LIST_BATCH = 20;
+  const arSorted = [...arRecs].sort((a, b) => (b.year || 0) - (a.year || 0));
+  const defaults = arSorted.slice(0, LIST_BATCH).map(thesisCard).join('\n');
+  const listDir = path.join(ROOT, 'data', 'list');
+  fs.mkdirSync(listDir, { recursive: true });
+  for (let b = 1; b * LIST_BATCH < Math.min(arSorted.length, 200); b++) {
+    fs.writeFileSync(path.join(listDir, 'theses-' + (b + 1) + '.json'), JSON.stringify(arSorted.slice(b * LIST_BATCH, (b + 1) * LIST_BATCH).map(thesisCard)));
+  }
 
   const chips = q => [
     ['الذكاء الاصطناعي', 'الذكاء الاصطناعي'], ['الفقه المقارن', 'الفقه المقارن'], ['التنمية المستدامة', 'التنمية المستدامة'],
@@ -95,6 +102,25 @@ ${footer('', file)}`;
   <div class="sec cards" id="res-list">
 ${defaults}
   </div>
+  <div class="more-wrap" id="thesesMoreWrap"><button class="res-more" id="thesesMore" type="button" data-next="2">المزيد</button></div>
+  <script>
+  (function(){
+    var b=document.getElementById('thesesMore'); if(!b) return;
+    function hide(){ var w=document.getElementById('thesesMoreWrap'); if(w) w.style.display='none'; }
+    var f=document.getElementById('search-form'); if(f) f.addEventListener('submit', hide);
+    document.addEventListener('thes-list', hide);
+    b.addEventListener('click', function(){
+      var n=b.getAttribute('data-next'); b.disabled=true; b.textContent='جارٍ التحميل…';
+      fetch('data/list/theses-'+n+'.json').then(function(r){return r.ok?r.json():null;}).then(function(items){
+        if(!items||!items.length){ b.textContent='لا مزيد'; hide(); return; }
+        var box=document.getElementById('res-list');
+        items.forEach(function(h){ var w=document.createElement('div'); w.innerHTML=h; if(w.firstElementChild) box.appendChild(w.firstElementChild); });
+        if(items.length<20){ b.textContent='لا مزيد'; hide(); return; }
+        b.setAttribute('data-next', String(Number(n)+1)); b.disabled=false; b.textContent='المزيد';
+      }).catch(function(){ b.disabled=false; b.textContent='المزيد'; });
+    });
+  })();
+  </script>
   <div class="more-wrap"><button class="res-more" id="res-more" type="button" style="display:none">المزيد</button></div>
   <nav class="pager" id="res-pager"></nav>`;
 
