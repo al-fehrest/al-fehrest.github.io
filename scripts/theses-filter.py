@@ -49,8 +49,11 @@ def main(src='data/master/theses.json.gz', dst='data/theses.json.gz'):
             # تفضل في الماستر ومش تتنشر.
             if obj.get('source') == 'mandumah' and not (obj.get('download') or '').strip():
                 keep = False
+            # سجلات محجوبة عند المصدر: تتنشر بعلامة restricted بدون زرار تحميل (قرار المولى: ما نحذفش حاجة)
+            if obj.get('restricted'):
+                keep = True
             # البروتوكول العام: مفيش نشر لسجل رسالة بدون ملف كامل
-            if not (obj.get('download') or '').strip():
+            if not (obj.get('download') or '').strip() and not obj.get('restricted'):
                 keep = False
             # عين شمس مستودعها معاينات ١٥ صفحة — تُعلَّم كمعاينة صريحة مش ملف كامل
             if obj.get('source') == 'asu' and not obj.get('file_type'):
@@ -59,9 +62,6 @@ def main(src='data/master/theses.json.gz', dst='data/theses.json.gz'):
             if ft:
                 obj['file_type_ar'] = obj.get('file_type_ar') or (
                     'ملف كامل' if ft == 'full' else 'معاينة ١٥ صفحة' if ft == 'preview_15_pages' else 'ملخص')
-            if obj.get('restricted') or obj.get('file_type') == 'restricted':
-                dropped += 1
-                continue
             if obj.get('dead_source'):
                 dropped += 1
                 continue
