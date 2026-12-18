@@ -60,7 +60,7 @@ def main(master, *parts):
     options['usto'] = ('dspace.univ-usto.dz', 'جامعة العلوم والتكنولوجيا محمد بوضياف وهران', {'full': 45, 'preview': 26, 'unverified': 52}, 1)
     options['ens_kouba'] = ('dspace.ens-kouba.dz', 'المدرسة العليا للأساتذة القبة', {'full': 1, 'preview': 211, 'unverified': 261}, 1)
     options['oran1'] = ('biblio.univ-oran1.dz', 'جامعة وهران 1 أحمد بن بلة', {'full': 771, 'preview': 817, 'unverified': 986}, 1)
-    options['ouargla'] = ('dspace.univ-ouargla.dz', 'جامعة قاصدي مرباح ورقلة', {'unverified': 562}, 1)
+    options['ouargla'] = ('dspace.univ-ouargla.dz', 'جامعة قاصدي مرباح ورقلة', {'unverified': 2388}, 1)
     options['setif2'] = ('dspace.univ-setif2.dz', 'جامعة فرحات عباس سطيف 2', {'full': 758, 'preview': 152, 'unverified': 473}, 1)
     ouargla = len(parts) == 1 and os.path.basename(parts[0]).startswith('ouargla_')
     multi = len(parts) == 1 and os.path.basename(parts[0]).split('_master')[0] in ('usthb', 'usto', 'ens_kouba', 'oran1', 'setif2')
