@@ -280,12 +280,19 @@ def manifest(recs, shards, stats):
         with open(snapshot_path, encoding='utf-8') as f:
             v = json.load(f)
         egyptian = {k: v[k] for k in ('verified_range', 'verified_headers_only', 'catalog_pending_metadata')}
+    ojs = {}
+    ojs_path = os.path.join(ART, 'ojs-verification.json')
+    if os.path.isfile(ojs_path):
+        with open(ojs_path, encoding='utf-8') as f:
+            v = json.load(f)
+        ojs = {k: v[k] for k in ('count','hasDoi','hashId')}
     return {
         'count': len(recs),
         'updated': '2026-12-14',
         'shards': NSHARD,
         'withPdf': with_pdf,
         'egyptianPdfVerification': egyptian,
+        'ojsVerification': ojs,
         'withAbs': with_abs,
         'languages': langs,
         'years': dict(sorted(years.items())),

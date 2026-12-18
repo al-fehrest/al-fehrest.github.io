@@ -38,11 +38,11 @@ const saneVal = (k, v) => {
 function facts(a) {
   const rows = [
     ['المجلة', a.journal], ['ISSN', a.issn], ['المجلد', a.volume], ['العدد', a.issue],
-    ['الصفحات', a.pages], ['السنة', a.year], ['النوع', a.type], ['الاستشهادات', a.citations], [/^asjp-/.test(String(a.doi)) ? 'معرّف ASJP' : (/^(imamu|uot)-/.test(String(a.doi)) ? 'المعرّف' : 'DOI'), a.doi]
+    ['الصفحات', a.pages], ['السنة', a.year], ['النوع', a.type], ['الاستشهادات', a.citations], [/^asjp-/.test(String(a.doi)) ? 'معرّف ASJP' : (/^(?:(?:imamu|uot)-|h:)/.test(String(a.doi)) ? 'المعرّف' : 'DOI'), a.doi]
   ].filter(r => saneVal(r[0], r[1]));
   return rows.map(([k, v]) => {
     if (k === 'DOI' || k === 'المعرّف') {
-      const noDoi = /^(asjp|imamu|uot)-/.test(String(a.doi));
+      const noDoi = /^(?:(?:asjp|imamu|uot)-|h:)/.test(String(a.doi));
       const href = a.landing || (noDoi ? '' : 'https://doi.org/' + a.doi);
       if (!href) return '<dt>' + k + '</dt><dd dir="ltr" style="display:inline-block">' + esc(v) + '</dd>';
       return '<dt>' + k + '</dt><dd><a href="' + esc(href) + '" target="_blank" rel="noopener" style="direction:ltr;display:inline-block">' + esc(v) + '</a></dd>';
@@ -56,6 +56,14 @@ async function init() {
   if (!doi) { $('title').textContent = 'لم تُحدَّد مقالة'; return; }
   const a = await byDoi(doi);
   if (!a) {
+    try {
+      const r = await fetch('data/art/ojs-verification.json');
+      if (r.ok) {
+        const index = (await r.json()).aliases || {};
+        const replacement = Object.prototype.hasOwnProperty.call(index, doi) ? index[doi] : '';
+        if (replacement && replacement !== doi) { location.replace('article.html?doi=' + encodeURIComponent(replacement)); return; }
+      }
+    } catch (_) {}
     $('title').textContent = 'المقالة غير موجودة';
     $('auth').textContent = 'الـDOI: ' + doi;
     return;
@@ -72,7 +80,7 @@ async function init() {
   const ld = {
     '@context': 'https://schema.org', '@type': 'ScholarlyArticle',
     name: a.title, headline: a.title, url: canon,
-    identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: a.doi }
+    identifier: { '@type': 'PropertyValue', propertyID: /^10\./.test(a.doi) ? 'DOI' : 'identifier', value: a.doi }
   };
   const au = peopleList(a.authors); if (au) ld.author = au;
   const lg = langCode(a.lang); if (lg) ld.inLanguage = lg;

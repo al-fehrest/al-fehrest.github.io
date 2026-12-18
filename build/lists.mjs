@@ -155,12 +155,15 @@ ${defaults}
   const proof = artMf.egyptianPdfVerification || {};
   const proofNote = Number.isInteger(proof.verified_range) && Number.isInteger(proof.verified_headers_only)
     ? `<aside class="note-box info"><strong>التحقق من ملفات دفعة المقالات المصرية</strong><p>${num(proof.verified_range)} PDF متحقق بفحص بداية الملف · ${num(proof.verified_headers_only)} من ترويسات الاستجابة فقط (لا تدخل في عدّاد التحقق).</p></aside>` : '';
+  const ojsProof = artMf.ojsVerification || {};
+  const ojsNote = Number.isInteger(ojsProof.count)
+    ? `<aside class="note-box info"><strong>دفعة OJS المصححة</strong><p>${num(ojsProof.count)} مقالة · ${num(ojsProof.hasDoi)} بمعرّف DOI · ${num(ojsProof.hashId)} بمعرّف فهرسة.</p></aside>` : '';
   fs.writeFileSync(path.join(ROOT, 'articles.html'), page({
     file: 'articles.html', h1: 'المقالات العلمية',
     desc: 'مقالات من دوريات ومؤتمرات علمية عبر معرّف DOI أو معرّف ASJP، مع بحث بالعنوان والمؤلفين، وتصفية حسب المجلة والسنة والتخصص، ووصول مباشر إلى الملف عند الناشر.',
     meta: [[num(artCount), 'مقالة'], [num(journalNames || 3886), 'مجلة'], [num(Number(artMf.withPdf || 0)), 'برابط PDF'], artYears.length ? [`${Math.min(...artYears)}–${Math.max(...artYears)}`, ''] : ['', '']].filter(x => x[0]),
     ph: 'ابحث بعنوان المقالة أو المؤلف أو المجلة…',
-    body: proofNote + articlesBody,
+    body: proofNote + ojsNote + articlesBody,
   }).replace('</body>', `<script src="assets/js/loading.js?v=${ASSET_V}"></script>
 <script type="module" src="assets/js/articles.js?v=${ASSET_V}"></script>\n</body>`));
 
