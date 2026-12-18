@@ -157,7 +157,7 @@ def load_new():
             })
     # 1هـ) الماستر النهائي للرسائل المصرية بعد فحص عدد الصفحات (file_type)
     import glob as _g2
-    for mpath in sorted(_g2.glob('/downloads/all_theses_master*.json')):
+    for mpath in sorted(_g2.glob('/downloads/all_theses_master*.json') + _g2.glob('/downloads/aub_master*.json')):
         try:
             mdata = json.load(open(mpath, encoding='utf-8'))
         except Exception:
