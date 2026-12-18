@@ -40,10 +40,16 @@ def main(master, *parts):
     }
     aus = len(parts) == 1 and os.path.basename(parts[0]).startswith('aus_batch8-')
     options['aus'] = ('repository.aus.edu', 'الجامعة الأمريكية في الشارقة', {'full': 101}, 1)
-    source_id = 'aus' if aus else 'mostaganem' if len(parts) == 1 else 'ummto'
+    quds = len(parts) == 1 and os.path.basename(parts[0]).startswith('quds_batch1-')
+    options['alquds'] = ('dspace.alquds.edu', 'جامعة القدس', {'unverified': 103}, 1)
+    source_id = 'alquds' if quds else 'aus' if aus else 'mostaganem' if len(parts) == 1 else 'ummto'
     host, default_university, expected, expected_parts = options[source_id]
     assert len(parts) == expected_parts
     def link(u):
+        if quds:
+            p = key(u, host)
+            m = re.search(r'/bitstreams?/([0-9a-fA-F-]{36})(?:/|$)', p)
+            if m: return 'bitstream:' + m.group(1).lower()
         if aus:
             x = urlsplit(u or '')
             if x.scheme in ('http','https') and x.hostname in ('hdl.handle.net','handle.net') and re.fullmatch(r'/11073/[^/]+/?', x.path):
@@ -60,6 +66,10 @@ def main(master, *parts):
         for r in rows:
             assert r['pdf_verified'] is True and int(r['pdf_pages']) >= 10 and key(r['pdf'], host)
             r.update(file_type='full', pages=int(r['pdf_pages']), advisor=[], subjects=[], dept=r.get('department') or r.get('college') or '')
+    if quds:
+        for r in rows:
+            assert r['pdf_verified'] is True and int(r['pdf_pages']) > 0 and key(r['pdf'], host)
+            r.update(file_type='unverified', pages=int(r['pdf_pages']), advisor=[], subjects=[], dept=r.get('department') or r.get('college') or '')
     by_url = {link(r['record_url']): r for r in rows}
     by_pdf = {link(r['pdf']): r for r in rows}
     assert collections.Counter(r['file_type'] for r in rows) == expected
@@ -67,6 +77,8 @@ def main(master, *parts):
     source = records(master)
     meta = next(source)
     seen, existing_ids = set(), set()
+    quds_provisional = {'alquds-' + hashlib.sha1(key(r['record_url'],host).encode()).hexdigest()[:20] for r in rows} if quds else set()
+    provisional_removed=0
     updated = n = dups = 0
     fd, spool = tempfile.mkstemp(prefix='ummto-records-', dir='/tmp', text=True)
     with os.fdopen(fd, 'w', encoding='utf-8') as out:
@@ -74,6 +86,9 @@ def main(master, *parts):
             out.write(json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\n')
         for row in source:
             existing_ids.add(row['id']); n += 1
+            if row['id'] in quds_provisional:
+                provisional_removed += 1
+                continue
             a, b = by_url.get(link(row.get('url'))), by_pdf.get(link(row.get('download')))
             if a and b and a is not b: raise RuntimeError('item/download identity mismatch')
             r = a or b
@@ -100,8 +115,8 @@ def main(master, *parts):
             rid = source_id + '-' + hashlib.sha1(link(r['record_url']).encode()).hexdigest()[:20]
             assert rid not in existing_ids
             yr = str(r.get('year') or '').strip()
-            wr(dict(id=rid, title=(r.get('title') or r.get('title_en') or '').strip(), title_en=r.get('title_en') or '', author=r.get('author') or '', supervisors=r['advisor'], year=int(yr) if re.fullmatch(r'\d{4}', yr) else None, degree=('phd' if re.search(r'(phd|doctor)',str(r.get('degree') or ''),re.I) else 'ma') if aus else '', language=r.get('language') or '', university=default_university, country='الإمارات' if aus else 'الجزائر', college=r.get('dept') or '', subjects=r['subjects'], url=r['record_url'], download=r['pdf'], format='application/pdf', size_kb=0, source=source_id, topic='other', pages=r.get('pages'), file_type=r['file_type'], abstract=r.get('abstract') or '', source_record_type=str(r.get('degree') or '').strip(), **({'record_type':typ(r), 'collection':'مستودع جامعة مستغانم'} if source_id == 'mostaganem' else {})))
-    meta['count'] = n + len(fresh)
+            wr(dict(id=rid, title=(r.get('title') or r.get('title_en') or '').strip(), title_en=r.get('title_en') or '', author=r.get('author') or '', supervisors=r['advisor'], year=int(yr) if re.fullmatch(r'\d{4}', yr) else None, degree=('phd' if re.search(r'(phd|doctor)',str(r.get('degree') or ''),re.I) else 'ma') if aus else '', language=r.get('language') or '', university=default_university, country='فلسطين' if quds else 'الإمارات' if aus else 'الجزائر', college=r.get('dept') or '', subjects=r['subjects'], url=r['record_url'], download=r['pdf'], format='application/pdf', size_kb=0, source=source_id, topic='other', pages=r.get('pages'), file_type=r['file_type'], abstract=r.get('abstract') or '', source_record_type=str(r.get('degree') or '').strip(), **({'record_type':typ(r), 'collection':'مستودع جامعة مستغانم'} if source_id == 'mostaganem' else {})))
+    meta['count'] = n - provisional_removed + len(fresh)
     fd, stage = tempfile.mkstemp(prefix='theses.ummto-', suffix='.stage', dir=os.path.dirname(master))
     os.close(fd)
     with gzip.open(stage, 'wt', encoding='utf-8', compresslevel=5) as out, open(spool, encoding='utf-8') as src:
@@ -113,7 +128,7 @@ def main(master, *parts):
         assert str(meta['count']) in check.read(150)
     os.replace(stage, master)
     os.unlink(spool)
-    print(json.dumps(dict(before=n, matched=len(seen), updated_records=updated, duplicate_matches=dups, added=len(fresh), missing_title=missing_title, after=meta['count'], incoming_types=expected, incoming_record_types=dict(collections.Counter(typ(r) for r in rows)))))
+    print(json.dumps(dict(before=n, matched=len(seen), updated_records=updated, duplicate_matches=dups, added=len(fresh), provisional_removed=provisional_removed, missing_title=missing_title, after=meta['count'], incoming_types=expected, incoming_record_types=dict(collections.Counter(typ(r) for r in rows)))))
 
 
 if __name__ == '__main__':

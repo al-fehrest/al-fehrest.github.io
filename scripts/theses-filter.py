@@ -72,7 +72,7 @@ def main(src='data/master/theses.json.gz', dst='data/theses.json.gz'):
                 kept+=1
             else:
                 dropped+=1
-    head=re.sub(r'"count":\d+', '"count":%d'%kept, head, count=1)
+    head=re.sub(r'"count"\s*:\s*\d+', '"count":%d'%kept, head, count=1)
     tmp=dst+'.tmp'
     with gzip.open(tmp,'wt',encoding='utf-8',compresslevel=6) as w, open(recs_tmp,'r',encoding='utf-8') as r:
         w.write(head)

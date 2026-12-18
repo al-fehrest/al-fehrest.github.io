@@ -34,7 +34,7 @@ def url_key(s):
 
 def main():
     cli = argparse.ArgumentParser()
-    cli.add_argument('--new', required=True)
+    cli.add_argument('--new', nargs='+', required=True)
     cli.add_argument('--old', nargs='+', required=True)
     cli.add_argument('--baseline', required=True)
     cli.add_argument('--apply', action='store_true')
@@ -50,7 +50,7 @@ def main():
     recs = ingest.load_master()
     cohort = {}
     route = {}
-    for r in items(a.new):
+    for r in (r for f in a.new for r in items(f)):
         k = id_for(r); src = url_key(r.get('article_url')); pdf = url_key(r.get('download_url'))
         if not (k and src and pdf and r['title'].strip() and r['pdf_pages'].isdigit() and int(r['pdf_pages'])>0):
             raise ValueError('incomplete new row')
@@ -58,7 +58,8 @@ def main():
             raise ValueError('duplicate identity in corrected batch')
         cohort[k] = r
         route[src] = k
-    aliases = {}
+    old_manifest = Path(ingest.ART)/'ojs-verification.json'
+    aliases = {k:v for k,v in json.loads(old_manifest.read_text()).get('aliases',{}).items() if v in cohort and k not in recs} if old_manifest.is_file() else {}
     retired = 0
     before = len(recs)
     ingest.load_jnames()
