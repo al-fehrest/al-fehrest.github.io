@@ -196,7 +196,7 @@ def load_new():
     import glob as _g2
     for mpath in sorted(_g2.glob('/downloads/asu_master*.json') + _g2.glob('/downloads/all_theses_master*.json')
                         + _g2.glob('/downloads/aub_master*.json') + _g2.glob('/downloads/najah_master*.json')
-                        + _g2.glob('/downloads/tlemcen_master*.json')):
+                        + _g2.glob('/downloads/tlemcen_master*.json') + _g2.glob('/downloads/setif_master*.json')):
         pass  # (كل الماسترز في بلوك واحد)
         try:
             mdata = json.load(open(mpath, encoding='utf-8'))
