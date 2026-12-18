@@ -158,14 +158,23 @@ def add_csv(path, recs, stats):
                 # مفتاح بديل للمقالات بلا DOI: sha1(عنوان مطبَّع + مجلة + سنة)
                 t = clean(r.get('title') or '')
                 if not t:
-                    stats['no_doi'] += 1
-                    continue
-                import hashlib as _hl, re as _re
-                norm = _re.sub(r'[^\w\u0600-\u06ff]+', ' ', t.lower()).strip()
-                j = clean(r.get('journal') or '')
-                y = clean(r.get('year') or '')[:4]
-                doi = 'h:' + _hl.sha1((norm + '|' + j + '|' + y).encode('utf-8')).hexdigest()[:16]
-                stats['hash_key'] = stats.get('hash_key', 0) + 1
+                    # مفيش عنوان؟ المفتاح من رابط الملف/السجل نفسه (قاعدة المولى: الشرط إن PDF يفتح)
+                    import hashlib as _hl2
+                    base = clean(r.get('pdf_url') or '') or clean(r.get('landing_url') or '') or clean(r.get('record_url') or '')
+                    if base:
+                        t = clean(r.get('title') or '') or ('عدد ' + (clean(r.get('journal') or '') or 'دورية') + ' — ' + clean(r.get('year') or '')[:4]).strip(' —')
+                        doi = 'u:' + _hl2.sha1(base.encode('utf-8')).hexdigest()[:16]
+                        stats['url_key'] = stats.get('url_key', 0) + 1
+                    if not t:
+                        stats['no_doi'] += 1
+                        continue
+                if not doi:
+                    import hashlib as _hl, re as _re
+                    norm = _re.sub(r'[^\w\u0600-\u06ff]+', ' ', t.lower()).strip()
+                    j = clean(r.get('journal') or '')
+                    y = clean(r.get('year') or '')[:4]
+                    doi = 'h:' + _hl.sha1((norm + '|' + j + '|' + y).encode('utf-8')).hexdigest()[:16]
+                    stats['hash_key'] = stats.get('hash_key', 0) + 1
             if doi in recs:
                 dup += 1
                 fresh = clean_abs(r.get('abstract'))
