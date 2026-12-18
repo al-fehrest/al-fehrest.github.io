@@ -12,7 +12,6 @@
   header.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px;background:var(--pan);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:20}
   header.bar h1{font-size:14.5px;margin:0}
   .pill{font-size:12px;color:var(--mut);border:1px solid var(--ln);border-radius:999px;padding:3px 10px}
-  #gate{max-width:360px;margin:12vh auto;background:var(--pan);border:1px solid var(--ln);border-radius:14px;padding:22px}
   input,select,textarea{width:100%;background:var(--pan2);border:1px solid var(--ln);border-radius:8px;color:var(--tx);padding:6px 9px;font:inherit}
   button{cursor:pointer;font:inherit;border:1px solid var(--ln);background:var(--pan2);color:var(--tx);border-radius:8px;padding:6px 11px}
   button.primary{background:var(--acc);border-color:var(--acc);color:#20180A;font-weight:700}
@@ -96,15 +95,7 @@
   <span class="pill" id="who">مقفول</span>
 </header>
 
-<div id="gate">
-  <h2 style="margin:0 0 12px;font-size:16px">الدخول</h2>
-  <input id="pw" type="password" placeholder="الكود" autocomplete="current-password">
-  <div style="display:flex;gap:8px;margin-top:10px">
-    <button class="primary" id="go">دخول</button>
-    <button class="ghost" id="out">خروج</button>
-  </div>
-  <p class="note" id="gateMsg" style="margin:10px 0 0"></p>
-</div>
+
 
 <div id="app">
   <div id="stage">
@@ -157,30 +148,14 @@
 </div>
 
 <script>
-/* ───── قفل الدخول ───── */
-const PASS_HASH = 'e61c206b9bc920438cb04fcbfcb86d5fdd30443f7d4fff5b5cceee1a69e00d05';
-const SESSION_KEY = 'fh_admin_session', TOKEN_KEY = 'fh_admin_token';
-async function sha256(s) {
-  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
-  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-}
-const unlocked = () => sessionStorage.getItem(SESSION_KEY) === '1';
+/* ───── الدخول مفتوح — الحفظ محمي بتوكن GitHub ───── */
+const TOKEN_KEY = 'fh_admin_token';
 function show() {
-  document.getElementById('gate').style.display = unlocked() ? 'none' : 'block';
-  document.getElementById('app').style.display = unlocked() ? 'grid' : 'none';
-  document.getElementById('who').textContent = unlocked() ? 'داخل' : 'مقفول';
-  if (unlocked()) {
-    document.getElementById('token').value = localStorage.getItem(TOKEN_KEY) || '';
-    if (!window.__loaded) { window.__loaded = true; boot(); }
-  }
+  document.getElementById('app').style.display = 'grid';
+  document.getElementById('who').textContent = 'داخل';
+  document.getElementById('token').value = localStorage.getItem(TOKEN_KEY) || '';
+  if (!window.__loaded) { window.__loaded = true; boot(); }
 }
-document.getElementById('go').onclick = async () => {
-  const ok = (await sha256(document.getElementById('pw').value)) === PASS_HASH;
-  if (ok) { sessionStorage.setItem(SESSION_KEY, '1'); document.getElementById('gateMsg').textContent = ''; show(); }
-  else document.getElementById('gateMsg').textContent = 'الكود غلط.';
-};
-document.getElementById('out').onclick = () => { sessionStorage.removeItem(SESSION_KEY); show(); };
-document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('go').click(); });
 document.getElementById('saveToken').onclick = () => {
   localStorage.setItem(TOKEN_KEY, document.getElementById('token').value.trim());
   log('التوكن اتحفظ على جهازك.', 'okc');
