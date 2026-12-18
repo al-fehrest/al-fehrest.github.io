@@ -50,6 +50,13 @@ def main(src='data/master/theses.json.gz', dst='data/theses.json.gz'):
             # البروتوكول العام: مفيش نشر لسجل رسالة بدون ملف كامل
             if not (obj.get('download') or '').strip():
                 keep = False
+            # عين شمس مستودعها معاينات ١٥ صفحة — تُعلَّم كمعاينة صريحة مش ملف كامل
+            if obj.get('source') == 'asu' and not obj.get('file_type'):
+                obj['file_type'] = 'preview_15_pages'
+            ft = obj.get('file_type') or ''
+            if ft:
+                obj['file_type_ar'] = obj.get('file_type_ar') or (
+                    'ملف كامل' if ft == 'full' else 'معاينة ١٥ صفحة' if ft == 'preview_15_pages' else 'ملخص')
             if keep:
                 r.write(json.dumps(obj,ensure_ascii=False,separators=(',',':'))+'\n')
                 kept+=1

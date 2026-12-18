@@ -118,6 +118,80 @@ def load_new():
                 'source': 'eg-master', 'topic': topic_of((r.get('الكلية') or '') + ' ' + (r.get('القسم') or '')),
                 'pages': (r.get('الصفحات') or '').strip(),
             })
+    # 1د) دفعات عين شمس asu_1..asu_15 (JSON من وكيل الحصاد)
+    import glob as _glob
+    for ai, apath in enumerate(sorted(_glob.glob('/downloads/asu_master*.json')) or sorted(_glob.glob('/downloads/asu_[0-9]*.json'))):
+        try:
+            adata = json.load(open(apath, encoding='utf-8'))
+        except Exception:
+            continue
+        if isinstance(adata, dict):
+            adata = adata.get('records') or adata.get('items') or []
+        if not isinstance(adata, list):
+            continue
+        for i, d in enumerate(adata):
+            if not isinstance(d, dict):
+                continue
+            pdf = (d.get('pdf') or '').strip()
+            title = (d.get('title') or '').strip()
+            if not title or not pdf.startswith('http'):
+                continue
+            pub = (d.get('publisher') or '').strip()
+            uni = pub.split('—')[0].strip() if '—' in pub else (pub or 'جامعة عين شمس')
+            yr = str(d.get('year') or '')
+            recs.append({
+                'id': 'asu-' + _os.path.basename(apath).split('-')[-1].split('.')[0] + '-' + str(i + 1),
+                'title': title, 'title_en': d.get('title_en') or '',
+                'author': d.get('author') or '', 'supervisors': [],
+                'year': int(yr) if yr.isdigit() else None,
+                'degree': ('phd' if 'ph' in str(d.get('degree') or '').lower() else
+                           ('ma' if d.get('degree') else '')),
+                'language': 'ar' if AR.search(title) else 'en',
+                'university': uni, 'country': 'مصر', 'college': d.get('dept') or '',
+                'subjects': [], 'url': d.get('record_url') or '',
+                'download': pdf, 'format': 'application/pdf', 'size_kb': 0, 'source': 'asu',
+                'topic': topic_of(d.get('dept') or ''),
+                'pages': str(d.get('pages') or ''),
+                'file_type': d.get('file_type') or 'preview_15_pages',
+                'file_type_ar': d.get('file_type_ar') or 'معاينة ١٥ صفحة',
+            })
+    # 1هـ) الماستر النهائي للرسائل المصرية بعد فحص عدد الصفحات (file_type)
+    import glob as _g2
+    for mpath in sorted(_g2.glob('/downloads/all_theses_master*.json')):
+        try:
+            mdata = json.load(open(mpath, encoding='utf-8'))
+        except Exception:
+            continue
+        if isinstance(mdata, dict):
+            mdata = mdata.get('records') or []
+        if not isinstance(mdata, list):
+            continue
+        for i, d in enumerate(mdata):
+            if not isinstance(d, dict):
+                continue
+            title = (d.get('title') or '').strip()
+            pdf = (d.get('pdf') or '').strip()
+            if not title or not pdf.startswith('http'):
+                continue
+            pub = (d.get('publisher') or '').strip()
+            yr = str(d.get('year') or '')
+            recs.append({
+                'id': 'egm-' + _os.path.basename(mpath).split('-')[-1].split('.')[0] + '-' + str(i + 1),
+                'title': title, 'title_en': d.get('title_en') or '',
+                'author': d.get('author') or '', 'supervisors': [],
+                'year': int(yr) if yr.isdigit() else None,
+                'degree': ('phd' if 'دكتور' in str(d.get('degree') or '') or 'ph' in str(d.get('degree') or '').lower() else
+                           ('ma' if d.get('degree') else '')),
+                'language': d.get('language') or ('ar' if AR.search(title) else 'en'),
+                'university': pub, 'country': 'مصر', 'college': d.get('dept') or '',
+                'subjects': [], 'url': d.get('record_url') or '',
+                'download': pdf, 'format': 'application/pdf', 'size_kb': 0,
+                'source': d.get('source') or 'merged',
+                'topic': topic_of(d.get('dept') or ''),
+                'pages': str(d.get('pages') or ''),
+                'file_type': d.get('file_type') or '',
+                'abstract': d.get('abstract') or '',
+            })
     # 2) JSON بنها وهندسة القاهرة
     for path, pref in (('/downloads/benha_fart_1-a3b28165.json', 'benha-fart'),
                        ('/downloads/eece_new_1-a149f1a6.json', 'eece'),
