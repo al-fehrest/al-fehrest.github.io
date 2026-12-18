@@ -117,8 +117,14 @@
     if(titleEn && titleEn!==title) h+='<p class="rec-sub" dir="ltr">'+esc(titleEn)+'</p>';
     h+='<div class="badges"><span class="b b-topic">'+esc(tName)+'</span>'+(deg?'<span class="b b-deg">'+esc(deg)+'</span>':'')+(year?'<span class="b b-year">'+esc(year)+'</span>':'')+'<span class="b b-lang">'+esc(lang)+'</span></div>';
     h+='<div class="rec-actions">';
-    h+= '<span id="dl-slot">'+(dl? '<a class="btn bp" href="'+esc(dl)+'" target="_blank" rel="noopener" download>حمّل PDF <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg></a>' : '')+'</span>';
-    h+= src? '<a class="btn bg" href="'+esc(src)+'" target="_blank" rel="noopener">صفحة المصدر ↗</a>' : '';
+    var imagePages = srcKey==='auc-images' || id.indexOf('aucimg-')===0;
+    var sourceOnly = imagePages || srcKey==='lawcu';
+    var dlLabel = imagePages ? 'عرض الصور في المصدر' : (srcKey==='asu' ? 'معاينة ١٥ صفحة' : (sourceOnly ? 'صفحة السجل في المكتبة' : 'حمّل PDF'));
+    var dlAttr = sourceOnly ? '' : ' download';
+    var dlIcon = sourceOnly ? '' : ' <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>';
+    var dlHref = sourceOnly ? (src || dl) : dl;
+    h+= '<span id="dl-slot">'+(dlHref? '<a class="btn bp" href="'+esc(dlHref)+'" target="_blank" rel="noopener"'+dlAttr+'>'+dlLabel+dlIcon+'</a>' : '')+'</span>';
+    h+= src && !imagePages ? '<a class="btn bg" href="'+esc(src)+'" target="_blank" rel="noopener">صفحة المصدر ↗</a>' : '';
     h+='<button class="btn bg" type="button" data-copy="cite-text">نسخ الاقتباس</button>';
     if(srcName) h+= '<span class="rec-src">مصدر الملف: <b><bdi>'+esc(srcName)+'</bdi></b></span>';
     h+='</div>';
