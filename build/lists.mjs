@@ -188,20 +188,30 @@ ${defaults}
 <script type="module" src="assets/js/articles.js?v=${ASSET_V}"></script>\n</body>`));
 
   /* ---------- المجلات العلمية ---------- */
-  const magRows = (Array.isArray(journalsAll) ? journalsAll : []).map(([name, n]) =>
-    `<a class="mag-row" href="articles.html?journal=${encodeURIComponent(name)}"><span class="mag-name">${esc(name)}</span><span class="mag-count">${num(n)} مقالة</span></a>`).join('\n');
-  const magsBody = `  <div class="res-count" id="rescount">${num(magCount)} مجلة — أعرض 20 عشوائيًا، وابحث بالاسم لإظهار الباقي.</div>
+  const magAll = (Array.isArray(journalsAll) ? journalsAll : []).map(([name, n]) => [String(name), String(n)]);
+  const MAG_BATCH = 20;
+  const magRow = ([name, n]) => `<div class="mag-row" data-n="${esc(name)}" data-c="${esc(n)}"></div>`;
+  const magRows = magAll.slice(0, MAG_BATCH).map(magRow).join('\n');
+  const magDir = path.join(ROOT, 'data', 'list');
+  fs.mkdirSync(magDir, { recursive: true });
+  fs.writeFileSync(path.join(magDir, 'mags-all.json'), JSON.stringify(magAll));
+  for (let b = 1; b * MAG_BATCH < magAll.length; b++) {
+    fs.writeFileSync(path.join(magDir, 'mags-' + (b + 1) + '.json'), JSON.stringify(magAll.slice(b * MAG_BATCH, (b + 1) * MAG_BATCH).map(magRow)));
+  }
+  const magsBody = `  <div class="res-count" id="rescount">${num(magCount)} مجلة — أعرض ${num(MAG_BATCH)} أولًا، وابحث بالاسم لإظهار الباقي.</div>
   <div class="sec" id="ml">
 ${magRows}
-  </div>`;
-
+  </div>
+  <div class="more-wrap" id="magMoreWrap"><button class="res-more" id="magMore" type="button" data-next="2">المزيد</button></div>
+`;
   fs.writeFileSync(path.join(ROOT, 'magazines.html'), page({
     file: 'magazines.html', h1: 'المجلات العلمية', inputId: 'mq',
     desc: 'قائمة أسماء الدوريات المفهرسة في الفهرست مع عدد المقالات المعلن لكل مجلة. اضغط على أي مجلة لتنتقل إلى قائمة مقالاتها داخل عائلة المقالات العلمية.',
     meta: [[num(magCount), 'مجلة'], [num(journalNames || 3886), 'اسم مجلة في الفهرس الكامل'], ['بحث', 'بالاسم الفوري']],
     ph: 'ابحث باسم المجلة…',
     body: magsBody,
-  }).replace('</body>', `<script type="module" src="assets/js/magazines.js?v=${ASSET_V}"></script>\n</body>`));
+  }).replace('<button class="sbtn" type="submit">ابحث ', '<button class="sbtn" type="submit">ابحث الآن ')
+    .replace('</body>', `<script type="module" src="assets/js/magazines.js?v=${ASSET_V}"></script>\n</body>`));
 
   /* ---------- براءات الاختراع ---------- */
   const patentsBody = `  <form class="filters" id="filters" onsubmit="return false">
