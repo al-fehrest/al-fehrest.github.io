@@ -631,6 +631,11 @@ const uniCard = r => {
   <div class="cf"><span class="cs">المصدر: <b>${esc(src)}</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id=${encodeURIComponent(r.id)}">افتح السجل</a></div></div>
 </article>`;
 };
+const uniTuple = r => [r.id, trim(r.title, 170), r.author ? trim(r.author, 46) : '',
+  canonUni(r.university), r.year || '', r.degLabel || '', r.langLabel || '',
+  (r.topicLinks && r.topicLinks[0] ? r.topicLinks[0].name : ''),
+  (r.abstract ? String(r.abstract).replace(/\s+/g, ' ').slice(0, 120) : ''),
+  SOURCE_NAME[r.provider] || r.university || ''];
 const uniDir = path.join(ROOT, 'data', 'uni');
 fs.mkdirSync(uniDir, { recursive: true });
 const MORE_SCRIPT = `<script>
@@ -641,7 +646,17 @@ const MORE_SCRIPT = `<script>
     fetch('../data/uni/'+b.getAttribute('data-base')+'-'+n+'.json').then(function(r){return r.ok?r.json():null;}).then(function(items){
       if(!items){ b.textContent='لا مزيد'; return; }
       var box=document.getElementById('uniCards');
-      items.forEach(function(h){ var w=document.createElement('div'); w.innerHTML=h; if(w.firstElementChild) box.appendChild(w.firstElementChild); });
+      var e=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+      items.forEach(function(t){
+        var id=t[0],title=t[1],author=t[2],uni=t[3],year=t[4],deg=t[5],lang=t[6],topic=t[7],abs=t[8],src=t[9];
+        var w=document.createElement('div');
+        w.innerHTML='<article class="card"><div class="ctop"><h4 class="ct"><a href="../thesis.html?id='+encodeURIComponent(id)+'" dir="auto">'+e(title)+'</a></h4>'
+          +'<div class="badges">'+(topic?'<span class="b b-topic">'+e(topic)+'</span>':'')+(deg?'<span class="b b-deg">'+e(deg)+'</span>':'')+'<span class="b b-lang">'+e(lang)+'</span></div></div>'
+          +'<div class="cm">'+(author?'<span class="a">'+e(author)+'</span>':'')+'<span>'+e(uni)+'</span>'+(year?'<span>'+e(year)+'</span>':'')+'</div>'
+          +(abs?'<p class="cab">'+e(abs)+'</p>':'')
+          +'<div class="cf"><span class="cs">المصدر: <b>'+e(src)+'</b></span><div class="ca"><a class="mb dl" href="../thesis.html?id='+encodeURIComponent(id)+'">افتح السجل</a></div></div></article>';
+        if(w.firstElementChild) box.appendChild(w.firstElementChild);
+      });
       if(items.length<${UNI_BATCH}){ b.parentNode.removeChild(b); return; }
       b.setAttribute('data-next', String(Number(n)+1)); b.disabled=false; b.textContent='المزيد';
     }).catch(function(){ b.disabled=false; b.textContent='المزيد'; });
@@ -656,7 +671,7 @@ for (const [name, meta] of UNI_META) {
   const span = yrs.length ? `${yrs[0]}–${yrs[yrs.length - 1]}` : '';
   const batches = Math.max(0, Math.ceil((rows.length - UNI_BATCH) / UNI_BATCH));
   for (let b = 1; b <= batches; b++) {
-    const items = rows.slice(UNI_BATCH + (b - 1) * UNI_BATCH, UNI_BATCH + b * UNI_BATCH).map(uniCard);
+    const items = rows.slice(UNI_BATCH + (b - 1) * UNI_BATCH, UNI_BATCH + b * UNI_BATCH).map(uniTuple);
     write(`data/uni/${fileBase}-${b + 1}.json`, JSON.stringify(items));
   }
   const first = rows.slice(0, UNI_BATCH);
