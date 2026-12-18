@@ -41,8 +41,14 @@ def main(master, *parts):
     aus = len(parts) == 1 and os.path.basename(parts[0]).startswith('aus_batch8-')
     options['aus'] = ('repository.aus.edu', 'الجامعة الأمريكية في الشارقة', {'full': 101}, 1)
     quds = len(parts) == 1 and os.path.basename(parts[0]).startswith('quds_batch1-')
+    tiaret = all(os.path.basename(x).startswith('tiaret_master_part') for x in parts)
+    sba = len(parts) == 1 and os.path.basename(parts[0]).startswith('sba_master-')
+    options['sba'] = ('dspace.univ-sba.dz', 'جامعة جيلالي ليابس سيدي بلعباس', {'full': 449, 'preview': 93, 'unverified': 2015}, 1)
+    toubkal = len(parts) == 1 and os.path.basename(parts[0]).startswith('toubkal_master-')
+    options['toubkal'] = ('toubkal.imist.ma', '', {'full': 372, 'preview': 48, 'unverified': 744}, 1)
+    options['tiaret'] = ('dspace.univ-tiaret.dz', 'جامعة ابن خلدون - تيارت', {'full': 8948, 'preview': 1099, 'unverified': 4426}, 2)
     options['alquds'] = ('dspace.alquds.edu', 'جامعة القدس', {'unverified': 103}, 1)
-    source_id = 'alquds' if quds else 'aus' if aus else 'mostaganem' if len(parts) == 1 else 'ummto'
+    source_id = 'toubkal' if toubkal else 'sba' if sba else 'tiaret' if tiaret else 'alquds' if quds else 'aus' if aus else 'mostaganem' if len(parts) == 1 else 'ummto'
     host, default_university, expected, expected_parts = options[source_id]
     assert len(parts) == expected_parts
     def link(u):
@@ -58,8 +64,8 @@ def main(master, *parts):
     def typ(r):
         if aus: return 'thesis'
         v = str(r.get('degree') or '').strip().casefold()
-        if v == 'thesis': return 'thesis'
-        if v == 'technical report': return 'document'
+        if v == 'thesis' or (source_id == 'toubkal' and not v): return 'thesis'
+        if v in ('technical report','working paper'): return 'document'
         return 'other'
     rows = [r for p in parts for r in json.load(open(p, encoding='utf-8'))]
     if aus:
@@ -102,9 +108,9 @@ def main(master, *parts):
                 row['download'] = r['pdf']
                 row['format'] = 'application/pdf'
                 row['source_record_type'] = str(r.get('degree') or '').strip()
-                if source_id == 'mostaganem':
+                if source_id in ('mostaganem','tiaret','sba'):
                     row['record_type'] = typ(r)
-                    row['collection'] = 'مستودع جامعة مستغانم'
+                    row['collection'] = {'mostaganem':'مستودع جامعة مستغانم','tiaret':'مستودع جامعة ابن خلدون - تيارت','sba':'مستودع جامعة جيلالي ليابس'}[source_id]
                     row['university'] = default_university
             wr(row)
         assert n == meta.get('count'), (n, meta.get('count'))
@@ -115,7 +121,7 @@ def main(master, *parts):
             rid = source_id + '-' + hashlib.sha1(link(r['record_url']).encode()).hexdigest()[:20]
             assert rid not in existing_ids
             yr = str(r.get('year') or '').strip()
-            wr(dict(id=rid, title=(r.get('title') or r.get('title_en') or '').strip(), title_en=r.get('title_en') or '', author=r.get('author') or '', supervisors=r['advisor'], year=int(yr) if re.fullmatch(r'\d{4}', yr) else None, degree=('phd' if re.search(r'(phd|doctor)',str(r.get('degree') or ''),re.I) else 'ma') if aus else '', language=r.get('language') or '', university=default_university, country='فلسطين' if quds else 'الإمارات' if aus else 'الجزائر', college=r.get('dept') or '', subjects=r['subjects'], url=r['record_url'], download=r['pdf'], format='application/pdf', size_kb=0, source=source_id, topic='other', pages=r.get('pages'), file_type=r['file_type'], abstract=r.get('abstract') or '', source_record_type=str(r.get('degree') or '').strip(), **({'record_type':typ(r), 'collection':'مستودع جامعة مستغانم'} if source_id == 'mostaganem' else {})))
+            wr(dict(id=rid, title=(r.get('title') or r.get('title_en') or '').strip(), title_en=r.get('title_en') or '', author=r.get('author') or '', supervisors=r['advisor'], year=int(yr) if re.fullmatch(r'\d{4}', yr) else None, degree=('phd' if re.search(r'(phd|doctor)',str(r.get('degree') or ''),re.I) else 'ma') if aus else '', language=r.get('language') or '', university=(default_university or (r.get('publisher') or '')), country='المغرب' if toubkal else 'الجزائر' if (tiaret or sba) else 'فلسطين' if quds else 'الإمارات' if aus else 'الجزائر', college=r.get('dept') or '', subjects=r['subjects'], url=r['record_url'], download=r['pdf'], format='application/pdf', size_kb=0, source=source_id, topic='other', pages=r.get('pages'), file_type=r['file_type'], abstract=r.get('abstract') or '', source_record_type=str(r.get('degree') or '').strip(), **({'record_type':typ(r), 'collection':{'mostaganem':'مستودع جامعة مستغانم','tiaret':'مستودع جامعة ابن خلدون - تيارت','sba':'مستودع جامعة جيلالي ليابس'}[source_id]} if source_id in ('mostaganem','tiaret','sba') else {})))
     meta['count'] = n - provisional_removed + len(fresh)
     fd, stage = tempfile.mkstemp(prefix='theses.ummto-', suffix='.stage', dir=os.path.dirname(master))
     os.close(fd)
