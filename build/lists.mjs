@@ -207,7 +207,7 @@ ${magRows}
   fs.writeFileSync(path.join(ROOT, 'magazines.html'), page({
     file: 'magazines.html', h1: 'المجلات العلمية', inputId: 'mq',
     desc: 'قائمة أسماء الدوريات المفهرسة في الفهرست مع عدد المقالات المعلن لكل مجلة. اضغط على أي مجلة لتنتقل إلى قائمة مقالاتها داخل عائلة المقالات العلمية.',
-    meta: [[num(magCount), 'مجلة'], [num(journalNames || 3886), 'اسم مجلة في الفهرس الكامل'], ['بحث', 'بالاسم الفوري']],
+    meta: [[num(magCount), 'مجلة'], [num(journalNames || 3886), 'اسم مجلة في الفهرس الكامل'], ['بحث', 'بالاسم بضغطة']],
     ph: 'ابحث باسم المجلة…',
     body: magsBody,
   }).replace('<button class="sbtn" type="submit">ابحث ', '<button class="sbtn" type="submit">ابحث الآن ')
