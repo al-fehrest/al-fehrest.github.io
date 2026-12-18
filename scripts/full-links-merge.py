@@ -94,6 +94,30 @@ def load_new():
                 'source': 'pua', 'topic': topic_of((r.get('الكلية') or '') + ' ' + (r.get('القسم') or '')),
                 'pages': '',
             })
+    # 1ج) ماستر رسائل مصر الموحّد
+    allp = '/downloads/all_theses_index-9b753527.csv'
+    if _os.path.exists(allp):
+        for i, r in enumerate(csv.DictReader(open(allp, encoding='utf-8-sig'))):
+            title = (r.get('العنوان') or '').strip() or (r.get('العنوان_بالعربي') or '').strip()
+            pdf = (r.get('pdf_url') or '').strip()
+            if not title or not pdf.startswith('http'):
+                continue
+            deg_raw = (r.get('الدرجة') or '').strip().lower()
+            deg = 'phd' if 'ph' in deg_raw else ('ma' if 'm' in deg_raw else '')
+            yr = (r.get('السنة') or '').strip()
+            uni = (r.get('الجامعة') or '').strip()
+            recs.append({
+                'id': 'eg-' + (r.get('hash') or str(i + 1))[:16], 'title': title,
+                'title_en': '', 'author': (r.get('المؤلف') or '').strip(), 'supervisors': [],
+                'year': int(yr) if yr.isdigit() else None, 'degree': deg,
+                'language': 'ar' if AR.search((r.get('العنوان_بالعربي') or '') + title) else 'en',
+                'university': uni, 'country': 'مصر',
+                'college': (r.get('الكلية') or '').strip() + (' - ' + (r.get('القسم') or '').strip() if r.get('القسم') else ''),
+                'subjects': [], 'url': '', 'download': pdf, 'format': 'application/pdf',
+                'size_kb': int(int(r.get('bytes') or 0) / 1024),
+                'source': 'eg-master', 'topic': topic_of((r.get('الكلية') or '') + ' ' + (r.get('القسم') or '')),
+                'pages': (r.get('الصفحات') or '').strip(),
+            })
     # 2) JSON بنها وهندسة القاهرة
     for path, pref in (('/downloads/benha_fart_1-a3b28165.json', 'benha-fart'),
                        ('/downloads/eece_new_1-a149f1a6.json', 'eece'),
