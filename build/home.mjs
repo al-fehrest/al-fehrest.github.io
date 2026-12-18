@@ -16,7 +16,6 @@ export function renderHome(ctx) {
   const { ROOT, BASE, SLOGAN, BUILD_DATE } = ctx;
   const SHARE_HTML = fs.readFileSync(path.join(ROOT, 'build/partials/share.html'), 'utf8').trim();
   const thesesCount = ctx.thesesCount;
-  const digitalCount = ctx.digitalCount || 0;
   const latestTheses = ctx.latestTheses || [];
 
   const booksMf = readJSON(path.join(ROOT, 'data/books/manifest.json'), {});
@@ -32,7 +31,7 @@ export function renderHome(ctx) {
   const artCount = Number(artMf.count || 0);
   const patCount = Number(patMf.count || 0);
   const magCount = Array.isArray(journals) ? journals.length : 0;
-  const total = thesesCount + artCount + booksCount + patCount + magCount + digitalCount;
+  const total = thesesCount + artCount + booksCount + patCount + magCount;
   const unisCount = Number(stats.universities || 0);
   const addedToday = Object.values(ledger).filter(d => d === BUILD_DATE).length;
 
@@ -51,8 +50,6 @@ export function renderHome(ctx) {
     { id: 'patents', name: 'براءات الاختراع', count: patCount, href: 'patents.html', sub: `${num(Number(patMf.withCount || patCount || 0))} براءة`, cls: 'f-patents',
       ic: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>' },
   ];
-
-  if (digitalCount) FAM.push({ id:'digital', name:'مجموعات رقمية', count:digitalCount, href:'digital-collections.html', sub:'وثائق ومحاضر ومجموعات أرشيفية', cls:'f-books', ic:'<path d="M4 5h16v14H4zM8 9h8M8 13h5"/>' });
 
   const iscedBroad = (isced && isced.taxonomy && isced.taxonomy.broad) || {};
   const iscedCount = b => {

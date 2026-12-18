@@ -8,7 +8,6 @@ import { norm, indexTokens, shardKey, shardFile } from '../assets/js/text.js';
 import { renderHome } from './home.mjs';
 import { writeListPages } from './lists.mjs';
 import { isUniversityName } from './university-name.mjs';
-import { writeDigitalCollections } from './digital-collections.mjs';
 import { loadTheses } from './theses-stream.mjs';
 
 // تصنيف ISCED-F 2013 يُحدَّث من السجلات قبل بناء الصفحات (بدون أي تخمين: الحقول الصريحة فقط).
@@ -72,7 +71,7 @@ const ASSET_V = (() => {
 const data = await loadTheses(path.join(ROOT, 'data/theses.json.gz'));
 const topicDefs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics.json'), 'utf8')).topics;
 const RECS = data.records;
-const DIGITAL = fs.existsSync(path.join(ROOT, 'data/digital-collections.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'data/digital-collections.json'), 'utf8')) : [];
+const DIGITAL = [];
 const ART_TOTAL = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/art/manifest.json'), 'utf8')).count || 0; } catch { return 0; }
 })();
@@ -436,7 +435,7 @@ function heroBlock(action, ph, iid) {
 // الرئيسية: تُولَّد من build/home.mjs (قالب المولى، نسخة إنتاج) بنفس أرقام البناء.
 const homeRaw = renderHome({
   ROOT, BASE, SLOGAN, BUILD_DATE, OG_IMAGE, jsonld: homeJson,
-  thesesCount: RECS.length, digitalCount: DIGITAL.length, latestTheses: latest, ASSET_V,
+  thesesCount: RECS.length, latestTheses: latest, ASSET_V,
   providers: [...new Set(RECS.map(r => r.source || r.provider).filter(Boolean))], yearRange: YEAR_RANGE,
 });
 // حماية: الرئيسية عندها هيدرها الخاص (app-nav). لو أي غلاف قديم حطّ هيدر الموقع (topbar) فوقها، نشيله
@@ -444,7 +443,6 @@ const homeRaw = renderHome({
 const home = homeRaw.replace(/(<body>\s*)<header class="topbar">[\s\S]*?<\/header>\s*/, '$1');
 if (home !== homeRaw) console.log('home: removed a duplicate site header injected before the app header');
 write('index.html', home);
-writeDigitalCollections(DIGITAL, { write, head, header, footer, esc, num, BASE });
 // صفحات القوايم الخمس (رسائل · كتب · مقالات · مجلات · براءات) — بتتولّد هنا بتصميم الفهرست الموحّد
 writeListPages({ ROOT, BASE, head, header, footer, num, esc, trim, RECS, canonUni, SOURCE_NAME, ASSET_V, GRAND, UNIS, LANG_COUNT, YEARS });
 
@@ -481,12 +479,7 @@ const TP_SCRIPT = `(function(){
   loadGz('data/rec/'+hashId(id)+'.json').then(function(sh){
     var d=sh[id];
     if(!d){
-      var missing=function(){ box.innerHTML='<div class="dead-note">السجل مش موجود في الفهرست. <a href="index.html">ابحث من جديد</a>.</div>'; };
-      fetch('data/digital-collection-routes.json').then(function(r){return r.ok?r.json():{};}).then(function(m){
-        var route=Object.prototype.hasOwnProperty.call(m,id) && m[id];
-        if(typeof route==='string' && /^digital-collections\\/[a-z0-9-]+\\.html#/.test(route)) location.replace(route);
-        else missing();
-      }).catch(missing);
+      box.innerHTML='<div class="dead-note">السجل مش موجود في الفهرست. <a href="index.html">ابحث من جديد</a>.</div>';
       return;
     }
     var title=d[0], titleEn=d[1], author=d[2], sup=d[3], college=d[4], uni=d[5], year=d[6], deg=d[7], lang=d[8], isEn=d[9], subs=d[10], tSlug=d[11], tName=d[12], srcName=d[13], src=d[14], dl=d[15], handle=d[16], uniUrl=d[17], srcKey=d[18]||'';
