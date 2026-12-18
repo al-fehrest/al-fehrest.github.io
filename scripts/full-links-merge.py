@@ -192,11 +192,38 @@ def load_new():
                 'file_type': d.get('file_type') or '',
                 'abstract': d.get('abstract') or '',
             })
+    # 1و) فهرس مكتبة كلية الحقوق — جامعة القاهرة (العارض محمي: اللينك = صفحة السجل)
+    import glob as _g3
+    for lpath in sorted(_g3.glob('/downloads/law_cu_theses*.csv')):
+        try:
+            lrows = list(csv.DictReader(open(lpath, encoding='utf-8-sig')))
+        except Exception:
+            continue
+        for i, r in enumerate(lrows):
+            title = (r.get('العنوان') or '').strip()
+            rec_url = (r.get('صفحة السجل (اللينك الرسمي)') or '').strip()
+            if not title or not rec_url.startswith('http'):
+                continue
+            yr = (r.get('السنة') or '').strip()
+            deg_raw = (r.get('الدرجة') or '')
+            recs.append({
+                'id': 'lawcu-' + str(i + 1), 'title': title, 'title_en': '',
+                'author': (r.get('الباحث') or '').strip(), 'supervisors': [],
+                'year': int(yr) if yr.isdigit() else None,
+                'degree': ('phd' if 'دكتور' in deg_raw else ('ma' if 'ماجستير' in deg_raw else '')),
+                'language': 'ar', 'university': (r.get('الجامعة') or 'جامعة القاهرة').strip(),
+                'country': 'مصر',
+                'college': ((r.get('الكلية') or '') + ' - ' + (r.get('القسم') or '')).strip(' -'),
+                'subjects': [], 'url': rec_url, 'download': rec_url,
+                'format': 'text/html', 'size_kb': 0, 'source': 'lawcu',
+                'topic': topic_of(r.get('القسم') or ''), 'pages': '',
+                'file_type': 'protected_viewer',
+            })
     # 1هـ) ماسترز الرسائل المحصودة (asu / مصر / AUB / النجاح / تلمسان) مع file_type
     import glob as _g2
     for mpath in sorted(_g2.glob('/downloads/asu_master*.json') + _g2.glob('/downloads/all_theses_master*.json')
                         + _g2.glob('/downloads/aub_master*.json') + _g2.glob('/downloads/najah_master*.json')
-                        + _g2.glob('/downloads/tlemcen_master*.json') + _g2.glob('/downloads/setif_master*.json') + _g2.glob('/downloads/annaba_master*.json') + _g2.glob('/downloads/batna_master*.json') + _g2.glob('/downloads/constantine_master*.json')):
+                        + _g2.glob('/downloads/tlemcen_master*.json') + _g2.glob('/downloads/setif_master*.json') + _g2.glob('/downloads/annaba_master*.json') + _g2.glob('/downloads/batna_master*.json') + _g2.glob('/downloads/constantine_master*.json') + _g2.glob('/downloads/tiaret_harvest*.json')):
         pass  # (كل الماسترز في بلوك واحد)
         try:
             mdata = json.load(open(mpath, encoding='utf-8'))

@@ -490,8 +490,9 @@ const TP_SCRIPT = `(function(){
     if(titleEn && titleEn!==title) h+='<p class="rec-sub" dir="ltr">'+esc(titleEn)+'</p>';
     h+='<div class="badges"><span class="b b-topic">'+esc(tName)+'</span>'+(deg?'<span class="b b-deg">'+esc(deg)+'</span>':'')+(year?'<span class="b b-year">'+esc(year)+'</span>':'')+'<span class="b b-lang">'+esc(lang)+'</span></div>';
     h+='<div class="rec-actions">';
-    var dlLabel = srcKey==='asu' ? 'معاينة ١٥ صفحة' : 'حمّل PDF';
-    h+= '<span id="dl-slot">'+(dl? '<a class="btn bp" href="'+esc(dl)+'" target="_blank" rel="noopener" download>'+dlLabel+' <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg></a>' : '')+'</span>';
+    var dlLabel = srcKey==='asu' ? 'معاينة ١٥ صفحة' : (srcKey==='lawcu' ? 'صفحة السجل في المكتبة' : 'حمّل PDF');
+    var dlAttr = srcKey==='lawcu' ? '' : ' download';
+    h+= '<span id="dl-slot">'+(dl? '<a class="btn bp" href="'+esc(dl)+'" target="_blank" rel="noopener"'+dlAttr+'>'+dlLabel+' <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg></a>' : '')+'</span>';
     h+= src? '<a class="btn bg" href="'+esc(src)+'" target="_blank" rel="noopener">صفحة المصدر ↗</a>' : '';
     h+='<button class="btn bg" type="button" data-copy="cite-text">نسخ الاقتباس</button>';
     if(srcName) h+= '<span class="rec-src">مصدر الملف: <b><bdi>'+esc(srcName)+'</bdi></b></span>';
