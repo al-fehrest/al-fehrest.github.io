@@ -15,12 +15,12 @@
  * Design notes
  * ------------
  * 1. No API key required. Every request carries `mailto` for the polite pool.
- *    OpenAlex now meters anonymous use: ~$0.001 per request against a $0.10
- *    daily budget shared by the whole IP, i.e. roughly 100 requests/day with
- *    no key. With a free key (OPENALEX_API_KEY / opts.apiKey) the budget is
- *    $1/day. This module therefore issues exactly one request per search in
- *    the normal case, a second only when the first came back thin, and never
- *    retries a 429.
+ *    OpenAlex meters anonymous use: ~$0.001 per search against a $0.10 daily
+ *    budget shared by the whole IP, i.e. roughly 100 searches/day with no key.
+ *    With the project's free key (OPENALEX_API_KEY env, opts.apiKey, or the
+ *    vault entry) the budget is $1/day, i.e. ~1,000 searches/day. This module
+ *    therefore issues exactly one request per search in the normal case, a
+ *    second only when the first came back thin, and never retries a 429.
  * 2. Translation is pluggable, in this order of preference:
  *      a. Workers AI binding (`opts.ai`, Cloudflare) — best Arabic quality;
  *      b. a LibreTranslate-compatible endpoint (`opts.translateUrl`);
@@ -478,6 +478,18 @@ function uniq(arr) {
   return [...new Set(arr)];
 }
 
+/** OPENALEX_API_KEY from the environment (Node scripts, local tools). Workers pass opts.apiKey. */
+function envApiKey() {
+  try {
+    if (typeof process !== 'undefined' && process.env && process.env.OPENALEX_API_KEY) {
+      return process.env.OPENALEX_API_KEY;
+    }
+  } catch {
+    /* no process in this runtime */
+  }
+  return null;
+}
+
 /* -------------------------------------------------------------------------- */
 /* OpenAlex request                                                           */
 /* -------------------------------------------------------------------------- */
@@ -791,7 +803,7 @@ export async function searchEnglishWithMeta(queryAr, options = {}) {
     return { records: [], meta: { ...meta, errors: ['no_english_focus'] } };
   }
 
-  const apiKey = opts.apiKey || opts.openalexApiKey || null;
+  const apiKey = opts.apiKey || opts.openalexApiKey || envApiKey();
   const filter = buildFilter(filters);
   const poolSize = Math.max(opts.poolSize, (opts.limit || 10) * 2);
 
