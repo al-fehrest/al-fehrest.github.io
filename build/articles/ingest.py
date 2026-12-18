@@ -274,11 +274,18 @@ def manifest(recs, shards, stats):
             with_abs += 1
     top = sorted(journals.items(), key=lambda kv: -kv[1])[:600]
     latest = sorted(recs.values(), key=lambda r: (r[8] or '', r[0]), reverse=True)[:240]
+    snapshot_path = os.path.join(ART,'egyptian-pdf-verification.json')
+    egyptian = {}
+    if os.path.isfile(snapshot_path):
+        with open(snapshot_path, encoding='utf-8') as f:
+            v = json.load(f)
+        egyptian = {k: v[k] for k in ('verified_range', 'verified_headers_only', 'catalog_pending_metadata')}
     return {
         'count': len(recs),
         'updated': '2026-12-14',
         'shards': NSHARD,
         'withPdf': with_pdf,
+        'egyptianPdfVerification': egyptian,
         'withAbs': with_abs,
         'languages': langs,
         'years': dict(sorted(years.items())),
