@@ -1,11 +1,11 @@
 // Books listing + search over the sharded book index (ACO).
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=65e0addd6d';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=44495462fb';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
-import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=65e0addd6d';
+import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=44495462fb';
 import { srcChip } from './srcbox.js';
-import { bookCard } from './rcard.js?v=65e0addd6d';
-import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=65e0addd6d';
+import { bookCard } from './rcard.js?v=44495462fb';
+import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=44495462fb';
 
 const BASE = 'data/books/';
 let PAGE = 30;
@@ -236,7 +236,14 @@ async function search(q, expanded) {
   }
   state.matchTotal = cur.size;
   const allRefStrings = [...cur];
-  try { const wc = await worksFromRefs(allRefStrings); state.worksTotal = wc.works; } catch (e) { state.worksTotal = null; }
+  // عدّ الأعمال ممكن يفتح عشرات خرائط الشظايا: ميزانية ٢.٥ ثانية وبعدها نكمل بالنسخ
+  try {
+    const wc = await Promise.race([
+      worksFromRefs(allRefStrings),
+      new Promise(res => setTimeout(() => res(null), 2500))
+    ]);
+    state.worksTotal = wc ? wc.works : null;
+  } catch (e) { state.worksTotal = null; }
   const pvNow = $('provider').value, lvNow = $('lang').value, tpNow = ($('topic') || {}).value;
   const filtering = !!(pvNow || lvNow || tpNow);
   const allRefs = [...cur].slice(0, filtering ? 2000 : 45).map(d => d.split(':'));
@@ -475,7 +482,7 @@ document.addEventListener('click', async e => {
   if (!btn) return;
   const rec = await window.__bookById(btn.getAttribute('data-bk'));
   if (!rec) return;
-  const { downloadRecordPdf } = await import('./pdfimg.js?v=65e0addd6d');
+  const { downloadRecordPdf } = await import('./pdfimg.js?v=44495462fb');
   await downloadRecordPdf(rec, '');
 });
 init();
