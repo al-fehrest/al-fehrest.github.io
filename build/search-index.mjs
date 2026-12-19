@@ -256,8 +256,8 @@ await streamTheses(MASTER, r => {
     };
     add(r.title + ' ' + (titleEnOf(r) || ''), 'title');
     add(r.author, 'author');
-    add((r.supervisors || []).join(' '), 'supervisor');
-    add((r.subjects || []).join(' '), 'subjects');
+    add((Array.isArray(r.supervisors) ? r.supervisors : String(r.supervisors || '').split(/[;,،]/)).filter(Boolean).join(' '), 'supervisor');
+    add((Array.isArray(r.subjects) ? r.subjects : String(r.subjects || '').split(/[;,،]/)).filter(Boolean).join(' '), 'subjects');
     add([r.college, r.university].join(' '), 'college');
     add(r.year, 'year');
     if (buffered > FLUSH_BYTES) flush();
@@ -266,7 +266,7 @@ await streamTheses(MASTER, r => {
     const tl = topicName.get(r.topic);
     const doc = [r.title, r.author, cleanDept(r.college || '') || '', r.year, DEG[r.degree] || '', r.language,
       canonUni(r.university), `thesis.html?id=${encodeURIComponent(r.id)}`,
-      r.subjects.slice(0, 6).join(' · '), tl || 'مواضيع أخرى', LANG[r.language] || 'العربية'];
+      (Array.isArray(r.subjects) ? r.subjects : String(r.subjects || '').split(/[;,،]/)).filter(Boolean).slice(0, 6).join(' · '), tl || 'مواضيع أخرى', LANG[r.language] || 'العربية'];
     const n = id % DOC_SHARDS;
     let a = docBuf.get(n);
     if (!a) { a = []; docBuf.set(n, a); }
