@@ -210,7 +210,7 @@ export function renderHome(ctx) {
   <section class="sec results-section" id="results" hidden>
     <div class="sh"><div><span class="sk" id="res-sub"></span><div class="st" id="res-title"></div></div></div>
     <div class="result-top"><span class="res-count" id="res-count"></span><span class="res-time" id="res-time"></span></div>
-    <div class="filters" id="filters"></div>
+    <div class="filters" id="filters" hidden></div>
     <div class="ld-bar" id="loadbar"><i></i></div>
     <div class="cards" id="res-list"></div>
     <div class="more-wrap"><button class="res-more" id="res-more" type="button" style="display:none">المزيد</button></div>

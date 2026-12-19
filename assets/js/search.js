@@ -164,7 +164,7 @@ async function runSearch(q) {
   if (isHome && toks.length) homeSkResults(true); else homeSkResults(false);
   famLive(q);
   if (!toks.length) {
-    $('#res-list').innerHTML = window.__DEFAULT_CARDS || ''; $('#res-count').textContent = ''; $('#filters').innerHTML = '';
+    $('#res-list').innerHTML = window.__DEFAULT_CARDS || ''; $('#res-count').textContent = ''; const _fl = $('#filters'); if (_fl) { _fl.innerHTML = ''; _fl.hidden = true; }
     const pg0 = $('#res-pager'); if (pg0) pg0.innerHTML = '';
     const t0el = $('#res-title'), s0el = $('#res-sub');
     if (t0el && window.__DEFAULT_TITLE) t0el.textContent = window.__DEFAULT_TITLE;
@@ -329,7 +329,8 @@ function filtered() {
 
 function renderFilters() {
   const f = state.facets, el = $('#filters');
-  if (!el || el.hidden) return;
+  if (!el) return;
+  el.hidden = false;   // الفلاتر تظهر بس لما يكون فيه نتائج
   const langChips = '<span class="fgroup" role="group" aria-label="لغة الرسالة">' +
     '<button class="fchip" data-lang="" aria-pressed="' + (state.lang ? 'false' : 'true') + '">كل اللغات</button>' +
     '<button class="fchip" data-lang="ar" aria-pressed="' + (state.lang === 'ar' ? 'true' : 'false') + '">عربي <span class="n">' + f.lang.ar + '</span></button>' +

@@ -97,7 +97,7 @@ ${fbBand(num, (ctx.DIRECTORY_UNI_TOTAL || UNIS.length), repos)}
 ${footer('', file)}`;
 
   /* ---------- الرسائل العلمية ---------- */
-  const thesesBody = `  <div class="filters" id="filters"></div>
+  const thesesBody = `  <div class="filters" id="filters" hidden></div>
   <div hidden><h2 id="res-title"></h2><p id="res-sub"></p></div>
   <div class="result-top"><span class="res-count" id="res-count"></span><span class="res-time" id="res-time"></span></div>
   <div class="ld-bar" id="loadbar"><i></i></div>
