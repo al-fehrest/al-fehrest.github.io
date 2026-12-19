@@ -1,10 +1,10 @@
 // Articles listing + search over the sharded index.
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=008df3748f';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=584c33f775';
 import { loadJSON } from './gz.js';
 import { manifest, records, abstractOf } from './artdata.js';
 import { loadFacets, detect } from './facets.js';
-import { showZeroHint, clearHint, renderTypeBar } from './xfam.js?v=008df3748f';
-import { articleCard } from './rcard.js?v=008df3748f';
+import { showZeroHint, clearHint, renderTypeBar } from './xfam.js?v=584c33f775';
+import { articleCard } from './rcard.js?v=584c33f775';
 import { setJsonLd } from './jsonld.js';
 import { srcChip, pdfSourceLabel } from './srcbox.js';
 
@@ -212,8 +212,18 @@ async function search(q, expanded) {
 async function latest() {
   const tv0 = tpEl && tpEl.value;
   if (tv0) {
+    // أكواد المقالات ٤ أرقام (0111…) — للكود الأعرض نجمع قوائم الأبناء بالبادئة
     let L = [];
     try { L = await loadJSON('data/isced/' + tv0 + '.json'); } catch (e) { L = []; }
+    if (!(L || []).some(r => r[0] === 'a') && tv0.length < 4) {
+      try {
+        const tax = (await loadJSON('data/isced.json')).taxonomy || {};
+        const kids = [].concat(Object.keys(tax.narrow || {}), Object.keys(tax.detail || {})).filter(c => c !== tv0 && c.startsWith(tv0));
+        const lists = await Promise.all(kids.map(c => loadJSON('data/isced/' + c + '.json').catch(() => [])));
+        const seen = new Set(); L = [];
+        for (const arr of lists) for (const r of (arr || [])) { if (r[0] === 'a' && !seen.has(r[1])) { seen.add(r[1]); L.push(r); } }
+      } catch (e) { /* نكمل بالقائمة الفارغة */ }
+    }
     state.refs = null; state.journalName = ''; state.journalYear = ''; state.journalTotal = 0;
     state.rows = (L || []).filter(r => r[0] === 'a').map(r => ({ doi: r[1], title: r[2], authors: '', journal: r[3] || '', year: '', pdf: '', landing: '', issn: '', volume: '', issue: '', pages: '', citations: '' }));
     state.page = PAGE; render(); return;
