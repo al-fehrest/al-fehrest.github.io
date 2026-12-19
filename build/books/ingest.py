@@ -70,21 +70,20 @@ def main():
             i = clean(b.get('id'))
             if not i:
                 continue
-            # بوابة: ملف مقتطع/ناقص يترفض من الأول.
-            # - أقل من 10 صفحات مرفوض (قاعدة المولى).
-            # - صفحات صفر أو حقل صفحات فاضي مع وجود رابط ملف = ناقص، يترفض.
-            # - مجموعات الصور (file_kind=images) مستثناة لأن عدد الصفحات مش مقياس للملف فيها.
+            # بوابة (قاعدة المولى، تعديل 2026-12-19): الشرط بقى «فيه رابط ملف».
+            # حقل الصفحات اختياري في كل السجلات — نقص الميتاداتا مش دليل إن الملف مقتطع.
+            # (اتأكد بالفحص: سجل بلا pages طلع 492 صفحة و265 ميجا سليم.)
             pg = str(b.get('pages', '')).strip()
             is_img = str(b.get('file_kind') or '').strip().lower() in ('images', 'image', 'img')
             has_file = bool(str(b.get('pdf_lo') or '').strip() or str(b.get('pdf_hi') or '').strip())
-            # ملاحظة: حد الـ10 صفحات قاعدة للرسائل الجامعية، مش للكتب/المخطوطات
-            # (مخطوطة من ورقتين سجل سليم). هنا نرفض الصفر أو الفاضي بس.
-            if (not is_img) and has_file and 'pages' in b and (
-                    pg == '' or (pg.isdigit() and int(pg) == 0)):
+            if not has_file:
                 rejected_incomplete += 1
                 if len(rejected_sample) < 5:
                     rejected_sample.append(i)
                 continue
+            # الصفر يتشال (يتخزّن فاضي) عشان مايتعرضش «٠» في الواجهة
+            if pg.isdigit() and int(pg) == 0:
+                b['pages'] = ''
             if i in recs:
                 dup += 1
                 continue
