@@ -1,0 +1,5 @@
+lesmotsclés	235465	8
+lesmots	237027	8
+lesmotsclés	263778	8
+lesmodèles	414701	1
+lesmodèles	419291	1

@@ -1,0 +1,5 @@
+medtterranean	70671	1
+medtcine	78010	16
+medt	230951	8
+medt	231283	8
+medt	231310	8

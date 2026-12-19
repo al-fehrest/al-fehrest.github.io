@@ -1,0 +1,11 @@
+priest	15593	8
+priest	44175	1
+priestly	99070	1
+priestly	99070	8
+priestley	249126	1
+priestley	260769	8
+priestley	265939	8
+priestly	265939	8
+priere	300389	1
+priere	306716	1
+prieto	447998	2

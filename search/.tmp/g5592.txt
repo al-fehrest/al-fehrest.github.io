@@ -1,0 +1,16 @@
+parries	13300	1
+parricide	172776	1
+parricide	172776	8
+parrcours	178015	1
+parries	211449	1
+parrinello	219700	8
+parromètrés	221760	8
+parrallélisme	223873	8
+parr	237330	8
+parr	242498	8
+parrot	298266	1
+parrot	299059	1
+parrot	299059	8
+parries	343171	1
+parries	359663	1
+parrécurrence	404038	1

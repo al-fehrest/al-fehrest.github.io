@@ -1,0 +1,9 @@
+marfan	84357	8
+marfan	161510	1
+marfan	161510	8
+marfi	164347	2
+marfoua	308806	2
+marfan	315018	1
+marfan	315018	8
+marfi	318883	2
+marfoua	437176	2

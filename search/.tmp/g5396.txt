@@ -1,0 +1,6 @@
+intybus	16390	1
+intybus	16390	8
+intybus	118342	8
+intybus	335180	1
+intybus	351672	1
+intybus	367639	1

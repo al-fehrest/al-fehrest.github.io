@@ -1,0 +1,8 @@
+scissors	98681	1
+scissors	110012	1
+scissors	110012	8
+scissors	137829	1
+scissure	164465	8
+scission	278843	1
+scissions	278843	8
+scissure	320850	8

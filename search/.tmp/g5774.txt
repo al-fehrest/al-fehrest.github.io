@@ -1,0 +1,7 @@
+surnaturel	46562	1
+surnoms	288724	1
+surnoms	288724	8
+surnoms	386528	1
+surnoms	397845	1
+surnoms	399376	1
+surname	427747	1

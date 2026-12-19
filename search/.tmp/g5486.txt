@@ -1,0 +1,8 @@
+medbouhi	32698	2
+medbat	99058	4
+medbouhi	200305	2
+medboua	288326	2
+medbal	292163	2
+medbal	309466	2
+medbot	431406	1
+medbouh	431860	2

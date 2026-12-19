@@ -1,0 +1,9 @@
+staes	12781	1
+staebler	38741	8
+stael	73153	1
+staes	206925	1
+staebler	220257	8
+staem	271677	1
+stael	285043	2
+staes	340144	1
+staes	356636	1

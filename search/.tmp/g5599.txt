@@ -1,0 +1,5 @@
+parnez	155228	2
+parnemission	162062	1
+parnet	271819	1
+parnet	309964	8
+parnemission	316588	1

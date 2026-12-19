@@ -1,0 +1,17 @@
+scils	69211	1
+scillarenes	120310	1
+scille	120310	1
+scilla	256679	1
+scilla	256679	8
+scillarenes	267525	1
+scille	267525	1
+scille	393880	1
+scilles	394027	1
+scille	408338	1
+scilab	424527	1
+scilab	424527	8
+scilab	433809	8
+scilab	433837	8
+scilab	434006	1
+scilab	434006	8
+scilab	434167	8

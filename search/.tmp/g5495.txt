@@ -1,0 +1,3 @@
+medsicine	149332	16
+meds	178627	8
+medsana	405327	2

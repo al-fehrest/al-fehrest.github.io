@@ -1,0 +1,11 @@
+stupeur	105670	1
+stupeur	105670	8
+stupéfiants	161424	8
+stupeur	265111	1
+stupeur	266078	1
+stupeur	266078	8
+stupefiants	306349	1
+stupefiants	309325	1
+stupéfiant	309325	8
+stupefaction	309325	8
+stupéfiants	316340	8

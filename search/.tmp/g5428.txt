@@ -1,0 +1,6 @@
+lespece	302653	1
+lesperformances	304402	1
+lespèce	307194	1
+lespathologies	381884	1
+lesproprietes	428366	1
+lespetites	442448	1

@@ -1,0 +1,6 @@
+phaffia	6180	1
+phaffia	6180	8
+phaffia	203568	1
+phaffia	203568	8
+phaffia	342226	1
+phaffia	358718	1

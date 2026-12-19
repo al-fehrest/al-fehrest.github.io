@@ -1,0 +1,12 @@
+bioxyde	48095	1
+bioxyde	48095	8
+bioxyde	48162	8
+bioxyde	49463	8
+bioxyde	100104	8
+bioxyde	243284	8
+bioxyde	246501	8
+bioxy	304921	1
+bioxy	304921	8
+bioxyde	363639	1
+bioxyde	364090	1
+bioxyde	432872	1

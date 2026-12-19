@@ -1,0 +1,10 @@
+fachtxten	79017	1
+fachtexte	91764	1
+fachtexte	91764	8
+fachkommunikation	102102	1
+fachlehrwerk	102102	1
+fachkommunikation	102102	8
+fachsprachliche	102102	8
+fach	118317	1
+fachtexte	135534	1
+fachtali	446504	2

@@ -1,0 +1,5 @@
+medcine	108973	1
+medcine	248748	1
+medcins	287003	1
+medcine	382141	1
+medcine	384403	1

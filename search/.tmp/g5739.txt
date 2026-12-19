@@ -1,0 +1,8 @@
+stase	1527	1
+stastiques	53803	1
+stassis	199901	2
+stasaid	301929	2
+stasaid	303033	2
+stase	317307	8
+stassis	338358	2
+stassis	354850	2

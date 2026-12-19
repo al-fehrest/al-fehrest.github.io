@@ -1,0 +1,9 @@
+comlexes	62189	1
+comlex	80880	8
+comlications	149108	1
+comlications	149108	8
+comlexe	392438	1
+comlexation	425395	1
+comlexes	433693	1
+comlexes	433693	8
+comlement	461637	1

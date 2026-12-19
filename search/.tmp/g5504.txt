@@ -1,0 +1,12 @@
+modflow	13397	8
+modflow	13617	1
+modf	43124	1
+modfets	47301	8
+modflow	208378	8
+modflow	208600	1
+modflow	231231	8
+modflow	236461	1
+modflow	236461	8
+modflow	262748	1
+modflow	343501	1
+modflow	359993	1

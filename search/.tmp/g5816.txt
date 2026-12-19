@@ -1,0 +1,3 @@
+theduration	68494	1
+thedistal	106242	1
+thedrug	139669	1

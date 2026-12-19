@@ -1,0 +1,5 @@
+mouy	231297	2
+mouydir	270425	1
+mouydir	270425	8
+mouy	368962	2
+mouydir	394707	1

@@ -1,0 +1,7 @@
+phamaceutiques	128991	1
+phamacovigilance	162545	8
+phamacie	162594	16
+phamacologie	163618	8
+phamacie	315075	16
+phamacovigilance	315161	8
+phamacologie	321005	8

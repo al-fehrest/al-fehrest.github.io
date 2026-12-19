@@ -1,0 +1,4 @@
+biozones	115804	8
+biozones	172759	8
+biozones	231560	8
+biozyme	458129	1

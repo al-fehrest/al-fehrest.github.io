@@ -1,0 +1,4 @@
+comncrz	18400	1
+comnrcial	31853	1
+comnte	100326	1
+comnte	294469	1

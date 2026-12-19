@@ -1,0 +1,10 @@
+stucco	15330	8
+stuck	16369	1
+stuck	16507	1
+stuck	17138	1
+stuciv	43963	1
+stucls	69644	8
+stucturales	225240	1
+stucture	260227	1
+stuck	274620	8
+stucture	306778	8

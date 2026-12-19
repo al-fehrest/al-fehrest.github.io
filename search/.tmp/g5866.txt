@@ -1,0 +1,13 @@
+unimproved	96951	1
+unimaxillaire	129552	1
+unimaxillaire	129552	8
+unimaxillaire	129640	1
+unimaxillaire	129640	8
+unimicrobial	146641	1
+unimicrobial	146641	8
+unimodal	153353	1
+unimodale	171102	8
+unimodalité	224147	1
+unimodal	248373	8
+unimodulaire	279475	8
+unimodal	420625	1

@@ -1,0 +1,5 @@
+intsar	65087	2
+intsar	145281	2
+intserv	188159	8
+ints12	212418	1
+intserv	222492	8

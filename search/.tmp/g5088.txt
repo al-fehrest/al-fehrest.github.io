@@ -1,0 +1,15 @@
+chaetotaxy	69449	1
+chaetomium	95630	1
+chaer	149552	2
+chaer	196901	2
+chaetomium	215576	8
+chaeur	222027	2
+chaetostomella	332450	1
+chaer	334740	2
+chaer	336128	2
+chaetorellia	337473	1
+chaetostomella	348942	1
+chaer	351232	2
+chaer	352620	2
+chaetorellia	353965	1
+chaeur	434889	2

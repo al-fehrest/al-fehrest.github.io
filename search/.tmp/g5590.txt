@@ -1,0 +1,16 @@
+parp1	11352	1
+parp2	80374	1
+parp	114289	1
+parp	129280	8
+parp	160837	8
+parpaing	173069	8
+parp	179227	8
+parpaing	273098	1
+parpette	279320	2
+parportiques	308634	1
+parprimavera	309174	1
+parp	316558	8
+parp1	340734	1
+parp1	357226	1
+parpaing	428822	1
+parpaing	444009	1

@@ -1,0 +1,6 @@
+comète	116207	8
+comètes	218940	8
+comète	224875	8
+comète	229569	8
+comètes	426408	8
+comètes	436646	8

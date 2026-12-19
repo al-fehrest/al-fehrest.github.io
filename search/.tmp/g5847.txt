@@ -1,0 +1,11 @@
+traqueur	171428	1
+traqueur	182669	8
+traqi	199492	2
+traqueur	215370	8
+traqueur	216920	1
+traqueur	243266	8
+traqueur	256609	1
+traqueur	309582	8
+traqi	336054	2
+traqi	352546	2
+traqueur	432039	1

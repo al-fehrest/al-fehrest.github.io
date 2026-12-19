@@ -1,0 +1,12 @@
+proenvironmental	16536	8
+proection	71252	1
+proenkephalin	117095	1
+proenkephalin	117095	8
+proeg	148885	8
+proenvironnementales	167846	1
+proestrus	194014	1
+proevi	214205	1
+proenvironnementales	321032	1
+proenvironnementales	321032	8
+proestrus	330188	1
+proestrus	346680	1

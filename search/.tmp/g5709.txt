@@ -1,0 +1,5 @@
+scip	159440	8
+scipcm	219755	8
+scip	317290	8
+scipion	365590	1
+scipiodel	434004	8

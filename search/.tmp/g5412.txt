@@ -1,0 +1,16 @@
+lestoquardi	81135	1
+lestoquardi	81197	1
+lestomac	159428	8
+lestomac	159798	8
+lestomac	163267	8
+lestaurtinib	196173	1
+lestaurtnib	196379	1
+lestimation	201362	1
+lest	259380	8
+lestomac	314252	8
+lestomac	314522	8
+lestomac	318700	8
+lestaurtnib	336643	1
+lestaurtinib	337074	1
+lestaurtnib	353135	1
+lestaurtinib	353566	1

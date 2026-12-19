@@ -1,0 +1,5 @@
+prokaryotic	14759	1
+prokaryotes	16352	8
+prokaryotic	17123	1
+prokaryoticdeep	17123	8
+prokaryotic	17123	8

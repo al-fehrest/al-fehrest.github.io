@@ -1,0 +1,4 @@
+parween	13070	2
+parween	212088	2
+parween	344940	2
+parween	361432	2

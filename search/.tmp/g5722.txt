@@ -1,0 +1,14 @@
+stump	59399	1
+stump	65249	1
+stumme	91680	1
+stumme	91680	8
+stump	136978	1
+stump	150923	1
+stummel	244263	1
+stummel	244263	8
+stummel	266190	1
+stummel	266190	8
+stump	329226	1
+stump	345718	1
+stumbles	461458	1
+stumbles	461458	8

@@ -1,0 +1,6 @@
+desn	12244	8
+desnanostructures	49541	1
+desnutrin	148512	1
+desn	208042	8
+desn	395736	1
+desnanoclustersbimétalliques	426319	1

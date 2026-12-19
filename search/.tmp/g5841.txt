@@ -1,0 +1,3 @@
+traeq	65168	2
+traespeptidase	69602	1
+traek	73202	2

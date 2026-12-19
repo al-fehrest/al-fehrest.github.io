@@ -1,0 +1,10 @@
+prilocaine	9130	1
+prilocaine	135176	1
+prilocaine	135934	1
+prilocaine	135934	8
+prilocaine	145772	1
+prilocaine	147793	1
+prilocaine	202211	1
+prilevements	305996	1
+prilocaine	342579	1
+prilocaine	359071	1

@@ -1,0 +1,11 @@
+modbus	71767	1
+modbus	71767	8
+modbus	71940	1
+modbus	99926	1
+modbus	99931	1
+modbus	99962	1
+modbus	274169	1
+modbus	274169	8
+modbus	292125	8
+modbus	308686	1
+modbus	308686	8

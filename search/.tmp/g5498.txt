@@ -1,0 +1,4 @@
+medéa	300486	1
+medécine	362980	16
+medécine	364884	16
+medécine	364902	16

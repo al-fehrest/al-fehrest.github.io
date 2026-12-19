@@ -1,0 +1,15 @@
+carum	47986	1
+carum	58012	1
+carum	58012	8
+carum	102772	1
+carum	102772	8
+carum	103076	8
+carum	167867	1
+carum	168155	8
+carum	170127	1
+carum	246216	1
+caruleus	274301	8
+carum	305644	8
+carum	323082	8
+carum	323242	1
+caruth	391995	1

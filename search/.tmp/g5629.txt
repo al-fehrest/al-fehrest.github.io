@@ -1,0 +1,4 @@
+perhes	158030	8
+perhes	310225	8
+perhydro	426541	8
+perhekeskeisyys	447858	1

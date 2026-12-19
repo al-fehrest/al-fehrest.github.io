@@ -1,0 +1,8 @@
+casque	103355	1
+casque	159288	8
+casque	161625	8
+casque	188949	1
+casque	248971	1
+casque	274543	1
+casque	313052	8
+casque	315091	8

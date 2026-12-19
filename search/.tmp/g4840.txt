@@ -1,0 +1,8 @@
+biowaiver	6676	1
+biowin	14737	8
+biowaste	89414	1
+bioweapons	94663	1
+bioweapons	94663	8
+biowaiver	141248	1
+biowaiver	204732	1
+biowin	211792	8

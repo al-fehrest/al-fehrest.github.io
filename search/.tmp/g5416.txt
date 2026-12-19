@@ -1,0 +1,5 @@
+leseverständnisses	140460	1
+lesespacesdebesov	250756	8
+lesespacesdetypebesov	250756	8
+lesespaceshomogènes	250756	8
+lesespacesdetriebel	250756	8
