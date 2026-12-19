@@ -1,58 +1,290 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head>
-<meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الرسائل العلمية — الفهرست</title>
-<link rel="stylesheet" href="assets/theme.css">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/identity.css">
-</head><body>
-<header class="hdr"><div class="hin">
-  <a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg></span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
-  <nav class="nav" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="#">كتب ومخطوطات</a><a href="listing.html">الرسائل العلمية</a><a href="#">المقالات العلمية</a><a href="#">المجلات العلمية</a><a href="specialties.html">التخصصات</a><a href="#">عن الفهرست</a><a href="#">تواصل</a></nav>
-  <div class="hact"><a class="btn bg bsm" href="specialties.html">التخصصات</a><a class="btn bp bsm" href="search.html">بحث</a></div>
-</div></header>
+<link rel="stylesheet" href="assets/design.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
 
-<section class="phead"><div class="phead-in">
-  <h1>الرسائل العلمية</h1>
-  <p>رسائل الماجستير والدكتوراه من الجامعات العربية، مفهرسة ببياناتها الوصفية وروابط مصادرها الأصلية.</p>
-  <div class="meta"><span><b>519,500</b> سجل</span><span><b>2,209</b> جامعة</span><span><b>106</b> مستودعًا</span><span><b>199,877</b> بالعربية</span></div>
-</div></section>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#">
+      <span class="bmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg></span>
+      <span class="btxt"><b>الفهرست</b><small>ALFIHRIST</small></span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="#" class="on">الرئيسية</a>
+      <a href="#">التصنيفات</a>
+      <a href="#">التخصصات</a>
+      <a href="#">الجامعات</a>
+      <a href="#">عن الفهرست</a>
+    </nav>
+    <div class="hact">
+      <a class="btn btn-gold" href="#search">ابدأ البحث
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#">تسجيل الدخول</a>
+    </div>
+  </div>
+</header>
+
+<section class="phead">
+  <div class="wrap">
+    <h1>الرسائل العلمية</h1>
+    <p>فهرس موحّد لرسائل الماجستير والدكتوراه من الجامعات والهيئات العربية والعالمية.</p>
+    <div class="pstats">
+      <div class="ps"><span class="psv">519,500</span><span class="psl">سجل</span></div>
+      <div class="ps"><span class="psv">2,209</span><span class="psl">جامعة</span></div>
+      <div class="ps"><span class="psv">106</span><span class="psl">مستجدًا</span></div>
+      <div class="ps"><span class="psv">199,877</span><span class="psl">بالعربية</span></div>
+    </div>
+  </div>
+</section>
+
 <main class="wrap">
-  <div class="crumbs"><a href="index.html">الرئيسية</a><span class="sep">/</span><strong>الرسائل العلمية</strong></div>
-  <form class="search" role="search" style="max-width:none;margin-bottom:16px">
-    <input type="search" placeholder="ابحث بعنوان الرسالة أو الباحث أو الجامعة..." style="flex:1;border:0;outline:0;font-family:var(--fb);font-size:15px;padding:10px;background:transparent">
-    <button class="sbtn" type="submit">ابحث الآن</button>
-  </form>
-  <div class="filters">
-    <label>التخصص</label><select><option>كل التخصصات</option><option>01 التعليم</option><option>02 الفنون والإنسانيات</option><option>09 الصحة والرفاه</option></select>
-    <label>الدرجة</label><select><option>الكل</option><option>ماجستير</option><option>دكتوراه</option></select>
-    <label>اللغة</label><select><option>الكل</option><option>العربية</option><option>الإنجليزية</option></select>
-    <label>الترتيب</label><select><option>الأحدث</option><option>الأقدم</option><option>أبجديًا</option></select>
+  <div class="fbar">
+    <div class="fsearch">
+      <input type="search" placeholder="ابحث بعنوان الرسالة، اسم الباحث، أو الكلمات المفتاحية...">
+      <button class="btn btn-gold" type="button">ابحث الآن</button>
+    </div>
+    <div class="filters">
+      <label class="fs"><span>التخصص</span><select><option>جميع التخصصات</option></select></label>
+      <label class="fs"><span>الدرجة</span><select><option>الكل</option><option>ماجستير</option><option>دكتوراه</option></select></label>
+      <label class="fs"><span>اللغة</span><select><option>الكل</option><option>العربية</option><option>الإنجليزية</option></select></label>
+      <label class="fs"><span>الجامعة</span><select><option>جميع الجامعات</option></select></label>
+      <label class="fs"><span>الترتيب</span><select><option>الأحدث أولًا</option><option>الأقدم أولًا</option></select></label>
+    </div>
   </div>
-  <div class="res-count">عرض <b>20</b> رسالة من إجمالي <b>519,500</b></div>
-  <div class="cards">
-    <article class="card">
-  <div class="badges"><span class="b b-topic">01 التعليم</span><span class="b b-deg">دكتوراه</span><span class="b b-lang">العربية</span></div>
-  <div class="ct"><a href="record.html">دور الذكاء الاصطناعي في تطوير التعليم العالي في العالم العربي</a></div>
-  <div class="cm">أحمد الشريف · جامعة الملك سعود · 2024</div><div class="cs">المصدر: مستودع جامعة الملك سعود</div>
-</article>
-    <article class="card">
-  <div class="badges"><span class="b b-topic">01 التعليم</span><span class="b b-deg">دكتوراه</span><span class="b b-lang">العربية</span></div>
-  <div class="ct"><a href="record.html">فاعلية التعلم المدمج في تنمية مهارات التفكير الناقد لدى طلاب الجامعات</a></div>
-  <div class="cm">منى عبد الرحمن · جامعة القاهرة · 2024</div><div class="cs">المصدر: مستودع جامعة القاهرة</div>
-</article>
-    <article class="card">
-  <div class="badges"><span class="b b-topic">04 الأعمال والإدارة والقانون</span><span class="b b-deg">دكتوراه</span><span class="b b-lang">العربية</span></div>
-  <div class="ct"><a href="record.html">الحوكمة الرقمية وأثرها في جودة الخدمات الحكومية: دراسة مقارنة</a></div>
-  <div class="cm">خالد المنصور · جامعة عين شمس · 2023</div><div class="cs">المصدر: مستودع جامعة عين شمس</div>
-</article>
+
+  <div class="reshead">
+    <span>عرض <b>1–12</b> من <b>519,500</b> رسالة علمية</span>
+    <span class="sortnote">مرتبة حسب: الأحدث أولًا</span>
   </div>
-  <div class="more-wrap" style="text-align:center;margin-top:22px"><button class="btn bg">المزيد</button></div>
+
+  <div class="reslist">
+      <article class="res">
+        <div class="res-top">
+          <span class="bdg">ماجستير</span>
+          <span class="bdg lang">الإنجليزية</span>
+          <span class="bdg topic">الطب والعلوم الصحية</span>
+          <span class="res-year">2006</span>
+        </div>
+        <h3><a href="#">القلق والاكتئاب بين مرضى الشرايين التاجية في مستشفى الشفاء في قطاع غزة معدل الانتشار, العوامل المساعدة.</a></h3>
+        <div class="res-meta">
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.2 3.1-5 7-5s7 1.8 7 5"/></svg>أكرم السيد عمر سلامة</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 12l9 5 9-5"/></svg>جامعة القدس</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16v13H4z"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>2006</span>
+        </div>
+        <div class="res-tags">الصحة العامة · Public Health</div>
+        <div class="res-acts">
+          <a class="btn btn-gold sm" href="#">افتح السجل
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </a>
+          <a class="btn btn-line sm" href="#">PDF</a>
+          <a class="btn btn-line sm" href="#">الفتح من المصدر</a>
+        </div>
+      </article>
+      <article class="res">
+        <div class="res-top">
+          <span class="bdg">ماجستير</span>
+          <span class="bdg lang">العربية</span>
+          <span class="bdg topic">التربية والتعليم</span>
+          <span class="res-year">2013</span>
+        </div>
+        <h3><a href="#">أثر برنامج تدريبي مقترح على بعض المتغيرات البدنية والمهارية في الجمباز لدى طلاب قسم التربية الرياضية في جامعة فلسطين التقنية / خضوري</a></h3>
+        <div class="res-meta">
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.2 3.1-5 7-5s7 1.8 7 5"/></svg>Malek Rasim Muhammad Abbas</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 12l9 5 9-5"/></svg>جامعة النجاح الوطنية</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16v13H4z"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>2013</span>
+        </div>
+        <div class="res-tags">التربية والتعليم</div>
+        <div class="res-acts">
+          <a class="btn btn-gold sm" href="#">افتح السجل
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </a>
+          <a class="btn btn-line sm" href="#">PDF</a>
+          <a class="btn btn-line sm" href="#">الفتح من المصدر</a>
+        </div>
+      </article>
+      <article class="res">
+        <div class="res-top">
+          <span class="bdg">ماجستير</span>
+          <span class="bdg lang">الإنجليزية</span>
+          <span class="bdg topic">علم النفس والإرشاد</span>
+          <span class="res-year">2021</span>
+        </div>
+        <h3><a href="#">Environmental efficiency of electric vehicles in Europe: a well-to-wheel life cycle assessment-based data envelopment analysis</a></h3>
+        <div class="res-meta">
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.2 3.1-5 7-5s7 1.8 7 5"/></svg>Ansari, Fajr Ali</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 12l9 5 9-5"/></svg>جامعة قطر</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16v13H4z"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>2021</span>
+        </div>
+        <div class="res-tags">Environmental efficiency · electric vehicles · Europe · life cycle assessment-based data</div>
+        <div class="res-acts">
+          <a class="btn btn-gold sm" href="#">افتح السجل
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </a>
+          <a class="btn btn-line sm" href="#">PDF</a>
+          <a class="btn btn-line sm" href="#">الفتح من المصدر</a>
+        </div>
+      </article>
+      <article class="res">
+        <div class="res-top">
+          <span class="bdg">ماجستير</span>
+          <span class="bdg lang">الإنجليزية</span>
+          <span class="bdg topic">مواضيع أخرى</span>
+          <span class="res-year">2015</span>
+        </div>
+        <h3><a href="#">Resource allocation for layered broadcast over relay-assisted channels</a></h3>
+        <div class="res-meta">
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.2 3.1-5 7-5s7 1.8 7 5"/></svg>Attia, Mohamed Adel</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 12l9 5 9-5"/></svg>الجامعة الأمريكية بالقاهرة</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16v13H4z"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>2015</span>
+        </div>
+        <div class="res-tags">Multi-layer transmission · Relay channels</div>
+        <div class="res-acts">
+          <a class="btn btn-gold sm" href="#">افتح السجل
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </a>
+          <a class="btn btn-line sm" href="#">PDF</a>
+          <a class="btn btn-line sm" href="#">الفتح من المصدر</a>
+        </div>
+      </article>
+      <article class="res">
+        <div class="res-top">
+          <span class="bdg">ماجستير</span>
+          <span class="bdg lang">الإنجليزية</span>
+          <span class="bdg topic">القانون</span>
+          <span class="res-year">2020</span>
+        </div>
+        <h3><a href="#">Etude propriétés physiques des nanostructures fabriquée à partir des matériaux avancés.</a></h3>
+        <div class="res-meta">
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.2 3.1-5 7-5s7 1.8 7 5"/></svg>Moussa Bellal</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 12l9 5 9-5"/></svg>جامعة جيلالي ليابس سيدي بلعباس</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16v13H4z"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>2020</span>
+        </div>
+        <div class="res-tags">الشريعة والقانون</div>
+        <div class="res-acts">
+          <a class="btn btn-gold sm" href="#">افتح السجل
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </a>
+          <a class="btn btn-line sm" href="#">PDF</a>
+          <a class="btn btn-line sm" href="#">الفتح من المصدر</a>
+        </div>
+      </article>
+      <article class="res">
+        <div class="res-top">
+          <span class="bdg">دكتوراه</span>
+          <span class="bdg lang">العربية</span>
+          <span class="bdg topic">العلوم الاجتماعية والإعلام</span>
+          <span class="res-year">2021</span>
+        </div>
+        <h3><a href="#">تصور مقترح لبرنامج تدريبي قائم على استراتيجية القبعات الست في تدريس مادة الرياضيات ودورها في تنمية التفكير الإبداعي- دراسة ميدانية بولاية الجلفة-</a></h3>
+        <div class="res-meta">
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.2 3.1-5 7-5s7 1.8 7 5"/></svg>غديري, مروة</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 12l9 5 9-5"/></svg>جامعة محمد خيضر بسكرة</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16v13H4z"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>2021</span>
+        </div>
+        <div class="res-tags">العلوم الاجتماعية والإعلام</div>
+        <div class="res-acts">
+          <a class="btn btn-gold sm" href="#">افتح السجل
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </a>
+          <a class="btn btn-line sm" href="#">PDF</a>
+          <a class="btn btn-line sm" href="#">الفتح من المصدر</a>
+        </div>
+      </article>
+      <article class="res">
+        <div class="res-top">
+          <span class="bdg">دكتوراه</span>
+          <span class="bdg lang">العربية</span>
+          <span class="bdg topic">العلوم الاجتماعية والإعلام</span>
+          <span class="res-year">2025</span>
+        </div>
+        <h3><a href="#">المحددات السوسيوديموغرافية لظاهرة الإجهاض في الجزائر من خلال قواعد بيانات المسوح الثلاثة الأخيرة المنجزة في الجزائر (2002ـ2006ــ2019)</a></h3>
+        <div class="res-meta">
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.2 3.1-5 7-5s7 1.8 7 5"/></svg>بربارة, محمد عبد الصمد</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 12l9 5 9-5"/></svg>جامعة قاصدي مرباح ورقلة</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16v13H4z"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>2025</span>
+        </div>
+        <div class="res-tags">العلوم الاجتماعية والإعلام</div>
+        <div class="res-acts">
+          <a class="btn btn-gold sm" href="#">افتح السجل
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </a>
+          <a class="btn btn-line sm" href="#">PDF</a>
+          <a class="btn btn-line sm" href="#">الفتح من المصدر</a>
+        </div>
+      </article>
+      <article class="res">
+        <div class="res-top">
+          <span class="bdg">دكتوراه</span>
+          <span class="bdg lang">العربية</span>
+          <span class="bdg topic">العلوم الطبيعية</span>
+          <span class="res-year">2020</span>
+        </div>
+        <h3><a href="#">المساهمة في دراسة التنوع الحيوي للمركب البيئي للمناطق الرطبة في منطقة سطيف: حصر الحشرات وخصائص الغطاء النباتي</a></h3>
+        <div class="res-meta">
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.2 3.1-5 7-5s7 1.8 7 5"/></svg>موهوبي, جميلة</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 12l9 5 9-5"/></svg>جامعة فرحات عباس سطيف ١</span>
+          <span class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16v13H4z"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>2020</span>
+        </div>
+        <div class="res-tags">العلوم الطبيعية والزراعة والبيئة</div>
+        <div class="res-acts">
+          <a class="btn btn-gold sm" href="#">افتح السجل
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </a>
+          <a class="btn btn-line sm" href="#">PDF</a>
+          <a class="btn btn-line sm" href="#">الفتح من المصدر</a>
+        </div>
+      </article>
+  </div>
+
+  <div class="more"><button class="btn btn-line" type="button">المزيد</button></div>
 </main>
-<footer class="ft"><div class="wrap" style="padding-top:0">
-  <div class="fbrand"><a class="brand" href="index.html"><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
-  <p>كل المعرفة العربية في مكان واحد. منصة عربية مفتوحة تجمع السجلات الأكاديمية والبحثية من الجامعات العربية.</p></div>
-  <div class="fbot"><span>© الفهرست — جميع الحقوق محفوظة</span><span>1,162,907 سجل · 2,209 جامعة · 11 مجالًا</span></div>
-</div></footer>
-</body></html>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <b>الفهرست</b>
+        <p>مكتبة رقمية عربية تجمع الرسائل والكتب والمقالات والبراءات والمجلات في مكان واحد.</p>
+      </div>
+      <div>
+        <h4>الفهرست</h4>
+        <ul><li><a href="#">من نحن</a></li><li><a href="#">اتصل بنا</a></li><li><a href="#">الأسئلة الشائعة</a></li><li><a href="#">سياسة الخصوصية</a></li></ul>
+      </div>
+      <div>
+        <h4>التصنيفات</h4>
+        <ul><li><a href="#">الرسائل</a></li><li><a href="#">المقالات</a></li><li><a href="#">الكتب</a></li><li><a href="#">البراءات</a></li><li><a href="#">المجلات</a></li></ul>
+      </div>
+      <div>
+        <h4>روابط مهمة</h4>
+        <ul><li><a href="#">التخصصات</a></li><li><a href="#">الجامعات</a></li><li><a href="#">أحدث السجلات</a></li><li><a href="#">المصادر</a></li></ul>
+      </div>
+    </div>
+    <div class="news">
+      <div class="news-in">
+        <div>
+          <b>اشترك ليصلك الجديد</b>
+          <p>رسالة واحدة كل أسبوع بأحدث ما أُضيف إلى الفهرست.</p>
+        </div>
+        <form onsubmit="return false">
+          <input type="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني">
+          <button class="btn btn-gold" type="submit">اشترك</button>
+        </form>
+      </div>
+    </div>
+    <div class="cpy">
+      <span>© 2026 الفهرست — جميع الحقوق محفوظة</span>
+      <span>صُنع بعناية للمعرفة العربية</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
