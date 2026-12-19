@@ -1,11 +1,11 @@
 // Books listing + search over the sharded book index (ACO).
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=55155b96ac';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=65e0addd6d';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
-import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=55155b96ac';
+import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=65e0addd6d';
 import { srcChip } from './srcbox.js';
-import { bookCard } from './rcard.js?v=55155b96ac';
-import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=55155b96ac';
+import { bookCard } from './rcard.js?v=65e0addd6d';
+import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=65e0addd6d';
 
 const BASE = 'data/books/';
 let PAGE = 30;
@@ -371,7 +371,9 @@ async function init() {
     if (tp) tp.value = v;
   }
   if (U.get('provider')) $('provider').value = U.get('provider');
-  if (U.get('q')) await search($('q').value); else latest();
+  // لينك مباشر ?q=: نفس مسار زرار البحث بالظبط (strict) — من غير كده كان بيدخل مسار
+  // التوسيع البطيء ويسيب الصفحة فاضية
+  if (U.get('q')) { state.strict = true; state.relax = ''; state.page = PAGE; await search($('q').value); } else latest();
 }
 
 
@@ -473,7 +475,7 @@ document.addEventListener('click', async e => {
   if (!btn) return;
   const rec = await window.__bookById(btn.getAttribute('data-bk'));
   if (!rec) return;
-  const { downloadRecordPdf } = await import('./pdfimg.js?v=55155b96ac');
+  const { downloadRecordPdf } = await import('./pdfimg.js?v=65e0addd6d');
   await downloadRecordPdf(rec, '');
 });
 init();
