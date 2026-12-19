@@ -422,6 +422,10 @@ export async function renderGroups(q) {
   const query = String(q || '').trim();
   const toks = [...new Set(tokenize(query))].filter(Boolean);
   if (!toks.length) { el.innerHTML = ''; el.hidden = true; return 0; }
+  // هيكل عظمي فوري في القسم لحد ما المجموعات توصل
+  const skOne = '<div class="sk-card"><div class="sk-line w40"></div><div class="sk-line w70"></div><div class="sk-line w50"></div></div>';
+  el.innerHTML = '<div class="wrap"><div class="section-head"><div><h2>نتائج في عائلات أخرى</h2><p>بندوّر في الكتب والمقالات…</p></div></div><div class="xgrid">' + skOne + '</div></div>';
+  el.hidden = false;
   const parts = [];
   await Promise.all(GROUPS.map(async (f, gi) => {
     let refs = [];

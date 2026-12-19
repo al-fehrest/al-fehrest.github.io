@@ -1027,3 +1027,15 @@ body.cs-closed #filters{display:none !important}
   #xgroups .section-head h2 { font-size: 15.5px; }
   #xgroups .section-head { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
+
+/* هيكل عظمي تحت السيرش بار مباشرة (الرئيسية) */
+.home-sk { margin: 14px auto 0; }
+.home-sk .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.home-sk .sk-card:last-child { margin-bottom: 0; }
+@media (max-width: 640px) {
+  .home-sk { margin-top: 10px; }
+  .home-sk .wrap { padding: 0 12px; }
+}
+/* الكارت بتاع العائلات: مفيش مسافة فاضية فوقه */
+#xgroups { margin-top: 0; }
+#xgroups .sk-card { margin-bottom: 0; }

@@ -95,6 +95,38 @@ function homeSk(on) {
   }, 150);
 }
 
+// هيكل عظمي تحت السيرش بار مباشرة (أمر المولى: أول عنصر تحت البار، مفيش مسافة فاضية)
+let hskTimer = null, hskShownAt = 0;
+function homeSkResults(on) {
+  const form = document.getElementById('search-form');
+  if (!form) return;
+  let box = document.getElementById('home-sk');
+  if (!on) {
+    if (hskTimer) { clearTimeout(hskTimer); hskTimer = null; }
+    if (!box) return;
+    const now = performance.now();
+    const left = 480 - (now - hskShownAt);
+    const kill = () => { const b = document.getElementById('home-sk'); if (b) b.remove(); };
+    if (hskShownAt && left > 0) setTimeout(kill, left); else kill();
+    hskShownAt = 0;
+    return;
+  }
+  if (box) return;
+  if (hskTimer) clearTimeout(hskTimer);
+  hskTimer = setTimeout(() => {
+    hskTimer = null;
+    if (document.getElementById('home-sk')) return;
+    const one = '<div class="sk-card"><div class="sk-line w40"></div><div class="sk-line w80"></div><div class="sk-line w60"></div><div class="sk-line w25"></div></div>';
+    const el = document.createElement('div');
+    el.id = 'home-sk';
+    el.className = 'home-sk';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<div class="wrap">' + one + one + one + '</div>';
+    form.insertAdjacentElement('afterend', el);
+    hskShownAt = performance.now();
+  }, 150);
+}
+
 async function famLive(q) {
   const isHome = document.body.classList.contains('home');
   const v = String(q || '').trim();
@@ -129,6 +161,7 @@ async function runSearch(q) {
   if (rsEl) rsEl.hidden = isHome ? true : toks.length === 0;
   const tpEl2 = document.getElementById('topics'); if (tpEl2) tpEl2.hidden = toks.length > 0;
   if (isHome && toks.length) homeSk(true);
+  if (isHome && toks.length) homeSkResults(true); else homeSkResults(false);
   famLive(q);
   if (!toks.length) {
     $('#res-list').innerHTML = window.__DEFAULT_CARDS || ''; $('#res-count').textContent = ''; $('#filters').innerHTML = '';
@@ -216,6 +249,7 @@ async function runSearch(q) {
       if (gt0 > 0 && rc0) rc0.innerHTML = '<b>' + gt0.toLocaleString('en-US') + '</b> نتيجة لـ <span class="q">«' + esc(state.q.trim()) + '»</span>'
         + ' <span class="res-split">— رسائل 0 · عائلات أخرى ' + gt0.toLocaleString('en-US') + '</span>';
       if (window.FHLOAD) window.FHLOAD.end(); else { const lb0 = $('#loadbar'); if (lb0) lb0.classList.remove('on'); }
+      homeSkResults(false);
       return;
     }
     // مطابقة تامة: كل الكلمات بس — مفيش بادئة ولا «أي كلمة»
@@ -358,6 +392,7 @@ async function renderResults() {
       + ''
     : 'لا نتائج لـ <span class="q">«' + esc(state.q.trim()) + '»</span>';
   $('#res-time').textContent = (ms / 1000).toFixed(2) + ' ث';
+  homeSkResults(false);
   const gTot = await renderGroups(state.q);
   if (gTot > 0) {
     $('#res-count').innerHTML = '<b>' + (rows.length + gTot).toLocaleString('en-US') + '</b> نتيجة لـ <span class="q">«' + esc(state.q.trim()) + '»</span>'
