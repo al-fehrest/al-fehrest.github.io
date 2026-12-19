@@ -84,7 +84,7 @@ async function main() {
     ipb.textContent = 'بيجهّز…';
     try {
       const plan = await planPdf(book);
-      if (!plan || !plan.ok) { ipb.textContent = 'الملف مش متاح دلوقتي'; ipb.disabled = false; return; }
+      if (!plan || !plan.ok) { ipb.textContent = 'مش متاح — جرّب تاني'; ipb.disabled = false; return; }
       const parts = partsOf(plan.pages);
       if (parts > 1) {
         const box = document.createElement('span');
@@ -114,7 +114,7 @@ async function main() {
       ipb.textContent = res.ok ? 'حمّل PDF' : 'الملف مش متاح دلوقتي';
     } catch (e) {
       ipb.disabled = false;
-      ipb.textContent = 'الملف مش متاح دلوقتي';
+      ipb.textContent = 'مش متاح — جرّب تاني';
     }
   });
 

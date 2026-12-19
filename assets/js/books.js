@@ -460,7 +460,7 @@ document.addEventListener('click', async e => {
     const old = ip.textContent;
     ip.disabled = true; ip.textContent = 'بيتجمّع…';
     const res = await downloadPdf(rec, 1, (d, t) => { ip.textContent = d + '/' + t; });
-    ip.disabled = false; ip.textContent = res.ok ? old : 'مش متاح';
+    ip.disabled = false; ip.textContent = res.ok ? old : 'مش متاح — جرّب تاني';
     return;
   }
   const rd = e.target.closest('button[data-read]');
