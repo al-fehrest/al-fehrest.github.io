@@ -1,11 +1,11 @@
 // Books listing + search over the sharded book index (ACO).
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=008df3748f';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=76f52077fb';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
-import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=008df3748f';
+import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=76f52077fb';
 import { srcChip } from './srcbox.js';
-import { bookCard } from './rcard.js?v=008df3748f';
-import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=008df3748f';
+import { bookCard } from './rcard.js?v=76f52077fb';
+import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=76f52077fb';
 
 const BASE = 'data/books/';
 let PAGE = 30;
@@ -318,11 +318,22 @@ function shuffled(a, n) {
 async function latest() {
   const tv0 = $('topic') && $('topic').value;
   if (tv0) {
-    let L = [];
-    try { L = await loadJSON('data/isced/' + tv0 + '.json'); } catch (e) { L = []; }
-    const pv0 = $('provider').value, lv0 = $('lang').value;
-    let rs = (L || []).filter(r => r[0] === 'b').map(r => ({ id: r[1], title: r[2], author: r[3] || '', date: '', language: '', pages: '', hasPdf: 0, provider: '', shard: undefined }));
-    state.rows = rs; state.page = PAGE; render(); return;
+    // فلتر التصنيف: أكواد الكتب ٤ أرقام (0111، 0314…)، فالفلتر بالبادئة + خريطة idmap
+    let rs = [];
+    try {
+      const bmap = await loadJSON('data/isced/bmap.json') || {};
+      const ids = Object.keys(bmap).filter(id => String(bmap[id]).startsWith(tv0));
+      if (ids.length) {
+        const idmap = await loadJSON(BASE + 'idmap.json') || {};
+        const refs = ids.map(id => idmap[id]).filter(Boolean).map(v => String(v).split(':'));
+        const recs = await records(refs);
+        const pv0 = $('provider').value, lv0 = $('lang').value;
+        rs = recs.filter(r => (!pv0 || r.provider === pv0) && (!lv0 || r.language === lv0));
+      }
+    } catch (e) { rs = []; }
+    state.pool = rs; state.poolIdx = 0; state.shardNext = 256;
+    state.rows = rs.slice(0, 20); state.poolIdx = state.rows.length;
+    state.page = Math.max(PAGE, state.rows.length); render(); return;
   }
   const pv = $('provider').value, lv = $('lang').value;
   // «المزيد»: نحتفظ بمخزون كامل (مانيفست + شاردات) ونعرض ٢٠ في المرة
@@ -449,7 +460,7 @@ document.addEventListener('click', async e => {
   if (!btn) return;
   const rec = await window.__bookById(btn.getAttribute('data-bk'));
   if (!rec) return;
-  const { downloadRecordPdf } = await import('./pdfimg.js?v=008df3748f');
+  const { downloadRecordPdf } = await import('./pdfimg.js?v=76f52077fb');
   await downloadRecordPdf(rec, '');
 });
 init();
