@@ -995,3 +995,7 @@ body.cs-closed #filters{display:none !important}
   .aside .n{white-space:normal}
   .hero h1 em{white-space:normal}
 }
+
+/* عناوين طويلة بدون مسافات (شرطات سفلية) لازم تنكسر في كل المقاسات */
+.card,.card *,.mlist-wrap,.mlist-wrap *,.isced-row,.isced-row *,.rescount,.restitle,.src-chip,.badges,.ct,.cab,.ct a,.card h3,.card h4{overflow-wrap:anywhere;word-break:break-word;min-width:0;max-width:100%}
+.card,.mlist-wrap,.isced-row{min-width:0}

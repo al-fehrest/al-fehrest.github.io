@@ -11,10 +11,17 @@ import { isUniversityName } from './university-name.mjs';
 import { loadTheses } from './theses-stream.mjs';
 
 // تصنيف ISCED-F 2013 يُحدَّث من السجلات قبل بناء الصفحات (بدون أي تخمين: الحقول الصريحة فقط).
-try {
-  const ROOT0 = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-  if (!process.env.ISCED_SKIP) execFileSync('python3', [path.join(ROOT0, 'build', 'isced.py')], { stdio: 'inherit' });
-} catch (e) { console.error('isced.py failed', e.message); }
+const ROOT0 = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+// ISCED قبل تحميل الماستر: isced.py محتاج رام لوحده (الماستر + node مع بعض = OOM على ٢ جيجا).
+// الشاردات بتتكتب بتبديل ذرّي في آخر البناء، فمفيش لحظة data/rec فاضي. ولو التصنيف طلع صفر، البناء يقف ويقول.
+if (!process.env.ISCED_SKIP) {
+  execFileSync('python3', [path.join(ROOT0, 'build', 'isced.py')], { stdio: 'inherit' });
+  let ic = null;
+  try { ic = JSON.parse(fs.readFileSync(path.join(ROOT0, 'data', 'isced.json'), 'utf8')); } catch (e) {}
+  const tt = ic && ic.counts && ic.counts.theses ? ic.counts.theses.total : 0;
+  if (!tt) throw new Error('isced: theses=0 — data/rec فاضي أو isced.py فشل. البناء متوقف بدل ما ينشر تصنيف بصفر.');
+  console.log('isced: theses=' + tt + ' classified=' + ic.counts.theses.classified);
+}
 
 const DEPT_JUNK = /^(?:theses?|'?s\s+theses|doctoral\s+dissertations?|masters?\s+dissertations?|master'?s\s+theses|research|articles?|papers?|رسائل|رسائل الماجستير|رسائل الدكتوراه)$/i;
 function cleanDept(v) {
@@ -102,7 +109,8 @@ const MAG_TOTAL = (() => {
   try {
     const p = path.join(ROOT, 'data/art/journals.json');
     const list = JSON.parse(fs.readFileSync(p, 'utf8'));
-    const { counts } = recountJournals();
+    // JOURNALS_SKIP: تجنّب قراءة كل شاردات المقالات في الرام (ذروة ذاكرة عالية على ٢ جيجا)
+    const counts = process.env.JOURNALS_SKIP ? new Map() : recountJournals().counts;
     let fixed = 0;
     const out = list.map(([name, oldCount]) => {
       const c = counts.get(name);
@@ -377,6 +385,24 @@ const recordCard = (r, rel = '') => `<article class="card">
   <div class="cf"><span class="cs">المصدر: <b>${esc(r.sourceName || canonUni(r.university))}</b></span><div class="ca"><a class="mb dl" href="${rel}${r.url}">افتح السجل</a></div></div>
 </article>`;
 
+/* ---------- record shards + redirect stubs + single thesis page ---------- */
+const REC_DIR = path.join(ROOT, 'data', 'rec'), REC_TMP = REC_DIR + '.tmp';
+fs.rmSync(REC_TMP, { recursive: true, force: true });
+fs.mkdirSync(REC_TMP, { recursive: true });
+const SHARDS = 256;
+const hashId = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003; return h % SHARDS; };
+const shardData = Array.from({ length: SHARDS }, () => ({}));
+let thesisCount = 0;
+for (const r of RECS) {
+  const tl = r.topicLinks[0] || null;
+  shardData[hashId(r.id)][r.id] = [r.title, r.titleEn || '', r.author || '', (Array.isArray(r.supervisors) ? r.supervisors : []).join('، '), r.collegeAr || '', canonUni(r.university), r.year || '', r.degLabel || '', r.langLabel, r.language === 'en' ? 1 : 0, (Array.isArray(r.subjects) ? r.subjects : String(r.subjects || '').split(/[;,،]/)).filter(Boolean).slice(0, 6).join(' · '), tl ? tl.slug : (r.topic || 'other'), tl ? tl.name : 'مواضيع أخرى', r.sourceName, r.urlHref || '', r.fileHref || '', r.handle || '', (UNI_META.get(canonUni(r.university)) || {}).url || '', r.source || ''];
+  thesisCount++;
+}
+for (let n = 0; n < SHARDS; n++) fs.writeFileSync(path.join(REC_TMP, `${n}.json`), JSON.stringify(shardData[n]));
+// تبديل ذرّي: المجلد القديم ما يتمسحش غير بعد ما الجديد يخلص — لو البناء وقع، الشاردات القديمة بتفضل
+fs.rmSync(REC_DIR, { recursive: true, force: true });
+fs.renameSync(REC_TMP, REC_DIR);
+
 /* ---------- ISCED-F 2013 (تصنيف التخصصات الموحد) ---------- */
 const ISCEDX = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'isced.json'), 'utf8')); } catch (e) { return null; } })();
 const ISCED_B = (ISCEDX && ISCEDX.taxonomy.broad) || {};
@@ -446,19 +472,6 @@ write('index.html', home);
 // صفحات القوايم الخمس (رسائل · كتب · مقالات · مجلات · براءات) — بتتولّد هنا بتصميم الفهرست الموحّد
 writeListPages({ ROOT, BASE, head, header, footer, num, esc, trim, RECS, canonUni, SOURCE_NAME, ASSET_V, GRAND, UNIS, LANG_COUNT, YEARS });
 
-/* ---------- record shards + redirect stubs + single thesis page ---------- */
-fs.rmSync(path.join(ROOT, 'data', 'rec'), { recursive: true, force: true });
-fs.mkdirSync(path.join(ROOT, 'data', 'rec'), { recursive: true });
-const SHARDS = 256;
-const hashId = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003; return h % SHARDS; };
-const shardData = Array.from({ length: SHARDS }, () => ({}));
-let thesisCount = 0;
-for (const r of RECS) {
-  const tl = r.topicLinks[0] || null;
-  shardData[hashId(r.id)][r.id] = [r.title, r.titleEn || '', r.author || '', r.supervisors.join('، '), r.collegeAr || '', canonUni(r.university), r.year || '', r.degLabel || '', r.langLabel, r.language === 'en' ? 1 : 0, r.subjects.slice(0, 6).join(' · '), tl ? tl.slug : (r.topic || 'other'), tl ? tl.name : 'مواضيع أخرى', r.sourceName, r.urlHref || '', r.fileHref || '', r.handle || '', (UNI_META.get(canonUni(r.university)) || {}).url || '', r.source || ''];
-  thesisCount++;
-}
-for (let n = 0; n < SHARDS; n++) fs.writeFileSync(path.join(ROOT, 'data', 'rec', `${n}.json`), JSON.stringify(shardData[n]));
 
 const TP_SCRIPT = `(function(){
   var SHARDS = ${SHARDS};

@@ -1,6 +1,6 @@
 // صفحة المجلات: أول 20 مجلة في الصفحة، والباقي ملفات JSON بزر «المزيد»،
 // والبحث بضغطة «ابحث الآن» على كل المجلات (مش فلترة فورية).
-import { tokenize, variants, norm } from './text.js?v=37b52ee490';
+import { tokenize, variants, norm } from './text.js?v=69f869d5be';
 
 const escHtml = function (v) {
   return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
