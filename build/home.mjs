@@ -160,6 +160,7 @@ export function renderHome(ctx) {
 <link rel="stylesheet" href="assets/css/theme.css?v=${ASSET_V}">
 <link rel="stylesheet" href="assets/css/site.css?v=${ASSET_V}">
 <script type="application/ld+json">${ctx.jsonld || ''}</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "610dcd6d4e8945fea90446efaf796e2f"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body class="home">
 

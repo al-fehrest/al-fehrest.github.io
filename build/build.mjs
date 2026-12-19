@@ -309,6 +309,7 @@ function head({ title, desc, canonical, rel, ogType = 'website', jsonld = '', ex
 <link rel="stylesheet" href="${rel}assets/css/site.css?v=${ASSET_V}">
 ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
 ${extra}
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "610dcd6d4e8945fea90446efaf796e2f"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>`;
 }
