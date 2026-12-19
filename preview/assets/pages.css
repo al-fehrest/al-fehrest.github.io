@@ -181,12 +181,11 @@
 
 /* OWNER ORDER: hero background is a slice of the designer mockup, full opacity */
 .hero{background:#03302B}
-.hero::before,.hero::after{content:"";position:absolute;top:0;bottom:0;width:min(62%,620px);
-  background:url("assets/hero-pattern.png") left bottom/auto 100% no-repeat;pointer-events:none;z-index:0}
-.hero::before{right:0;transform:scaleX(-1)}
-.hero::after{left:0}
+.hpat{position:absolute;top:0;bottom:0;width:min(62%,620px);background:url("assets/hero-pattern.png") left bottom/auto 100% no-repeat;pointer-events:none;z-index:0}
+.hpat-r{right:0;transform:scaleX(-1)}
+.hpat-l{left:0}
 .hero-in{position:relative;z-index:1}
 @media(max-width:720px){
-  .hero::before{display:none}
-  .hero::after{width:100%;left:0}
+  .hpat-r{display:none}
+  .hpat-l{width:100%}
 }
