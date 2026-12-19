@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تحميل الكتاب PDF · الفهرست</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/css/site.css?v=5013160d05">
+<link rel="stylesheet" href="assets/css/site.css?v=18f1d0379e">
 <style>
   .pr-wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
   .pr-head{background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:18px}
@@ -369,6 +369,11 @@
   var qs = new URLSearchParams(location.search);
   var pat = (qs.get('patent') || '').replace(/[^0-9A-Za-z]/g, '').toUpperCase();
   var sid = (qs.get('id') || '').replace(/[^0-9]/g, '');
+  // المصدر بيتحدد من ?src= (شاملا افتراضيًا). أي مصدر جديد: نفس الاسم اللي في TEXT_SOURCES في book.js.
+  var TEXT_SOURCES = ['shamela', 'badia', 'turath'];
+  var src = String(qs.get('src') || 'shamela').toLowerCase();
+  if (TEXT_SOURCES.indexOf(src) < 0) src = 'shamela';
+  var SRCQ = '?src=' + encodeURIComponent(src);
   var st = $('st'), go = $('go');
 
   function say(m, err){ st.textContent = m; st.className = 'pr-status' + (err ? ' err' : ''); }
@@ -496,15 +501,15 @@
     var t0 = performance.now();
     try {
       say('بنجيب بيانات الكتاب…');
-      var mr = await fetch(API + '/api/book/' + sid);
+      var mr = await fetch(API + '/api/book/' + sid + SRCQ);
       var meta = await mr.json();
-      if (!mr.ok) { say('الكتاب غير موجود في فهرس الشاملة.', true); return; }
+      if (!mr.ok) { say('الكتاب مش موجود في المصدر (' + src + ').', true); return; }
       $('ttl').textContent = meta.title;
       $('au').textContent = meta.author || '';
 
       var pages = [], cursor = meta.firstPage, guard = 0;
       while (cursor && pages.length < MAX_PAGES && guard++ < 80) {
-        var r = await fetch(API + '/api/book/' + sid + '/pages?cursor=' + encodeURIComponent(cursor) + '&count=16');
+        var r = await fetch(API + '/api/book/' + sid + '/pages' + SRCQ + '&cursor=' + encodeURIComponent(cursor) + '&count=16');
         if (!r.ok) throw new Error('pages ' + r.status);
         var d = await r.json();
         if (!d.pages || !d.pages.length) break;

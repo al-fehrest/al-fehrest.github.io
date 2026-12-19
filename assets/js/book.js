@@ -1,5 +1,5 @@
 // صفحة تفاصيل كتاب واحد: book.html?id=...
-import { esc, nf, cleanTitle, cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=5013160d05';
+import { esc, nf, cleanTitle, cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=18f1d0379e';
 import { setJsonLd, peopleList, langCode } from './jsonld.js';
 import { srcChip } from './srcbox.js';
 
@@ -56,10 +56,15 @@ async function main() {
   if (book.subject) ld.about = String(book.subject);
   if (book.handle) ld.sameAs = String(book.handle);
   setJsonLd(ld);
-  const isShamela = /^shamela-/.test(book.id || '');
+  // مصادر النص: أي مصدر جديد يتضاف بسطر واحد هنا (البادئة → اسم المصدر اللي بيتسلم للـWorker).
+  const TEXT_SOURCES = { shamela: 'shamela', badia: 'badia', turath: 'turath' };
+  const idStr = String(book.id || '');
+  const pre = (idStr.match(/^([a-z]+)-/) || [])[1] || '';
+  const textSrc = String(book.source || book.text_source || '').toLowerCase() || (TEXT_SOURCES[pre] ? pre : '');
+  const isShamela = !!textSrc && !!TEXT_SOURCES[textSrc];
   if (isShamela) {
-    const sid = String(book.id).replace('shamela-', '');
-    btns.push((window.FHDL||function(h,l){return '<a class="btn bp" href="'+h+'">'+(l||'حمّل PDF')+'</a>';})('print.html?id=' + encodeURIComponent(sid), 'حمّل PDF', { newTab: false }));
+    const sid = idStr.slice(textSrc.length + 1);
+    btns.push((window.FHDL||function(h,l){return '<a class="btn bp" href="'+h+'">'+(l||'حمّل PDF')+'</a>';})('print.html?id=' + encodeURIComponent(sid) + '&src=' + encodeURIComponent(textSrc), 'حمّل PDF', { newTab: false }));
   } else if (book.pdfLo) {
     btns.push((window.FHDL||function(h,l){return '<a class="btn bp" href="'+h+'">'+(l||'حمّل PDF')+'</a>';})(esc(book.pdfLo), /صورة|صور|jpg|jpeg|png|tif/i.test(String(book.pdfLo)) ? 'حمّل الصور' : 'حمّل PDF'));
   }
@@ -71,7 +76,7 @@ async function main() {
   const mk = document.getElementById('mkpdf');
   if (mk && isShamela) mk.hidden = true;
   if (mk) mk.addEventListener('click', async () => {
-    const { downloadRecordPdf } = await import('./pdfimg.js?v=5013160d05');
+    const { downloadRecordPdf } = await import('./pdfimg.js?v=18f1d0379e');
     await downloadRecordPdf(book, '');
   });
 
