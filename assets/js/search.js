@@ -126,7 +126,7 @@ async function runSearch(q) {
   document.body.classList.toggle('searching', toks.length > 0);
   const rsEl = document.getElementById('results');
   const isHome = document.body.classList.contains('home');
-  if (rsEl) rsEl.hidden = isHome ? true : toks.length === 0;
+  if (rsEl) rsEl.hidden = toks.length === 0;   // النتائج تظهر تحت السيرش بار في الرئيسية كمان
   const tpEl2 = document.getElementById('topics'); if (tpEl2) tpEl2.hidden = toks.length > 0;
   if (isHome && toks.length) homeSk(true);
   famLive(q);
