@@ -70,6 +70,7 @@ async function main() {
   }
 
 
+  if (!isShamela && !book.pdfLo) btns.push('<span class="ab-badge" role="note">مصدر الملف غير متاح حاليًا</span>');
   if (book.handle && !isShamela) btns.push('<a class="ab-badge mint" href="' + esc(book.handle) + '" target="_blank" rel="noopener">صفحة الكتاب في المكتبة</a>');
   $('dl').innerHTML = btns.join('') + srcChip(book.provider);
 
