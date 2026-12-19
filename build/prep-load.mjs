@@ -23,7 +23,7 @@ export async function loadPrep(file) {
       author: a[3],
       year: a[4] || 0,
       degree: a[5] >= 0 ? dict[a[5]] : '',
-      language: a[6] >= 0 ? dict[a[6]] : 'ar',
+      language: a[6] >= 0 ? dict[a[6]] : '',
       university: a[7] >= 0 ? dict[a[7]] : '',
       college: a[8] || '',
       country: a[9] >= 0 ? dict[a[9]] : '',

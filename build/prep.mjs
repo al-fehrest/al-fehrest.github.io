@@ -79,7 +79,7 @@ await streamTheses(MASTER, rec => {
     rec.author || '',
     rec.year || 0,
     dref(rec.degree || ''),
-    dref(lang),
+    dref(rec.language || ''),
     dref(uni),
     college,
     dref(rec.country || ''),
