@@ -75,7 +75,7 @@ export function renderHome(ctx) {
   });
   const addBook = b => items.push({
     type: 'كتاب', topic: b[7] || '', title: b[1], url: 'book.html?id=' + encodeURIComponent(b[0]),
-    author: b[2] || '', source: b[7] || '', year: goodYear(b[3]), abstract: '', date: led(b[0]), tag: b[5] ? num(b[5]) + ' صفحة' : '',
+    author: b[2] || '', source: b[7] || '', year: goodYear(b[3]), abstract: '', date: led(b[0]), tag: (function(){ const pg = Number(String(b[5] == null ? '' : b[5]).replace(/[^0-9]/g, '')); return pg ? num(pg) + ' صفحة' : ''; })(),
   });
   const addArticle = a => items.push({
     type: 'مقالة محكمة', topic: a[3] || '', title: a[1], url: 'article.html?doi=' + encodeURIComponent(a[0]),

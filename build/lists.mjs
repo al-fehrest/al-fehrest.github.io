@@ -40,7 +40,9 @@ export function writeListPages(ctx) {
   const magCount = Array.isArray(journals) ? journals.length : 0;
   const journalNames = Number(artMf.journalCount || 0);
   const repos = new Set(RECS.map(r => r.source || r.provider).filter(Boolean)).size;
-  const yrs = YEARS.filter(Boolean);
+  // سنين رقمية بس (المدخلات فيها هجري/نصوص) — من غيرها يطلع NaN–NaN
+  const yrs = YEARS.map(v => Number(String(v == null ? '' : v).replace(/[^0-9]/g, '').slice(0, 4)))
+    .filter(n => Number.isFinite(n) && n >= 1800 && n <= 2100);
   const yearRange = yrs.length ? `${Math.min(...yrs)}–${Math.max(...yrs)}` : '';
 
   const thesisCard = r => {
