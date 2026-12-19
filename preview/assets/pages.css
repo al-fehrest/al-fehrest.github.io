@@ -162,3 +162,19 @@
   .rlayout > aside{order:-1}
   .sitem{grid-template-columns:1fr}
 }
+
+/* OWNER ORDER: the wordmark is an image asset, never set in type */
+.brand{flex-direction:column;align-items:flex-start;gap:3px}
+.brand .bmark{display:none}
+.brand .blogo{width:132px;height:auto;display:block}
+.brand .btxt{display:block;line-height:1}
+.brand .btxt b{display:none}
+.brand .btxt small{font-size:10px;letter-spacing:3px;color:#9EC2B4;margin-top:0;font-weight:500}
+.hero-logo .heromark{width:clamp(260px,40vw,500px);height:auto;display:block;margin:0 auto}
+.ft-brand .flogo{width:132px;height:auto;display:block;margin-bottom:8px}
+.ft-brand .fsub{display:block;font-size:10.5px;letter-spacing:3px;color:#9EC2B4}
+.ft-brand b{display:none}
+@media(max-width:720px){
+  .brand .blogo{width:112px}
+  .hero-logo .heromark{width:clamp(240px,64vw,300px)}
+}

@@ -195,6 +195,23 @@ a{color:inherit;text-decoration:none}
   .st .sv{font-size:17px}
   .st .sl{font-size:11.5px}
 }
+
+/* OWNER ORDER: the wordmark is an image asset, never set in type */
+.brand{flex-direction:column;align-items:flex-start;gap:3px}
+.brand .bmark{display:none}
+.brand .blogo{width:132px;height:auto;display:block}
+.brand .btxt{display:block;line-height:1}
+.brand .btxt b{display:none}
+.brand .btxt small{font-size:10px;letter-spacing:3px;color:#9EC2B4;margin-top:0;font-weight:500}
+.hero-logo .heromark{width:clamp(260px,40vw,500px);height:auto;display:block;margin:0 auto}
+.ft-brand .flogo{width:132px;height:auto;display:block;margin-bottom:8px}
+.ft-brand .fsub{display:block;font-size:10.5px;letter-spacing:3px;color:#9EC2B4}
+.ft-brand b{display:none}
+@media(max-width:720px){
+  .brand .blogo{width:112px}
+  .hero-logo .heromark{width:clamp(240px,64vw,300px)}
+}
+
 </style>
 </head>
 <body>
@@ -202,8 +219,8 @@ a{color:inherit;text-decoration:none}
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="#">
-      <span class="bmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg></span>
-      <span class="btxt"><b>الفهرست</b><small>ALFIHRIST</small></span>
+      <img class="blogo" src="assets/logo-mark.png" alt="الفهرست" width="132" height="23">
+      <span class="btxt"><small>ALFAHRAST</small></span>
     </a>
     <nav class="nav" aria-label="التنقل الرئيسي">
       <a href="#" class="on">الرئيسية</a>
@@ -223,7 +240,7 @@ a{color:inherit;text-decoration:none}
 
 <section class="hero">
   <div class="hero-in">
-    <p class="hero-logo">الفهرست</p>
+    <p class="hero-logo"><img class="heromark" src="assets/logo-mark.png" alt="الفهرست" width="500" height="87"></p>
     <h1 class="slogan">كل المعرفة العربية في <span>مكان واحد</span></h1>
     <div class="search" id="search">
       <span class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
@@ -395,7 +412,8 @@ a{color:inherit;text-decoration:none}
   <div class="wrap">
     <div class="ft-top">
       <div class="ft-brand">
-        <b>الفهرست</b>
+        <img class="flogo" src="assets/logo-mark.png" alt="الفهرست" width="132" height="23">
+        <span class="fsub">ALFAHRAST</span>
         <p>مكتبة رقمية عربية تجمع الرسائل والكتب والمقالات والبراءات والمجلات في مكان واحد.</p>
       </div>
       <div>
