@@ -1,258 +1,190 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
-  <meta name="googlebot" content="noindex, nofollow" />
-
-  <title>الفهرست — اسأل، ابحث، اكتشف</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Arabic:wght@400;500;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/site.css" />
-  <link rel="stylesheet" href="assets/css/home.css" />
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الفهرست — كل المعرفة العربية في مكان واحد</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar" id="top">
-    <div class="container topbar__inner">
-      <div class="topbar__right">
-        <button type="button" class="menu-btn" id="menuToggle" aria-label="القائمة">☰</button>
-        <nav class="nav-links" id="mainNav">
-          <a href="index.html" aria-current="page">الفهرست</a>
-          <a href="../isced.html">التخصصات</a>
-          <a href="../about.html">عن الفهرست</a>
-        </nav>
-      </div>
-      <a href="index.html" class="brand" aria-label="الفهرست الرئيسية">
-        <span>الفهرست</span>
-        <svg viewBox="0 0 40 30" width="34" height="26" fill="none" aria-hidden="true">
-          <path d="M20 7C15 3.5 8.5 3.5 3 5.5V25C8.5 23 15 23 20 26.5C25 23 31.5 23 37 25V5.5C31.5 3.5 25 3.5 20 7Z" stroke="#082F38" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M20 7V26.5" stroke="#082F38" stroke-width="2.2"/>
-        </svg>
-      </a>
-      <button type="button" class="icon-search-btn" id="focusSearchBtn" aria-label="بحث سريع">🔍</button>
+
+<header class="site">
+  <div class="wrap hdr">
+    <a class="logo" href="index.html"><span class="word">الفهرست</span><span class="latin">ALFIHRIST</span></a>
+    <nav class="main">
+      <a class="on" href="index.html">الرئيسية</a>
+      <a href="listing.html">الرسائل العلمية</a>
+      <a href="listing.html">الكتب والمخطوطات</a>
+      <a href="listing.html">المقالات العلمية</a>
+      <a href="listing.html">المجلات العلمية</a>
+      <a href="specialties.html">التخصصات</a>
+      <a href="#">عن الفهرست</a>
+      <a href="#">تواصل</a>
+    </nav>
+    <a class="btn" href="search.html">ابدأ البحث</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="logo-big">الفهرست</div>
+    <div class="slogan">كل المعرفة العربية في مكان واحد</div>
+    <form class="searchbar" action="search.html">
+      <select aria-label="نوع المصدر">
+        <option>الكل</option><option>الرسائل</option><option>الكتب</option>
+        <option>المقالات</option><option>المجلات</option><option>البراءات</option>
+      </select>
+      <input type="search" placeholder="ابحث عن رسالة، كتاب، مقال، براءة اختراع...">
+      <button class="btn" type="submit">ابحث</button>
+    </form>
+    <div class="popular">
+      <span>عمليات بحث شائعة:</span>
+      <a href="search.html">الذكاء الاصطناعي</a>
+      <a href="search.html">التعليم العالي</a>
+      <a href="search.html">الطاقة المتجددة</a>
+      <a href="search.html">الفقه المقارن</a>
     </div>
-  </header>
+    <div class="stats">
+      <div class="st"><div class="n num">1,157,909</div><div class="l">سجل</div></div>
+      <div class="st"><div class="n num">3,364</div><div class="l">جامعة</div></div>
+      <div class="st"><div class="n num">11</div><div class="l">مجالًا</div></div>
+      <div class="st"><div class="n">بدون تسجيل</div><div class="l">ادخل وابحث فورًا</div></div>
+      <div class="st"><div class="n">بدون إعلانات</div><div class="l">تجربة نظيفة</div></div>
+    </div>
+  </div>
+</section>
 
-  <section class="hero-band">
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <h1 class="hero-title">اسأل، ابحث، اكتشف</h1>
-          <p class="hero-subtitle">آلاف المصادر المعرفية في مكان واحد</p>
-          <p style="font-size:.82rem;color:#6b7f86;margin:.35rem 0 0;">الفهرس الحقيقي: <b>428,476</b> سجل — 176,593 رسالة جامعية · 192,865 مقالة · 36,641 كتابًا · 1,879 مجلة · 20,498 براءة اختراع</p>
+<main class="wrap">
 
-          <form class="search-pill" id="searchForm">
-            <input type="search" id="searchInput" placeholder="ابحث عن كتاب أو بحث أو موضوع..." aria-label="ابحث عن كتاب أو بحث أو موضوع" />
-            <button type="submit" class="search-pill__submit" aria-label="بحث">🔍</button>
-          </form>
-
-          <div class="filter-pills" id="typePills" role="group" aria-label="تصفية حسب نوع المصدر">
-            <button type="button" class="pill-btn is-active" data-type="الكل">الكل</button>
-            <button type="button" class="pill-btn" data-type="كتب">كتب</button>
-            <button type="button" class="pill-btn" data-type="أبحاث">أبحاث</button>
-            <button type="button" class="pill-btn" data-type="مقالات">مقالات</button>
-            <button type="button" class="pill-btn" data-type="دوريات">دوريات</button>
-            <button type="button" class="pill-btn" data-type="رسائل جامعية">رسائل جامعية</button>
-            <button type="button" class="pill-btn" data-type="براءات اختراع">براءات اختراع</button>
-          </div>
-        </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <div class="book-scene">
-            <div class="book-scene__glow"></div>
-            <svg class="book-scene__nodes" viewBox="0 0 280 120" fill="none">
-              <line x1="65" y1="35" x2="140" y2="95" stroke="rgba(255,235,180,0.45)" stroke-width="1.2"/>
-              <line x1="140" y1="20" x2="140" y2="95" stroke="rgba(255,235,180,0.55)" stroke-width="1.2"/>
-              <line x1="215" y1="35" x2="140" y2="95" stroke="rgba(255,235,180,0.45)" stroke-width="1.2"/>
-              <circle cx="65" cy="35" r="14" fill="#134E5E" stroke="#F6C85F" stroke-width="1.5"/>
-              <circle cx="140" cy="20" r="15" fill="#134E5E" stroke="#F6C85F" stroke-width="1.5"/>
-              <circle cx="215" cy="35" r="14" fill="#134E5E" stroke="#F6C85F" stroke-width="1.5"/>
-              <text x="65" y="39" text-anchor="middle" fill="#FFE8A3" font-size="11">⚛</text>
-              <text x="140" y="24" text-anchor="middle" fill="#FFE8A3" font-size="11">🏛</text>
-              <text x="215" y="39" text-anchor="middle" fill="#FFE8A3" font-size="11">🔬</text>
-            </svg>
-            <svg viewBox="0 0 220 82" width="210" fill="none">
-              <path d="M110 22C78 6 40 8 12 18V66C40 56 78 54 110 70C142 54 180 56 208 66V18C180 8 142 6 110 22Z" fill="#FFFDF7" stroke="#E5D5B5" stroke-width="2"/>
-              <path d="M110 22V70" stroke="#C7B28B" stroke-width="2"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="results-panel" id="resultsPanel" aria-live="polite">
-        <div class="results-panel__head">
-          <strong id="resultsSummary">نتائج الفهرست</strong>
-          <button type="button" class="pill-btn" id="clearResultsBtn">إغلاق</button>
-        </div>
-        <div class="results-grid" id="resultsGrid"></div>
-      </div>
+  <section class="block">
+    <div class="sec-head">
+      <div><div class="eyebrow">تصفح حسب النوع</div><h2>مكتبات الفهرست</h2></div>
+      <a class="more" href="search.html">عرض الكل ←</a>
+    </div>
+    <div class="fam-rows">
+      <a class="fam-row" href="listing.html">
+        <span class="fam-ico bg-em">🎓</span>
+        <span><span class="t">الرسائل</span><br><span class="d">رسائل ماجستير ودكتوراه من جامعات عربية</span></span>
+        <span class="c"><span class="n num c-em">519,500</span> <span class="u">رسالة</span></span>
+        <span class="arr">←</span>
+      </a>
+      <a class="fam-row" href="listing.html">
+        <span class="fam-ico bg-blue">📄</span>
+        <span><span class="t">المقالات</span><br><span class="d">أبحاث ومقالات علمية محكمة</span></span>
+        <span class="c"><span class="n num c-blue">409,573</span> <span class="u">مقال</span></span>
+        <span class="arr">←</span>
+      </a>
+      <a class="fam-row" href="listing.html">
+        <span class="fam-ico bg-rust">📚</span>
+        <span><span class="t">الكتب</span><br><span class="d">كتب ومؤلفات ومخطوطات عربية في مختلف المجالات</span></span>
+        <span class="c"><span class="n num c-rust">206,225</span> <span class="u">كتاب</span></span>
+        <span class="arr">←</span>
+      </a>
+      <a class="fam-row" href="listing.html">
+        <span class="fam-ico bg-purple">💡</span>
+        <span><span class="t">البراءات</span><br><span class="d">براءات اختراع مسجلة في العالم العربي</span></span>
+        <span class="c"><span class="n num c-purple">20,498</span> <span class="u">براءة</span></span>
+        <span class="arr">←</span>
+      </a>
+      <a class="fam-row" href="listing.html">
+        <span class="fam-ico bg-br">📰</span>
+        <span><span class="t">المجلات</span><br><span class="d">مجلات علمية وثقافية عربية</span></span>
+        <span class="c"><span class="n num c-br">2,113</span> <span class="u">مجلة</span></span>
+        <span class="arr">←</span>
+      </a>
     </div>
   </section>
 
-  <section class="dark-section" id="categories">
-    <div class="container">
-      <div class="carousel-wrap">
-        <button type="button" class="nav-arrow nav-arrow--prev" id="prevCards" aria-label="السابق">›</button>
-        <div class="cards-track" id="cardsTrack">
-          <a href="../books.html" class="cat-card cat-card--teal">
-            <div class="cat-card__icon">📖</div>
-            <div class="cat-card__title">الكتب</div>
-          </a>
-          <a href="../theses.html" class="cat-card cat-card--amber">
-            <div class="cat-card__icon">🎓</div>
-            <div class="cat-card__title">الرسائل<br/>الجامعية</div>
-          </a>
-          <a href="../articles.html" class="cat-card cat-card--coral">
-            <div class="cat-card__icon">📄</div>
-            <div class="cat-card__title">المقالات<br/>العلمية</div>
-          </a>
-          <a href="../magazines.html" class="cat-card cat-card--sage">
-            <div class="cat-card__icon">📊</div>
-            <div class="cat-card__title">الدوريات</div>
-          </a>
-          <a href="../articles.html?type=research" class="cat-card cat-card--blue">
-            <div class="cat-card__icon">🔬</div>
-            <div class="cat-card__title">الأبحاث<br/>العلمية</div>
-          </a>
-          <a href="../patents.html" class="cat-card cat-card--plum">
-            <div class="cat-card__icon">⚙</div>
-            <div class="cat-card__title">براءات<br/>الاختراع</div>
-          </a>
-        </div>
-        <button type="button" class="nav-arrow nav-arrow--next" id="nextCards" aria-label="التالي">‹</button>
-      </div>
-
-      <div class="discover-block" id="discover">
-        <h2 class="discover-heading">اكتشف المزيد من المعرفة</h2>
-        <div class="discover-track" id="discoverTrack">
-          <a href="../isced.html" class="media-tile tile-1"><span>العلوم والتكنولوجيا</span></a>
-          <a href="../books.html" class="media-tile tile-2"><span>المكتبات والتراث</span></a>
-          <a href="../topics.html" class="media-tile tile-3"><span>الدراسات البيئية والكونية</span></a>
-          <a href="../patents.html" class="media-tile tile-4"><span>الابتكار وبراءات الاختراع</span></a>
-          <a href="../universities.html" class="media-tile tile-5"><span>الجامعات والمؤسسات</span></a>
-        </div>
-      </div>
+  <section class="block">
+    <div class="sec-head">
+      <div><div class="eyebrow">اكتشف حسب اهتمامك</div><h2>فهرس التخصصات</h2></div>
+      <a class="more" href="specialties.html">جميع التخصصات ←</a>
+    </div>
+    <div class="spec-grid">
+      <a class="spec" href="specialties.html"><span class="ic">🩺</span><span><span class="t">العلوم الطبية</span><br><span class="n">مجال 09 · الصحة والرفاه</span></span></a>
+      <a class="spec" href="specialties.html"><span class="ic">🏛️</span><span><span class="t">العلوم الإنسانية</span><br><span class="n">مجال 02 · الفنون والإنسانيات</span></span></a>
+      <a class="spec" href="specialties.html"><span class="ic">👥</span><span><span class="t">العلوم الاجتماعية</span><br><span class="n">مجال 03 · العلوم الاجتماعية والصحافة</span></span></a>
+      <a class="spec" href="specialties.html"><span class="ic">⚗️</span><span><span class="t">العلوم الأساسية</span><br><span class="n">مجال 05 · العلوم الطبيعية والرياضيات</span></span></a>
+      <a class="spec" href="specialties.html"><span class="ic">💼</span><span><span class="t">إدارة الأعمال</span><br><span class="n">مجال 04 · الأعمال والإدارة والقانون</span></span></a>
+      <a class="spec" href="specialties.html"><span class="ic">⚖️</span><span><span class="t">القانون والشريعة</span><br><span class="n">مجال 04 · الأعمال والإدارة والقانون</span></span></a>
+      <a class="spec" href="specialties.html"><span class="ic">🎓</span><span><span class="t">التربية وعلم النفس</span><br><span class="n">مجال 01 · التعليم</span></span></a>
+      <a class="spec" href="specialties.html"><span class="ic">📖</span><span><span class="t">اللغة والأدب</span><br><span class="n">مجال 02 · الفنون والإنسانيات</span></span></a>
+      <a class="spec" href="specialties.html"><span class="ic">🛡️</span><span><span class="t">العلوم العسكرية</span><br><span class="n">مجال 10 · الخدمات</span></span></a>
+      <a class="spec" href="specialties.html"><span class="ic">💻</span><span><span class="t">تقنية المعلومات</span><br><span class="n">مجال 06 · تقنيات المعلومات والاتصالات</span></span></a>
+      <a class="spec" href="specialties.html"><span class="ic">⚙️</span><span><span class="t">الهندسة والتصنيع</span><br><span class="n">مجال 07 · الهندسة والتصنيع والبناء</span></span></a>
+      <div class="spec all"><a href="specialties.html">+ عرض جميع المجالات</a></div>
     </div>
   </section>
 
-  <footer class="site-footer" id="about-nonprofit">
-    <div class="container footer-bar">
-      <a href="index.html" class="footer-brand">
-        <span>الفهرست</span>
-        <span>📖</span>
-      </a>
-      <div class="footer-links">
-        <a href="../about.html">سياسة الاستخدام</a>
-        <a href="../contact.html">تواصل معنا</a>
-        <a href="../isced.html">خريطة الموقع</a>
+  <section class="block">
+    <div class="sec-head">
+      <div><div class="eyebrow">تحديث مستمر</div><h2>أحدث السجلات</h2></div>
+      <a class="more" href="search.html">عرض جميع السجلات ←</a>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="badges"><span class="badge bg-em c-em">رسالة</span><span class="badge bg-br c-br">جديد اليوم</span></div>
+        <h3><a href="record.html">دور الذكاء الاصطناعي في تطوير التعليم العالي في العالم العربي</a></h3>
+        <div class="meta"><span>جامعة الملك سعود</span><span class="num">2024</span></div>
+        <div class="src">رسالة دكتوراه · المصدر: مستودع الجامعة</div>
+        <div class="acts"><a class="btn" href="record.html">افتح السجل</a><a class="btn outline" href="#">تحميل PDF</a></div>
+      </article>
+      <article class="card">
+        <div class="badges"><span class="badge bg-blue c-blue">مقال</span></div>
+        <h3><a href="record.html">أثر التحول الرقمي على أداء مؤسسات الصحة</a></h3>
+        <div class="meta"><span>جامعة القاهرة</span><span class="num">2024</span></div>
+        <div class="src">مقال علمي محكم</div>
+        <div class="acts"><a class="btn" href="record.html">افتح السجل</a><a class="btn outline" href="#">تحميل PDF</a></div>
+      </article>
+      <article class="card">
+        <div class="badges"><span class="badge bg-rust c-rust">كتاب</span></div>
+        <h3><a href="record.html">المدخل إلى الفلسفة الإسلامية: قضايا وآفاق</a></h3>
+        <div class="meta"><span>دار الفكر العربي</span><span class="num">2023</span></div>
+        <div class="src">كتاب · المكتبة الشاملة</div>
+        <div class="acts"><a class="btn" href="record.html">افتح السجل</a><a class="btn outline" href="#">تحميل PDF</a></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="ic">🛡️</div>
+    <div>
+      <h3>الفهرست لا يستضيف الملفات</h3>
+      <p>نفهرس البيانات الوصفية فقط، والتحميل يتم من المصدر الأصلي مباشرة. بدون تسجيل، بدون إعلانات، بدون بيع بيانات.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div>
+        <a class="logo" href="index.html"><span class="word">الفهرست</span><span class="latin">ALFIHRIST</span></a>
+        <p style="margin-top:12px">كل المعرفة العربية في مكان واحد.<br>منصة عربية مفتوحة تجمع السجلات الأكاديمية والبحثية من الجامعات العربية.</p>
       </div>
-      <div class="footer-right">
-        <span class="social-badge">▶</span>
-        <span class="social-badge">𝕏</span>
-        <span class="social-badge">f</span>
-        <button type="button" class="top-btn" id="scrollTopBtn" aria-label="العودة للأعلى">⌃</button>
+      <div>
+        <h4>الفهرست</h4>
+        <a href="#">من نحن</a><a href="#">اتصل بنا</a><a href="#">الأسئلة الشائعة</a>
+      </div>
+      <div>
+        <h4>التصنيفات</h4>
+        <a href="listing.html">الرسائل</a><a href="listing.html">المقالات</a>
+        <a href="listing.html">الكتب</a><a href="listing.html">البراءات</a><a href="listing.html">المجلات</a>
+      </div>
+      <div>
+        <h4>روابط مهمة</h4>
+        <a href="specialties.html">التخصصات</a><a href="#">الجامعات</a>
+        <a href="search.html">أحدث السجلات</a><a href="#">سياسة الخصوصية</a>
       </div>
     </div>
-  </footer>
+    <div class="ft-bot">
+      <span>© الفهرست — جميع الحقوق محفوظة</span>
+      <span class="num">1,157,909 سجل · 3,364 جامعة · 11 مجالًا</span>
+    </div>
+  </div>
+</footer>
 
-  <nav class="mobile-bottom-bar" aria-label="تنقل الموبايل">
-    <a href="index.html" class="is-active"><span>🏠</span><span>الرئيسية</span></a>
-    <a href="#searchInput"><span>🔍</span><span>بحث</span></a>
-    <a href="../isced.html"><span>⊞</span><span>الأقسام</span></a>
-    <a href="../about.html"><span>⌂</span><span>الفهرست</span></a>
-  </nav>
-
-  <script>
-    const SAMPLE_ITEMS = [
-      {
-            "title": "دور العرف في التشريعات القطرية المتعلقة بالمرأة : دراسة فقهية قانونية مقارنة",
-            "type": "رسائل جامعية",
-            "meta": "رسالة جامعية",
-            "url": "../thesis.html?id=qspace-72164"
-      },
-      {
-            "title": "استخدام تقنيات الذكاء الاصطناعي في إجراءات الاستدلال والتحقيق \"دراسة مقارنة\"",
-            "type": "رسائل جامعية",
-            "meta": "رسالة جامعية",
-            "url": "../thesis.html?id=uaeu-1472"
-      },
-      {
-            "title": "كتاب التاج في أخلاق الملوك",
-            "type": "كتب",
-            "meta": "كتاب • المكتبة الوقفية",
-            "url": "../book.html?id=waqfeya-6897bbe9c965f31ec1c1ce1a"
-      },
-      {
-            "title": "Efficac of Some Plant Extracts on Lucilia Sericata (Meigen) (Diptera: Calliphoridae)",
-            "type": "مقالات",
-            "meta": "مقال علمي • Egyptian Academic Journal of Biological Sciences, F. Toxicology & Pest Control",
-            "url": "../article.html?doi=10.21608/eajbsf.2017.145562"
-      },
-      {
-            "title": "4- BUTY1-2, 6- DINITROANILINES",
-            "type": "براءات اختراع",
-            "meta": "براءة اختراع • 1975-03-31",
-            "url": "../patent.html?id=EG10111A"
-      },
-      {
-            "title": "IEEE Access",
-            "type": "دوريات",
-            "meta": "دورية علمية • 5,700 مقالة",
-            "url": "../articles.html?journal=IEEE Access"
-      }
-];
-
-    const searchForm = document.getElementById("searchForm");
-    const searchInput = document.getElementById("searchInput");
-    const typePills = document.querySelectorAll("#typePills .pill-btn");
-    const resultsPanel = document.getElementById("resultsPanel");
-    const resultsGrid = document.getElementById("resultsGrid");
-    const resultsSummary = document.getElementById("resultsSummary");
-    let activeType = "الكل";
-
-    function renderResults() {
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = SAMPLE_ITEMS.filter((item) => {
-        const matchType = activeType === "الكل" || item.type === activeType;
-        const matchQuery = !q || item.title.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q) || item.type.includes(q);
-        return matchType && matchQuery;
-      });
-      resultsSummary.textContent = `النوع: ${activeType}${q ? ` — "${searchInput.value.trim()}"` : ""} (${filtered.length})`;
-      resultsGrid.innerHTML = filtered.length
-        ? filtered.map((item) => `
-            <a href="${item.url}" class="result-item">
-              <span class="badge badge--books">${item.type}</span>
-              <h4>${item.title}</h4>
-              <p>${item.meta}</p>
-            </a>
-          `).join("")
-        : `<p style="margin:0;color:var(--muted);">لا توجد عناصر مطابقة حالياً في العينة التجريبية.</p>`;
-      resultsPanel.classList.add("is-open");
-    }
-
-    typePills.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        typePills.forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        activeType = btn.dataset.type;
-        renderResults();
-      });
-    });
-
-    searchForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      renderResults();
-    });
-
-    document.getElementById("clearResultsBtn").addEventListener("click", () => resultsPanel.classList.remove("is-open"));
-    const cardsTrack = document.getElementById("cardsTrack");
-    document.getElementById("nextCards").addEventListener("click", () => cardsTrack.scrollBy({ left: -300, behavior: "smooth" }));
-    document.getElementById("prevCards").addEventListener("click", () => cardsTrack.scrollBy({ left: 300, behavior: "smooth" }));
-    document.getElementById("focusSearchBtn").addEventListener("click", () => { searchInput.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => searchInput.focus(), 200); });
-    document.getElementById("scrollTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-    document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("is-mobile-open"));
-  </script>
 </body>
 </html>
