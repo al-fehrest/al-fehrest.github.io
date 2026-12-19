@@ -4,7 +4,8 @@
   var rows = document.querySelectorAll('tr.isced-broad, tr.isced-child');
   if (!rows.length) return;
   // [index في الصف] → صفحة القسم اللي بتقرا ?isced=
-  var TARGETS = { 1: 'theses.html', 2: 'books.html', 3: 'articles.html' };
+  // الكتب والمقالات لسه: فلتر ?isced= عندهم بيرجّع صفر لكل الأكواد — مش بنعمل رابط بيودّي لصفحة فاضية.
+  var TARGETS = { 1: 'theses.html' };
   var style = document.createElement('style');
   style.textContent = '.isced-num-link{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor;padding-bottom:1px}'
     + '.isced-num-link:hover{color:#1B5E49;border-bottom-style:solid}';
