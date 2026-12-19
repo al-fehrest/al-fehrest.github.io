@@ -992,7 +992,6 @@ body.cs-closed #filters{display:none !important}
 @media (max-width:359px){
   .hdesc,.hdesc *{white-space:normal!important;overflow-wrap:anywhere}
   .aside,.aside .fb,.aside .n,.hi,.hi-stack{min-width:0;max-width:100%}
-  .aside{overflow:visible}
   .aside .n{white-space:normal}
   .hero h1 em{white-space:normal}
 }
