@@ -1,7 +1,7 @@
 // عدّ نتائج كلمة بحث في العائلات التانية — بيشتغل وقت الصفر بس.
-import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js?v=2950f76389';
+import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js?v=18f1d0379e';
 import { loadJSON } from './gz.js';
-import { thesisCard, bookCard, articleCard, patentCard, abstractNote, highlight } from './rcard.js?v=2950f76389';
+import { thesisCard, bookCard, articleCard, patentCard, abstractNote, highlight } from './rcard.js?v=18f1d0379e';
 import { abstractOf } from './artdata.js';
 
 const FAM = [
@@ -242,8 +242,7 @@ async function booksCounts(f, toks, q) {
       }
     }
   }
-  // لو خرائط الأعمال مالقيتش ولا عمل للـrefs، العدّاد ماينزلش لصفر والنتائج موجودة
-  return { n: works.size || refs.length, copies: refs.length };
+  return { n: works.size, copies: refs.length };
 }
 
 async function countMagazines(toks) {
@@ -365,15 +364,10 @@ const GROUPS = [
 async function refsArr(base, toks, split) {
   const sets = [];
   for (const t of toks) {
-    // نفس منطق البحث الرئيسي: جرّب الكلمة وصيغها (ال/وال/بال…) — الفهرس مفهرس بالصيغة الكاملة
-    let post = null;
-    for (const c of [t, ...variants(t)]) {
-      const d = await loadJSON(base + shardFile(keyFor(c, split || [])) + '.json');
-      if (!d) continue;
-      post = d[c];
-      if (!post) { for (const k in d) { if (k.startsWith(c)) { post = d[k]; break; } } }
-      if (post) break;
-    }
+    const d = await loadJSON(base + shardFile(keyFor(t, split || [])) + '.json');
+    if (!d) return [];
+    let post = d[t];
+    if (!post) { for (const k in d) { if (k.startsWith(t)) { post = d[k]; break; } } }
     if (!post) return [];
     sets.push(post.map(p => p[0] + ':' + p[1]));
   }
@@ -418,26 +412,28 @@ function groupsEl() {
 }
 
 export async function renderGroups(q) {
+  // الرئيسية بقت بتعرض كروت الأعداد بس — مفيش مجموعات
+  if (document.body.classList.contains('home') || document.getElementById('picks')) {
+    const g0 = document.getElementById('xgroups');
+    if (g0) { g0.innerHTML = ''; g0.hidden = true; }
+    return;
+  }
   const el = groupsEl();
-  if (!el) return 0;
+  if (!el) return;
   const query = String(q || '').trim();
   const toks = [...new Set(tokenize(query))].filter(Boolean);
-  if (!toks.length) { el.innerHTML = ''; el.hidden = true; return 0; }
-  // هيكل عظمي فوري في القسم لحد ما المجموعات توصل
-  const skOne = '<div class="sk-card"><div class="sk-line w40"></div><div class="sk-line w70"></div><div class="sk-line w50"></div></div>';
-  el.innerHTML = '<div class="wrap"><div class="section-head"><div><h2>نتائج في عائلات أخرى</h2><p>بندوّر في الكتب والمقالات…</p></div></div><div class="xgrid">' + skOne + '</div></div>';
-  el.hidden = false;
+  if (!toks.length) { el.innerHTML = ''; el.hidden = true; return; }
   const parts = [];
-  await Promise.all(GROUPS.map(async (f, gi) => {
+  await Promise.all(GROUPS.map(async f => {
     let refs = [];
     try { refs = await refsArr(f.base, toks, await splitFor(f.splitUrl)); } catch (e) { refs = []; }
     if (!refs.length) return;
     const rows = await titlesFor(f, refs);
-    const items = rows.slice(0, 5).map(r => '<li><a href="' + f.link(r) + '"><bdi>' + esc(f.titleOf(r)) + '</bdi></a>'
+    const items = rows.map(r => '<li><a href="' + f.link(r) + '"><bdi>' + esc(f.titleOf(r)) + '</bdi></a>'
       + (f.subOf(r) ? ' <small>' + esc(String(f.subOf(r)).slice(0, 60)) + '</small>' : '') + '</li>').join('');
-    parts.push({ n: refs.length, ord: gi, html: '<div class="xgroup"><h3>' + f.title + ' <span>(' + refs.length.toLocaleString('en-US') + ')</span></h3>'
+    parts.push({ n: refs.length, html: '<div class="xgroup"><h3>' + f.title + ' <span>(' + refs.length.toLocaleString('en-US') + ')</span></h3>'
       + '<ul>' + items + '</ul>'
-      + '<a class="xall" href="' + f.url + '?q=' + encodeURIComponent(query) + '">شوف كل النتائج في ' + f.title + ' (' + refs.length.toLocaleString('en-US') + ')</a></div>' });
+      + '<a class="xall" href="' + f.url + '?q=' + encodeURIComponent(query) + '">كل نتايج ' + f.title + '</a></div>', order: refs.length });
   }));
   // مجلات
   try {
@@ -447,21 +443,18 @@ export async function renderGroups(q) {
       const nt = toks.map(norm);
       const hits = list.filter(r => nt.some(t => norm(r[0] || '').includes(t)));
       if (hits.length) {
-        parts.push({ n: hits.length, ord: 90, html: '<div class="xgroup"><h3>المجلات العلمية <span>(' + hits.length.toLocaleString('en-US') + ')</span></h3><ul>'
-          + hits.slice(0, 5).map(r => '<li><a href="articles.html?journal=' + encodeURIComponent(r[0]) + '">' + esc(r[0]) + '</a> <small>' + r[1] + ' مقالة</small></li>').join('')
-          + '</ul><a class="xall" href="magazines.html?q=' + encodeURIComponent(query) + '">شوف كل النتائج في المجلات (' + hits.length.toLocaleString('en-US') + ')</a></div>' });
+        parts.push({ n: hits.length, html: '<div class="xgroup"><h3>المجلات العلمية <span>(' + hits.length.toLocaleString('en-US') + ')</span></h3><ul>'
+          + hits.slice(0, 3).map(r => '<li><a href="articles.html?journal=' + encodeURIComponent(r[0]) + '">' + esc(r[0]) + '</a> <small>' + r[1] + ' مقالة</small></li>').join('')
+          + '</ul><a class="xall" href="magazines.html?q=' + encodeURIComponent(query) + '">كل نتايج المجلات العلمية</a></div>', order: hits.length });
       }
     }
   } catch (e) { /* تجاهل */ }
-  if (!parts.length) { el.innerHTML = ''; el.hidden = true; window.__xgroupsTotal = 0; return 0; }
-  parts.sort((a, b) => a.ord - b.ord);
-  const total = parts.reduce((s, p) => s + p.n, 0);
-  window.__xgroupsTotal = total;
+  if (!parts.length) { el.innerHTML = ''; el.hidden = true; return; }
+  parts.sort((a, b) => b.order - a.order);
   el.innerHTML = '<div class="wrap"><div class="section-head"><div><h2>نتائج في عائلات أخرى</h2>'
-    + '<p>نفس الكلمة في باقي الفهرست — ' + total.toLocaleString('en-US') + ' نتيجة في ' + parts.length + ' عائلة.</p></div></div><div class="xgrid">'
+    + '<p>نفس الكلمة في باقي الفهرست.</p></div></div><div class="xgrid">'
     + parts.map(p => p.html).join('') + '</div></div>';
   el.hidden = false;
-  return total;
 }
 
 // ---------- كروت أعداد العائلات تحت خانة البحث ----------
