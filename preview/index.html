@@ -1,188 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الفهرست — كل المعرفة العربية في مكان واحد</title>
-<link rel="stylesheet" href="style.css">
+<!-- معاينة القالب v2: نفس كلاسات الموقع الحقيقية + طبقة الهوية المعتمدة -->
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/identity.css">
 </head>
-<body>
+<body class="home">
 
-<header class="site">
-  <div class="wrap hdr">
-    <a class="logo" href="index.html"><span class="word">الفهرست</span><span class="latin">ALFIHRIST</span></a>
-    <nav class="main">
-      <a class="on" href="index.html">الرئيسية</a>
-      <a href="listing.html">الرسائل العلمية</a>
-      <a href="listing.html">الكتب والمخطوطات</a>
-      <a href="listing.html">المقالات العلمية</a>
-      <a href="listing.html">المجلات العلمية</a>
-      <a href="specialties.html">التخصصات</a>
-      <a href="#">عن الفهرست</a>
-      <a href="#">تواصل</a>
-    </nav>
-    <a class="btn" href="search.html">ابدأ البحث</a>
-  </div>
-</header>
+<header class="hdr"><div class="hin">
+  <a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M8 7h8M8 11h6M8 15h4"/></svg></span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <a href="index.html" class="on">الرئيسية</a><a href="#">كتب ومخطوطات</a><a href="#">الرسائل العلمية</a><a href="#">المقالات العلمية</a><a href="#">المجلات العلمية</a><a href="#">التخصصات</a><a href="#">الكشاف</a><a href="#">عن الفهرست</a><a href="#">تواصل</a>
+  </nav>
+  <div class="hact"><a class="btn bg bsm" href="#">التخصصات</a><a class="btn bp bsm" href="#">بحث</a></div>
+</div></header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="logo-big">الفهرست</div>
-    <div class="slogan">كل المعرفة العربية في مكان واحد</div>
-    <form class="searchbar" action="search.html">
-      <select aria-label="نوع المصدر">
-        <option>الكل</option><option>الرسائل</option><option>الكتب</option>
-        <option>المقالات</option><option>المجلات</option><option>البراءات</option>
-      </select>
-      <input type="search" placeholder="ابحث عن رسالة، كتاب، مقال، براءة اختراع...">
-      <button class="btn" type="submit">ابحث</button>
-    </form>
-    <div class="popular">
-      <span>عمليات بحث شائعة:</span>
-      <a href="search.html">الذكاء الاصطناعي</a>
-      <a href="search.html">التعليم العالي</a>
-      <a href="search.html">الطاقة المتجددة</a>
-      <a href="search.html">الفقه المقارن</a>
+<section class="hero hero-home">
+  <div class="hi hi-stack">
+    <div>
+      <div class="logo-big">الفهرست</div>
+      <div class="slogan-slot"><h1>كل المعرفة العربية في <em>مكان واحد</em></h1></div>
+      <p class="hdesc">ابحث في الرسائل والكتب والمقالات والمجلات والبراءات، وحمّل من المصدر الأصلي مباشرة. بدون تسجيل، بدون إعلانات.</p>
+      <form class="search" role="search" method="get">
+        <input type="search" placeholder="ابحث بعنوان الرسالة أو المؤلف أو الجامعة..." style="flex:1;border:0;outline:0;font-family:var(--fb);font-size:15px;padding:10px;background:transparent">
+        <button class="sbtn" type="submit">ابحث</button>
+      </form>
+      <div class="hints"><b>عمليات بحث شائعة:</b><a href="#">الذكاء الاصطناعي</a><a href="#">التعليم العالي</a><a href="#">الطاقة المتجددة</a><a href="#">الفقه المقارن</a></div>
     </div>
-    <div class="stats">
-      <div class="st"><div class="n num">1,157,909</div><div class="l">سجل</div></div>
-      <div class="st"><div class="n num">3,364</div><div class="l">جامعة</div></div>
-      <div class="st"><div class="n num">11</div><div class="l">مجالًا</div></div>
-      <div class="st"><div class="n">بدون تسجيل</div><div class="l">ادخل وابحث فورًا</div></div>
-      <div class="st"><div class="n">بدون إعلانات</div><div class="l">تجربة نظيفة</div></div>
-    </div>
+    <aside class="aside">
+      <div class="ah"><h3>مكتبة الفهرست بالأرقام</h3><span class="live"><i></i> محدّث</span></div>
+      <div class="sg">
+        <div class="sc"><div class="n">519,500</div><div class="l">رسالة جامعية</div></div>
+        <div class="sc"><div class="n">211,223</div><div class="l">كتاب ومخطوطة</div></div>
+        <div class="sc"><div class="n">409,573</div><div class="l">مقالة علمية</div></div>
+        <div class="sc"><div class="n">20,498</div><div class="l">براءة اختراع</div></div>
+        <div class="sc"><div class="n">2,113</div><div class="l">مجلة علمية</div></div>
+        <div class="sc sc-total"><div class="n">1,162,907</div><div class="l">إجمالي السجلات</div></div>
+      </div>
+    </aside>
   </div>
 </section>
 
+<section class="famcards"><div class="wrap">
+  <div class="sh"><div><span class="eyebrow"><i></i>تصفح حسب النوع</span><div class="st">مكتبات الفهرست</div></div></div>
+  <div class="famcards-grid">
+    <a class="famcard" href="#" style="--cc:var(--em)"><b>الرسائل</b><span>رسائل ماجستير ودكتوراه</span><span class="fam-num">519,500</span></a>
+    <a class="famcard" href="#" style="--cc:var(--blue)"><b>المقالات</b><span>أبحاث ومقالات محكمة</span><span class="fam-num">409,573</span></a>
+    <a class="famcard" href="#" style="--cc:var(--rust)"><b>الكتب</b><span>كتب ومخطوطات عربية</span><span class="fam-num">211,223</span></a>
+    <a class="famcard" href="#" style="--cc:var(--purple)"><b>البراءات</b><span>براءات اختراع مسجلة</span><span class="fam-num">20,498</span></a>
+    <a class="famcard" href="#" style="--cc:var(--br2)"><b>المجلات</b><span>مجلات علمية وثقافية</span><span class="fam-num">2,113</span></a>
+  </div>
+</div></section>
+
 <main class="wrap">
-
-  <section class="block">
-    <div class="sec-head">
-      <div><div class="eyebrow">تصفح حسب النوع</div><h2>مكتبات الفهرست</h2></div>
-      <a class="more" href="search.html">عرض الكل ←</a>
-    </div>
-    <div class="fam-rows">
-      <a class="fam-row" href="listing.html">
-        <span class="fam-ico bg-em">🎓</span>
-        <span><span class="t">الرسائل</span><br><span class="d">رسائل ماجستير ودكتوراه من جامعات عربية</span></span>
-        <span class="c"><span class="n num c-em">519,500</span> <span class="u">رسالة</span></span>
-        <span class="arr">←</span>
-      </a>
-      <a class="fam-row" href="listing.html">
-        <span class="fam-ico bg-blue">📄</span>
-        <span><span class="t">المقالات</span><br><span class="d">أبحاث ومقالات علمية محكمة</span></span>
-        <span class="c"><span class="n num c-blue">409,573</span> <span class="u">مقال</span></span>
-        <span class="arr">←</span>
-      </a>
-      <a class="fam-row" href="listing.html">
-        <span class="fam-ico bg-rust">📚</span>
-        <span><span class="t">الكتب</span><br><span class="d">كتب ومؤلفات ومخطوطات عربية في مختلف المجالات</span></span>
-        <span class="c"><span class="n num c-rust">206,225</span> <span class="u">كتاب</span></span>
-        <span class="arr">←</span>
-      </a>
-      <a class="fam-row" href="listing.html">
-        <span class="fam-ico bg-purple">💡</span>
-        <span><span class="t">البراءات</span><br><span class="d">براءات اختراع مسجلة في العالم العربي</span></span>
-        <span class="c"><span class="n num c-purple">20,498</span> <span class="u">براءة</span></span>
-        <span class="arr">←</span>
-      </a>
-      <a class="fam-row" href="listing.html">
-        <span class="fam-ico bg-br">📰</span>
-        <span><span class="t">المجلات</span><br><span class="d">مجلات علمية وثقافية عربية</span></span>
-        <span class="c"><span class="n num c-br">2,113</span> <span class="u">مجلة</span></span>
-        <span class="arr">←</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="sec-head">
-      <div><div class="eyebrow">اكتشف حسب اهتمامك</div><h2>فهرس التخصصات</h2></div>
-      <a class="more" href="specialties.html">جميع التخصصات ←</a>
-    </div>
-    <div class="spec-grid">
-      <a class="spec" href="specialties.html"><span class="ic">🩺</span><span><span class="t">العلوم الطبية</span><br><span class="n">مجال 09 · الصحة والرفاه</span></span></a>
-      <a class="spec" href="specialties.html"><span class="ic">🏛️</span><span><span class="t">العلوم الإنسانية</span><br><span class="n">مجال 02 · الفنون والإنسانيات</span></span></a>
-      <a class="spec" href="specialties.html"><span class="ic">👥</span><span><span class="t">العلوم الاجتماعية</span><br><span class="n">مجال 03 · العلوم الاجتماعية والصحافة</span></span></a>
-      <a class="spec" href="specialties.html"><span class="ic">⚗️</span><span><span class="t">العلوم الأساسية</span><br><span class="n">مجال 05 · العلوم الطبيعية والرياضيات</span></span></a>
-      <a class="spec" href="specialties.html"><span class="ic">💼</span><span><span class="t">إدارة الأعمال</span><br><span class="n">مجال 04 · الأعمال والإدارة والقانون</span></span></a>
-      <a class="spec" href="specialties.html"><span class="ic">⚖️</span><span><span class="t">القانون والشريعة</span><br><span class="n">مجال 04 · الأعمال والإدارة والقانون</span></span></a>
-      <a class="spec" href="specialties.html"><span class="ic">🎓</span><span><span class="t">التربية وعلم النفس</span><br><span class="n">مجال 01 · التعليم</span></span></a>
-      <a class="spec" href="specialties.html"><span class="ic">📖</span><span><span class="t">اللغة والأدب</span><br><span class="n">مجال 02 · الفنون والإنسانيات</span></span></a>
-      <a class="spec" href="specialties.html"><span class="ic">🛡️</span><span><span class="t">العلوم العسكرية</span><br><span class="n">مجال 10 · الخدمات</span></span></a>
-      <a class="spec" href="specialties.html"><span class="ic">💻</span><span><span class="t">تقنية المعلومات</span><br><span class="n">مجال 06 · تقنيات المعلومات والاتصالات</span></span></a>
-      <a class="spec" href="specialties.html"><span class="ic">⚙️</span><span><span class="t">الهندسة والتصنيع</span><br><span class="n">مجال 07 · الهندسة والتصنيع والبناء</span></span></a>
-      <div class="spec all"><a href="specialties.html">+ عرض جميع المجالات</a></div>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="sec-head">
-      <div><div class="eyebrow">تحديث مستمر</div><h2>أحدث السجلات</h2></div>
-      <a class="more" href="search.html">عرض جميع السجلات ←</a>
-    </div>
+  <section class="sec">
+    <div class="sh"><div><span class="eyebrow"><i></i>تحديث مستمر</span><div class="st">أحدث السجلات</div></div><a href="#">عرض جميع السجلات ←</a></div>
     <div class="cards">
       <article class="card">
-        <div class="badges"><span class="badge bg-em c-em">رسالة</span><span class="badge bg-br c-br">جديد اليوم</span></div>
-        <h3><a href="record.html">دور الذكاء الاصطناعي في تطوير التعليم العالي في العالم العربي</a></h3>
-        <div class="meta"><span>جامعة الملك سعود</span><span class="num">2024</span></div>
-        <div class="src">رسالة دكتوراه · المصدر: مستودع الجامعة</div>
-        <div class="acts"><a class="btn" href="record.html">افتح السجل</a><a class="btn outline" href="#">تحميل PDF</a></div>
+        <div class="badges"><span class="b b-type">رسالة جامعية</span><span class="b b-deg">دكتوراه</span><span class="b b-lang">العربية</span><span class="b b-new">جديد اليوم</span></div>
+        <div class="ct"><a href="#">دور الذكاء الاصطناعي في تطوير التعليم العالي في العالم العربي</a></div>
+        <div class="cm">جامعة الملك سعود · 2024</div>
+        <div class="cs">المصدر: مستودع جامعة الملك سعود</div>
       </article>
       <article class="card">
-        <div class="badges"><span class="badge bg-blue c-blue">مقال</span></div>
-        <h3><a href="record.html">أثر التحول الرقمي على أداء مؤسسات الصحة</a></h3>
-        <div class="meta"><span>جامعة القاهرة</span><span class="num">2024</span></div>
-        <div class="src">مقال علمي محكم</div>
-        <div class="acts"><a class="btn" href="record.html">افتح السجل</a><a class="btn outline" href="#">تحميل PDF</a></div>
+        <div class="badges"><span class="b b-type">مقالة محكمة</span><span class="b b-lang">العربية</span></div>
+        <div class="ct"><a href="#">أثر التحول الرقمي على أداء مؤسسات الصحة</a></div>
+        <div class="cm">جامعة القاهرة · 2024</div>
+        <div class="cs">المصدر: دار المنظومة</div>
       </article>
       <article class="card">
-        <div class="badges"><span class="badge bg-rust c-rust">كتاب</span></div>
-        <h3><a href="record.html">المدخل إلى الفلسفة الإسلامية: قضايا وآفاق</a></h3>
-        <div class="meta"><span>دار الفكر العربي</span><span class="num">2023</span></div>
-        <div class="src">كتاب · المكتبة الشاملة</div>
-        <div class="acts"><a class="btn" href="record.html">افتح السجل</a><a class="btn outline" href="#">تحميل PDF</a></div>
+        <div class="badges"><span class="b b-type">كتاب</span><span class="b b-lang">العربية</span></div>
+        <div class="ct"><a href="#">المدخل إلى الفلسفة الإسلامية: قضايا وآفاق</a></div>
+        <div class="cm">دار الفكر العربي · 2023</div>
+        <div class="cs">المصدر: المكتبة الشاملة</div>
       </article>
     </div>
   </section>
 
-  <div class="trust">
-    <div class="ic">🛡️</div>
-    <div>
-      <h3>الفهرست لا يستضيف الملفات</h3>
-      <p>نفهرس البيانات الوصفية فقط، والتحميل يتم من المصدر الأصلي مباشرة. بدون تسجيل، بدون إعلانات، بدون بيع بيانات.</p>
-    </div>
+  <div class="fb">
+    <div class="fbi">🛡️</div>
+    <div><div class="fbt">الفهرست لا يستضيف الملفات</div><p class="fbs">نفهرس البيانات الوصفية فقط، والتحميل يتم من المصدر الأصلي مباشرة. بدون تسجيل، بدون إعلانات، بدون بيع بيانات.</p></div>
   </div>
-
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <div class="ft-grid">
-      <div>
-        <a class="logo" href="index.html"><span class="word">الفهرست</span><span class="latin">ALFIHRIST</span></a>
-        <p style="margin-top:12px">كل المعرفة العربية في مكان واحد.<br>منصة عربية مفتوحة تجمع السجلات الأكاديمية والبحثية من الجامعات العربية.</p>
-      </div>
-      <div>
-        <h4>الفهرست</h4>
-        <a href="#">من نحن</a><a href="#">اتصل بنا</a><a href="#">الأسئلة الشائعة</a>
-      </div>
-      <div>
-        <h4>التصنيفات</h4>
-        <a href="listing.html">الرسائل</a><a href="listing.html">المقالات</a>
-        <a href="listing.html">الكتب</a><a href="listing.html">البراءات</a><a href="listing.html">المجلات</a>
-      </div>
-      <div>
-        <h4>روابط مهمة</h4>
-        <a href="specialties.html">التخصصات</a><a href="#">الجامعات</a>
-        <a href="search.html">أحدث السجلات</a><a href="#">سياسة الخصوصية</a>
-      </div>
+<footer class="ft">
+  <div class="wrap" style="padding-top:0">
+    <div class="fbrand">
+      <a class="brand" href="index.html"><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
+      <p>كل المعرفة العربية في مكان واحد. منصة عربية مفتوحة تجمع السجلات الأكاديمية والبحثية من الجامعات العربية.</p>
     </div>
-    <div class="ft-bot">
-      <span>© الفهرست — جميع الحقوق محفوظة</span>
-      <span class="num">1,157,909 سجل · 3,364 جامعة · 11 مجالًا</span>
-    </div>
+    <div class="fbot"><span>© الفهرست — جميع الحقوق محفوظة</span><span>1,162,907 سجل · 3,364 جامعة · 11 مجالًا</span></div>
   </div>
 </footer>
 
