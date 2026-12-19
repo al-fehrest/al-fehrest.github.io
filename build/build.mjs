@@ -1001,7 +1001,7 @@ try {
       desc: `${code} ${name} — ${num(s.total)} سجل في الفهرست (${num(s.t)} رسالة، ${num(s.b)} كتاب، ${num(s.a)} مقالة) حسب تصنيف ISCED-F 2013.`,
       canonical: BASE + '/isced/' + code + '.html', rel: '../',
       jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${code} ${name}`, url: BASE + '/isced/' + code + '.html', inLanguage: 'ar', numberOfItems: s.total, isPartOf: { '@type': 'WebSite', name: 'الفهرست', url: BASE + '/' } }),
-      extra: `<link rel="stylesheet" href="../assets/css/isced.css?v=${ASSET_V}">` + (hasList ? `<script type="module" src="../assets/js/iscedlist.js?v=${ASSET_V}"></script>` : ''),
+      extra: `<link rel="stylesheet" href="../assets/css/isced.css?v=${ASSET_V}">` + (hasList ? `<script type="module" src="../assets/js/iscedlist.js?v=${ASSET_V}"></script>` : '') + `<script type="module" src="../assets/js/isced-links.js?v=${ASSET_V}"></script>`,
     }) + header('../', 'isced.html') + `
 <div class="phead"><div class="phead-in">
   <nav class="crumbs"><a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="../isced.html">التصنيف الأكاديمي</a><span class="sep">/</span><strong>${code} ${esc(name)}</strong></nav>
