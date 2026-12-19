@@ -9,6 +9,7 @@ import { renderHome } from './home.mjs';
 import { writeListPages } from './lists.mjs';
 import { isUniversityName } from './university-name.mjs';
 import { loadTheses } from './theses-stream.mjs';
+import { loadPrep } from './prep-load.mjs';
 
 // تصنيف ISCED-F 2013 يُحدَّث من السجلات قبل بناء الصفحات (بدون أي تخمين: الحقول الصريحة فقط).
 const ROOT0 = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -75,7 +76,13 @@ const ASSET_V = (() => {
 
 // الماستر بقى كبير: بنقراه streaming سجل ورا سجل بدل ما نحمّله كله في الرام
 // (كان JSON.parse للملف كامل بيخلّي البناء يموت OOM على سيرفر ٢ جيجا)
-const data = await loadTheses(path.join(ROOT, 'data/theses.json.gz'));
+// PREP=1: قراءة السجلات من مخرَج المرحلة الأولى (data/prep) بدل الماستر — الذاكرة أقل بـ٣٧٠ ميجا.
+// لسه مش مفعّل افتراضيًا: المخرَج مش مطابق بايت-بايت للبناء القديم (ترتيب بطاقات data/uni).
+const USE_PREP = process.env.PREP === '1' && fs.existsSync(path.join(ROOT, 'data/prep/recs.jsonl.gz'));
+const data = USE_PREP
+  ? await loadPrep(path.join(ROOT, 'data/prep/recs.jsonl.gz'))
+  : await loadTheses(path.join(ROOT, 'data/theses.json.gz'));
+if (USE_PREP) console.log('prep: ' + data.records.length + ' سجل من data/prep');
 const topicDefs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics.json'), 'utf8')).topics;
 const RECS = data.records;
 const MEMDBG = !!process.env.MEMDBG;
