@@ -84,7 +84,7 @@ def main():
         write_shard(os.path.join(IX, shard_file(key) + '.json'), obj)
         files += 1
         total += sum(len(v) for v in obj.values())
-    mf = {'records': nrec, 'keys': files, 'postings': total, 'updated': '2026-12-19'}
+    mf = {'count': nrec, 'files': files, 'records': nrec, 'keys': files, 'postings': total, 'split': [], 'updated': '2026-12-19'}
     json.dump(mf, open(os.path.join(IX, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     print(json.dumps(mf, ensure_ascii=False))
 
