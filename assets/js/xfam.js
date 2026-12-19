@@ -364,10 +364,15 @@ const GROUPS = [
 async function refsArr(base, toks, split) {
   const sets = [];
   for (const t of toks) {
-    const d = await loadJSON(base + shardFile(keyFor(t, split || [])) + '.json');
-    if (!d) return [];
-    let post = d[t];
-    if (!post) { for (const k in d) { if (k.startsWith(t)) { post = d[k]; break; } } }
+    // نفس منطق البحث الرئيسي: جرّب الكلمة وصيغها (ال/وال/بال…) — الفهرس مفهرس بالصيغة الكاملة
+    let post = null;
+    for (const c of [t, ...variants(t)]) {
+      const d = await loadJSON(base + shardFile(keyFor(c, split || [])) + '.json');
+      if (!d) continue;
+      post = d[c];
+      if (!post) { for (const k in d) { if (k.startsWith(c)) { post = d[k]; break; } } }
+      if (post) break;
+    }
     if (!post) return [];
     sets.push(post.map(p => p[0] + ':' + p[1]));
   }
