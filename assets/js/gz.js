@@ -3,7 +3,10 @@
 const cache = new Map();
 
 async function fetchBytes(url) {
-  const r = await fetch(url);
+  // no-cache: كل ملفات الداتا (manifest/شظايا/بطاقات) تتحقق من السيرفر كل مرة،
+  // عشان المتصفح مايفضلش على نسخة قديمة بعد أي إعادة بناء.
+  let r;
+  try { r = await fetch(url, { cache: 'no-cache' }); } catch (e) { r = await fetch(url); }
   if (!r.ok) return null;
   return r;
 }

@@ -1,7 +1,7 @@
 // عدّ نتائج كلمة بحث في العائلات التانية — بيشتغل وقت الصفر بس.
-import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js?v=18f1d0379e';
+import { tokenize, norm, shardFile, variants, keyFor, bookGroupKey } from './text.js?v=55155b96ac';
 import { loadJSON } from './gz.js';
-import { thesisCard, bookCard, articleCard, patentCard, abstractNote, highlight } from './rcard.js?v=18f1d0379e';
+import { thesisCard, bookCard, articleCard, patentCard, abstractNote, highlight } from './rcard.js?v=55155b96ac';
 import { abstractOf } from './artdata.js';
 
 const FAM = [
@@ -242,7 +242,8 @@ async function booksCounts(f, toks, q) {
       }
     }
   }
-  return { n: works.size, copies: refs.length };
+  // لو خرائط الأعمال مالقيتش ولا عمل للـrefs، العدّاد ماينزلش لصفر والنتائج موجودة
+  return { n: works.size || refs.length, copies: refs.length };
 }
 
 async function countMagazines(toks) {
