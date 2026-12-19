@@ -1,5 +1,5 @@
 // صفحة تفاصيل كتاب واحد: book.html?id=...
-import { esc, nf, cleanTitle, cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=b82c60eaad';
+import { esc, nf, cleanTitle, cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=2950f76389';
 import { setJsonLd, peopleList, langCode } from './jsonld.js';
 import { srcChip } from './srcbox.js';
 import { imgPdfSource, planPdf, partsOf, downloadPdf } from './imgpdf.js?v=1';
@@ -121,7 +121,7 @@ async function main() {
   const mk = document.getElementById('mkpdf');
   if (mk && isShamela) mk.hidden = true;
   if (mk) mk.addEventListener('click', async () => {
-    const { downloadRecordPdf } = await import('./pdfimg.js?v=b82c60eaad');
+    const { downloadRecordPdf } = await import('./pdfimg.js?v=2950f76389');
     await downloadRecordPdf(book, '');
   });
 
