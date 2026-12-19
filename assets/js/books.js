@@ -1,11 +1,11 @@
 // Books listing + search over the sharded book index (ACO).
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=69f869d5be';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=8898b18411';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
-import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=69f869d5be';
+import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=8898b18411';
 import { srcChip } from './srcbox.js';
-import { bookCard } from './rcard.js?v=69f869d5be';
-import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=69f869d5be';
+import { bookCard } from './rcard.js?v=8898b18411';
+import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=8898b18411';
 
 const BASE = 'data/books/';
 let PAGE = 30;
@@ -420,7 +420,7 @@ document.addEventListener('click', async e => {
   if (!btn) return;
   const rec = await window.__bookById(btn.getAttribute('data-bk'));
   if (!rec) return;
-  const { downloadRecordPdf } = await import('./pdfimg.js?v=69f869d5be');
+  const { downloadRecordPdf } = await import('./pdfimg.js?v=8898b18411');
   await downloadRecordPdf(rec, '');
 });
 init();
