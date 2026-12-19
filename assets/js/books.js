@@ -26,6 +26,8 @@ function markWords(text, toks) {
   }).join('');
 }
 
+import { imgPdfSource, downloadPdf } from './imgpdf.js?v=1';
+
 const FIELDS = ['id', 'title', 'author', 'publisher', 'place', 'date', 'language', 'pages', 'subject', 'handle', 'pdfLo', 'pdfHi', 'provider', 'sizes', 'fileKind'];
 const cache = new Map();
 const state = { mf: null, split: [], rows: [], page: PAGE, mode: 'latest', seq: 0, facet: null, q: '', hlToks: [], relax: '' };
@@ -111,6 +113,7 @@ function card(b) {
     return !uniq.some((o, j) => j !== i && String(o).trim().toLowerCase().includes(low));
   });
   let lo = b.pdfLo ? '<a class="mb" href="' + esc(b.pdfLo) + '" target="_blank" rel="noopener">' + fileLabel(b) + '</a>' : '';
+  if (b.pdfLo && imgPdfSource(b)) lo = '<button type="button" class="mb" data-imgpdf="' + esc(b.id) + '">حمّل PDF</button>';
   if (!b.pdfLo && !b.pdfHi) lo = '<button type="button" class="mb" data-read="' + esc(b.id) + '">' + fileLabel(b) + '</button>';
   if (/^shamela-/.test(String(b.id || ''))) {
     const sid = String(b.id).replace('shamela-', '');
@@ -450,6 +453,16 @@ $('reset').addEventListener('click', () => {
   state.page = PAGE; latest();
 });
 document.addEventListener('click', async e => {
+  const ip = e.target.closest('button[data-imgpdf]');
+  if (ip) {
+    const rec = await window.__bookById(ip.getAttribute('data-imgpdf'));
+    if (!rec) return;
+    const old = ip.textContent;
+    ip.disabled = true; ip.textContent = 'بيتجمّع…';
+    const res = await downloadPdf(rec, 1, (d, t) => { ip.textContent = d + '/' + t; });
+    ip.disabled = false; ip.textContent = res.ok ? old : 'مش متاح';
+    return;
+  }
   const rd = e.target.closest('button[data-read]');
   if (rd) {
     const rec = await window.__bookById(rd.getAttribute('data-read'));

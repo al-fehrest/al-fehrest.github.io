@@ -2,6 +2,7 @@
 import { esc, nf, cleanTitle, cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=18f1d0379e';
 import { setJsonLd, peopleList, langCode } from './jsonld.js';
 import { srcChip } from './srcbox.js';
+import { imgPdfSource, planPdf, partsOf, downloadPdf } from './imgpdf.js?v=1';
 
 const $ = id => document.getElementById(id);
 const id = new URLSearchParams(location.search).get('id') || '';
@@ -65,6 +66,8 @@ async function main() {
   if (isShamela) {
     const sid = idStr.slice(textSrc.length + 1);
     btns.push((window.FHDL||function(h,l){return '<a class="btn bp" href="'+h+'">'+(l||'حمّل PDF')+'</a>';})('print.html?id=' + encodeURIComponent(sid) + '&src=' + encodeURIComponent(textSrc), 'حمّل PDF', { newTab: false }));
+  } else if (book.pdfLo && imgPdfSource(book)) {
+    btns.push('<button type="button" class="btn bp" id="imgpdfbtn">حمّل PDF</button>');
   } else if (book.pdfLo) {
     btns.push((window.FHDL||function(h,l){return '<a class="btn bp" href="'+h+'">'+(l||'حمّل PDF')+'</a>';})(esc(book.pdfLo), /صورة|صور|jpg|jpeg|png|tif/i.test(String(book.pdfLo)) ? 'حمّل الصور' : 'حمّل PDF'));
   }
@@ -73,6 +76,47 @@ async function main() {
   if (!isShamela && !book.pdfLo) btns.push('<span class="ab-badge" role="note">مصدر الملف غير متاح حاليًا</span>');
   if (book.handle && !isShamela) btns.push('<a class="ab-badge mint" href="' + esc(book.handle) + '" target="_blank" rel="noopener">صفحة الكتاب في المكتبة</a>');
   $('dl').innerHTML = btns.join('') + srcChip(book.provider);
+
+  // مخطوط صور: الـPDF بيتجمّع في متصفح الزائر من صور الصفحات
+  const ipb = document.getElementById('imgpdfbtn');
+  if (ipb) ipb.addEventListener('click', async () => {
+    ipb.disabled = true;
+    ipb.textContent = 'بيجهّز…';
+    try {
+      const plan = await planPdf(book);
+      if (!plan || !plan.ok) { ipb.textContent = 'الملف مش متاح دلوقتي'; ipb.disabled = false; return; }
+      const parts = partsOf(plan.pages);
+      if (parts > 1) {
+        const box = document.createElement('span');
+        box.className = 'imgpdf-parts';
+        box.style.cssText = 'display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap';
+        let opts = '';
+        for (let i = 1; i <= parts; i++) opts += '<option value="' + i + '">' + i + '</option>';
+        box.innerHTML = '<span style="font-size:.9em">الملف ' + parts + ' أجزاء · الجزء</span>'
+          + '<select class="imgpdf-part" aria-label="اختيار الجزء">' + opts + '</select>'
+          + '<button type="button" class="btn bp imgpdf-go">حمّل</button>';
+        ipb.replaceWith(box);
+        const go = box.querySelector('.imgpdf-go');
+        const sel = box.querySelector('.imgpdf-part');
+        const run = async () => {
+          go.disabled = true; sel.disabled = true;
+          const part = parseInt(sel.value, 10) || 1;
+          go.textContent = 'بيتجمّع…';
+          const res = await downloadPdf(book, part, (d, t) => { go.textContent = d + '/' + t; });
+          go.disabled = false; sel.disabled = false;
+          go.textContent = res.ok ? 'حمّل' : 'مش متاح';
+        };
+        go.addEventListener('click', run);
+        return;
+      }
+      const res = await downloadPdf(book, 1, (d, t) => { ipb.textContent = 'بيتجمّع… ' + d + '/' + t; });
+      ipb.disabled = false;
+      ipb.textContent = res.ok ? 'حمّل PDF' : 'الملف مش متاح دلوقتي';
+    } catch (e) {
+      ipb.disabled = false;
+      ipb.textContent = 'الملف مش متاح دلوقتي';
+    }
+  });
 
   const mk = document.getElementById('mkpdf');
   if (mk && isShamela) mk.hidden = true;
