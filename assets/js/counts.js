@@ -1,54 +1,32 @@
-// أرقام الهيرو والهيدر والفوتر تُحدَّث من مانيفستات العائلات وقت التحميل.
-// القيمة المكتوبة في HTML (وقت البناء) تفضل كاحتياطي لو الجافاسكريبت مقفول.
-import { loadJSON } from './gz.js';
+// أرقام الكتب من المايفست وقت التحميل — بدل ما تتحوّت في الـHTML وقت البناء
+// (كانت بتفضل على رقم قديم بعد أي دمج دلتا، فيبان الدمج كأنه مش شغال)
+const fmt = (n) => Number(n || 0).toLocaleString('en-US');
 
-const SRC = {
-  theses: 'data/stats.json',
-  books: 'data/books/manifest.json',
-  articles: 'data/art/manifest.json',
-  patents: 'data/patents/manifest.json',
-  magazines: 'data/art/journals.json',
-};
+(async () => {
+  let m = null;
+  try {
+    const r = await fetch('data/books/manifest.json', { cache: 'no-store' });
+    if (!r.ok) return;
+    m = await r.json();
+  } catch (e) { return; }
+  if (!m || !m.count) return;
 
-const num = n => Number(n || 0).toLocaleString('en-US');
+  // صفحة الكتب: div.meta → [السجلات، المزوّدون، بملف مباشر]
+  const meta = document.querySelector('.meta');
+  if (meta) {
+    const b = meta.querySelectorAll('b');
+    if (b[0]) b[0].textContent = fmt(m.count);
+    if (b[1] && m.providers) b[1].textContent = fmt(m.providers.length);
+    if (b[2] && m.withPdf) b[2].textContent = fmt(m.withPdf);
+  }
 
-function pick(kind, d) {
-  if (!d) return 0;
-  if (kind === 'magazines') return Array.isArray(d) ? d.length : 0;
-  if (kind === 'books') return Number(d.count || d.groups || 0);
-  if (kind === 'patents') return Number(d.count || 0);
-  if (kind === 'articles') return Number(d.count || 0);
-  if (kind === 'theses') return Number(d.total || 0);
-  return 0;
-}
-
-(async function () {
-  const counts = {};
-  await Promise.all(Object.entries(SRC).map(async ([k, url]) => {
-    try { counts[k] = pick(k, await loadJSON(url)); } catch { counts[k] = 0; }
-  }));
-
-  const hero = { 'books.html': 'books', 'theses.html': 'theses', 'articles.html': 'articles',
-                 'magazines.html': 'magazines', 'patents.html': 'patents' };
-  document.querySelectorAll('.hero-stats .hstat').forEach(a => {
-    const href = (a.getAttribute('href') || '').split('?')[0];
-    const k = hero[href];
-    if (!k || !counts[k]) return;
-    const el = a.querySelector('span');
-    if (el) el.textContent = num(counts[k]);
-  });
-
-  const total = Object.values(counts).reduce((s, v) => s + (v || 0), 0);
-  if (!total) return;
-
-  const nav = document.querySelector('.nav-count');
-  if (nav) nav.textContent = num(total) + ' سجل';
-
-  document.querySelectorAll('.footer-bottom, .footer-inner').forEach(scope => {
-    scope.querySelectorAll('p, span').forEach(el => {
-      if (/[\d,]+\s*سجل في\s*\d+\s*عائلات/.test(el.textContent)) {
-        el.textContent = el.textContent.replace(/[\d,]+\s*سجل في\s*(\d+)\s*عائلات/, num(total) + ' سجل في $1 عائلات');
-      }
-    });
-  });
+  // الرئيسية: رقم الكتب في شريط الإحصاءات وكارت عائلة الكتب
+  const statBooks = document.querySelector('[data-el="home.stat.books.n"]');
+  if (statBooks) statBooks.textContent = fmt(m.count);
+  const famNum = document.querySelector('.fam-num');
+  if (famNum && /^\s*[\d,]+\s*$/.test(famNum.textContent || '')) famNum.textContent = fmt(m.count);
+  const famSub = document.querySelector('.fam-sub');
+  if (famSub && m.withPdf && /ملف مباشر/.test(famSub.textContent || '')) {
+    famSub.textContent = fmt(m.withPdf) + ' بملف مباشر';
+  }
 })();
