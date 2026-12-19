@@ -1,10 +1,10 @@
 // Articles listing + search over the sharded index.
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=a658fc0059';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=008df3748f';
 import { loadJSON } from './gz.js';
 import { manifest, records, abstractOf } from './artdata.js';
 import { loadFacets, detect } from './facets.js';
-import { showZeroHint, clearHint, renderTypeBar } from './xfam.js?v=a658fc0059';
-import { articleCard } from './rcard.js?v=a658fc0059';
+import { showZeroHint, clearHint, renderTypeBar } from './xfam.js?v=008df3748f';
+import { articleCard } from './rcard.js?v=008df3748f';
 import { setJsonLd } from './jsonld.js';
 import { srcChip, pdfSourceLabel } from './srcbox.js';
 
@@ -106,7 +106,7 @@ function render() {
       : rows.length.toLocaleString('en-US') + ' مقالة عشوائية من إجمالي ' + total.toLocaleString('en-US') + ' مقالة')
     : 'عدد المقالات المطابقة: ' + nMatch.toLocaleString('en-US') + ' من ' + total.toLocaleString('en-US') + ' مقالة') + fac;
   const moreRefs = state.mode === 'latest' && state.refs && rows.length < state.refs.length;
-  moreEl.style.display = (moreRefs || rows.length > shown) ? 'block' : 'none';
+  moreEl.style.display = (moreRefs || rows.length > shown || (state.mode === 'latest' && !state.browseDone)) ? 'block' : 'none';
 }
 
 async function ensureShards(keys) {
@@ -238,11 +238,13 @@ async function latest() {
     state.rows = await filterByTopic(recs); state.page = PAGE; render(); return;
   }
   state.refs = null; state.journalName = ''; state.journalYear = ''; state.journalTotal = 0;
-  state.rows = await filterByTopic(shuffled(mf.latest || [], 20).map(r => ({
+  const all = shuffled(mf.latest || [], (mf.latest || []).length).map(r => ({
     doi: r[0], title: r[1], authors: r[2], journal: r[3], year: r[4],
     pdf: r[7] || '', landing: '', issn: '', volume: '', issue: '', pages: '', citations: ''
-  })));
-  state.page = PAGE; render();
+  }));
+  state.pool = all; state.poolIdx = 0; state.shardNext = 0;
+  state.rows = await filterByTopic(all.slice(0, 20)); state.poolIdx = state.rows.length;
+  state.page = Math.max(PAGE, state.rows.length); render();
 }
 
 async function facet(journal, year) {
@@ -344,6 +346,33 @@ document.addEventListener('submit', e => {
   });
 });
 if (moreEl) moreEl.addEventListener('click', async () => {
+  if (state.mode === 'latest' && state.pool) {
+    moreEl.disabled = true;
+    let take = state.pool.slice(state.poolIdx, state.poolIdx + 20);
+    while (!take.length && state.shardNext < 4096) {
+      const k = state.shardNext.toString(16).padStart(3, '0'); state.shardNext++;
+      try {
+        const arr = await loadJSON('data/art/meta/' + k + '.json');
+        if (Array.isArray(arr) && arr.length) {
+          const seen = new Set(state.rows.map(r => r.doi));
+          const add = arr.map(a => ({ doi: a[0], title: a[1], authors: a[2] || '', journal: a[3] || '', year: a[8] || '', pdf: a[10] || '', landing: a[11] || '', issn: a[4] || '', volume: a[5] || '', issue: a[6] || '', pages: a[7] || '', citations: '' })).filter(o => o.doi && !seen.has(o.doi));
+          if (add.length) { state.pool = state.pool.concat(add); state.poolIdx = state.pool.length - add.length; take = state.pool.slice(state.poolIdx, state.poolIdx + 20); }
+        }
+      } catch (e) { /* شارد ناقص */ }
+    }
+    moreEl.disabled = false;
+    if (!take.length) {
+      state.browseDone = true;
+      moreEl.style.display = 'none';
+      if (!document.getElementById('browse-end')) { const p = document.createElement('p'); p.id = 'browse-end'; p.className = 'rescount'; p.textContent = 'دي كل السجلات.'; moreEl.parentNode.insertBefore(p, moreEl.nextSibling); }
+      return;
+    }
+    state.poolIdx += take.length;
+    state.rows = state.rows.concat(take);
+    state.page = state.rows.length;
+    render();
+    return;
+  }
   if (state.mode === 'latest' && state.refs && state.rows.length < state.refs.length) {
     const from = state.rows.length;
     const next = await records(state.refs.slice(from, from + PAGE));

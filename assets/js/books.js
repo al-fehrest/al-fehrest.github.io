@@ -1,11 +1,11 @@
 // Books listing + search over the sharded book index (ACO).
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=a658fc0059';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=008df3748f';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
-import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=a658fc0059';
+import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=008df3748f';
 import { srcChip } from './srcbox.js';
-import { bookCard } from './rcard.js?v=a658fc0059';
-import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=a658fc0059';
+import { bookCard } from './rcard.js?v=008df3748f';
+import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=008df3748f';
 
 const BASE = 'data/books/';
 let PAGE = 30;
@@ -184,7 +184,7 @@ function render() {
     rcNew.innerHTML = rcTxt;
     rcOld.replaceWith(rcNew);
   }
-  $('more').style.display = rows.length > shown ? 'block' : 'none';
+  $('more').style.display = (rows.length > shown || (state.mode === 'latest' && !state.browseDone)) ? 'block' : 'none';
 }
 
 function titleFirstRows(rows, q) {
@@ -325,12 +325,15 @@ async function latest() {
     state.rows = rs; state.page = PAGE; render(); return;
   }
   const pv = $('provider').value, lv = $('lang').value;
-  let rows = shuffled(state.mf.latest || [], 20).map(r => ({
+  // «المزيد»: نحتفظ بمخزون كامل (مانيفست + شاردات) ونعرض ٢٠ في المرة
+  const all = shuffled(state.mf.latest || [], (state.mf.latest || []).length).map(r => ({
     id: r[0], title: r[1], author: r[2], date: r[3] || '', language: r[4] || '',
     pages: r[5] || '', hasPdf: r[6] || 0, provider: r[7] || '', shard: r[8]
   }));
-  if (pv || lv) rows = rows.filter(r => (!pv || r.provider === pv) && (!lv || r.language === lv));
-  state.rows = await filterByTopic(rows); state.page = PAGE; render();
+  state.pool = (pv || lv) ? all.filter(r => (!pv || r.provider === pv) && (!lv || r.language === lv)) : all;
+  state.poolIdx = 0; state.shardNext = 0;
+  let rows = state.pool.slice(0, 20); state.poolIdx = rows.length;
+  state.rows = await filterByTopic(rows); state.page = Math.max(PAGE, state.rows.length); render();
 }
 
 async function init() {
@@ -404,7 +407,33 @@ document.addEventListener('submit', e => {
     if (q && q.value.trim()) { state.strict = true; search(q.value); } else latest();
   });
 });
-$('more').addEventListener('click', () => { state.page += PAGE; render(); });
+$('more').addEventListener('click', async () => {
+  if (state.mode !== 'latest' || !state.pool) { state.page += PAGE; render(); return; }
+  const btn = $('more'); btn.disabled = true;
+  let take = state.pool.slice(state.poolIdx, state.poolIdx + 20);
+  while (!take.length && state.shardNext < 256) {
+    const k = state.shardNext.toString(16).padStart(2, '0'); state.shardNext++;
+    try {
+      const arr = await loadJSON(BASE + 'meta/' + k + '.json');
+      if (Array.isArray(arr) && arr.length) {
+        const seen = new Set(state.rows.map(r => r.id));
+        const add = arr.map(toObj).filter(o => !seen.has(o.id));
+        if (add.length) { state.pool = state.pool.concat(add); state.poolIdx = state.pool.length - add.length; take = state.pool.slice(state.poolIdx, state.poolIdx + 20); }
+      }
+    } catch (e) { /* شارد ناقص: نكمل اللي بعده */ }
+  }
+  btn.disabled = false;
+  if (!take.length) {
+    state.browseDone = true;
+    btn.style.display = 'none';
+    if (!document.getElementById('browse-end')) { const p = document.createElement('p'); p.id = 'browse-end'; p.className = 'rescount'; p.textContent = 'دي كل السجلات.'; btn.parentNode.insertBefore(p, btn.nextSibling); }
+    return;
+  }
+  state.poolIdx += take.length;
+  state.rows = state.rows.concat(take);
+  state.page = state.rows.length;
+  render();
+});
 $('reset').addEventListener('click', () => {
   $('q').value = ''; $('provider').value = ''; $('lang').value = ''; $('sort').value = 'new';
   state.page = PAGE; latest();
@@ -420,7 +449,7 @@ document.addEventListener('click', async e => {
   if (!btn) return;
   const rec = await window.__bookById(btn.getAttribute('data-bk'));
   if (!rec) return;
-  const { downloadRecordPdf } = await import('./pdfimg.js?v=a658fc0059');
+  const { downloadRecordPdf } = await import('./pdfimg.js?v=008df3748f');
   await downloadRecordPdf(rec, '');
 });
 init();
