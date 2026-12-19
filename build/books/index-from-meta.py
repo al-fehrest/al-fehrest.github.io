@@ -47,8 +47,11 @@ def shard_file(key):
     return '_'.join(format(ord(c), 'x') for c in key)
 
 def write_shard(path, obj):
+    # نكتب النسختين: .json عادي (المسار اللي العميل بيستخدمه لو فك الضغط فشل) + .json.gz
     data = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
     with open(path, 'wb') as raw:
+        raw.write(data)
+    with open(path + '.gz', 'wb') as raw:
         with gzip.GzipFile(fileobj=raw, mode='wb', compresslevel=9, mtime=0) as gz:
             gz.write(data)
 
@@ -78,7 +81,7 @@ def main():
                 post.setdefault(key, {}).setdefault(tok, []).append([shard, i, w | (has_pdf << 4), -1])
     files = 0; total = 0
     for key, obj in post.items():
-        write_shard(os.path.join(IX, shard_file(key) + '.json.gz'), obj)
+        write_shard(os.path.join(IX, shard_file(key) + '.json'), obj)
         files += 1
         total += sum(len(v) for v in obj.values())
     mf = {'records': nrec, 'keys': files, 'postings': total, 'updated': '2026-12-19'}
