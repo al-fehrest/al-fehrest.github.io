@@ -1009,14 +1009,14 @@ body.cs-closed #filters{display:none !important}
 #xgroups .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 0 0 10px; }
 #xgroups .section-head h2 { font-size: 17px; color: #14261F; margin: 0; font-weight: 800; }
 #xgroups .section-head p { font-size: 12.5px; color: #6B7280; margin: 4px 0 0; }
-#xgroups .xgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-#xgroups .xgroup { background: #FFFFFF; border: 1px solid #E4DCCB; border-radius: 16px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(20,38,31,.06); }
-#xgroups .xgroup h3 { margin: 0 0 10px; font-size: 14.5px; color: #14261F; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; }
+#xgroups .xgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 560px)); justify-content: start; gap: 14px; }
+#xgroups .xgroup { background: #FFFFFF; border: 1px solid #E4DCCB; border-radius: 16px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(20,38,31,.06); max-width: 560px; }
+#xgroups .xgroup h3 { margin: 0 0 10px; font-size: 14.5px; color: #14261F; font-weight: 700; display: flex; gap: 6px; align-items: baseline; justify-content: flex-start; }
 #xgroups .xgroup h3 span { color: #6B7280; font-weight: 600; font-size: 12.5px; }
 #xgroups .xgroup ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
 #xgroups .xgroup li { font-size: 13.5px; line-height: 1.6; }
-#xgroups .xgroup li a { color: #14261F; text-decoration: none; font-weight: 600; }
-#xgroups .xgroup li a:hover { color: #B98524; text-decoration: underline; }
+#xgroups .xgroup li a { color: #1B5E49; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(27,94,73,.45); font-weight: 700; }
+#xgroups .xgroup li a:hover { color: #B98524; text-decoration-color: #B98524; }
 #xgroups .xgroup li small { color: #6B7280; font-size: 12px; display: block; margin-top: 2px; }
 #xgroups .xgroup .xall { display: inline-block; font-size: 12.5px; font-weight: 700; text-decoration: none; background: #F3EAD8; color: #8A6416; border: 1px solid #E4DCCB; padding: 8px 14px; border-radius: 10px; }
 #xgroups .xgroup .xall:hover { background: #1B5E49; color: #fff; }
