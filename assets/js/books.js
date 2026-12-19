@@ -1,11 +1,11 @@
 // Books listing + search over the sharded book index (ACO).
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=2849425d5e';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=b82c60eaad';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
-import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=2849425d5e';
+import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=b82c60eaad';
 import { srcChip } from './srcbox.js';
-import { bookCard } from './rcard.js?v=2849425d5e';
-import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=2849425d5e';
+import { bookCard } from './rcard.js?v=b82c60eaad';
+import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=b82c60eaad';
 
 const BASE = 'data/books/';
 let PAGE = 30;
@@ -220,12 +220,18 @@ async function search(q, expanded) {
   const shards = await Promise.all(list.map(k => loadJSON(BASE + 'ix/' + shardFile(k) + '.json')));
   if (seq !== state.seq) return;
   const byKey = new Map(list.map((k, i) => [k, shards[i]]));
+  const hits = [];   // (شظية، كلمة) اللي لقينا لها postings — لعدّ الأعمال الجاهز
   const sets = toks.map(t => {
     const set = new Set();
     for (const v of variants(t)) {
-      const b = byKey.get(keyFor(v, state.split));
+      const kk = keyFor(v, state.split);
+      const b = byKey.get(kk);
       if (!b) continue;
-      if (b[v]) { for (const p of b[v]) set.add(p[0] + ':' + p[1]); continue; }
+      if (b[v]) {
+        hits.push([shardFile(kk), v]);
+        for (const p of b[v]) set.add(p[0] + ':' + p[1]);
+        continue;
+      }
     }
     return set;
   }).sort((a, b) => a.size - b.size);
@@ -240,13 +246,34 @@ async function search(q, expanded) {
   state.matchTotal = cur.size;
   const allRefStrings = [...cur];
   // عدّ الأعمال ممكن يفتح عشرات خرائط الشظايا: ميزانية ٢.٥ ثانية وبعدها نكمل بالنسخ
+  // عدّ الأعمال: فهرس جاهز (ixc) لكلمة واحدة — قراءة ملف صغير واحد
+  let worksFast = null;
   try {
-    const wc = await Promise.race([
-      worksFromRefs(allRefStrings),
-      new Promise(res => setTimeout(() => res(null), 8000))
-    ]);
-    state.worksTotal = wc ? wc.works : null;
-  } catch (e) { state.worksTotal = null; }
+    if (toks.length === 1 && hits.length) {
+      let sum = 0, ok = true;
+      const seen = new Set();
+      for (const [sh, term] of hits) {
+        const id = sh + '|' + term;
+        if (seen.has(id)) continue;
+        seen.add(id);
+        const c = await loadJSON(BASE + 'ixc/' + sh + '.json').catch(() => null);
+        if (!c || c[term] == null) { ok = false; break; }
+        sum += c[term];
+      }
+      if (ok) worksFast = sum;
+    }
+  } catch (e) { worksFast = null; }
+  if (worksFast != null) {
+    state.worksTotal = worksFast;
+  } else {
+    try {
+      const wc = await Promise.race([
+        worksFromRefs(allRefStrings),
+        new Promise(res => setTimeout(() => res(null), 8000))
+      ]);
+      state.worksTotal = wc ? wc.works : null;
+    } catch (e) { state.worksTotal = null; }
+  }
   const pvNow = $('provider').value, lvNow = $('lang').value, tpNow = ($('topic') || {}).value;
   const filtering = !!(pvNow || lvNow || tpNow);
   const allRefs = [...cur].slice(0, filtering ? 2000 : 45).map(d => d.split(':'));
@@ -485,7 +512,7 @@ document.addEventListener('click', async e => {
   if (!btn) return;
   const rec = await window.__bookById(btn.getAttribute('data-bk'));
   if (!rec) return;
-  const { downloadRecordPdf } = await import('./pdfimg.js?v=2849425d5e');
+  const { downloadRecordPdf } = await import('./pdfimg.js?v=b82c60eaad');
   await downloadRecordPdf(rec, '');
 });
 init();
