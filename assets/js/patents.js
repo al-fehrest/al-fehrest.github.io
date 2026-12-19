@@ -1,9 +1,9 @@
 // البراءات: قائمة + بحث على فهرس data/patents
-import { tokenize, variants, keyFor, shardFile } from './text.js?v=44495462fb';
+import { tokenize, variants, keyFor, shardFile } from './text.js?v=2849425d5e';
 import { loadJSON } from './gz.js';
 import './patentdata.js';
-import { showZeroHint, clearHint, renderTypeBar } from './xfam.js?v=44495462fb';
-import { patentCard } from './rcard.js?v=44495462fb';
+import { showZeroHint, clearHint, renderTypeBar } from './xfam.js?v=2849425d5e';
+import { patentCard } from './rcard.js?v=2849425d5e';
 import { srcChip } from './srcbox.js';
 
 const BASE = 'data/patents/';

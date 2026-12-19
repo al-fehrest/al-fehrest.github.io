@@ -1,11 +1,11 @@
 // Books listing + search over the sharded book index (ACO).
-import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=44495462fb';
+import { norm, tokenize, variants, keyFor, shardFile } from './text.js?v=2849425d5e';
 import { loadJSON } from './gz.js';
 import { loadFacets, detect } from './facets.js';
-import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=44495462fb';
+import { cleanPublisher, cleanDate, fileLabel } from './bookdata.js?v=2849425d5e';
 import { srcChip } from './srcbox.js';
-import { bookCard } from './rcard.js?v=44495462fb';
-import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=44495462fb';
+import { bookCard } from './rcard.js?v=2849425d5e';
+import { showZeroHint, clearHint, renderTypeBar, phrase, worksFromRefs } from './xfam.js?v=2849425d5e';
 
 const BASE = 'data/books/';
 let PAGE = 30;
@@ -171,14 +171,17 @@ function render() {
   const total = state.mf ? (state.mf.groups || state.mf.count) : 0;
   const copies = rows.reduce((n, b) => n + ((b.copies && b.copies.length) || 1), 0);
   const fac = state.facet ? '<div class="facet-note">لا توجد نتائج حرفية — هذه كتب مرتبطة بـ«' + esc(state.facet.label) + '»: ' + esc(state.facet.terms.join(' · ')) + '</div>' : '';
-  const worksN = state.mode === 'latest' ? rows.length : (state.worksTotal != null ? state.worksTotal : rows.length);
+  // لو عدد الأعمال لسه ماوصلش، منعرضش رقم غلط: نكتفي بعدد النسخ
+  const worksN = state.mode === 'latest' ? rows.length : state.worksTotal;
   const copiesN = state.mode === 'latest' ? copies : (state.matchTotal || copies);
   const rcTxt = (state.mode === 'latest'
     ? 'عرض ' + rows.length + ' كتابًا عشوائيًا من إجمالي ' + nf(total) + ' كتاب'
     : (worksN
       ? 'عدد الكتب المطابقة: ' + phrase(worksN, ['كتاب واحد', 'كتابان', 'كتب', 'كتاب'])
         + ' · ' + phrase(copiesN, ['نسخة واحدة', 'نسختان', 'نسخ', 'نسخة']) + ' من ' + nf(total) + ' سجل'
-      : 'عدد الكتب المطابقة: 0 من ' + nf(total) + ' سجل')) + fac;
+      : (copiesN
+        ? phrase(copiesN, ['نسخة واحدة مطابقة', 'نسختان مطابقتان', 'نسخ مطابقة', 'نسخة مطابقة']) + ' من ' + nf(total) + ' سجل'
+        : 'عدد الكتب المطابقة: 0 من ' + nf(total) + ' سجل'))) + fac;
   const rcOld = document.getElementById('rescount');
   if (rcOld) {
     const rcNew = document.createElement('p');
@@ -240,7 +243,7 @@ async function search(q, expanded) {
   try {
     const wc = await Promise.race([
       worksFromRefs(allRefStrings),
-      new Promise(res => setTimeout(() => res(null), 2500))
+      new Promise(res => setTimeout(() => res(null), 8000))
     ]);
     state.worksTotal = wc ? wc.works : null;
   } catch (e) { state.worksTotal = null; }
@@ -482,7 +485,7 @@ document.addEventListener('click', async e => {
   if (!btn) return;
   const rec = await window.__bookById(btn.getAttribute('data-bk'));
   if (!rec) return;
-  const { downloadRecordPdf } = await import('./pdfimg.js?v=44495462fb');
+  const { downloadRecordPdf } = await import('./pdfimg.js?v=2849425d5e');
   await downloadRecordPdf(rec, '');
 });
 init();
