@@ -412,28 +412,22 @@ function groupsEl() {
 }
 
 export async function renderGroups(q) {
-  // الرئيسية بقت بتعرض كروت الأعداد بس — مفيش مجموعات
-  if (document.body.classList.contains('home') || document.getElementById('picks')) {
-    const g0 = document.getElementById('xgroups');
-    if (g0) { g0.innerHTML = ''; g0.hidden = true; }
-    return;
-  }
   const el = groupsEl();
-  if (!el) return;
+  if (!el) return 0;
   const query = String(q || '').trim();
   const toks = [...new Set(tokenize(query))].filter(Boolean);
-  if (!toks.length) { el.innerHTML = ''; el.hidden = true; return; }
+  if (!toks.length) { el.innerHTML = ''; el.hidden = true; return 0; }
   const parts = [];
-  await Promise.all(GROUPS.map(async f => {
+  await Promise.all(GROUPS.map(async (f, gi) => {
     let refs = [];
     try { refs = await refsArr(f.base, toks, await splitFor(f.splitUrl)); } catch (e) { refs = []; }
     if (!refs.length) return;
     const rows = await titlesFor(f, refs);
-    const items = rows.map(r => '<li><a href="' + f.link(r) + '"><bdi>' + esc(f.titleOf(r)) + '</bdi></a>'
+    const items = rows.slice(0, 5).map(r => '<li><a href="' + f.link(r) + '"><bdi>' + esc(f.titleOf(r)) + '</bdi></a>'
       + (f.subOf(r) ? ' <small>' + esc(String(f.subOf(r)).slice(0, 60)) + '</small>' : '') + '</li>').join('');
-    parts.push({ n: refs.length, html: '<div class="xgroup"><h3>' + f.title + ' <span>(' + refs.length.toLocaleString('en-US') + ')</span></h3>'
+    parts.push({ n: refs.length, ord: gi, html: '<div class="xgroup"><h3>' + f.title + ' <span>(' + refs.length.toLocaleString('en-US') + ')</span></h3>'
       + '<ul>' + items + '</ul>'
-      + '<a class="xall" href="' + f.url + '?q=' + encodeURIComponent(query) + '">كل نتايج ' + f.title + '</a></div>', order: refs.length });
+      + '<a class="xall" href="' + f.url + '?q=' + encodeURIComponent(query) + '">شوف كل النتائج في ' + f.title + ' (' + refs.length.toLocaleString('en-US') + ')</a></div>' });
   }));
   // مجلات
   try {
@@ -443,18 +437,21 @@ export async function renderGroups(q) {
       const nt = toks.map(norm);
       const hits = list.filter(r => nt.some(t => norm(r[0] || '').includes(t)));
       if (hits.length) {
-        parts.push({ n: hits.length, html: '<div class="xgroup"><h3>المجلات العلمية <span>(' + hits.length.toLocaleString('en-US') + ')</span></h3><ul>'
-          + hits.slice(0, 3).map(r => '<li><a href="articles.html?journal=' + encodeURIComponent(r[0]) + '">' + esc(r[0]) + '</a> <small>' + r[1] + ' مقالة</small></li>').join('')
-          + '</ul><a class="xall" href="magazines.html?q=' + encodeURIComponent(query) + '">كل نتايج المجلات العلمية</a></div>', order: hits.length });
+        parts.push({ n: hits.length, ord: 90, html: '<div class="xgroup"><h3>المجلات العلمية <span>(' + hits.length.toLocaleString('en-US') + ')</span></h3><ul>'
+          + hits.slice(0, 5).map(r => '<li><a href="articles.html?journal=' + encodeURIComponent(r[0]) + '">' + esc(r[0]) + '</a> <small>' + r[1] + ' مقالة</small></li>').join('')
+          + '</ul><a class="xall" href="magazines.html?q=' + encodeURIComponent(query) + '">شوف كل النتائج في المجلات (' + hits.length.toLocaleString('en-US') + ')</a></div>' });
       }
     }
   } catch (e) { /* تجاهل */ }
-  if (!parts.length) { el.innerHTML = ''; el.hidden = true; return; }
-  parts.sort((a, b) => b.order - a.order);
+  if (!parts.length) { el.innerHTML = ''; el.hidden = true; window.__xgroupsTotal = 0; return 0; }
+  parts.sort((a, b) => a.ord - b.ord);
+  const total = parts.reduce((s, p) => s + p.n, 0);
+  window.__xgroupsTotal = total;
   el.innerHTML = '<div class="wrap"><div class="section-head"><div><h2>نتائج في عائلات أخرى</h2>'
-    + '<p>نفس الكلمة في باقي الفهرست.</p></div></div><div class="xgrid">'
+    + '<p>نفس الكلمة في باقي الفهرست — ' + total.toLocaleString('en-US') + ' نتيجة في ' + parts.length + ' عائلة.</p></div></div><div class="xgrid">'
     + parts.map(p => p.html).join('') + '</div></div>';
   el.hidden = false;
+  return total;
 }
 
 // ---------- كروت أعداد العائلات تحت خانة البحث ----------

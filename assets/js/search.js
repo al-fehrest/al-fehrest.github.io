@@ -210,6 +210,11 @@ async function runSearch(q) {
       const rt0 = $('#res-time'); if (rt0) rt0.textContent = '';
       const rl0 = $('#res-list'); if (rl0) rl0.innerHTML = '';
       try { await renderTypeBar(state.q, 'all'); } catch (e) {}
+      // صفر في الرسائل مش صفر في الفهرست: اعرض مجموعات الكتب والمقالات في الرئيسية
+      let gt0 = 0;
+      try { gt0 = await renderGroups(state.q); } catch (e) { gt0 = 0; }
+      if (gt0 > 0 && rc0) rc0.innerHTML = '<b>' + gt0.toLocaleString('en-US') + '</b> نتيجة لـ <span class="q">«' + esc(state.q.trim()) + '»</span>'
+        + ' <span class="res-split">— رسائل 0 · عائلات أخرى ' + gt0.toLocaleString('en-US') + '</span>';
       if (window.FHLOAD) window.FHLOAD.end(); else { const lb0 = $('#loadbar'); if (lb0) lb0.classList.remove('on'); }
       return;
     }
@@ -353,7 +358,11 @@ async function renderResults() {
       + ''
     : 'لا نتائج لـ <span class="q">«' + esc(state.q.trim()) + '»</span>';
   $('#res-time').textContent = (ms / 1000).toFixed(2) + ' ث';
-  renderGroups(state.q);
+  const gTot = await renderGroups(state.q);
+  if (gTot > 0) {
+    $('#res-count').innerHTML = '<b>' + (rows.length + gTot).toLocaleString('en-US') + '</b> نتيجة لـ <span class="q">«' + esc(state.q.trim()) + '»</span>'
+      + ' <span class="res-split">— رسائل ' + rows.length.toLocaleString('en-US') + ' · عائلات أخرى ' + gTot.toLocaleString('en-US') + '</span>';
+  }
   // الرئيسية: شريط الأقسام + السرد الموحّد لازم يظهروا مع أي بحث (مش بس وقت الكتابة)
   if (document.body.classList.contains('home') && state.q.trim()) {
     try { await renderTypeBar(state.q, 'all'); } catch (e) {}
@@ -367,7 +376,9 @@ async function renderResults() {
   }).join('');
   window.__thesList = { q: state.q.trim(), total: rows.length, rows: slice.map(r => { const rec = state.docMap[r.d]; return rec ? { k: 'theses', r: rec, t: rec[0], s: rec[3] || rec[1] || '', h: rec[7] } : null; }).filter(Boolean).slice(0, 24) };
   document.dispatchEvent(new CustomEvent('thes-list'));
-  list.innerHTML = html || '<li class="res-empty"><strong>لا توجد نتائج مطابقة</strong><span>جرّب كلمة أوسع، أو اكتب المصطلح بالإنجليزية، أو أزل عوامل التصفية.</span></li>';
+  list.innerHTML = html || (window.__xgroupsTotal > 0
+    ? '<li class="res-empty"><strong>لا توجد رسائل مطابقة</strong><span>بس فيه نتائج في الكتب والمقالات تحت — شوف «نتائج في عائلات أخرى».</span></li>'
+    : '<li class="res-empty"><strong>لا توجد نتائج مطابقة</strong><span>جرّب كلمة أوسع، أو اكتب المصطلح بالإنجليزية، أو أزل عوامل التصفية.</span></li>');
   let pg = $('#res-pager');
   if (!pg) { pg = document.createElement('div'); pg.id = 'res-pager'; list.parentNode.insertBefore(pg, list.nextSibling); }
   pg.innerHTML = '';
@@ -412,6 +423,14 @@ function renderEmpty() {
   $('#res-time').textContent = '';
   $('#filters').innerHTML = '';
   const m0 = $('#res-more'); if (m0) m0.style.display = 'none';
+  renderGroups(state.q).then(t => {
+    if (t > 0) {
+      const rc = $('#res-count');
+      if (rc) rc.innerHTML = '<b>' + t.toLocaleString('en-US') + '</b> نتيجة لـ <span class="q">«' + esc(state.q.trim()) + '»</span> <span class="res-split">— رسائل 0 · عائلات أخرى ' + t.toLocaleString('en-US') + '</span>';
+      const rl2 = $('#res-list');
+      if (rl2) rl2.innerHTML = '<li class="res-empty"><strong>لا توجد رسائل مطابقة</strong><span>بس فيه نتائج في الكتب والمقالات تحت.</span></li>';
+    }
+  }).catch(() => {});
 }
 
 function syncURL() {
