@@ -16,6 +16,15 @@ import argparse, gzip, json, os, re, hashlib, html
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BK = os.path.join(ROOT, 'data', 'books')
 MASTER = os.path.join(ROOT, 'data', 'master', 'books', 'books.jsonl.gz')
+LINK_DOWN_FILE = os.path.join(ROOT, 'data', 'link_down.json')
+
+def link_down_ids():
+    """سجلات رابط ملفها ميت: بتفضل في الفهرس من غير زرار تحميل (صفر حذف)."""
+    try:
+        d = json.load(open(LINK_DOWN_FILE, encoding='utf-8'))
+        return set(d.keys()) if isinstance(d, dict) else set(d or [])
+    except Exception:
+        return set()
 WS = re.compile(r'\s+')
 
 
@@ -31,14 +40,19 @@ def shard_of(i):
     return hashlib.md5(i.encode('utf-8')).hexdigest()[:2]
 
 
-def rec(b):
+def rec(b, ld=None):
     sizes = b.get('pdf_sizes') or []
-    return [clean(b.get('id')), clean(b.get('title'), 600), clean(b.get('author'), 400),
+    row = [clean(b.get('id')), clean(b.get('title'), 600), clean(b.get('author'), 400),
             clean(b.get('publisher'), 300), clean(b.get('place'), 120), clean(b.get('date'), 40),
             clean(b.get('language'), 40), clean(b.get('pages'), 20), clean(b.get('subject'), 500),
             clean(b.get('handle'), 300), clean(b.get('pdf_lo'), 400), clean(b.get('pdf_hi'), 400),
             clean(b.get('provider'), 200), ';'.join(clean(x, 20) for x in sizes),
             clean(b.get('file_kind'), 20)]
+    if ld and row[0] in ld:
+        # رابط الملف ميت: السجل يفضل، الزرار يشيل
+        row[10] = ''
+        row[11] = ''
+    return row
 
 
 def load():
@@ -59,6 +73,7 @@ def main():
     ap.add_argument('--verified-file', default='')
     a = ap.parse_args()
     os.makedirs(BK, exist_ok=True)
+    LD = link_down_ids()
     recs = load()
     before = len(recs)
     for p in a.batch:
@@ -76,6 +91,8 @@ def main():
             pg = str(b.get('pages', '')).strip()
             is_img = str(b.get('file_kind') or '').strip().lower() in ('images', 'image', 'img')
             has_file = bool(str(b.get('pdf_lo') or '').strip() or str(b.get('pdf_hi') or '').strip())
+            if not has_file and i in LD:   # رابط ميت معروف: يدخل السجل بلا زرار
+                has_file = True
             if not has_file:
                 rejected_incomplete += 1
                 if len(rejected_sample) < 5:
@@ -87,7 +104,7 @@ def main():
             if i in recs:
                 dup += 1
                 continue
-            recs[i] = rec(b)
+            recs[i] = rec(b, LD)
             added += 1
         print(f'{os.path.basename(p)}: rows={len(rows)} added={added} dup={dup} '
               f'rejected_incomplete={rejected_incomplete}'
@@ -114,6 +131,16 @@ def main():
                 row[11] = ''
                 upd += 1
         print('verified-file: %d records checked, %d updated' % (len(vmap), upd), flush=True)
+
+    # رابط ميت معروف: السجل يفضل، الزرار يتشال (بيشتغل على الموجود في الماستر كمان)
+    ld_blanked = 0
+    for i, row in recs.items():
+        if i in LD and (row[10] or row[11]):
+            row[10] = ''
+            row[11] = ''
+            ld_blanked += 1
+    if LD:
+        print('link_down: %d ids, %d master records blanked' % (len(LD), ld_blanked), flush=True)
 
     # master
     tmp = MASTER + '.tmp'
