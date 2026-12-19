@@ -212,6 +212,18 @@ a{color:inherit;text-decoration:none}
   .hero-logo .heromark{width:clamp(240px,64vw,300px)}
 }
 
+
+/* OWNER ORDER: hero watermark is the designer's PNG, never drawn in CSS/SVG */
+.hero::before,.hero::after{content:"";position:absolute;top:0;bottom:0;width:min(44%,487px);
+  background:url("assets/hero-watermark.png") center/contain no-repeat;pointer-events:none;z-index:0}
+.hero::before{right:0;opacity:.12}
+.hero::after{left:0;opacity:.12;transform:scaleX(-1)}
+.hero-in{position:relative;z-index:1}
+@media(max-width:720px){
+  .hero::after{display:none}
+  .hero::before{width:70%;opacity:.08;right:-10%}
+}
+
 </style>
 </head>
 <body>
