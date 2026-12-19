@@ -49,3 +49,46 @@
 /* الفوتر */
 .ft{background:var(--green-bg2,#102A21)}
 .fbrand .bt strong{font-family:var(--flogo);font-size:30px;color:var(--num-color,#F7D98C)}
+
+/* ===== تعميم الهوية على كل الصفحات ===== */
+
+/* شريط عنوان الصفحات الداخلية */
+.phead{background:linear-gradient(160deg,var(--green-bg1,#17392D),var(--green-bg2,#102A21));border-bottom:1px solid var(--green-border-c,#244A3D);color:#fff}
+.phead h1{color:#fff}
+.phead p{color:var(--num-label-color,#B7CCC3)}
+.phead .meta span{background:rgba(255,255,255,.07);border-color:var(--green-border-c,#244A3D);color:#E9EFEA}
+.phead .meta b{color:var(--num-color,#F7D98C)}
+
+/* البحث والفلاتر */
+.searchbox .search,.search{border-radius:16px}
+.filters{border-radius:var(--r2)}
+.filters select:focus,.filters input:focus{border-color:var(--br)}
+.res-count b{color:var(--br2)}
+.pager .btn,.res-more .btn{border-radius:10px}
+
+/* الشارات */
+.b{border-radius:999px}
+.b-new{background:var(--brs);color:var(--br2)}
+
+/* صفحة السجل */
+.rec-title{font-size:clamp(24px,3.2vw,34px)}
+.panel{border-radius:var(--r2)}
+.panel h3::before{background:var(--br)}
+.quote{background:var(--brs);border-color:var(--lnd)}
+.rel:hover{border-color:var(--lnd)}
+.rel-title:hover{color:var(--br2)}
+.share-btn{border-radius:10px}
+
+/* جدول التخصصات */
+.tbl-wrap{border-radius:var(--r2)}
+.tbl-wrap th{background:var(--em2);color:#fff}
+.isced-unc td{background:var(--brs);font-weight:700}
+.isced-zero,.badge-empty{background:var(--p2);color:var(--mute)}
+
+/* حالات فارغة وملحوظات */
+.empty{border:1px dashed var(--lnd);border-radius:var(--r2);background:#FCFAF4}
+.note-box{border-radius:var(--r)}
+
+/* بانر الثقة والفوتر */
+.fb{border-radius:var(--r2)}
+.ft{background:var(--green-bg2,#102A21)}
