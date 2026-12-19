@@ -9,3 +9,4 @@ data/master/theses.json.gz
 # حجمها ١.٥ جيجا وكانت سبب فشل بناء GitHub Pages (حد ١ جيجا)
 thesis/
 data/prep/
+data/waqfeya_links.jsonl
