@@ -78,6 +78,9 @@ const ASSET_V = (() => {
 const data = await loadTheses(path.join(ROOT, 'data/theses.json.gz'));
 const topicDefs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics.json'), 'utf8')).topics;
 const RECS = data.records;
+const MEMDBG = !!process.env.MEMDBG;
+const mem = tag => { if (MEMDBG) console.log('MEM ' + tag + ' rss=' + Math.round(process.memoryUsage().rss / 1048576) + 'MB maxRSS=' + Math.round(process.resourceUsage().maxRSS / 1024) + 'MB'); };
+mem('load');
 const DIGITAL = [];
 const ART_TOTAL = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/art/manifest.json'), 'utf8')).count || 0; } catch { return 0; }
@@ -195,6 +198,7 @@ const UNIS = [...UNI_COUNT.entries()].sort((a, b) => b[1] - a[1]);
 const DIRECTORY_UNIS = UNIS.filter(([name]) => isUniversityName(name));
 const YEARS = [...new Set(RECS.map(r => r.year).filter(Boolean))].sort((a, b) => b - a);
 
+mem('prepare');
 /* ---------- universities: slug + pages ---------- */
 const AR2LAT = { 'ا':'a','أ':'a','إ':'e','آ':'aa','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'e','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ى':'a','ة':'a','ء':'','ئ':'e','ؤ':'o','ﻻ':'la' };
 function uniSlug(name) {
@@ -215,6 +219,7 @@ UNIS.forEach(([name, count], n) => {
 });
 const UNI_ID = new Map(UNIS.map(([name], n) => [name, n]));
 
+mem('unis');
 /* ---------- topics ---------- */
 const TOPIC_ICON = { business: '▤', social: '◉', education: '▧', engineering: '⌘', medicine: '✚', literature: '文',
   science: '⚗', law: '§', sharia: '۞', computing: '⌨', psychology: '◌', agriculture: '♧', arts: '✧', sport: '◇', other: '＋' };
@@ -228,6 +233,7 @@ topics.sort((a, b) => ((a.slug === 'other') - (b.slug === 'other')) || b.count -
 const topicBySlug = new Map(topics.map(t => [t.slug, t]));
 for (const r of RECS) { const t = topicBySlug.get(r.topic); if (t) r.topicLinks = [t]; }
 
+mem('topics');
 /* ---------- similar (grouped, cheap) ---------- */
 const groups = new Map();
 for (const r of RECS) {
@@ -606,6 +612,7 @@ const thesisShell = head({
 ` + footer('');
 write('thesis.html', thesisShell.replace('</body>', `<script>${TP_SCRIPT}</script>\n</body>`));
 
+mem('lists');
 /* ---------- topic pages (paginated) ---------- */
 fs.rmSync(path.join(ROOT, 'topic'), { recursive: true, force: true });
 fs.mkdirSync(path.join(ROOT, 'topic'), { recursive: true });
@@ -712,6 +719,7 @@ for (const [name, meta] of UNI_META) {
   pageUrls.push([meta.url, '0.6']);
 }
 
+mem('topicpages');
 /* ---------- إعادة تلبيس صفحات السجلات المكتوبة بإيد (book/article/patent) ---------- */
 function rechromeStatic(file, current, rel = '') {
   const fp = path.join(ROOT, file);
@@ -907,6 +915,7 @@ console.log('search: ' + sd.records + ' سجل · ' + sd.keys.length + ' شظي�
   console.log('  node build/search-index.mjs --promote --from search.staging/search');
 }
 
+mem('pre-isced');
 /* ---------- صفحات تصنيف ISCED-F 2013 ---------- */
 try {
   const ISCED = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'isced.json'), 'utf8'));
@@ -1078,4 +1087,5 @@ try {
   }
   fs.writeFileSync(path.join(ROOT, 'elements.json'), JSON.stringify({ generated: new Date().toISOString(), elements: [...seen.values()] }, null, 1));
   console.log('elements.json: ' + seen.size + ' عنصر');
+  mem('end');
 } catch (e) { console.error('elements.json failed', e.message); }
