@@ -319,7 +319,9 @@ const REPO_COUNT = (() => { try { const n = new Set(RECS.map(r => r.source || r.
 const YEAR_RANGE = (() => { const y = YEARS.map(v => Number(String(v).replace(/[^0-9]/g, ''))).filter(n => Number.isFinite(n) && n > 1800 && n < 2100); return y.length ? `${Math.min(...y)}–${Math.max(...y)}` : ''; })();
 
 function header(rel, current) {
-  const links = NAV.map(([h, l]) => `<a href="${rel}${h}"${current === h ? ' class="on"' : ''}>${l}</a>`).join('');
+  const links = NAV.map(([h, l]) => /^https?:/.test(h)
+    ? `<a href="${h}" target="_blank" rel="noopener">${l}</a>`
+    : `<a href="${rel}${h}"${current === h ? ' class="on"' : ''}>${l}</a>`).join('');
   return `<header class="hdr" data-el="site.header" data-el-name="الهيدر"><div class="hin">
   <a class="brand" href="${rel}index.html"><span class="mark">${MARK_SVG}</span><span class="bt"><strong>الفهرست</strong><small>ALFIHRIST</small></span></a>
   <nav class="nav" data-el="site.nav" data-el-name="قائمة التنقل" aria-label="التنقل الرئيسي">${links}</nav>

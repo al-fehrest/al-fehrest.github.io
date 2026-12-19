@@ -121,7 +121,7 @@ export function renderHome(ctx) {
   }
 
   const navLinks = (Array.isArray(nav) ? nav : []).map(([h, l]) =>
-    `<a href="${esc(h)}"${h === 'index.html' ? ' class="on"' : ''}>${esc(l)}</a>`).join('');
+    `<a href="${esc(h)}"${h === 'index.html' ? ' class="on"' : ''}${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${esc(l)}</a>`).join('');
 
   const hints = [
     ['اللغة العربية', 'اللغة العربية'], ['الذكاء الاصطناعي', 'الذكاء الاصطناعي'], ['الفقه المقارن', 'الفقه المقارن'],
