@@ -964,7 +964,7 @@ try {
     title: 'تصنيف الموضوعات ISCED-F 2013',
     desc: 'تصنيف موضوعات الفهرست على التصنيف الدولي لمجالات التعليم ISCED-F 2013 بالأسماء والأكواد العربية الرسمية، مع عدد السجلات في كل مجال.',
     canonical: BASE + '/isced.html', rel: '',
-    extra: `<link rel="stylesheet" href="assets/css/isced.css?v=${ASSET_V}">`,
+    extra: `<link rel="stylesheet" href="assets/css/isced.css?v=${ASSET_V}">` + `<script type="module" src="assets/js/isced-links.js?v=${ASSET_V}"></script>`,
     jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'تصنيف الموضوعات ISCED-F 2013', url: BASE + '/isced.html', inLanguage: 'ar', isPartOf: { '@type': 'WebSite', name: 'الفهرست', url: BASE + '/' } }),
   }) + header('', 'isced.html') + `
 <div class="phead"><div class="phead-in">
