@@ -32,7 +32,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // فهرس بحث الكتب لازم يتزامن مع books.jsonl في كل بناء — خطوة إجبارية.
 // (المصدر الوحيد للحقيقة هو الماستر؛ الفهرس القديم بيفضل يشاور على مواضع قديمة لو اتجاهل.)
 try {
-  execFileSync('python3', [path.join(ROOT, 'build', 'books', 'index.py')], { stdio: 'inherit' });
+  execFileSync('python3', [path.join(ROOT, 'build', 'books', 'index-from-meta.py')], { stdio: 'inherit' });
 } catch (e) {
   console.error('فشل بناء فهرس الكتب — البناء اتوقف: ' + e.message);
   process.exit(1);

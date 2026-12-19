@@ -170,7 +170,8 @@ function extraTexts(fam, r) {
 }
 
 async function noteFor(fam, r, toks) {
-  const texts = [];
+  // نصوص السجل نفسه (عنوان/مؤلف/موضوع/ملخص...) — كانت فاضية فالدالة كانت بترجع ok:false دايمًا
+  const texts = (Array.isArray(r) ? r : []).filter(x => typeof x === 'string' && x.length > 12);
   const missing = toks.filter(t => {
     const tt = norm(t);
     return tt && !texts.some(x => norm(x).indexOf(tt) >= 0) && !visibleHit(fam, r, [t]);
