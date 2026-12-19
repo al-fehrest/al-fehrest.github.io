@@ -13,6 +13,9 @@ export async function loadPrep(file) {
     input: fs.createReadStream(file).pipe(zlib.createGunzip()),
     crlfDelay: Infinity,
   });
+  // تدوير النصوص المتكررة (جامعة/كلية/مصدر/تخصص/درجة/لغة/بلد) عشان آلاف السجلات تشاور على نفس النص.
+  const pool = new Map();
+  const S = v => { if (!v) return ''; let x = pool.get(v); if (x === undefined) { x = v; pool.set(v, x); } return x; };
   for await (const line of rl) {
     if (!line) continue;
     const a = JSON.parse(line);
@@ -22,13 +25,13 @@ export async function loadPrep(file) {
       title_en: a[2],
       author: a[3],
       year: a[4] || 0,
-      degree: a[5] >= 0 ? dict[a[5]] : '',
-      language: a[6] >= 0 ? dict[a[6]] : '',
-      university: a[7] >= 0 ? dict[a[7]] : '',
-      college: a[8] || '',
-      country: a[9] >= 0 ? dict[a[9]] : '',
-      source: a[10] >= 0 ? dict[a[10]] : '',
-      topic: a[11] >= 0 ? dict[a[11]] : '',
+      degree: a[5] >= 0 ? S(dict[a[5]]) : '',
+      language: a[6] >= 0 ? S(dict[a[6]]) : '',
+      university: a[7] >= 0 ? S(dict[a[7]]) : '',
+      college: S(a[8] || ''),
+      country: a[9] >= 0 ? S(dict[a[9]]) : '',
+      source: a[10] >= 0 ? S(dict[a[10]]) : '',
+      topic: a[11] >= 0 ? S(dict[a[11]]) : '',
       url: a[12] || '',
       download: a[13] || '',
       format: a[14] || '',
