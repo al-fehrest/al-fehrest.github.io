@@ -598,7 +598,7 @@ export async function renderTypeBar(q, cur) {
   const seq = ++tbarSeq;
   if (!query) { if (old) old.remove(); return; }
   let rows = tbarCache.get(query);
-  if (!rows) { try { rows = await countsAll(query); } catch (e) { rows = []; } tbarCache.set(query, rows); }
+  if (!rows) { try { rows = await countsAll(query); } catch (e) { console.warn('[alfihrist] countsAll failed', e); rows = []; } tbarCache.set(query, rows); }
   if (seq !== tbarSeq) return;
   const t = (window.SITE && window.SITE.texts) || {};
   const have = rows.filter(r => r.n > 0);
@@ -637,7 +637,7 @@ export async function renderTypeBar(q, cur) {
       if (a) a.insertAdjacentElement('afterend', bar);
       else if (target) target.insertAdjacentElement('beforebegin', bar);
     }
-    loadMergedHome(query, rows).catch(() => {});
+    loadMergedHome(query, rows).catch(e => console.warn('[alfihrist] loadMergedHome failed', e));
   } else {
     const target = document.querySelector('.result-top') || document.getElementById('rescount') || document.getElementById('res-list') || document.getElementById('list');
     if (!bar.isConnected) {
@@ -708,7 +708,7 @@ function mlPaint() {
   list.innerHTML = shown.length
     ? '<div class="cards">' + shown.map(cardOf).join('') + '</div>'
       + (rows.length > shown.length ? '<div class="more-wrap"><button class="res-more" id="ml-more" type="button" style="display:block">المزيد</button></div>' : '')
-      + '<p class="rescount mlall">' + use.filter(k => cnt[k] > ML.items[k].length).map(k => '<a href="' + k + '.html?q=' + encodeURIComponent(ML.q) + '">عرض كل نتائج ' + ML_TITLE[k] + ' (' + nf(cnt[k]) + ')</a>').join(' · ') + '</p>'
+      + '<p class="rescount mlall">' + use.filter(k => (ML.found && ML.found[k] || 0) > ML.items[k].length).map(k => '<a href="' + k + '.html?q=' + encodeURIComponent(ML.q) + '">فيه ' + nf((ML.found[k] || 0) - ML.items[k].length) + ' نتيجة ' + ML_TITLE[k] + ' مش ظاهرة هنا — شوفها كلها</a>').join(' · ') + '</p>'
     : '';
 }
 
@@ -721,9 +721,10 @@ document.addEventListener('click', e => {
 document.addEventListener('thes-list', async () => {
   const t = window.__thesList;
   if (!t || t.q !== ML.q) return;
-  ML.rows = Object.assign(ML.rows || {}, { theses: t.total });
+  ML.found = Object.assign(ML.found || {}, { theses: t.total });
   const toks = [...new Set(tokenize(ML.q))].filter(Boolean);
   ML.items.theses = await enrichTheses(t.rows, toks, 24);
+  ML.rows = Object.assign(ML.rows || {}, { theses: ML.items.theses.length });
   mlPaint();
 });
 
@@ -736,6 +737,7 @@ export async function loadMergedHome(q, rows) {
   ML.mags = (rows.find(r => r.key === 'magazines') || {}).n || 0;
   const cnt = {}; rows.forEach(r => { cnt[r.key] = r.n; });
   ML.rows = { books: cnt.books || 0, articles: cnt.articles || 0, patents: cnt.patents || 0, theses: cnt.theses || 0 };
+  ML.found = { books: cnt.books || 0, articles: cnt.articles || 0, patents: cnt.patents || 0, theses: cnt.theses || 0 };
   const toks = [...new Set(tokenize(query))].filter(Boolean);
   await Promise.all(GROUPS.map(async f => {
     try {
@@ -743,14 +745,14 @@ export async function loadMergedHome(q, rows) {
       const recs = await titlesFor(f, refs, 24);
       const res = await enrich(f.key, recs, toks, 24);
       ML.items[f.key] = res.items;
-      // الكتب: الرقم المعروض = عدد الأعمال زي صفحة الكتب (مش عدد النسخ)
-      ML.rows[f.key] = f.key === 'books' ? (ML.rows[f.key] || res.count) : res.count;
-    } catch (e) {}
+      // الرقم المعروض = عدد الكروت اللي اترسمت فعلًا (مش رقم الفهرس)
+      ML.rows[f.key] = res.items.length;
+    } catch (e) { console.warn('[alfihrist] family load failed', f.key, e); }
   }));
   const t = window.__thesList;
   if (t && t.q === ML.q) {
     ML.items.theses = await enrichTheses(t.rows, toks, 24);
-    ML.rows.theses = t.total;
+    ML.rows.theses = ML.items.theses.length;
   }
   mlPaint();
 }
