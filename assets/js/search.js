@@ -1,7 +1,7 @@
-import { tokenize, variants, shardFile, norm, keyFor } from './text.js?v=8898b18411';
+import { tokenize, variants, shardFile, norm, keyFor } from './text.js?v=0ad780f3ef';
 import { loadJSON } from './gz.js';
-import { showZeroHint, clearHint, renderGroups, renderFamCards, renderTypeBar } from './xfam.js?v=8898b18411';
-import { thesisCard } from './rcard.js?v=8898b18411';
+import { showZeroHint, clearHint, renderGroups, renderFamCards, renderTypeBar } from './xfam.js?v=0ad780f3ef';
+import { thesisCard } from './rcard.js?v=0ad780f3ef';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
