@@ -64,7 +64,9 @@ export function renderHome(ctx) {
   };
   const broadCodes = Object.keys(iscedBroad);
   const classified = broadCodes.reduce((a, c) => a + iscedCount(c), 0);
-  const uncCount = Math.max(0, (thesesCount + booksCount + artCount) - classified);
+  // رقم «غير مصنّف» من نفس مصدر صفحة isced/unc.html بالظبط (مجموع غير المصنّف لكل عائلة)
+  const uncCount = Object.values((isced && isced.counts) || {})
+    .reduce((a, c) => a + ((c && c.by_code && c.by_code['']) || 0), 0);
 
   /* ---------- أحدث الإضافات (من كل عائلة) ---------- */
   const led = id => ledger[id] || '';
