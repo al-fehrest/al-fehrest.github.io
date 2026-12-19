@@ -484,6 +484,12 @@ const homeRaw = renderHome({
 const home = homeRaw.replace(/(<body>\s*)<header class="topbar">[\s\S]*?<\/header>\s*/, '$1');
 if (home !== homeRaw) console.log('home: removed a duplicate site header injected before the app header');
 write('index.html', home);
+
+// صفحة «كل السجلات»: نفس محرك البحث متعدد العائلات في صفحة مستقلة قابلة للمشاركة
+const recordsPage = home
+  .replace(/<title>[^<]*<\/title>/, '<title>كل السجلات · الفهرست</title>')
+  .replace('</head>', '<style>.hero .sg,.hero .ah,.hero .af,#fam-sec,.stats-strip,#fam-cards{display:none!important}.hero{padding-bottom:0}</style></head>');
+write('records.html', recordsPage);
 // صفحات القوايم الخمس (رسائل · كتب · مقالات · مجلات · براءات) — بتتولّد هنا بتصميم الفهرست الموحّد
 writeListPages({ ROOT, BASE, head, header, footer, num, esc, trim, RECS, canonUni, SOURCE_NAME, ASSET_V, GRAND, UNIS, LANG_COUNT, YEARS, DIRECTORY_UNI_TOTAL: DIRECTORY_UNIS.length });
 

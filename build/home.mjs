@@ -232,7 +232,7 @@ export function renderHome(ctx) {
 
   <section class="sec" id="fam-sec">
     <div class="sh"><div><span class="sk" data-el="home.fam-kicker" data-el-name="سطر فوق عنوان العائلات">خمس عائلات محتوى</span><div class="st" data-el="home.fam-title" data-el-name="عنوان قسم العائلات">تصفح حسب نوع المصدر</div></div>
-      <a class="va" href="theses.html">كل السجلات (${num(total)}) ←</a></div>
+      <a class="va" href="records.html">كل السجلات (${num(total)}) ←</a></div>
     <div class="fam-grid">
       ${FAM.map(f => `<a class="fam-card" href="${f.href}">
         <span class="fam-ic">${f.ic ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${f.ic}</svg>` : ''}</span>
