@@ -41,7 +41,7 @@ tr.isced-empty-row td{opacity:.72}
 .tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 
 /* تمييز التخصص الرئيسي عن الفرعي — العين تلاقي الرئيسي فورًا */
-table tr.isced-broad td{background:#FBF4E3;font-weight:800;color:#12261F;font-size:14px;border-top:2px solid #E3C27A}
+table tr.isced-broad td{background:#FBF4E3;font-weight:800;color:#12261F;font-size:13.5px;border-top:2px solid #E3C27A}
 table tr.isced-broad td:first-child{padding-inline-start:12px}
 table tr.isced-broad code{color:#1B5E49;font-weight:800;font-size:12px}
 table tr.isced-broad td:last-child{color:#8A6A16}
@@ -50,3 +50,6 @@ table tr.isced-child td:first-child{padding-inline-start:30px;position:relative}
 table tr.isced-child td:first-child::before{content:"↳";position:absolute;inset-inline-start:12px;color:#B98524;font-size:11px;opacity:.85}
 table tr.isced-child code{font-size:11px;color:#7A8A83;font-weight:600}
 table tr.isced-child.isced-empty-row td{color:#9AA8A2}
+
+table tr.isced-broad td:not(:first-child),table tr.isced-child td:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}
+table tr.isced-broad td:not(:first-child){font-size:12.5px}
