@@ -149,3 +149,16 @@
   .dl{grid-template-columns:1fr;gap:2px 0}
   .dl dt{margin-top:8px}
 }
+
+/* ===== تصحيحات ===== */
+.phead{padding:34px 0 34px}
+.fbar{margin-top:16px}
+.sect p{text-align:start}
+.sect p[dir="ltr"]{text-align:left}
+.exc{text-align:start}
+.sitem{grid-template-columns:1fr 34px}
+.snum{justify-self:end}
+@media (max-width:720px){
+  .rlayout > aside{order:-1}
+  .sitem{grid-template-columns:1fr}
+}
