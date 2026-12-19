@@ -660,6 +660,20 @@ def main():
         payload = rows[:5000] if code == 'unc' else rows  # قائمة «غير مصنّف» مقتطعة للأداء
         with open(os.path.join(ldir, code + '.json'), 'w', encoding='utf-8') as fh:
             json.dump(payload, fh, ensure_ascii=False, separators=(',', ':'))
+    # الأكواد الأب (مثل 00 و002) مالهاش صفوف بنفسها — سجلاتها في الأكواد الأعمق (0021).
+    # نكتب لها قائمة مجمّعة من كل أبنائها، وإلا بتفتح صفحة فاضية رغم إن عندها سجلات.
+    for c in list(BROAD) + list(NARROW) + list(DETAIL):
+        if c in lists:
+            continue
+        agg = []
+        for code, rows in lists.items():
+            if code != 'unc' and code.startswith(c):
+                agg.extend(rows)
+        if agg:
+            with open(os.path.join(ldir, c + '.json'), 'w', encoding='utf-8') as fh:
+                json.dump(agg, fh, ensure_ascii=False, separators=(',', ':'))
+            lists[c] = agg
+            print('aggregated list for parent code %s: %d rows' % (c, len(agg)))
     out['list_files'] = {c: len(r) for c, r in lists.items()}
     # ---------- خرائط id/doi → كود ISCED (للفلترة في صفحات البحث) ----------
     for typ, src in (('t', 'tmap'), ('b', 'bmap'), ('a', 'amap')):
