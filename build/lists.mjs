@@ -92,7 +92,7 @@ ${header('', file)}
 <main class="wrap">
 ${searchForm(file, inputId, ph)}
 ${body}
-${fbBand(num, UNIS.length, repos)}
+${fbBand(num, (ctx.DIRECTORY_UNI_TOTAL || UNIS.length), repos)}
 </main>
 ${footer('', file)}`;
 
@@ -129,7 +129,7 @@ ${defaults}
   fs.writeFileSync(path.join(ROOT, 'theses.html'), page({
     file: 'theses.html', h1: 'الرسائل العلمية', inputId: 'q',
     desc: 'رسائل ماجستير ودكتوراه ودبلوم عالي من مستودعات جامعية عربية وأجنبية وفهرس رسائل عربي قديم. البحث بالعنوان والموضوعات والباحث والمشرف والكلية والجامعة والسنة.',
-    meta: [[num(RECS.length), 'سجل'], [num(UNIS.length), 'جامعة'], [num(repos), 'مستودعًا'], [num(LANG_COUNT.ar), 'بالعربية'], [yearRange, '']],
+    meta: [[num(RECS.length), 'سجل'], [num(ctx.DIRECTORY_UNI_TOTAL || UNIS.length), 'جامعة'], [num(repos), 'مستودعًا'], [num(LANG_COUNT.ar), 'بالعربية'], [yearRange, '']],
     ph: 'ابحث بعنوان الرسالة أو الباحث أو المشرف أو الجامعة…',
     body: thesesBody,
   }).replace('</body>', `<script src="assets/js/loading.js?v=${ASSET_V}"></script>
@@ -209,7 +209,7 @@ ${magRows}
   fs.writeFileSync(path.join(ROOT, 'magazines.html'), page({
     file: 'magazines.html', h1: 'المجلات العلمية', inputId: 'mq',
     desc: 'قائمة أسماء الدوريات المفهرسة في الفهرست مع عدد المقالات المعلن لكل مجلة. اضغط على أي مجلة لتنتقل إلى قائمة مقالاتها داخل عائلة المقالات العلمية.',
-    meta: [[num(magCount), 'مجلة'], [num(journalNames || 3886), 'اسم مجلة في الفهرس الكامل'], ['بحث', 'بالاسم بضغطة']],
+    meta: [[num(magCount), 'مجلة موثّقة'], [num(journalNames || 0), 'اسم مجلة في المقالات'], ['بحث', 'بالاسم بضغطة']],
     ph: 'ابحث باسم المجلة…',
     body: magsBody,
   }).replace('<button class="sbtn" type="submit">ابحث ', '<button class="sbtn" type="submit">ابحث الآن ')

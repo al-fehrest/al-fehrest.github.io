@@ -32,7 +32,8 @@ export function renderHome(ctx) {
   const patCount = Number(patMf.count || 0);
   const magCount = Array.isArray(journals) ? journals.length : 0;
   const total = thesesCount + artCount + booksCount + patCount + magCount;
-  const unisCount = Number(stats.universities || 0);
+  // رقم الجامعات: من نفس مصدر صفحة الجامعات (ctx) — مش من stats المخزّن
+  const unisCount = Number(ctx.universities || stats.universities || 0);
   const addedToday = Object.values(ledger).filter(d => d === BUILD_DATE).length;
 
   const ASSET_V = ctx.ASSET_V || '1';
