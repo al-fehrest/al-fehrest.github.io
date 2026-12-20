@@ -1,0 +1,47 @@
+/* Rafayea layer v1 — backgrounds, icons, buttons, fine details. Hallmark floor + unslop: quiet chrome, one rich hero moment, transform/opacity only. */
+:root{--gold-soft:#E4C766;--shadow-card:0 2px 10px rgba(20,24,36,.07);--shadow-lift:0 14px 34px rgba(27,42,107,.16)}
+html{scrollbar-color:var(--gold) var(--lapis)}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--lapis)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:6px;border:2px solid var(--lapis)}
+::selection{background:var(--gold);color:var(--ink)}
+/* hero background */
+.hero{background:var(--lapis) url("hero-bg-v1.webp") center/cover no-repeat;padding:calc(var(--s6) + 16px) 0 var(--s6);border-bottom:3px solid var(--gold)}
+.hero h1{text-shadow:0 2px 18px rgba(20,24,36,.45)}
+.hero p{text-shadow:0 1px 10px rgba(20,24,36,.5)}
+.searchbar{border:2px solid var(--gold)}
+.searchbar button{display:inline-flex;align-items:center;gap:8px;transition:background-color .18s ease,color .18s ease,transform .18s ease}
+.searchbar button img{width:22px;height:22px;object-fit:contain;filter:brightness(.25)}
+.searchbar button:hover{transform:translateY(-1px)}
+.searchbar button:active{transform:translateY(0) scale(.98)}
+.chips button{transition:background-color .18s ease,color .18s ease,transform .18s ease}
+.chips button:hover{transform:translateY(-1px)}
+/* stats badges */
+.stats{background:var(--paper)}
+.stat{background:var(--white);border:1px solid var(--sand);border-radius:12px;padding:12px 6px;box-shadow:var(--shadow-card)}
+.stat.total{background:var(--lapis);border-color:var(--gold)}
+.stat.total b{color:var(--gold-soft)}.stat.total span{color:var(--sand)}
+/* ornamental divider */
+.rule{width:180px;height:14px;background:transparent;position:relative;margin-bottom:var(--s3)}
+.rule::before{content:"";position:absolute;inset-inline:0;top:50%;height:2px;background:var(--gold);border-radius:2px}
+.rule::after{content:"✦";position:absolute;inset-inline-start:50%;top:50%;transform:translate(50%,-54%);background:var(--paper);color:var(--gold-dark);padding-inline:10px;font-size:15px;line-height:1}
+/* library cards + real icons */
+.lib{box-shadow:var(--shadow-card);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;position:relative}
+.lib:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift)}
+.lib .ic{width:64px;height:64px;object-fit:contain;display:block}
+.lib b{display:inline-block;background:var(--paper);border:1px solid var(--gold);border-radius:999px;padding:2px 14px;margin-top:6px}
+.field{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.field:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--gold)}
+/* results + download */
+#res-list .res,#res-list article{box-shadow:var(--shadow-card)}
+#more{background:var(--gold);color:var(--ink);border:0;font:inherit;font-weight:800;border-radius:10px;min-height:48px;padding:0 30px;cursor:pointer;transition:background-color .18s ease,transform .18s ease}
+#more:hover{background:var(--gold-dark);color:var(--white);transform:translateY(-1px)}
+/* footer ornament */
+footer{background:var(--lapis) url("hero-bg-v1.webp") center/cover no-repeat;border-top:3px solid var(--gold)}
+/* entrance, gentle */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .wrap>*{animation:rise .55s ease both}
+.hero .wrap>*:nth-child(2){animation-delay:.07s}.hero .wrap>*:nth-child(3){animation-delay:.14s}.hero .wrap>*:nth-child(4){animation-delay:.21s}
+@media (prefers-reduced-motion:reduce){.hero .wrap>*{animation:none}.lib,.field,.chips button,.searchbar button,#more{transition:none}.lib:hover,.field:hover{transform:none}}
+.rec{box-shadow:var(--shadow-card);transition:transform .18s ease,box-shadow .18s ease}
+.rec:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
+.rec h3 a{background:url("icon-download-v1.png") right center/20px 20px no-repeat;padding-inline-start:28px}
+@media (prefers-reduced-motion:reduce){.rec{transition:none}.rec:hover{transform:none}}
