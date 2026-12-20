@@ -1,0 +1,90 @@
+/* الفهرست — طبقة الهوية اللازوردية v1
+   لازورد #1B2A6B · كوبالت #2E4BD7 · ذهب مطفي #C9A227 · ورقي #F7F2E7 · حبر #141824 */
+:root{
+  --lapis:#1B2A6B; --cobalt:#2E4BD7; --gold:#C9A227; --paper:#F7F2E7; --inkx:#141824;
+  --green-bg1:#1B2A6B; --green-bg2:#141F52; --green-border-c:#2E4BD7;
+  --green-shadow:0 18px 40px rgba(27,42,107,.28);
+  --num-color:#C9A227; --num-label-color:#C7CFEA; --ahtitle-color:#F7F2E7;
+  --badge-color:#C9A227; --dot-color:#C9A227;
+  --search-border-c:#C9A227; --search-ph:#7A7F92;
+  --btn-bg:#C9A227; --btn-color:#141824;
+  --hdr-bg:#1B2A6B; --hdr-border-c:#C9A227; --nav-color:#F7F2E7; --nav-hover:#C9A227;
+  --famcard-bg:#FFFFFF; --famcard-border-c:#E3D9BE; --famcard-title-c:#141824;
+  --fb-bg1:#1B2A6B; --fb-bg2:#2E4BD7; --fb-border-c:#C9A227; --fb-text-c:#E8ECFA;
+  --ft-bg:#1B2A6B; --ft-text-c:#C7CFEA;
+  --card-border-c:#E3D9BE; --hl-color:#C9A227;
+  --link-c:#2E4BD7; --link-hover:#C9A227;
+  --p:#F7F2E7; --ink:#141824; --ink2:#232842; --soft:#565B73; --ln:#E3D9BE;
+  --em:#2E4BD7; --br:#C9A227; --w:#FFFFFF;
+  --p2:#EFE7D3; --p3:#E7DCC0; --mute:#7A7F92; --lnd:#D8C99B;
+  --em2:#1B2A6B; --ems:#E3E8FB; --br2:#9A7B14; --brs:#F6ECD4;
+  --blue:#2E4BD7; --blues:#E3E8FB; --purple:#1B2A6B; --purples:#E3E8FB;
+  --rust:#9A7B14; --rusts:#F6ECD4;
+  --sh:0 2px 10px rgba(27,42,107,.08);
+  --sh2:0 4px 14px rgba(27,42,107,.10),0 12px 30px rgba(27,42,107,.08);
+}
+body{background:var(--paper);color:var(--inkx)}
+a{color:var(--cobalt)} a:hover{color:var(--gold)}
+/* الهيدر لازورد */
+.hdr{background:var(--lapis);border-bottom:2px solid var(--gold)}
+.hdr .brand-logo{height:52px;width:auto;border-radius:8px}
+.ft .brand-logo{height:72px;width:auto;border-radius:10px}
+.nav a{color:#F7F2E7}.nav a:hover{background:rgba(201,162,39,.16);color:var(--gold)}
+.nav a.on{color:#141824;background:var(--gold);font-weight:700}
+.hact .bg{color:#F7F2E7;border-color:rgba(247,242,231,.45)}
+.hact .bg:hover{background:rgba(247,242,231,.12)}
+.hact .bp{background:var(--gold);color:#141824;box-shadow:0 3px 10px rgba(201,162,39,.35)}
+/* الهيرو لازورد */
+.hero{background:linear-gradient(160deg,#1B2A6B,#141F52 70%);color:#F7F2E7}
+.hero::after{background:radial-gradient(circle at 88% 18%,rgba(201,162,39,.18),transparent 34%),radial-gradient(circle at 8% 85%,rgba(46,75,215,.35),transparent 36%)}
+.hero h1{color:#F7F2E7}.hero h1 em{color:var(--gold)}
+.hero .hdesc{color:#C7CFEA}
+.hero-home .slogan-slot{display:block;text-align:center;padding:34px 20px 6px}
+.hero-home .slogan-slot h1{font-size:clamp(26px,4vw,44px)}
+.aside{background:linear-gradient(160deg,#2E4BD7,#1B2A6B);border:1px solid var(--gold);box-shadow:0 18px 40px rgba(20,24,36,.35)}
+.aside::before{border-color:rgba(201,162,39,.20)}
+.sc{background:rgba(247,242,231,.07);border-color:rgba(201,162,39,.35)}
+.sc .n{color:var(--gold)}.sc .l{color:#C7CFEA}
+.af a{color:var(--gold)}
+/* البحث: زر ذهبي */
+.search{border:1px solid var(--gold)}
+.sbtn{background:var(--gold);color:#141824}.sbtn:hover{background:#D9B23A}
+.chip{background:#fff;border-color:var(--ln);color:var(--ink2)}
+.chip:hover{background:var(--ems);border-color:var(--cobalt);color:var(--lapis)}
+/* عناوين الأقسام: خط ذهبي */
+.sk{color:var(--br2)}.sk::before{background:var(--gold);width:22px;height:3px}
+.st{color:var(--lapis)}.va{color:var(--cobalt)}
+/* الكروت بيضاء بسكة ذهبية */
+.card,.fam-card,.panel,.filters,.tbl-wrap{background:#fff;border-color:var(--ln)}
+.card{border-inline-start:3px solid var(--gold)}
+.card:hover,.fam-card:hover{border-color:var(--gold)}
+.fam-num{color:var(--gold)}
+.fam-card .fam-ic{background:var(--ems);color:var(--cobalt)}
+.fam-card:nth-child(2) .fam-ic,.fam-card:nth-child(4) .fam-ic{background:var(--brs);color:var(--br2)}
+.fam-card .arrow{color:var(--cobalt)}
+.bp{background:var(--cobalt);color:#fff;box-shadow:0 3px 10px rgba(46,75,215,.28)}
+.bp:hover{background:var(--lapis)}
+.bg{color:var(--ink2);border-color:var(--lnd)}.bg:hover{background:var(--p2)}
+/* شارات وجداول وترقيم */
+.b-type{background:var(--ems);color:var(--lapis)}
+.b-topic{background:var(--brs);color:var(--br2)}
+.b-deg{background:var(--blues);color:var(--cobalt)}
+table th{background:var(--lapis);color:#F7F2E7}
+.pager a:hover{background:var(--ems);border-color:var(--cobalt)}
+.pager .cur{background:var(--gold);color:#141824;border-color:var(--gold)}
+.filters select:focus,.filters input:focus{border-color:var(--cobalt)}
+.res-more{background:var(--cobalt);color:#fff}
+/* شريط المزايا وقسم المبدأ */
+.stats-strip{background:#fff;border-top:2px solid var(--gold);border-bottom:1px solid var(--ln)}
+.st-item .ic{background:var(--ems);color:var(--cobalt)}
+.no-block{background:linear-gradient(135deg,#1B2A6B,#2E4BD7);border:1px solid var(--gold);border-radius:18px;color:#F7F2E7;padding:30px 28px;margin:28px 0;text-align:center}
+.no-block h2{color:var(--gold);font-size:clamp(22px,3vw,32px);margin-bottom:10px}
+.no-block p{color:#E8ECFA;max-width:760px;margin:auto;line-height:1.95;font-size:15px}
+.fb{background:linear-gradient(135deg,#1B2A6B,#2E4BD7);border-color:var(--gold);color:#F7F2E7}
+.fb p,.fb .fb-s{color:#E8ECFA}
+/* رأس الصفحات الداخلية والفوتر */
+.phead{background:var(--paper);border-bottom:2px solid var(--gold)}
+.phead h1{color:var(--lapis)}
+.ft{background:var(--lapis);color:#C7CFEA;border-top:2px solid var(--gold)}
+.ft a{color:#E8ECFA}.ft a:hover{color:var(--gold)}
+::selection{background:var(--gold);color:#141824}
