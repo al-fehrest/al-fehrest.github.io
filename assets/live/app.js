@@ -197,3 +197,47 @@ if(PAGE==="universities"){(async()=>{
 /* ---------- contact ---------- */
 if(PAGE==="contact"){$("report-form").onsubmit=e=>{e.preventDefault();
  $("status").textContent="شكرًا، تم استلام بلاغك وسنراجعه.";$("report-form").reset()}}
+
+/* ---------- unified search: all five sections ---------- */
+async function thesisIds(q){const ts=toks(q);if(!ts.length)return[];
+ const maps=await Promise.all(ts.map(t=>jget(BASE+"search/idx/"+idxName(t)+".json").then(d=>d[t]||{}).catch(()=>({}))));
+ return Object.keys(maps[0]).filter(id=>maps.every(m=>id in m)).map(Number).sort((a,b)=>a-b)}
+async function metaPosts(lib,q){const ts=toks(q);if(!ts.length)return[];
+ const maps=await Promise.all(ts.map(t=>{const u=BASE+META[lib].ix(t);
+  return (META[lib].gz?gzget(u):jget(u)).then(d=>d[t]||[]).catch(()=>[])}));
+ let posts=maps[0];
+ for(const m of maps.slice(1)){const keys=new Set(m.map(p=>p[0]+":"+p[1]));posts=posts.filter(p=>keys.has(p[0]+":"+p[1]))}
+ return posts}
+async function metaCards(lib,posts,n){const batch=posts.slice(0,n),byShard={},out=[];
+ batch.forEach(p=>{(byShard[p[0]]=byShard[p[0]]||[]).push(p[1])});
+ for(const [sn,idxs] of Object.entries(byShard)){
+  const rows=await metaShard(lib,parseInt(sn,META[lib].hex?16:10)).catch(()=>[]);
+  idxs.forEach(i=>{if(rows[i])out.push(metaCard(lib,sn,i,rows[i]))})}
+ return out}
+async function searchAll(q){
+ if(!q){$("status").textContent="اكتب كلمة للبحث في كل الأقسام الخمسة.";$("results").innerHTML="";return}
+ $("status").textContent="جارٍ البحث في كل الأقسام...";$("results").innerHTML="";
+ const [books,theses,articles,patents,jrows]=await Promise.all([
+  metaPosts("books",q),thesisIds(q),metaPosts("articles",q),metaPosts("patents",q),
+  jget(BASE+"data/art/journals.json").catch(()=>[])]);
+ const journals=jrows.filter(r=>r[0]&&norm(r[0]).includes(norm(q)));
+ const counts={books:books.length,theses:theses.length,articles:articles.length,journals:journals.length,patents:patents.length};
+ const total=Object.values(counts).reduce((a,b)=>a+b,0);
+ $("status").textContent=`وجدنا ${total.toLocaleString("en-US")} نتيجة عن «${q}» في كل الأقسام: `+
+  Object.entries(counts).map(([k,v])=>`${LIBS[k].name} ${v.toLocaleString("en-US")}`).join(" · ");
+ const docs=await thesisDocs(theses.slice(0,10));
+ const groups={
+  books:await metaCards("books",books,10),
+  theses:theses.slice(0,10).filter(id=>docs[id]).map(id=>thesisCard(id,docs[id])),
+  articles:await metaCards("articles",articles,10),
+  journals:journals.slice(0,10).map(r=>card("journals",r[0],[r[1].toLocaleString("en-US")+" مقال في الفهرس"],
+    BASE+"articles/?q="+encodeURIComponent(r[0]),"")),
+  patents:await metaCards("patents",patents,10)};
+ $("results").innerHTML=Object.entries(groups).map(([k,cards])=>
+  `<section style="grid-column:1/-1"><h3 style="color:${LIBS[k].color}">${LIBS[k].icon} ${LIBS[k].name} — ${counts[k].toLocaleString("en-US")} نتيجة</h3></section>`+
+  (cards.length?cards.join(""):`<p style="grid-column:1/-1">لا نتائج في هذا القسم عن «${esc(q)}».</p>`)+
+  (counts[k]>10?`<p style="grid-column:1/-1"><a href="${BASE}${k}/?q=${encodeURIComponent(q)}">كل نتائج ${LIBS[k].name} ↗</a></p>`:"")
+ ).join("");
+ $("more").style.display="none"}
+if(PAGE==="search"){$("lib-form").onsubmit=e=>{e.preventDefault();searchAll($("q").value.trim())};
+ const q0=new URLSearchParams(location.search).get("q");if(q0){$("q").value=q0;searchAll(q0)}}
