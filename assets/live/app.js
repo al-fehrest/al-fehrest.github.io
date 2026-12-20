@@ -175,14 +175,14 @@ if(PAGE==="record"){(async()=>{const p=new URLSearchParams(location.search),lib=
 /* ---------- field ---------- */
 if(PAGE==="field"){(async()=>{const code=new URLSearchParams(location.search).get("code")||"00";
  const name=FIELDS[code]||"";$("field-name").textContent=name;$("field-title").textContent=code+" — "+name;
- document.title=name+" — الفهرست";let nextId=0;const collected=[];
- async function load(){while(collected.length<state.shown+20&&nextId<526428){
-   const batch=Array.from({length:400},(_,i)=>nextId+i);nextId+=400;const docs=await thesisDocs(batch);
-   for(const id of batch){const r=docs[id];if(r&&String(r[9]).includes(name))collected.push(thesisCard(id,r))}}
-  state.items=collected;renderItems();
-  $("status").textContent=collected.length?`رسائل من مجال ${name}`:"جارٍ البحث في الفهرس عن رسائل هذا المجال...";
-  if(nextId>=526428)state.loader=null}
- setItems([],"جارٍ التحميل...",load);await load()})()}
+ document.title=name+" — الفهرست";
+ try{const d=await jget(BASE+"assets/live/fields/"+code+".json");
+  const libName={t:"theses",b:"books",a:"articles",j:"journals",p:"patents"};
+  const all=d.items.map(r=>({r,html:card(libName[r[0]]||"theses",r[2],[r[6],r[4],r[3],String(r[5]||"")],BASE+"search/?q="+encodeURIComponent(r[2]),r[7]||"")}));
+  const show=list=>{setItems(list.map(x=>x.html),list.length?`مجال ${name}: ${d.total.toLocaleString("en-US")} سجلًا مصنفًا، يعرض أول ${d.items.length}`:"لا نتائج مطابقة في المعروض")};
+  show(all);
+  const inp=$("field-q");if(inp)inp.oninput=()=>{const q=norm(inp.value);show(q?all.filter(x=>norm(x.r[2]+" "+x.r[4]+" "+x.r[3]).includes(q)):all)};
+ }catch(e){$("status").textContent="تعذر تحميل سجلات هذا المجال الآن، جرّب البحث الموحد."}})()}
 
 /* ---------- universities ---------- */
 if(PAGE==="universities"){(async()=>{
