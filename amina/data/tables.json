@@ -1,0 +1,24 @@
+{
+  "generated": "2026-12-20",
+  "note": "جرد توثيقي فقط. الداتا الأصلية لم تُحذف ولم تُعدّل ولم تُنقل. العلاقات معلومات وصفية، والميكانيزم القديم بين الجداول مهدوم في الواجهة الجديدة.",
+  "tables": [
+    {"name":"grand_total","source":"data/grand_total.json","records":1204522,"fields":["total"],"relations":"إجمالي كل العائلات"},
+    {"name":"theses_search_index","source":"search/manifest.json + search/idx/ + search/docs/","records":526428,"fields":["title","author","topic","year","degree","language","university","record_ref","topic_label","field","language_label"],"relations":"فهرس نصي للرسائل، شظايا مستندات 512"},
+    {"name":"theses_stats","source":"data/stats.json","records":519500,"fields":["total","languages","universities","topics","updated"],"relations":"إحصاء أقدم من فهرس البحث، جامعات 3364"},
+    {"name":"books","source":"data/books/manifest.json + data/books/books.jsonl.gz","records":252204,"fields":["count","withPdf","updated","providers"],"relations":"عائلة الكتب والمخطوطات، بملف PDF عدد 234950"},
+    {"name":"patents","source":"data/patents/manifest.json + data/patents/records.jsonl.gz","records":20498,"fields":["count","withAbstract","files","updated","languages"],"relations":"عائلة براءات الاختراع المصرية"},
+    {"name":"articles","source":"data/art/articles.jsonl.gz","records":407380,"fields":[],"relations":"عائلة المقالات المحكمة، العدد من آخر جرد معتمد"},
+    {"name":"magazines","source":"data/list/mags-*.json","records":2113,"fields":[],"relations":"عائلة المجلات العلمية، 115 ملف قائمة"},
+    {"name":"isced_taxonomy","source":"data/isced.json","records":11,"fields":["code","broad_name","narrow_name"],"relations":"تصنيف التخصصات الأكاديمية"},
+    {"name":"facets","source":"data/facets.json","records":null,"fields":["label","ar","en"],"relations":"مفردات موضوعية للبحث"},
+    {"name":"universities","source":"data/uni/ (حسب MANIFEST-counts.json)","records":3364,"fields":[],"relations":"جامعات الرسائل"},
+    {"name":"authors","source":"data/authors/","records":null,"fields":[],"relations":"مؤلفون مرتبطون بالسجلات كمعلومة"},
+    {"name":"abstracts","source":"data/abs/ + data/art/abs/","records":null,"fields":[],"relations":"ملخصات السجلات"},
+    {"name":"similar","source":"data/sim/","records":null,"fields":[],"relations":"سجلات مشابهة، 256 شظية"},
+    {"name":"records","source":"data/rec/","records":null,"fields":[],"relations":"سجلات مفصلة، 256 شظية"},
+    {"name":"classify","source":"data/classify/","records":null,"fields":[],"relations":"تصنيف السجلات على التخصصات"},
+    {"name":"home_picks","source":"data/home/ + data/picks.json.gz","records":null,"fields":[],"relations":"مختارات عرض سابقة، لا تستخدم في الواجهة الجديدة"},
+    {"name":"ingest_ledger","source":"data/added-ledger.json + data/ingest-state.json","records":null,"fields":[],"relations":"سجل الحصاد والإضافة"},
+    {"name":"quality_ledgers","source":"data/removed-duplicates.json + data/removed-no-pdf.json + data/dead-links.json","records":null,"fields":[],"relations":"سجلات جودة وتنقية، محفوظة كما هي"}
+  ]
+}
