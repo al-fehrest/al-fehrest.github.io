@@ -1,0 +1,32 @@
+/* نسخ حرفي من الصورة المرجعية المعتمدة */
+:root{--head-h:96px}
+.hdr{background:#12235E;border-bottom:2px solid var(--gold)}
+.hdr-in{gap:28px}
+.brand img{height:70px}
+.nav{gap:0}
+.nav a{font-size:17px;font-weight:500;padding:10px 18px;border-radius:0;position:relative}
+.nav a+a::before{content:"";position:absolute;inset-inline-start:0;top:25%;height:50%;width:1px;background:rgba(201,162,39,.55)}
+.nav a.on{background:var(--gold);color:var(--ink);border-radius:12px;font-weight:700}
+.nav a.on::before{display:none}
+.hero{background:var(--paper);color:var(--lapis);position:relative;padding:56px 0 64px;text-align:center;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;top:0;bottom:0;width:260px;background:url("hero-bg-v1.webp") center/cover;opacity:.14;pointer-events:none}
+.hero::before{inset-inline-start:0}.hero::after{inset-inline-end:0;transform:scaleX(-1)}
+.hero .wrap{position:relative;z-index:1}
+.star-rule{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);font-size:22px;margin-bottom:18px}
+.star-rule::before,.star-rule::after{content:"";height:1px;width:150px;background:linear-gradient(90deg,transparent,var(--gold))}
+.star-rule::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.hero h1{color:#16265F;font-size:clamp(42px,6.6vw,76px);margin-bottom:10px}
+.hero h1 .g{color:#B98A1D}
+.hero p{color:#5A6B8A;font-size:20px;margin-inline:auto;max-width:70ch}
+.searchbar{max-width:980px;margin-inline:auto;border-radius:20px;padding:8px;box-shadow:0 18px 44px rgba(27,42,107,.16);border:1px solid var(--sand)}
+.searchbar select{background:transparent;border-inline-end:1px solid var(--sand);border-radius:0;font-size:17px}
+.searchbar input{font-size:18px}
+.searchbar button{border-radius:16px;background:#C9971F;padding:0 44px;font-size:19px}
+.lib-chips{justify-content:center;max-width:980px;margin:22px auto 0}
+.lib-chips button{background:var(--white);color:var(--lapis);border:1px solid var(--sand);border-radius:16px;padding:12px 22px;font-size:17px;box-shadow:0 6px 18px rgba(27,42,107,.07)}
+.lib-chips button img{width:34px;height:34px;object-fit:contain;background:#F3EAD2;border-radius:50%;padding:6px}
+.lib-chips button:hover{background:var(--gold);color:var(--ink)}
+.chips{justify-content:center}
+.chips span{color:#5A6B8A}
+.chips button{border-color:var(--gold);color:var(--lapis);background:transparent}
+@media(max-width:768px){:root{--head-h:128px}.brand img{height:48px}.nav a{font-size:15px;padding:8px 12px}.hero{padding:36px 0 44px}.hero::before,.hero::after{width:90px}}
