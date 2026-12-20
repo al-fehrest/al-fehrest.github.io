@@ -1,0 +1,20 @@
+/* خطوط الصورة المرجعية: أميري للعناوين، IBM Plex Sans Arabic للواجهة — تحميل ذاتي */
+@font-face{font-family:"Amiri";src:url("fonts/amiri-v1-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Amiri";src:url("fonts/amiri-v1-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("fonts/plex-ar-v1-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("fonts/plex-ar-v1-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("fonts/plex-ar-v1-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("fonts/plex-ar-v1-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--font:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;--font-head:"Amiri","IBM Plex Sans Arabic",serif}
+body{font-family:var(--font)}
+h1,h2,.lib h3,.rec h3{font-family:var(--font-head)}
+.hero h1{font-size:clamp(40px,6.4vw,72px);font-weight:700;line-height:1.35;letter-spacing:0}
+.hero h1 .g{color:var(--gold)}
+h2{font-size:clamp(30px,3.8vw,44px);font-weight:700;line-height:1.4}
+.lib h3{font-size:22px;font-weight:700}
+.nav a,.searchbar button,.searchbar select,.searchbar input,.chips button{font-family:var(--font)}
+.searchbar{border-radius:18px}
+.searchbar button{border-radius:14px;padding:0 40px}
+.lib-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.lib-chips button{border:1px solid var(--gold);background:rgba(247,242,231,.08);color:var(--paper);font-family:var(--font);font-size:15px;font-weight:600;padding:10px 20px;border-radius:14px;min-height:48px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.lib-chips button:hover{background:var(--gold);color:var(--ink)}
