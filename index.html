@@ -4,246 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الفهرست — كل المعرفة العربية في مكان واحد</title>
-<meta name="description" content="الفهرست يجمع روابط العلم المتوزع على الإنترنت: رسائل جامعية وكتب ومخطوطات ومقالات محكمة ومجلات علمية وبراءات اختراع مصرية. لا حجب للعلم.">
+<meta name="description" content="الفهرست: بوابة المعرفة العربية. رسائل جامعية وكتب ومخطوطات ومقالات محكمة ومجلات علمية وبراءات اختراع، مجانًا وبدون تسجيل. لا حجب للعلم.">
 <meta name="theme-color" content="#1B2A6B">
-<link rel="icon" href="assets/favicon-32.png">
-<style>
-:root{--lapis:#1B2A6B;--cobalt:#2E4BD7;--gold:#C9A227;--paper:#F7F2E7;--ink:#141824;--white:#fff;--muted:#4A5064}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper)}
-.wrap{max-width:1200px;margin-inline:auto;padding-inline:24px}
-h1,h2,h3{font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.25}
-a{color:var(--cobalt);text-decoration:none}
-img{max-width:100%}
-/* header */
-.top{background:var(--lapis);border-bottom:3px solid var(--gold)}
-.top .wrap{display:flex;align-items:center;gap:32px;padding-block:16px}
-.top nav{display:flex;gap:24px;margin-inline-start:auto;flex-wrap:wrap}
-.top nav a{color:var(--paper);font-size:16px;padding:12px 4px;min-height:44px;display:inline-flex;align-items:center}
-.top nav a:hover{color:var(--gold)}
-/* hero: one message */
-.hero{background:var(--lapis);color:var(--paper);padding:64px 0 72px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset-inline-end:-120px;bottom:-160px;width:420px;height:420px;border:2px solid rgba(201,162,39,.35);border-radius:50%}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
-.hero-main{grid-column:1/10}
-.logo{height:120px;width:auto;display:block;margin-bottom:32px}
-.hero h1{font-size:clamp(40px,6vw,64px);font-weight:700;max-width:14ch}
-.hero h1 em{font-style:normal;color:var(--gold)}
-.hero .lead{font-size:20px;line-height:1.6;max-width:62ch;margin-top:24px;color:#E8E2D2}
-.search{margin-top:40px;background:var(--white);border-radius:16px;padding:8px;display:flex;gap:8px;box-shadow:0 24px 48px rgba(0,0,0,.28)}
-.search input{flex:1;border:0;outline:0;font:inherit;font-size:19px;padding:16px;color:var(--ink);background:transparent;min-width:0}
-.search select{border:0;border-inline-start:1px solid #E3DCC8;font:inherit;font-size:16px;padding:0 16px;background:transparent;color:var(--ink)}
-.search button{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:18px;background:var(--gold);color:var(--ink);border-radius:12px;padding:16px 40px}
-.search button:hover{background:#B8911F}
-.chips{margin-top:24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chips span{color:#C9CFE8;font-size:15px}
-.chips a{color:var(--paper);border:1px solid rgba(247,242,231,.45);border-radius:999px;padding:10px 16px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.chips a:hover{border-color:var(--gold);color:var(--gold)}
-.stats{grid-column:1/13;display:grid;grid-template-columns:repeat(6,1fr);gap:24px;margin-top:56px;border-top:1px solid rgba(247,242,231,.25);padding-top:32px}
-.stats b{display:block;font-family:inherit;font-size:32px;color:var(--gold);line-height:1.2}
-.stats span{font-size:15px;color:#C9CFE8}
-/* sections */
-section{padding:72px 0}
-.kicker{color:var(--cobalt);font-weight:700;font-size:15px;letter-spacing:.02em;margin-bottom:8px}
-h2{font-size:clamp(30px,4vw,40px);margin-bottom:16px}
-.sub{color:var(--muted);max-width:68ch;margin-bottom:40px}
-/* libraries: asymmetric editorial list, not identical cards */
-.libs{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
-.lib{background:var(--white);border-radius:16px;padding:32px;border-top:4px solid var(--cobalt);display:flex;flex-direction:column;gap:8px}
-.lib:hover{border-top-color:var(--gold)}
-.lib h3{font-size:25px;color:var(--ink)}
-.lib svg{color:var(--gold)}
-.lib p{color:var(--muted);font-size:16px;flex:1}
-.lib .num{font-family:inherit;font-size:40px;color:var(--lapis);line-height:1.1}
-.lib .num small{font-size:16px;color:var(--muted);font-family:inherit}
-.lib .go{font-weight:700}
-.lib.big{grid-column:span 7;background:var(--lapis);border-top-color:var(--gold)}
-.lib.big h3,.lib.big .num{color:var(--paper)}
-.lib.big p{color:#C9CFE8}.lib.big .num small{color:#C9CFE8}.lib.big .go{color:var(--gold)}
-.lib.med{grid-column:span 5}
-.lib.sm{grid-column:span 4}
-/* principle */
-.principle{background:var(--ink);color:var(--paper)}
-.principle .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
-.principle .txt{grid-column:1/9}
-.principle h2{font-size:clamp(36px,5vw,52px);color:var(--gold)}
-.principle p{font-size:19px;line-height:1.7;max-width:64ch;color:#E8E2D2;margin-top:16px}
-.principle .side{grid-column:10/13;border-inline-start:3px solid var(--gold);padding-inline-start:24px;display:grid;gap:24px}
-.principle .side b{font-family:inherit;font-size:20px;display:block;color:var(--paper)}
-.principle .side span{color:#C9CFE8;font-size:16px}
-/* fields */
-.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 32px}
-.fields a{display:flex;gap:16px;align-items:center;min-height:44px;padding:16px 8px;border-bottom:1px solid #E3DCC8;color:var(--ink);font-size:17px}
-.fields a:hover{color:var(--cobalt)}
-.fields code{font-family:inherit;color:var(--gold);font-size:15px;min-width:32px}
-/* latest */
-.latest{background:var(--white)}
-#latest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.rec{background:var(--paper);border-radius:12px;padding:24px;border-inline-start:4px solid var(--gold)}
-.rec h3{font-size:18px;line-height:1.5;margin-bottom:8px}
-.rec h3 a{color:var(--ink)}
-.rec .tag{display:inline-block;font-size:13px;background:var(--lapis);color:var(--paper);border-radius:999px;padding:2px 12px;margin-bottom:8px}
-.rec p{color:var(--muted);font-size:15px}
-.more-link{display:inline-block;margin-top:32px;font-weight:700;font-size:18px}
-/* footer */
-footer{background:var(--lapis);color:#C9CFE8;padding:56px 0 40px;border-top:3px solid var(--gold)}
-footer .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
-footer .fbrand{grid-column:span 5}
-footer img{height:72px;width:auto;margin-bottom:16px}
-footer nav{grid-column:span 3;display:grid;gap:8px;align-content:start}
-footer nav b{color:var(--paper);font-family:inherit;margin-bottom:8px}
-footer nav a{color:#C9CFE8}
-footer nav a:hover{color:var(--gold)}
-.copy{grid-column:1/13;border-top:1px solid rgba(247,242,231,.25);padding-top:24px;margin-top:16px;font-size:15px}
-/* mobile: 4-col grid */
-@media(max-width:900px){
- .wrap{padding-inline:16px}
- .top .wrap{flex-wrap:wrap;gap:8px}
- .top nav{margin-inline-start:0;gap:16px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px}
- .hero{padding:40px 0 48px}
- .hero-main{grid-column:1/13}
- .logo{height:84px;margin-bottom:24px}
- .search{flex-direction:column;padding:16px;gap:16px}
- .search select{border-inline-start:0;border-top:1px solid #E3DCC8;padding:16px 8px}
- .search button{width:100%;padding:16px}
- .stats{grid-template-columns:repeat(2,1fr);gap:24px 16px;margin-top:40px}
- section{padding:48px 0}
- .lib.big,.lib.med,.lib.sm{grid-column:1/13}
- .principle .txt,.principle .side{grid-column:1/13}
- .fields{grid-template-columns:1fr}
- #latest-grid{grid-template-columns:1fr}
- footer .fbrand,footer nav{grid-column:1/13}
- body{overflow-x:hidden}
-}
-</style>
+<link rel="stylesheet" href="amina/assets/style.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
-<nav aria-label="الأبواب الرئيسية">
-<a href="theses.html">الرسائل</a><a href="books.html">الكتب</a><a href="articles.html">المقالات</a><a href="magazines.html">المجلات</a><a href="patents.html">البراءات</a><a href="isced.html">التخصصات</a><a href="about.html">عن الفهرست</a>
-</nav>
-</div></header>
+<body data-base="">
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="./" aria-label="الفهرست — الرئيسية"><img src="assets/logo-lapis-v1.png" alt="الفِهرِست"></a>
+<nav aria-label="أبواب الموقع">
+<a href="#المكتبات">المكتبات</a><a href="#التخصصات">التخصصات</a><a href="#المبدأ">لا حجب للعلم</a><a href="#بحث">ابحث</a>
+</nav></div></header>
 
-<div class="hero"><div class="wrap">
-<div class="hero-main">
-<img class="logo" src="assets/logo-lapis-v1.png" alt="الفِهرِست">
-<h1>كل المعرفة العربية <em>في مكان واحد</em></h1>
-<p class="lead">الفهرست يوصّل الأسلاك بينك وبين العلم المتوزع على الإنترنت. ابحث، وستصل إلى الملف من مصدره مباشرة. مجاني بالكامل، بلا تسجيل وبلا إعلانات.</p>
-<form class="search" id="search-form" role="search">
-<input type="search" name="q" id="q" placeholder="ابحث عن رسالة، كتاب، مقال، براءة…" aria-label="كلمة البحث" required>
-<select id="fam" aria-label="اختر المكتبة">
-<option value="search.html">كل المكتبات</option>
-<option value="theses.html">رسائل جامعية</option>
-<option value="books.html">كتب ومخطوطات</option>
-<option value="articles.html">مقالات محكمة</option>
-<option value="magazines.html">مجلات علمية</option>
-<option value="patents.html">براءات اختراع مصرية</option>
-</select>
+<div class="hero" id="بحث"><div class="wrap">
+<p class="kicker">بوابة المعرفة العربية — مجانًا، بدون تسجيل، بدون إعلانات</p>
+<h1>كل المعرفة العربية في مكان واحد</h1>
+<p class="sub">نصل الباحث بالعلم مباشرة: أكثر من مليون ومئتي ألف سجل من الرسائل والكتب والمقالات والمجلات والبراءات، بروابطها إلى مصادرها.</p>
+<form class="searchbox" id="search-form" role="search">
+<input id="q" type="search" placeholder="ابحث بعنوان أو مؤلف أو موضوع…" aria-label="كلمة البحث" autocomplete="off">
 <button type="submit">ابحث</button>
 </form>
-<div class="chips"><span>بحث شائع:</span>
-<a href="search.html?q=الذكاء الاصطناعي">الذكاء الاصطناعي</a>
-<a href="search.html?q=التربية الخاصة">التربية الخاصة</a>
-<a href="search.html?q=ابن خلدون">ابن خلدون</a>
-<a href="search.html?q=الطاقة المتجددة">الطاقة المتجددة</a>
-<a href="search.html?q=القانون المدني">القانون المدني</a>
-</div>
+<div class="chips" aria-label="عمليات بحث شائعة">
+<button type="button" data-q="الذكاء الاصطناعي">الذكاء الاصطناعي</button>
+<button type="button" data-q="التعليم الإلكتروني">التعليم الإلكتروني</button>
+<button type="button" data-q="الطاقة الشمسية">الطاقة الشمسية</button>
+<button type="button" data-q="الأدب العربي">الأدب العربي</button>
+<button type="button" data-q="الصحة العامة">الصحة العامة</button>
 </div>
 <div class="stats">
+<div><b>1,204,522</b><span>سجل معرفي</span></div>
 <div><b>526,428</b><span>رسالة جامعية</span></div>
-<div><b>407,380</b><span>مقال محكم</span></div>
-<div><b>226,495</b><span>كتاب ومخطوط</span></div>
-<div><b>20,498</b><span>براءة اختراع مصرية</span></div>
-<div><b>2,113</b><span>مجلة علمية</span></div>
 <div><b>3,364</b><span>جامعة</span></div>
+<div><b>5</b><span>مكتبات</span></div>
 </div>
 </div></div>
 
-<section><div class="wrap">
-<p class="kicker">مكتبات الفهرست</p>
-<h2>خمس مكتبات، بحث واحد</h2>
-<p class="sub">كل مكتبة تجمع روابطها من مصادرها الأصلية على الإنترنت، وتصل إليها من هنا مباشرة.</p>
-<div class="libs">
-<a class="lib big" href="theses.html"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><h3>رسائل جامعية</h3><p>رسائل الماجستير والدكتوراه من جامعات الوطن العربي، بملخصاتها وروابط ملفاتها من مستودعات الجامعات نفسها.</p><div class="num">526,428 <small>رسالة من 3,364 جامعة</small></div><span class="go">تصفح الرسائل ←</span></a>
-<a class="lib med" href="books.html"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><h3>كتب ومخطوطات</h3><p>كتب ومخطوطات عربية في الأدب والعلم والدين والفن.</p><div class="num">226,495 <small>كتاب ومخطوط</small></div><span class="go">تصفح الكتب ←</span></a>
-<a class="lib sm" href="articles.html"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><h3>مقالات محكمة</h3><p>أبحاث منشورة في دوريات علمية محكمة.</p><div class="num">407,380 <small>مقال</small></div><span class="go">تصفح المقالات ←</span></a>
-<a class="lib sm" href="magazines.html"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><h3>مجلات علمية</h3><p>دوريات عربية بأعدادها ومقالاتها.</p><div class="num">2,113 <small>مجلة</small></div><span class="go">تصفح المجلات ←</span></a>
-<a class="lib sm" href="patents.html"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><h3>براءات اختراع مصرية</h3><p>براءات مسجلة لدى مكتب براءات الاختراع المصري.</p><div class="num">20,498 <small>براءة</small></div><span class="go">تصفح البراءات ←</span></a>
-</div>
+<section id="results"><div class="wrap">
+<div class="sec-head"><h2>نتائج البحث</h2><span class="rule"></span></div>
+<p class="res-meta" id="res-meta"></p>
+<div id="res-list"></div>
+<button class="more" id="more" type="button" style="display:none">عرض المزيد</button>
 </div></section>
 
-<section class="principle"><div class="wrap">
-<div class="txt">
+<section id="المكتبات"><div class="wrap">
+<div class="sec-head"><h2>مكتبات الفهرست</h2><span class="rule"></span><p>خمس مكتبات، بحث واحد</p></div>
+<a class="lib" href="#بحث" data-lib="thesis"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/><path d="M22 8v6"/></svg></span><span><h3>الرسائل الجامعية</h3><p>رسائل ماجستير ودكتوراه من جامعات عربية</p></span><span class="n"><b>526,428</b><span>رسالة</span></span></a>
+<a class="lib" href="#بحث" data-lib="book"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span><h3>الكتب والمخطوطات</h3><p>كتب ومخطوطات عربية في كل المعارف</p></span><span class="n"><b>226,495</b><span>كتاب ومخطوط</span></span></a>
+<a class="lib" href="#بحث" data-lib="article"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><span><h3>المقالات المحكمة</h3><p>أبحاث منشورة في دوريات علمية محكمة</p></span><span class="n"><b>407,380</b><span>مقال</span></span></a>
+<a class="lib" href="#بحث" data-lib="journal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></span><span><h3>المجلات العلمية</h3><p>دوريات علمية عربية مصنفة</p></span><span class="n"><b>2,113</b><span>مجلة</span></span></a>
+<a class="lib" href="#بحث" data-lib="patent"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/></svg></span><span><h3>براءات الاختراع المصرية</h3><p>براءات مسجلة لدى مكتب البراءات المصري</p></span><span class="n"><b>20,498</b><span>براءة</span></span></a>
+</div></section>
+
+<section class="principle" id="المبدأ"><div class="wrap">
 <h2>لا حجب للعلم</h2>
-<p>أجدادنا كان عندهم علم لم يصل إليه أحد حتى اليوم، لكنهم حبسوه في المعابد وحرموا الناس أن تتعلم، فانقرضوا وتبخر علمهم معهم.</p>
-<p>الفهرست إصلاح لهذه الغلطة: العلم للجميع، لا محبوسًا عند أحد. نحن لا نخزن المعرفة، بل نوصّل الأسلاك لتصل أنت إلى العلم بسهولة، من أجل رفعة الإنسانية.</p>
-</div>
-<div class="side">
-<div><b>مجاني بالكامل</b><span>بلا تسجيل، بلا حساب، بلا إعلانات.</span></div>
-<div><b>من المصدر مباشرة</b><span>كل رابط يصلك إلى الملف عند صاحبه الأصلي.</span></div>
-<div><b>يكبر كل يوم</b><span>حصاد مستمر من جامعات ومكتبات الوطن العربي.</span></div>
+<p>أجدادنا حبسوا العلم في المعابد وحرموا الناس التعلم، فانقرضوا وتبخر علمهم. الفهرست إصلاح تلك الغلطة: العلم للجميع، لا محبوسًا عند أحد. نحن لا نخزن المعرفة، بل نوصل الأسلاك ليصل الباحث إليها بسهولة، من أجل رفعة الإنسانية.</p>
+<div class="points">
+<div><b>مجاني بالكامل</b><span>لا اشتراك ولا مقابل، اليوم وغدًا.</span></div>
+<div><b>بدون تسجيل</b><span>ادخل وابحث فورًا، بلا حساب ولا إعلانات.</span></div>
+<div><b>من المصدر</b><span>كل سجل برابطه إلى مصدره الأصلي.</span></div>
 </div>
 </div></section>
 
-<section><div class="wrap">
-<p class="kicker">فهرس التخصصات</p>
-<h2>تصفح حسب مجالك</h2>
-<p class="sub">المجالات الأحد عشر المعتمدة أكاديميًا في تصنيف ISCED.</p>
+<section id="التخصصات"><div class="wrap">
+<div class="sec-head"><h2>فهرس التخصصات</h2><span class="rule"></span><p>تصنيف ISCED الدولي</p></div>
 <div class="fields">
-<a href="isced.html"><code>00</code>البرامج والمؤهلات العامة</a>
-<a href="isced.html"><code>01</code>التعليم</a>
-<a href="isced.html"><code>02</code>الفنون والعلوم الإنسانية</a>
-<a href="isced.html"><code>03</code>العلوم الاجتماعية والصحافة والمعلومات</a>
-<a href="isced.html"><code>04</code>الأعمال والإدارة والقانون</a>
-<a href="isced.html"><code>05</code>العلوم الطبيعية والرياضيات والإحصاء</a>
-<a href="isced.html"><code>06</code>تقنيات المعلومات والاتصالات</a>
-<a href="isced.html"><code>07</code>الهندسة والتصنيع والبناء</a>
-<a href="isced.html"><code>08</code>الزراعة والغابات ومصايد الأسماك والبيطرة</a>
-<a href="isced.html"><code>09</code>الصحة والرعاية</a>
-<a href="isced.html"><code>10</code>الخدمات</a>
+<a class="field" href="#بحث"><code>00</code><span>البرامج والمؤهلات العامة</span></a>
+<a class="field" href="#بحث"><code>01</code><span>التعليم</span></a>
+<a class="field" href="#بحث"><code>02</code><span>الفنون والعلوم الإنسانية</span></a>
+<a class="field" href="#بحث"><code>03</code><span>العلوم الاجتماعية والصحافة والمعلومات</span></a>
+<a class="field" href="#بحث"><code>04</code><span>الأعمال والإدارة والقانون</span></a>
+<a class="field" href="#بحث"><code>05</code><span>العلوم الطبيعية والرياضيات والإحصاء</span></a>
+<a class="field" href="#بحث"><code>06</code><span>تقنيات المعلومات والاتصالات</span></a>
+<a class="field" href="#بحث"><code>07</code><span>الهندسة والتصنيع والبناء</span></a>
+<a class="field" href="#بحث"><code>08</code><span>الزراعة والغابات ومصايد الأسماك والبيطرة</span></a>
+<a class="field" href="#بحث"><code>09</code><span>الصحة والرعاية</span></a>
+<a class="field" href="#بحث"><code>10</code><span>الخدمات</span></a>
 </div>
-</div></section>
-
-<section class="latest"><div class="wrap">
-<p class="kicker">أحدث السجلات</p>
-<h2>وصل حديثًا إلى الفهرست</h2>
-<p class="sub">آخر ما أضافه الحصاد من رسائل وكتب ومقالات وبراءات.</p>
-<div id="latest-grid"><p>جارٍ التحميل…</p></div>
-<a class="more-link" href="search.html">ابحث في كل السجلات ←</a>
 </div></section>
 
 <footer><div class="wrap">
-<div class="fbrand"><img src="assets/logo-lapis-v1.png" alt="الفِهرِست"><p>كل المعرفة العربية في مكان واحد. لا حجب للعلم.</p></div>
-<nav><b>المكتبات</b><a href="theses.html">رسائل جامعية</a><a href="books.html">كتب ومخطوطات</a><a href="articles.html">مقالات محكمة</a><a href="magazines.html">مجلات علمية</a><a href="patents.html">براءات اختراع مصرية</a></nav>
-<nav><b>الفهرست</b><a href="isced.html">التخصصات</a><a href="search.html">البحث</a><a href="about.html">عن الفهرست</a><a href="contact.html">تواصل معنا</a></nav>
-<p class="copy">الفهرست — بوابة تصل الباحث بالعلم من مصدره. مجاني بالكامل.</p>
+<img src="assets/logo-lapis-v1.png" alt="الفِهرِست">
+<div class="cols">
+<div><h4>الفهرست</h4><p>كل المعرفة العربية في مكان واحد. لا حجب للعلم.</p></div>
+<div><h4>المكتبات</h4><a href="#المكتبات">الرسائل الجامعية</a><a href="#المكتبات">الكتب والمخطوطات</a><a href="#المكتبات">المقالات المحكمة</a><a href="#المكتبات">المجلات العلمية</a><a href="#المكتبات">براءات الاختراع</a></div>
+<div><h4>الموقع</h4><a href="#بحث">البحث</a><a href="#التخصصات">التخصصات</a><a href="#المبدأ">لا حجب للعلم</a></div>
+</div>
+<p class="foot-note">الفهرست — بوابة تجميع روابط المعرفة العربية. آخر تحديث للبيانات: 2026-12-20.</p>
 </div></footer>
-
-<script>
-document.getElementById('search-form').addEventListener('submit',function(e){
-  e.preventDefault();
-  var q=document.getElementById('q').value.trim();
-  var fam=document.getElementById('fam').value;
-  if(q) location.href=fam+'?q='+encodeURIComponent(q);
-});
-fetch('data/home/more-2.json').then(function(r){return r.json()}).then(function(d){
-  var items=Array.isArray(d)?d:[];
-  var grid=document.getElementById('latest-grid'); grid.innerHTML='';
-  items.slice(0,9).forEach(function(raw){
-    var doc=new DOMParser().parseFromString(raw,'text/html');
-    var a=doc.querySelector('a'); if(!a) return;
-    var art=document.createElement('article'); art.className='rec';
-    var tag=doc.querySelector('.b-type');
-    if(tag){var t=document.createElement('span');t.className='tag';t.textContent=tag.textContent;art.appendChild(t);}
-    var h=document.createElement('h3'); var link=document.createElement('a');
-    link.href=a.getAttribute('href'); link.textContent=a.textContent; h.appendChild(link); art.appendChild(h);
-    var meta=doc.querySelector('.a');
-    if(meta){var p=document.createElement('p');p.textContent=meta.textContent;art.appendChild(p);}
-    grid.appendChild(art);
-  });
-  if(!grid.children.length) grid.innerHTML='<p>تصفح أحدث السجلات من مكتبات الفهرست أعلاه.</p>';
-}).catch(function(){document.getElementById('latest-grid').innerHTML='<p>تصفح أحدث السجلات من مكتبات الفهرست أعلاه.</p>'});
-</script>
+<script src="amina/assets/app.js" defer></script>
 </body>
 </html>
