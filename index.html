@@ -8,21 +8,19 @@
 <meta name="theme-color" content="#1B2A6B">
 <link rel="icon" href="assets/favicon-32.png">
 <style>
-@font-face{font-family:"Kufi";src:url("assets/fonts/kufi-ar.woff2") format("woff2");font-display:swap}
-@font-face{font-family:"Plex";src:url("assets/fonts/plex-ar-400.woff2") format("woff2");font-display:swap}
 :root{--lapis:#1B2A6B;--cobalt:#2E4BD7;--gold:#C9A227;--paper:#F7F2E7;--ink:#141824;--white:#fff;--muted:#4A5064}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Plex",system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper)}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper)}
 .wrap{max-width:1200px;margin-inline:auto;padding-inline:24px}
-h1,h2,h3{font-family:"Kufi",sans-serif;line-height:1.25}
+h1,h2,h3{font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.25}
 a{color:var(--cobalt);text-decoration:none}
 img{max-width:100%}
 /* header */
 .top{background:var(--lapis);border-bottom:3px solid var(--gold)}
 .top .wrap{display:flex;align-items:center;gap:32px;padding-block:16px}
 .top nav{display:flex;gap:24px;margin-inline-start:auto;flex-wrap:wrap}
-.top nav a{color:var(--paper);font-size:16px;padding-block:8px}
+.top nav a{color:var(--paper);font-size:16px;padding:12px 4px;min-height:44px;display:inline-flex;align-items:center}
 .top nav a:hover{color:var(--gold)}
 /* hero: one message */
 .hero{background:var(--lapis);color:var(--paper);padding:64px 0 72px;position:relative;overflow:hidden}
@@ -40,10 +38,10 @@ img{max-width:100%}
 .search button:hover{background:#B8911F}
 .chips{margin-top:24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .chips span{color:#C9CFE8;font-size:15px}
-.chips a{color:var(--paper);border:1px solid rgba(247,242,231,.45);border-radius:999px;padding:6px 16px;font-size:15px}
+.chips a{color:var(--paper);border:1px solid rgba(247,242,231,.45);border-radius:999px;padding:10px 16px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 .chips a:hover{border-color:var(--gold);color:var(--gold)}
 .stats{grid-column:1/13;display:grid;grid-template-columns:repeat(6,1fr);gap:24px;margin-top:56px;border-top:1px solid rgba(247,242,231,.25);padding-top:32px}
-.stats b{display:block;font-family:"Kufi";font-size:32px;color:var(--gold);line-height:1.2}
+.stats b{display:block;font-family:inherit;font-size:32px;color:var(--gold);line-height:1.2}
 .stats span{font-size:15px;color:#C9CFE8}
 /* sections */
 section{padding:72px 0}
@@ -55,9 +53,10 @@ h2{font-size:clamp(30px,4vw,40px);margin-bottom:16px}
 .lib{background:var(--white);border-radius:16px;padding:32px;border-top:4px solid var(--cobalt);display:flex;flex-direction:column;gap:8px}
 .lib:hover{border-top-color:var(--gold)}
 .lib h3{font-size:25px;color:var(--ink)}
+.lib svg{color:var(--gold)}
 .lib p{color:var(--muted);font-size:16px;flex:1}
-.lib .num{font-family:"Kufi";font-size:40px;color:var(--lapis);line-height:1.1}
-.lib .num small{font-size:16px;color:var(--muted);font-family:"Plex"}
+.lib .num{font-family:inherit;font-size:40px;color:var(--lapis);line-height:1.1}
+.lib .num small{font-size:16px;color:var(--muted);font-family:inherit}
 .lib .go{font-weight:700}
 .lib.big{grid-column:span 7;background:var(--lapis);border-top-color:var(--gold)}
 .lib.big h3,.lib.big .num{color:var(--paper)}
@@ -71,22 +70,21 @@ h2{font-size:clamp(30px,4vw,40px);margin-bottom:16px}
 .principle h2{font-size:clamp(36px,5vw,52px);color:var(--gold)}
 .principle p{font-size:19px;line-height:1.7;max-width:64ch;color:#E8E2D2;margin-top:16px}
 .principle .side{grid-column:10/13;border-inline-start:3px solid var(--gold);padding-inline-start:24px;display:grid;gap:24px}
-.principle .side b{font-family:"Kufi";font-size:20px;display:block;color:var(--paper)}
+.principle .side b{font-family:inherit;font-size:20px;display:block;color:var(--paper)}
 .principle .side span{color:#C9CFE8;font-size:16px}
 /* fields */
 .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 32px}
-.fields a{display:flex;gap:16px;align-items:baseline;padding:16px 8px;border-bottom:1px solid #E3DCC8;color:var(--ink);font-size:17px}
+.fields a{display:flex;gap:16px;align-items:center;min-height:44px;padding:16px 8px;border-bottom:1px solid #E3DCC8;color:var(--ink);font-size:17px}
 .fields a:hover{color:var(--cobalt)}
-.fields code{font-family:"Kufi";color:var(--gold);font-size:15px;min-width:32px}
+.fields code{font-family:inherit;color:var(--gold);font-size:15px;min-width:32px}
 /* latest */
 .latest{background:var(--white)}
 #latest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-#latest-grid .card{background:var(--paper);border-radius:12px;padding:24px;border-inline-start:4px solid var(--gold)}
-#latest-grid .ct{font-size:18px;line-height:1.5;margin-bottom:8px}
-#latest-grid .ct a{color:var(--ink)}
-#latest-grid .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-#latest-grid .b{font-size:13px;background:var(--lapis);color:var(--paper);border-radius:999px;padding:2px 12px}
-#latest-grid .cm,#latest-grid .cab{color:var(--muted);font-size:15px}
+.rec{background:var(--paper);border-radius:12px;padding:24px;border-inline-start:4px solid var(--gold)}
+.rec h3{font-size:18px;line-height:1.5;margin-bottom:8px}
+.rec h3 a{color:var(--ink)}
+.rec .tag{display:inline-block;font-size:13px;background:var(--lapis);color:var(--paper);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.rec p{color:var(--muted);font-size:15px}
 .more-link{display:inline-block;margin-top:32px;font-weight:700;font-size:18px}
 /* footer */
 footer{background:var(--lapis);color:#C9CFE8;padding:56px 0 40px;border-top:3px solid var(--gold)}
@@ -94,7 +92,7 @@ footer .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
 footer .fbrand{grid-column:span 5}
 footer img{height:72px;width:auto;margin-bottom:16px}
 footer nav{grid-column:span 3;display:grid;gap:8px;align-content:start}
-footer nav b{color:var(--paper);font-family:"Kufi";margin-bottom:8px}
+footer nav b{color:var(--paper);font-family:inherit;margin-bottom:8px}
 footer nav a{color:#C9CFE8}
 footer nav a:hover{color:var(--gold)}
 .copy{grid-column:1/13;border-top:1px solid rgba(247,242,231,.25);padding-top:24px;margin-top:16px;font-size:15px}
@@ -167,11 +165,11 @@ footer nav a:hover{color:var(--gold)}
 <h2>خمس مكتبات، بحث واحد</h2>
 <p class="sub">كل مكتبة تجمع روابطها من مصادرها الأصلية على الإنترنت، وتصل إليها من هنا مباشرة.</p>
 <div class="libs">
-<a class="lib big" href="theses.html"><h3>رسائل جامعية</h3><p>رسائل الماجستير والدكتوراه من جامعات الوطن العربي، بملخصاتها وروابط ملفاتها من مستودعات الجامعات نفسها.</p><div class="num">526,428 <small>رسالة من 3,364 جامعة</small></div><span class="go">تصفح الرسائل ←</span></a>
-<a class="lib med" href="books.html"><h3>كتب ومخطوطات</h3><p>كتب ومخطوطات عربية في الأدب والعلم والدين والفن.</p><div class="num">226,495 <small>كتاب ومخطوط</small></div><span class="go">تصفح الكتب ←</span></a>
-<a class="lib sm" href="articles.html"><h3>مقالات محكمة</h3><p>أبحاث منشورة في دوريات علمية محكمة.</p><div class="num">407,380 <small>مقال</small></div><span class="go">تصفح المقالات ←</span></a>
-<a class="lib sm" href="magazines.html"><h3>مجلات علمية</h3><p>دوريات عربية بأعدادها ومقالاتها.</p><div class="num">2,113 <small>مجلة</small></div><span class="go">تصفح المجلات ←</span></a>
-<a class="lib sm" href="patents.html"><h3>براءات اختراع مصرية</h3><p>براءات مسجلة لدى مكتب براءات الاختراع المصري.</p><div class="num">20,498 <small>براءة</small></div><span class="go">تصفح البراءات ←</span></a>
+<a class="lib big" href="theses.html"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><h3>رسائل جامعية</h3><p>رسائل الماجستير والدكتوراه من جامعات الوطن العربي، بملخصاتها وروابط ملفاتها من مستودعات الجامعات نفسها.</p><div class="num">526,428 <small>رسالة من 3,364 جامعة</small></div><span class="go">تصفح الرسائل ←</span></a>
+<a class="lib med" href="books.html"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><h3>كتب ومخطوطات</h3><p>كتب ومخطوطات عربية في الأدب والعلم والدين والفن.</p><div class="num">226,495 <small>كتاب ومخطوط</small></div><span class="go">تصفح الكتب ←</span></a>
+<a class="lib sm" href="articles.html"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><h3>مقالات محكمة</h3><p>أبحاث منشورة في دوريات علمية محكمة.</p><div class="num">407,380 <small>مقال</small></div><span class="go">تصفح المقالات ←</span></a>
+<a class="lib sm" href="magazines.html"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><h3>مجلات علمية</h3><p>دوريات عربية بأعدادها ومقالاتها.</p><div class="num">2,113 <small>مجلة</small></div><span class="go">تصفح المجلات ←</span></a>
+<a class="lib sm" href="patents.html"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><h3>براءات اختراع مصرية</h3><p>براءات مسجلة لدى مكتب براءات الاختراع المصري.</p><div class="num">20,498 <small>براءة</small></div><span class="go">تصفح البراءات ←</span></a>
 </div>
 </div></section>
 
@@ -230,8 +228,21 @@ document.getElementById('search-form').addEventListener('submit',function(e){
   if(q) location.href=fam+'?q='+encodeURIComponent(q);
 });
 fetch('data/home/more-2.json').then(function(r){return r.json()}).then(function(d){
-  var html=Array.isArray(d)?d.join(''):(d.html||d.cards||'');
-  if(html) document.getElementById('latest-grid').innerHTML=html;
+  var items=Array.isArray(d)?d:[];
+  var grid=document.getElementById('latest-grid'); grid.innerHTML='';
+  items.slice(0,9).forEach(function(raw){
+    var doc=new DOMParser().parseFromString(raw,'text/html');
+    var a=doc.querySelector('a'); if(!a) return;
+    var art=document.createElement('article'); art.className='rec';
+    var tag=doc.querySelector('.b-type');
+    if(tag){var t=document.createElement('span');t.className='tag';t.textContent=tag.textContent;art.appendChild(t);}
+    var h=document.createElement('h3'); var link=document.createElement('a');
+    link.href=a.getAttribute('href'); link.textContent=a.textContent; h.appendChild(link); art.appendChild(h);
+    var meta=doc.querySelector('.a');
+    if(meta){var p=document.createElement('p');p.textContent=meta.textContent;art.appendChild(p);}
+    grid.appendChild(art);
+  });
+  if(!grid.children.length) grid.innerHTML='<p>تصفح أحدث السجلات من مكتبات الفهرست أعلاه.</p>';
 }).catch(function(){document.getElementById('latest-grid').innerHTML='<p>تصفح أحدث السجلات من مكتبات الفهرست أعلاه.</p>'});
 </script>
 </body>
