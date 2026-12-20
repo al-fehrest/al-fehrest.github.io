@@ -40,8 +40,11 @@ export function writeListPages(ctx) {
   const magCount = Array.isArray(journals) ? journals.length : 0;
   const journalNames = Number(artMf.journalCount || 0);
   const repos = new Set(RECS.map(r => r.source || r.provider).filter(Boolean)).size;
-  const yrs = YEARS.filter(Boolean);
-  const yearRange = yrs.length ? `${Math.min(...yrs)}–${Math.max(...yrs)}` : '';
+  const yrs = YEARS.map(v => Number(String(v == null ? '' : v).replace(/[^0-9]/g, '')))
+    .filter(n => Number.isFinite(n) && n > 1800 && n < 2100);
+  const yrMin = yrs.length ? yrs.reduce((a, b) => (b < a ? b : a)) : 0;
+  const yrMax = yrs.length ? yrs.reduce((a, b) => (b > a ? b : a)) : 0;
+  const yearRange = yrs.length ? `${yrMin}–${yrMax}` : '';
 
   const thesisCard = r => {
     const topic = r.topicLinks && r.topicLinks[0] ? r.topicLinks[0].name : '';
@@ -124,14 +127,27 @@ ${defaults}
   <div class="more-wrap"><button class="res-more" id="res-more" type="button" style="display:none">المزيد</button></div>
   <nav class="pager" id="res-pager"></nav>`;
 
+  const thesesMeta = [[num(RECS.length), 'سجل'], [num(UNIS.length), 'جامعة'], [num(repos), 'مستودعًا'], [num(LANG_COUNT.ar), 'بالعربية'], [yearRange, 'سنة']];
+  const thesesPh = 'ابحث بعنوان الرسالة أو الباحث أو المشرف أو الجامعة…';
+  const thesesScripts = `<script src="assets/js/loading.js?v=${ASSET_V}"></script>
+<script type="module" src="assets/js/search.js?v=${ASSET_V}"></script>\n<link rel="stylesheet" href="assets/css/isced.css?v=${ASSET_V}">\n<script type="module" src="assets/js/isced-filter.js?v=${ASSET_V}"></script>\n</body>`;
+
   fs.writeFileSync(path.join(ROOT, 'theses.html'), page({
     file: 'theses.html', h1: 'الرسائل العلمية', inputId: 'q',
     desc: 'رسائل ماجستير ودكتوراه ودبلوم عالي من مستودعات جامعية عربية وأجنبية وفهرس رسائل عربي قديم. البحث بالعنوان والموضوعات والباحث والمشرف والكلية والجامعة والسنة.',
-    meta: [[num(RECS.length), 'سجل'], [num(UNIS.length), 'جامعة'], [num(repos), 'مستودعًا'], [num(LANG_COUNT.ar), 'بالعربية'], [yearRange, '']],
-    ph: 'ابحث بعنوان الرسالة أو الباحث أو المشرف أو الجامعة…',
+    meta: thesesMeta,
+    ph: thesesPh,
     body: thesesBody,
-  }).replace('</body>', `<script src="assets/js/loading.js?v=${ASSET_V}"></script>
-<script type="module" src="assets/js/search.js?v=${ASSET_V}"></script>\n<link rel="stylesheet" href="assets/css/isced.css?v=${ASSET_V}">\n<script type="module" src="assets/js/isced-filter.js?v=${ASSET_V}"></script>\n</body>`));
+  }).replace('</body>', thesesScripts));
+
+  /* صفحة البحث المستقلة: نفس محرك البحث ونتائجه، بصفحة قائمة بذاتها */
+  fs.writeFileSync(path.join(ROOT, 'search.html'), page({
+    file: 'search.html', h1: 'البحث', inputId: 'q',
+    desc: 'ابحث في الرسائل العلمية بالعنوان أو الباحث أو المشرف أو الكلية أو الجامعة أو الموضوع أو السنة.',
+    meta: thesesMeta,
+    ph: thesesPh,
+    body: thesesBody,
+  }).replace('</body>', thesesScripts));
 
   /* ---------- الكتب والمخطوطات ---------- */
   const booksBody = `  <form class="filters" id="filters" onsubmit="return false">
