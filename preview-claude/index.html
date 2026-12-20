@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الفهرست — كل المعرفة العربية في مكان واحد</title>
+<meta name="description" content="كل المعرفة العربية في مكان واحد">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F7;--ink:#0B1B2B;--teal:#0E7C7B;--amber:#F2A81D;--card:#fff;--muted:#5b6b7a;--line:#dfe6ec;--books:#7C4DBD;--theses:#2563EB;--articles:#0E7C7B;--journals:#E07B1A;--patents:#B5422B}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+header{position:fixed;inset:0 0 auto 0;height:64px;background:rgba(11,27,43,.97);color:#fff;z-index:50;display:flex;align-items:center;gap:22px;padding:0 clamp(14px,4vw,44px);box-shadow:0 2px 18px rgba(11,27,43,.18)}
+.logo{font-family:"Noto Naskh Arabic",serif;font-size:30px;font-weight:700;color:var(--amber);white-space:nowrap}
+.logo small{display:block;font-family:"IBM Plex Sans Arabic";font-size:10px;color:#c8d4df;margin-top:-8px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{padding:9px 13px;border-radius:999px;white-space:nowrap;font-weight:600;font-size:15px}
+nav a.active{background:var(--amber);color:var(--ink)}nav a:hover{background:rgba(255,255,255,.12)}nav a.active:hover{background:var(--amber)}
+.kbd{margin-inline-start:auto;border:1px solid #35506a;border-radius:9px;padding:6px 10px;color:#c8d4df;white-space:nowrap}
+main{padding-top:64px}.wrap{max-width:1160px;margin:auto;padding:0 18px}
+.hero{position:relative;overflow:hidden;padding:72px 0 54px;text-align:center}
+#dots{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero>*{position:relative;z-index:1}
+.eyebrow{color:var(--teal);font-weight:700;letter-spacing:.02em}
+h1{font-family:"Readex Pro";font-size:clamp(38px,7vw,68px);line-height:1.15;margin:12px auto 14px;max-width:900px}
+h1 em{font-style:normal;color:var(--teal)}h1 .amber{color:#c47d05}
+.sub{color:var(--muted);font-size:clamp(16px,2.4vw,20px);max-width:720px;margin:auto;line-height:1.8}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:30px auto 12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.searchbox{max-width:780px;margin:auto;background:#fff;border:2px solid var(--line);border-radius:20px;display:flex;align-items:center;padding:6px;box-shadow:0 18px 45px rgba(11,27,43,.10);position:relative}
+.searchbox:focus-within{border-color:var(--teal)}
+.searchbox input{flex:1;border:0;outline:0;padding:14px 16px;font-size:18px;background:transparent;min-width:0}
+.searchbox button{background:var(--teal);color:#fff;border:0;border-radius:15px;padding:14px 28px;font-weight:700;cursor:pointer;min-height:52px}
+.suggest{position:absolute;top:calc(100% + 8px);right:0;left:0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(11,27,43,.14);text-align:right;overflow:hidden;display:none}
+.suggest div{padding:12px 16px;cursor:pointer}.suggest div:hover{background:var(--bg)}
+.suggest b{font-size:12px;color:#fff;border-radius:999px;padding:2px 9px;margin-inline-end:8px}
+.counter{margin-top:26px;font-size:18px;color:var(--muted)}
+.counter strong{font-size:clamp(30px,5vw,44px);color:#c47d05;font-variant-numeric:tabular-nums;vertical-align:middle}
+section{padding:42px 0}h2{font-family:"Readex Pro";font-size:clamp(26px,4vw,38px);margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 24px;line-height:1.8}
+.comp{display:flex;height:26px;border-radius:999px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.comp i{display:block;height:100%}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:14px}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block;margin-inline-end:6px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.lib{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:22px;transition:.2s}
+.lib:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(11,27,43,.10)}
+.lib .ico{font-size:34px;color:var(--c)}.lib h3{margin:10px 0 4px;font-family:"Readex Pro";font-size:20px}
+.lib .num{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}.lib p{color:var(--muted);line-height:1.7;margin:6px 0 14px}
+.lib a{color:var(--c);font-weight:700}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.field{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center;font-weight:600;line-height:1.6}
+.field b{background:rgba(14,124,123,.12);color:var(--teal);border-radius:9px;padding:4px 9px;font-variant-numeric:tabular-nums}
+.latest{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rec{background:#fff;border:1px solid var(--line);border-right:5px solid var(--c);border-radius:16px;padding:20px}
+.rec .tag{font-size:12px;font-weight:700;color:var(--c)}.rec h3{font-family:"Noto Naskh Arabic",serif;font-size:21px;line-height:1.6;margin:8px 0}
+.rec p{color:var(--muted);line-height:1.7;margin:0 0 14px}.rec a{color:var(--teal);font-weight:700}.rec small{display:block;color:var(--muted);margin-top:3px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}
+.step{background:var(--ink);color:#fff;border-radius:18px;padding:28px 20px}.step b{font-size:38px;color:var(--amber)}
+.step h3{font-family:"Readex Pro"}.step p{color:#c8d4df;line-height:1.8}
+.promises{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.promises span{background:#fff;border:1.5px solid var(--teal);color:var(--teal);border-radius:999px;padding:10px 20px;font-weight:700}
+footer{background:var(--ink);color:#c8d4df;padding:42px 0 30px;margin-top:30px}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+footer .logo{font-size:34px}footer a{display:block;padding:5px 0}footer a:hover{color:var(--amber)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.fields,.latest,.steps{grid-template-columns:1fr 1fr}.kbd{display:none}}
+@media(max-width:640px){header{height:auto;min-height:104px;flex-wrap:wrap;padding:10px 14px;gap:8px}main{padding-top:104px}nav{order:3;width:100%}nav a{font-size:14px;padding:8px 11px}.logo{font-size:26px}.hero{padding:44px 0 38px}.searchbox button{padding:14px 18px}.grid,.fields,.latest,.steps{grid-template-columns:1fr}.lib{display:block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">الفِهرِست<small>كل المعرفة العربية في مكان واحد</small></a>
+  <nav>
+    <a class="active" href="#">الرئيسية</a><a href="#books">الكتب والمخطوطات</a><a href="#theses">الرسائل العلمية</a><a href="#articles">المقالات العلمية</a><a href="#journals">المجلات العلمية</a><a href="#patents">براءات الاختراع</a>
+  </nav>
+  <span class="kbd">⌘K بحث</span>
+</header>
+<main>
+  <div class="hero">
+    <canvas id="dots"></canvas>
+    <div class="wrap">
+      <div class="eyebrow">بوابة المعرفة العربية المفتوحة</div>
+      <h1>كل المعرفة <em>العربية</em> في <span class="amber">مكان واحد</span></h1>
+      <p class="sub">ابحث في الكتب والمخطوطات والرسائل والمقالات والمجلات وبراءات الاختراع، ونوصلك بالمصدر والتحميل منه مباشرة.</p>
+      <div class="chips" id="chips"></div>
+      <form class="searchbox" id="searchForm">
+        <input id="q" type="search" placeholder="ابحث عن كتاب، رسالة، مقال، مجلة، براءة اختراع..." autocomplete="off">
+        <button type="submit">ابحث ↗</button>
+        <div class="suggest" id="suggest"></div>
+      </form>
+      <div class="counter"><strong id="count">0</strong> سجلًا في الفهرس · من 3,364 جامعة ومصدر</div>
+    </div>
+  </div>
+
+  <section><div class="wrap">
+    <h2>تركيب الفهرس</h2><p class="lead">كل مكتبة بلونها الثابت في الموقع كله، وحجمها من إجمالي السجلات.</p>
+    <div class="comp">
+      <i style="width:43.7%;background:var(--theses)"></i><i style="width:33.8%;background:var(--articles)"></i><i style="width:20.9%;background:var(--books)"></i><i style="width:1.7%;background:var(--patents)"></i>
+    </div>
+    <div class="legend"><span><i style="background:var(--theses)"></i>الرسائل العلمية</span><span><i style="background:var(--articles)"></i>المقالات العلمية</span><span><i style="background:var(--books)"></i>الكتب والمخطوطات</span><span><i style="background:var(--patents)"></i>براءات الاختراع</span></div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <h2>المكتبات الخمس</h2><p class="lead">ادخل من الباب اللي يناسب بحثك، أو ابحث في الكل مرة واحدة.</p>
+    <div class="grid" id="libs"></div>
+  </div></section>
+
+  <section style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+    <h2>المجالات الأكاديمية</h2><p class="lead">تصنيف ISCED بأسمائه الكاملة المعتمدة أكاديميًا.</p>
+    <div class="fields" id="fields"></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>أحدث الإضافات</h2><p class="lead">سجلات وصلت حديثًا إلى الفهرس، والتحميل دائمًا من المصدر.</p>
+    <div class="latest" id="latest"></div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <h2 style="text-align:center">إزاي بيشتغل الفهرست؟</h2><p class="lead" style="text-align:center">ثلاث خطوات بس بينك وبين المعرفة.</p>
+    <div class="steps">
+      <div class="step"><b>١</b><h3>ابحث</h3><p>اكتب عنوانًا أو مؤلفًا أو موضوعًا في أي مكتبة.</p></div>
+      <div class="step"><b>٢</b><h3>اختر</h3><p>قارن السجلات بالجامعة والسنة والمجال والمصدر.</p></div>
+      <div class="step"><b>٣</b><h3>حمّل من المصدر ↗</h3><p>نوصلك بالملف عند صاحبه، ولا نستضيفه عندنا.</p></div>
+    </div>
+    <div class="promises" style="margin-top:28px"><span>مجاني تمامًا</span><span>بلا تسجيل دخول</span><span>بلا إعلانات</span><span>لا نستضيف الملفات</span></div>
+  </div></section>
+</main>
+<footer><div class="wrap">
+  <div><div class="logo">الفِهرِست</div><p>كل المعرفة العربية في مكان واحد.</p></div>
+  <div><a href="#books">الكتب والمخطوطات</a><a href="#theses">الرسائل العلمية</a><a href="#articles">المقالات العلمية</a></div>
+  <div><a href="#journals">المجلات العلمية</a><a href="#patents">براءات الاختراع</a><a href="#">عن الفهرست</a></div>
+  <div><a href="#">كيف يعمل؟</a><a href="#">الإبلاغ عن رابط</a><a href="#">حالة البيانات</a></div>
+</div></footer>
+<script>
+const libs=[
+ {id:'books',name:'الكتب والمخطوطات',num:252204,ico:'📖',c:'var(--books)',desc:'كتب ومخطوطات عربية من مكتبات ومصادر مفتوحة.'},
+ {id:'theses',name:'الرسائل العلمية',num:526428,ico:'🎓',c:'var(--theses)',desc:'رسائل ماجستير ودكتوراه من 3,364 جامعة.'},
+ {id:'articles',name:'المقالات العلمية',num:407380,ico:'📄',c:'var(--articles)',desc:'مقالات محكمة من مجلات ومستودعات بحثية.'},
+ {id:'journals',name:'المجلات العلمية',num:2113,ico:'📰',c:'var(--journals)',desc:'دليل المجلات العلمية العربية ومقالاتها.'},
+ {id:'patents',name:'براءات الاختراع',num:20498,ico:'💡',c:'var(--patents)',desc:'براءات اختراع مصرية بمخترعيها وتصنيفاتها.'}];
+const fmt=n=>n.toLocaleString('en-US');
+document.getElementById('libs').innerHTML=libs.map(l=>`<article class="lib" id="${l.id}" style="--c:${l.c}"><div class="ico">${l.ico}</div><h3>${l.name}</h3><div class="num">${fmt(l.num)}</div><p>${l.desc}</p><a href="#top" onclick="pick('${l.name}');return false">تصفح المكتبة ↗</a></article>`).join('');
+const fields=['00 البرامج والمؤهلات العامة','01 التعليم','02 الفنون والعلوم الإنسانية','03 العلوم الاجتماعية والصحافة والمعلومات','04 الأعمال والإدارة والقانون','05 العلوم الطبيعية والرياضيات والإحصاء','06 تقنيات المعلومات والاتصالات','07 الهندسة والتصنيع والبناء','08 الزراعة والغابات ومصايد الأسماك والبيطرة','09 الصحة والرعاية','10 الخدمات'];
+document.getElementById('fields').innerHTML=fields.map(f=>`<a class="field" href="#"><b>${f.slice(0,2)}</b>${f.slice(3)}</a>`).join('');
+const latest=[
+ {t:'الذكاء الاصطناعي في التعليم الجامعي العربي',tag:'رسالة علمية',c:'var(--theses)',m:'جامعة عربية · 2024'},
+ {t:'مخطوطات الطب العربي في المكتبات الرقمية',tag:'كتاب ومخطوط',c:'var(--books)',m:'مكتبة رقمية مفتوحة'},
+ {t:'الطاقة المتجددة في البيئة الصحراوية',tag:'مقال علمي',c:'var(--articles)',m:'مجلة علمية محكمة · 2025'}];
+document.getElementById('latest').innerHTML=latest.map(r=>`<article class="rec" style="--c:${r.c}"><span class="tag">${r.tag}</span><h3>${r.t}</h3><p>${r.m}</p><a href="#">افتح من المصدر ↗</a><small>التحميل من موقع المصدر</small></article>`).join('');
+let scope='الكل';
+const scopes=['الكل',...libs.map(l=>l.name)];
+const chips=document.getElementById('chips');
+function renderChips(){chips.innerHTML=scopes.map(s=>`<button type="button" class="chip ${s===scope?'on':''}" onclick="pick('${s}')">${s}</button>`).join('')}
+window.pick=s=>{scope=s;renderChips();document.getElementById('q').focus();window.scrollTo({top:0,behavior:'smooth'})};
+renderChips();
+const samples=[['الذكاء الاصطناعي','رسائل','var(--theses)'],['ابن خلدون','كتب','var(--books)'],['الطاقة الشمسية','مقالات','var(--articles)'],['مجلة العلوم الإنسانية','مجلات','var(--journals)'],['تحلية المياه','براءات','var(--patents)']];
+const q=document.getElementById('q'),sg=document.getElementById('suggest');
+q.addEventListener('input',()=>{const v=q.value.trim();if(!v){sg.style.display='none';return}
+ const hits=samples.filter(s=>s[0].includes(v)||v.length<3);
+ sg.innerHTML=hits.map(s=>`<div onclick="q.value='${s[0]}';sg.style.display='none'"><b style="background:${s[2]}">${s[1]}</b>${s[0]}</div>`).join('');
+ sg.style.display=hits.length?'block':'none'});
+document.addEventListener('click',e=>{if(!e.target.closest('.searchbox'))sg.style.display='none'});
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();sg.style.display='block';sg.innerHTML=`<div>بنبحث عن «${q.value||'كل المعرفة'}» في ${scope}…</div>`});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
+// counter
+const target=1204522,el=document.getElementById('count');let start;
+function tick(ts){if(!start)start=ts;const p=Math.min((ts-start)/1600,1);el.textContent=fmt(Math.floor(target*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+// living dots
+const cv=document.getElementById('dots'),ctx=cv.getContext('2d');let W,H,pts=[],mx=-999,my=-999;
+const colors=['#7C4DBD','#2563EB','#0E7C7B','#E07B1A','#B5422B'];
+function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;pts=Array.from({length:Math.min(220,W/6)},()=>({x:Math.random()*W,y:Math.random()*H,c:colors[Math.random()*5|0],r:1.4+Math.random()*1.8}))}
+size();addEventListener('resize',size);
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(t){ctx.clearRect(0,0,W,H);if(!reduced&&mx<0){mx=W/2+Math.cos(t/1400)*W*.28;my=H/2+Math.sin(t/1100)*H*.28}
+ for(const p of pts){const d=Math.hypot(p.x-mx,p.y-my);ctx.globalAlpha=d<130?.95:.28;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,d<130?p.r+1.2:p.r,0,7);ctx.fill();
+  if(d<130){ctx.globalAlpha=.25;ctx.strokeStyle=p.c;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my);ctx.stroke()}}
+ ctx.globalAlpha=1;if(!reduced)requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
