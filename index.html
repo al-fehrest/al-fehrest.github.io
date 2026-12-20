@@ -4,92 +4,122 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الفهرست — كل المعرفة العربية في مكان واحد</title>
-<meta name="description" content="الفهرست: بوابة المعرفة العربية. رسائل جامعية وكتب ومخطوطات ومقالات محكمة ومجلات علمية وبراءات اختراع، مجانًا وبدون تسجيل. لا حجب للعلم.">
+<meta name="description" content="الفهرست: كل المعرفة العربية في مكان واحد. ابحث في الرسائل العلمية والكتب والمخطوطات والمقالات العلمية والمجلات العلمية وبراءات الاختراع.">
 <meta name="theme-color" content="#1B2A6B">
 <link rel="stylesheet" href="amina/assets/style.css">
 </head>
 <body data-base="">
-<header class="top"><div class="wrap top-in">
-<a class="brand" href="./" aria-label="الفهرست — الرئيسية"><img src="assets/logo-lapis-v1.png" alt="الفِهرِست"></a>
-<nav aria-label="أبواب الموقع">
-<a href="#المكتبات">المكتبات</a><a href="#التخصصات">التخصصات</a><a href="#المبدأ">لا حجب للعلم</a><a href="#بحث">ابحث</a>
-</nav></div></header>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="./" aria-label="الفهرست — الرئيسية"><img src="assets/logo-lapis-v1.png" alt="الفِهرِست"></a>
+    <nav class="nav" aria-label="أبواب الموقع">
+      <a class="on" href="./" aria-current="page">الرئيسية</a>
+      <a href="#libraries">الكتب والمخطوطات</a>
+      <a href="#libraries">الرسائل العلمية</a>
+      <a href="#libraries">المقالات العلمية</a>
+      <a href="#libraries">المجلات العلمية</a>
+      <a href="#libraries">براءات الاختراع</a>
+    </nav>
+  </div>
+</header>
 
-<div class="hero" id="بحث"><div class="wrap">
-<p class="kicker">بوابة المعرفة العربية — مجانًا، بدون تسجيل، بدون إعلانات</p>
-<h1>كل المعرفة العربية في مكان واحد</h1>
-<p class="sub">نصل الباحث بالعلم مباشرة: أكثر من مليون ومئتي ألف سجل من الرسائل والكتب والمقالات والمجلات والبراءات، بروابطها إلى مصادرها.</p>
-<form class="searchbox" id="search-form" role="search">
-<input id="q" type="search" placeholder="ابحث بعنوان أو مؤلف أو موضوع…" aria-label="كلمة البحث" autocomplete="off">
-<button type="submit">ابحث</button>
-</form>
-<div class="chips" aria-label="عمليات بحث شائعة">
-<button type="button" data-q="الذكاء الاصطناعي">الذكاء الاصطناعي</button>
-<button type="button" data-q="التعليم الإلكتروني">التعليم الإلكتروني</button>
-<button type="button" data-q="الطاقة الشمسية">الطاقة الشمسية</button>
-<button type="button" data-q="الأدب العربي">الأدب العربي</button>
-<button type="button" data-q="الصحة العامة">الصحة العامة</button>
+<div class="hero">
+  <div class="wrap">
+    <h1>كل المعرفة العربية <span class="g">في مكان واحد</span></h1>
+    <p>ابحث في 1,204,522 سجلًا من الرسائل العلمية والكتب والمخطوطات والمقالات والمجلات وبراءات الاختراع، واصل إلى مصدر كل سجل مباشرة.</p>
+    <form class="searchbar" id="search-form" role="search">
+      <select id="lib" aria-label="اختر المكتبة">
+        <option value="theses" selected>الرسائل العلمية</option>
+        <option value="books">الكتب والمخطوطات</option>
+        <option value="articles">المقالات العلمية</option>
+        <option value="magazines">المجلات العلمية</option>
+        <option value="patents">براءات الاختراع</option>
+      </select>
+      <input id="q" type="search" placeholder="ابحث عن رسالة أو كتاب أو مقال…" aria-label="كلمة البحث" autocomplete="off">
+      <button type="submit">ابحث</button>
+    </form>
+    <div class="chips">
+      <span>بحث شائع:</span>
+      <button type="button" data-q="الذكاء الاصطناعي">الذكاء الاصطناعي</button>
+      <button type="button" data-q="التعليم الإلكتروني">التعليم الإلكتروني</button>
+      <button type="button" data-q="التنمية المستدامة">التنمية المستدامة</button>
+      <button type="button" data-q="اللغة العربية">اللغة العربية</button>
+    </div>
+  </div>
 </div>
-<div class="stats">
-<div><b>1,204,522</b><span>سجل معرفي</span></div>
-<div><b>526,428</b><span>رسالة جامعية</span></div>
-<div><b>3,364</b><span>جامعة</span></div>
-<div><b>5</b><span>مكتبات</span></div>
-</div>
+
+<div class="stats"><div class="wrap stats-in">
+  <div class="stat total"><b>1,204,522</b><span>إجمالي السجلات</span></div>
+  <div class="stat"><b>526,428</b><span>رسالة علمية</span></div>
+  <div class="stat"><b>252,204</b><span>كتاب ومخطوطة</span></div>
+  <div class="stat"><b>407,380</b><span>مقالة علمية</span></div>
+  <div class="stat"><b>2,113</b><span>مجلة علمية</span></div>
+  <div class="stat"><b>20,498</b><span>براءة اختراع</span></div>
+  <div class="stat"><b>3,364</b><span>جامعة</span></div>
 </div></div>
 
-<section id="results"><div class="wrap">
-<div class="sec-head"><h2>نتائج البحث</h2><span class="rule"></span></div>
-<p class="res-meta" id="res-meta"></p>
-<div id="res-list"></div>
-<button class="more" id="more" type="button" style="display:none">عرض المزيد</button>
-</div></section>
+<main class="wrap">
+  <div id="results" aria-live="polite">
+    <div id="res-meta"></div>
+    <div id="res-list"></div>
+    <button id="more" type="button">عرض المزيد</button>
+  </div>
 
-<section id="المكتبات"><div class="wrap">
-<div class="sec-head"><h2>مكتبات الفهرست</h2><span class="rule"></span><p>خمس مكتبات، بحث واحد</p></div>
-<a class="lib" href="#بحث" data-lib="thesis"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/><path d="M22 8v6"/></svg></span><span><h3>الرسائل الجامعية</h3><p>رسائل ماجستير ودكتوراه من جامعات عربية</p></span><span class="n"><b>526,428</b><span>رسالة</span></span></a>
-<a class="lib" href="#بحث" data-lib="book"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span><h3>الكتب والمخطوطات</h3><p>كتب ومخطوطات عربية في كل المعارف</p></span><span class="n"><b>226,495</b><span>كتاب ومخطوط</span></span></a>
-<a class="lib" href="#بحث" data-lib="article"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><span><h3>المقالات المحكمة</h3><p>أبحاث منشورة في دوريات علمية محكمة</p></span><span class="n"><b>407,380</b><span>مقال</span></span></a>
-<a class="lib" href="#بحث" data-lib="journal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></span><span><h3>المجلات العلمية</h3><p>دوريات علمية عربية مصنفة</p></span><span class="n"><b>2,113</b><span>مجلة</span></span></a>
-<a class="lib" href="#بحث" data-lib="patent"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/></svg></span><span><h3>براءات الاختراع المصرية</h3><p>براءات مسجلة لدى مكتب البراءات المصري</p></span><span class="n"><b>20,498</b><span>براءة</span></span></a>
-</div></section>
+  <section class="block" id="libraries">
+    <h2>مكتبات الفهرست</h2><div class="rule"></div>
+    <p class="lead">خمس مكتبات في بحث واحد. اختر مكتبة لتبدأ منها، أو ابحث من الأعلى مباشرة.</p>
+    <div class="libs">
+      <a class="lib" href="#search-form" data-lib="books">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>
+        <h3>الكتب والمخطوطات</h3><b>252,204</b><span>كتاب ومخطوطة</span></a>
+      <a class="lib" href="#search-form" data-lib="theses">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Zm-6 7.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg>
+        <h3>الرسائل العلمية</h3><b>526,428</b><span>رسالة من 3,364 جامعة</span></a>
+      <a class="lib" href="#search-form" data-lib="articles">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6V2Zm9 0v5h5M9 13h6M9 17h6"/></svg>
+        <h3>المقالات العلمية</h3><b>407,380</b><span>مقالة محكمة</span></a>
+      <a class="lib" href="#search-form" data-lib="magazines">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Zm0 13a3 3 0 0 1 3-3h13M8 8h6M8 12h4"/></svg>
+        <h3>المجلات العلمية</h3><b>2,113</b><span>مجلة علمية</span></a>
+      <a class="lib" href="#search-form" data-lib="patents">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.7.6-1 1.4-1 2.5h-6c0-1.1-.3-1.9-1-2.5A6 6 0 0 1 12 3Z"/></svg>
+        <h3>براءات الاختراع</h3><b>20,498</b><span>براءة اختراع مصرية</span></a>
+    </div>
+  </section>
 
-<section class="principle" id="المبدأ"><div class="wrap">
-<h2>لا حجب للعلم</h2>
-<p>أجدادنا حبسوا العلم في المعابد وحرموا الناس التعلم، فانقرضوا وتبخر علمهم. الفهرست إصلاح تلك الغلطة: العلم للجميع، لا محبوسًا عند أحد. نحن لا نخزن المعرفة، بل نوصل الأسلاك ليصل الباحث إليها بسهولة، من أجل رفعة الإنسانية.</p>
-<div class="points">
-<div><b>مجاني بالكامل</b><span>لا اشتراك ولا مقابل، اليوم وغدًا.</span></div>
-<div><b>بدون تسجيل</b><span>ادخل وابحث فورًا، بلا حساب ولا إعلانات.</span></div>
-<div><b>من المصدر</b><span>كل سجل برابطه إلى مصدره الأصلي.</span></div>
-</div>
-</div></section>
+  <section class="block" id="fields">
+    <h2>مجالات المعرفة</h2><div class="rule"></div>
+    <p class="lead">تصنيف ISCED الأكاديمي المعتمد، بأسمائه الكاملة.</p>
+    <div class="fields">
+      <div class="field"><code>00</code><span>البرامج والمؤهلات العامة</span></div>
+      <div class="field"><code>01</code><span>التعليم</span></div>
+      <div class="field"><code>02</code><span>الفنون والعلوم الإنسانية</span></div>
+      <div class="field"><code>03</code><span>العلوم الاجتماعية والصحافة والمعلومات</span></div>
+      <div class="field"><code>04</code><span>الأعمال والإدارة والقانون</span></div>
+      <div class="field"><code>05</code><span>العلوم الطبيعية والرياضيات والإحصاء</span></div>
+      <div class="field"><code>06</code><span>تقنيات المعلومات والاتصالات</span></div>
+      <div class="field"><code>07</code><span>الهندسة والتصنيع والبناء</span></div>
+      <div class="field"><code>08</code><span>الزراعة والغابات ومصايد الأسماك والبيطرة</span></div>
+      <div class="field"><code>09</code><span>الصحة والرعاية</span></div>
+      <div class="field"><code>10</code><span>الخدمات</span></div>
+    </div>
+  </section>
+</main>
 
-<section id="التخصصات"><div class="wrap">
-<div class="sec-head"><h2>فهرس التخصصات</h2><span class="rule"></span><p>تصنيف ISCED الدولي</p></div>
-<div class="fields">
-<a class="field" href="#بحث"><code>00</code><span>البرامج والمؤهلات العامة</span></a>
-<a class="field" href="#بحث"><code>01</code><span>التعليم</span></a>
-<a class="field" href="#بحث"><code>02</code><span>الفنون والعلوم الإنسانية</span></a>
-<a class="field" href="#بحث"><code>03</code><span>العلوم الاجتماعية والصحافة والمعلومات</span></a>
-<a class="field" href="#بحث"><code>04</code><span>الأعمال والإدارة والقانون</span></a>
-<a class="field" href="#بحث"><code>05</code><span>العلوم الطبيعية والرياضيات والإحصاء</span></a>
-<a class="field" href="#بحث"><code>06</code><span>تقنيات المعلومات والاتصالات</span></a>
-<a class="field" href="#بحث"><code>07</code><span>الهندسة والتصنيع والبناء</span></a>
-<a class="field" href="#بحث"><code>08</code><span>الزراعة والغابات ومصايد الأسماك والبيطرة</span></a>
-<a class="field" href="#بحث"><code>09</code><span>الصحة والرعاية</span></a>
-<a class="field" href="#بحث"><code>10</code><span>الخدمات</span></a>
-</div>
-</div></section>
-
-<footer><div class="wrap">
-<img src="assets/logo-lapis-v1.png" alt="الفِهرِست">
-<div class="cols">
-<div><h4>الفهرست</h4><p>كل المعرفة العربية في مكان واحد. لا حجب للعلم.</p></div>
-<div><h4>المكتبات</h4><a href="#المكتبات">الرسائل الجامعية</a><a href="#المكتبات">الكتب والمخطوطات</a><a href="#المكتبات">المقالات المحكمة</a><a href="#المكتبات">المجلات العلمية</a><a href="#المكتبات">براءات الاختراع</a></div>
-<div><h4>الموقع</h4><a href="#بحث">البحث</a><a href="#التخصصات">التخصصات</a><a href="#المبدأ">لا حجب للعلم</a></div>
-</div>
-<p class="foot-note">الفهرست — بوابة تجميع روابط المعرفة العربية. آخر تحديث للبيانات: 2026-12-20.</p>
-</div></footer>
-<script src="amina/assets/app.js" defer></script>
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-lapis-v1.png" alt="الفِهرِست">
+    <nav aria-label="أبواب الموقع">
+      <a href="./">الرئيسية</a>
+      <a href="#libraries">الكتب والمخطوطات</a>
+      <a href="#libraries">الرسائل العلمية</a>
+      <a href="#libraries">المقالات العلمية</a>
+      <a href="#libraries">المجلات العلمية</a>
+      <a href="#libraries">براءات الاختراع</a>
+    </nav>
+    <p>الفهرست — كل المعرفة العربية في مكان واحد. 1,204,522 سجلًا من 3,364 جامعة.</p>
+  </div>
+</footer>
+<script src="amina/assets/app.js"></script>
 </body>
 </html>
